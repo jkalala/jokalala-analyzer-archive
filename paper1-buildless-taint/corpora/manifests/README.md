@@ -23,4 +23,4 @@ Each third-party tree keeps the license in its own directory. This archive does 
 | `vul4j-filesets` | The smaller Vul4J parent and patch slices used on 27 November. `vul4j-filesets.json` and `vul4j-fifteen.json` are the manifests. |
 | `gate-fixture` | The gate fixture. The candidate string is the public AWS documentation key `AKIAIOSFODNN7EXAMPLE`. |
 
-The full NIST Juliet suite is not here. The Vul4J checkouts that had no files are not here. CodeQL database directories from that download were not copied.
+The full NIST Juliet suite is not here. The Vul4J checkouts that had no files are not here. CodeQL database directories from that download were not copied. The measurement-machine databases are under `paper1-buildless-taint/results/codeql-databases/`.

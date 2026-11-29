@@ -10,4 +10,4 @@
 | `v1.5.0-paper2-scripts` | 10.5281/zenodo.24657759 | The Paper 2 scripts from commit `94a86879` and the two committed copies of `rag-grounding.test.ts`. |
 | `v1.6.0-citation` | 10.5281/zenodo.24657893 | The two paper sources cite `10.5281/zenodo.24644980`. |
 
-The CodeQL databases, except three query logs of 95 MB or larger, are later than `v1.6.0-citation`. Human labels are still absent. | | |
+The CodeQL databases that fit under GitHub's file limit are in `paper1-buildless-taint/results/codeql-databases/`. Three query logs of 95 MB or larger were left out. Human labels are still absent. The four older release binaries are not in this archive.
