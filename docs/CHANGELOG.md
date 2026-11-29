@@ -6,5 +6,4 @@
 | `v1.1.0-materials` | 10.5281/zenodo.24655322 | Source snapshot, the 27 November release file, scripts, logs, and the two paper PDFs. |
 | `v1.2.0-corpora` | 10.5281/zenodo.24655556 | Juice Shop, Immich, WebGoat, and PetClinic at the recorded commits, plus redacted result files. |
 | `v1.3.0-juliet` | 10.5281/zenodo.24656875 | The Juliet slices and the `trackc2` Vul4J trees. |
-
-The layout in this tree, with `paper1-buildless-taint/` and `paper2-fail-closed-postprocessor/`, is later than `v1.3.0-juliet`.
+| `v1.4.0-layout` | 10.5281/zenodo.24657563 | The same files arranged under `paper1-buildless-taint/` and `paper2-fail-closed-postprocessor/`. |
