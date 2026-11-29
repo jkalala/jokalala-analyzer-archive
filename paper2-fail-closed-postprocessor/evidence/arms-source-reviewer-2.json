@@ -1,0 +1,1278 @@
+{
+    "reviewer":  "source-subagent-2",
+    "notHuman":  true,
+    "evidence":  "pinned source window",
+    "labels":  [
+                   {
+                       "repo":  "juice-shop",
+                       "file":  ".github/workflows/ci.yml",
+                       "line":  353,
+                       "ruleId":  "yaml.github-actions.security.gha-curl-pipe-shell.gha-curl-pipe-shell",
+                       "cwe":  "CWE-78",
+                       "label":  "TP"
+                   },
+                   {
+                       "repo":  "juice-shop",
+                       "file":  "infrastructure/terraform/networking.tf",
+                       "line":  160,
+                       "ruleId":  "terraform.aws.security.insecure-load-balancer-tls-version.insecure-load-balancer-tls-version",
+                       "cwe":  "CWE-326",
+                       "label":  "Info"
+                   },
+                   {
+                       "repo":  "juice-shop",
+                       "file":  "routes/userProfile.ts",
+                       "line":  65,
+                       "ruleId":  "javascript.browser.security.eval-detected.eval-detected",
+                       "cwe":  "CWE-95",
+                       "label":  "TP"
+                   },
+                   {
+                       "repo":  "juice-shop",
+                       "file":  "data/static/users.yml",
+                       "line":  151,
+                       "ruleId":  "generic.secrets.security.detected-generic-secret.detected-generic-secret",
+                       "cwe":  "CWE-798",
+                       "label":  "Noise"
+                   },
+                   {
+                       "repo":  "juice-shop",
+                       "file":  ".github/workflows/codeql-analysis.yml",
+                       "line":  36,
+                       "ruleId":  "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+                       "cwe":  "CWE-1357",
+                       "label":  "Info"
+                   },
+                   {
+                       "repo":  "juice-shop",
+                       "file":  "routes/fileServer.ts",
+                       "line":  32,
+                       "ruleId":  "javascript.express.security.audit.express-res-sendfile.express-res-sendfile",
+                       "cwe":  "CWE-73",
+                       "label":  "TP"
+                   },
+                   {
+                       "repo":  "juice-shop",
+                       "file":  "data/static/codefixes/iacLeakedKeyChallenge_2.tf",
+                       "line":  159,
+                       "ruleId":  "terraform.aws.security.insecure-load-balancer-tls-version.insecure-load-balancer-tls-version",
+                       "cwe":  "CWE-326",
+                       "label":  "Noise"
+                   },
+                   {
+                       "repo":  "juice-shop",
+                       "file":  "server.ts",
+                       "line":  273,
+                       "ruleId":  "javascript.express.security.audit.express-check-directory-listing.express-check-directory-listing",
+                       "cwe":  "CWE-548",
+                       "label":  "TP"
+                   },
+                   {
+                       "repo":  "juice-shop",
+                       "file":  "routes/captcha.ts",
+                       "line":  22,
+                       "ruleId":  "javascript.browser.security.eval-detected.eval-detected",
+                       "cwe":  "CWE-95",
+                       "label":  "FP"
+                   },
+                   {
+                       "repo":  "juice-shop",
+                       "file":  ".github/workflows/image_actions.yml",
+                       "line":  42,
+                       "ruleId":  "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+                       "cwe":  "CWE-1357",
+                       "label":  "TP"
+                   },
+                   {
+                       "repo":  "juice-shop",
+                       "file":  "data/static/codefixes/iacLeakedKeyChallenge_1.tf",
+                       "line":  121,
+                       "ruleId":  "terraform.aws.security.aws-elb-access-logs-not-enabled.aws-elb-access-logs-not-enabled",
+                       "cwe":  "CWE-326",
+                       "label":  "Noise"
+                   },
+                   {
+                       "repo":  "juice-shop",
+                       "file":  "infrastructure/terraform/networking.tf",
+                       "line":  122,
+                       "ruleId":  "terraform.aws.security.aws-elb-access-logs-not-enabled.aws-elb-access-logs-not-enabled",
+                       "cwe":  "CWE-326",
+                       "label":  "Info"
+                   },
+                   {
+                       "repo":  "juice-shop",
+                       "file":  "data/static/codefixes/restfulXssChallenge_2.ts",
+                       "line":  48,
+                       "ruleId":  "javascript.audit.detect-replaceall-sanitization.detect-replaceall-sanitization",
+                       "cwe":  "CWE-79",
+                       "label":  "Noise"
+                   },
+                   {
+                       "repo":  "juice-shop",
+                       "file":  "routes/login.ts",
+                       "line":  34,
+                       "ruleId":  "javascript.sequelize.security.audit.sequelize-injection-express.express-sequelize-injection",
+                       "cwe":  "CWE-89",
+                       "label":  "TP"
+                   },
+                   {
+                       "repo":  "juice-shop",
+                       "file":  "server.ts",
+                       "line":  294,
+                       "ruleId":  "javascript.express.security.audit.express-check-directory-listing.express-check-directory-listing",
+                       "cwe":  "CWE-548",
+                       "label":  "TP"
+                   },
+                   {
+                       "repo":  "juice-shop",
+                       "file":  ".github/workflows/codeql-analysis.yml",
+                       "line":  34,
+                       "ruleId":  "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+                       "cwe":  "CWE-1357",
+                       "label":  "Info"
+                   },
+                   {
+                       "repo":  "juice-shop",
+                       "file":  "routes/videoHandler.ts",
+                       "line":  71,
+                       "ruleId":  "javascript.lang.security.audit.unknown-value-with-script-tag.unknown-value-with-script-tag",
+                       "cwe":  "CWE-79",
+                       "label":  "Unresolved"
+                   },
+                   {
+                       "repo":  "juice-shop",
+                       "file":  "terraform/networking.tf",
+                       "line":  160,
+                       "ruleId":  "terraform.aws.security.insecure-load-balancer-tls-version.insecure-load-balancer-tls-version",
+                       "cwe":  "CWE-326",
+                       "label":  "Info"
+                   },
+                   {
+                       "repo":  "juice-shop",
+                       "file":  "routes/search.ts",
+                       "line":  23,
+                       "ruleId":  "javascript.sequelize.security.audit.sequelize-injection-express.express-sequelize-injection",
+                       "cwe":  "CWE-89",
+                       "label":  "TP"
+                   },
+                   {
+                       "repo":  "juice-shop",
+                       "file":  "server.ts",
+                       "line":  159,
+                       "ruleId":  "javascript.lang.security.audit.unsafe-formatstring.unsafe-formatstring",
+                       "cwe":  "CWE-134",
+                       "label":  "FP"
+                   },
+                   {
+                       "repo":  "juice-shop",
+                       "file":  "terraform/networking.tf",
+                       "line":  122,
+                       "ruleId":  "terraform.aws.security.aws-elb-access-logs-not-enabled.aws-elb-access-logs-not-enabled",
+                       "cwe":  "CWE-326",
+                       "label":  "Info"
+                   },
+                   {
+                       "repo":  "juice-shop",
+                       "file":  "lib/utils.ts",
+                       "line":  142,
+                       "ruleId":  "javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp",
+                       "cwe":  "CWE-1333",
+                       "label":  "Unresolved"
+                   },
+                   {
+                       "repo":  "juice-shop",
+                       "file":  ".github/workflows/codeql-analysis.yml",
+                       "line":  23,
+                       "ruleId":  "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+                       "cwe":  "CWE-1357",
+                       "label":  "Info"
+                   },
+                   {
+                       "repo":  "juice-shop",
+                       "file":  "views/promotionVideo.pug",
+                       "line":  75,
+                       "ruleId":  "javascript.express.security.audit.xss.pug.explicit-unescape.template-explicit-unescape",
+                       "cwe":  "CWE-79",
+                       "label":  "FP"
+                   },
+                   {
+                       "repo":  "juice-shop",
+                       "file":  "routes/quarantineServer.ts",
+                       "line":  14,
+                       "ruleId":  "javascript.express.security.audit.express-res-sendfile.express-res-sendfile",
+                       "cwe":  "CWE-73",
+                       "label":  "FP"
+                   },
+                   {
+                       "repo":  "juice-shop",
+                       "file":  "data/static/codefixes/iacLeakedKeyChallenge_1.tf",
+                       "line":  17,
+                       "ruleId":  "terraform.aws.security.aws-subnet-has-public-ip-address.aws-subnet-has-public-ip-address",
+                       "cwe":  "CWE-1220",
+                       "label":  "Noise"
+                   },
+                   {
+                       "repo":  "juice-shop",
+                       "file":  "lib/antiCheat.ts",
+                       "line":  202,
+                       "ruleId":  "javascript.lang.security.audit.path-traversal.path-join-resolve-traversal.path-join-resolve-traversal",
+                       "cwe":  "CWE-22",
+                       "label":  "Unresolved"
+                   },
+                   {
+                       "repo":  "juice-shop",
+                       "file":  "frontend/src/hacking-instructor/helpers/helpers.ts",
+                       "line":  49,
+                       "ruleId":  "javascript.lang.security.audit.prototype-pollution.prototype-pollution-loop.prototype-pollution-loop",
+                       "cwe":  "CWE-915",
+                       "label":  "FP"
+                   },
+                   {
+                       "repo":  "juice-shop",
+                       "file":  ".github/workflows/update-challenges-www-legacy.yml",
+                       "line":  36,
+                       "ruleId":  "yaml.github-actions.security.run-shell-injection.run-shell-injection",
+                       "cwe":  "CWE-78",
+                       "label":  "Info"
+                   },
+                   {
+                       "repo":  "juice-shop",
+                       "file":  "lib/insecurity.ts",
+                       "line":  150,
+                       "ruleId":  "javascript.lang.security.audit.hardcoded-hmac-key.hardcoded-hmac-key",
+                       "cwe":  "CWE-798",
+                       "label":  "Unresolved"
+                   },
+                   {
+                       "repo":  "juice-shop",
+                       "file":  ".github/workflows/image_actions.yml",
+                       "line":  30,
+                       "ruleId":  "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+                       "cwe":  "CWE-1357",
+                       "label":  "Info"
+                   },
+                   {
+                       "repo":  "juice-shop",
+                       "file":  ".npmrc",
+                       "line":  1,
+                       "ruleId":  "package_managers.npm.npm-missing-minimum-release-age.npm-missing-minimum-release-age",
+                       "cwe":  "CWE-829",
+                       "label":  "Info"
+                   },
+                   {
+                       "repo":  "juice-shop",
+                       "file":  "data/static/codefixes/dbSchemaChallenge_3.ts",
+                       "line":  11,
+                       "ruleId":  "javascript.sequelize.security.audit.sequelize-injection-express.express-sequelize-injection",
+                       "cwe":  "CWE-89",
+                       "label":  "Noise"
+                   },
+                   {
+                       "repo":  "juice-shop",
+                       "file":  "data/static/codefixes/restfulXssChallenge_2.ts",
+                       "line":  48,
+                       "ruleId":  "javascript.audit.detect-replaceall-sanitization.detect-replaceall-sanitization",
+                       "cwe":  "CWE-79",
+                       "label":  "Noise"
+                   },
+                   {
+                       "repo":  "juice-shop",
+                       "file":  "data/static/codefixes/iacLeakedKeyChallenge_1.tf",
+                       "line":  159,
+                       "ruleId":  "terraform.aws.security.insecure-load-balancer-tls-version.insecure-load-balancer-tls-version",
+                       "cwe":  "CWE-326",
+                       "label":  "Noise"
+                   },
+                   {
+                       "repo":  "juice-shop",
+                       "file":  "lib/insecurity.ts",
+                       "line":  42,
+                       "ruleId":  "javascript.lang.security.audit.hardcoded-hmac-key.hardcoded-hmac-key",
+                       "cwe":  "CWE-798",
+                       "label":  "TP"
+                   },
+                   {
+                       "repo":  "juice-shop",
+                       "file":  "server.ts",
+                       "line":  302,
+                       "ruleId":  "javascript.express.security.audit.express-check-directory-listing.express-check-directory-listing",
+                       "cwe":  "CWE-548",
+                       "label":  "TP"
+                   },
+                   {
+                       "repo":  "juice-shop",
+                       "file":  "frontend/src/app/last-login-ip/last-login-ip.component.spec.ts",
+                       "line":  72,
+                       "ruleId":  "generic.secrets.security.detected-jwt-token.detected-jwt-token",
+                       "cwe":  "CWE-321",
+                       "label":  "Noise"
+                   },
+                   {
+                       "repo":  "juice-shop",
+                       "file":  "infrastructure/terraform/networking.tf",
+                       "line":  18,
+                       "ruleId":  "terraform.aws.security.aws-subnet-has-public-ip-address.aws-subnet-has-public-ip-address",
+                       "cwe":  "CWE-1220",
+                       "label":  "Info"
+                   },
+                   {
+                       "repo":  "juice-shop",
+                       "file":  "lib/codingChallenges.ts",
+                       "line":  79,
+                       "ruleId":  "javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp",
+                       "cwe":  "CWE-1333",
+                       "label":  "Unresolved"
+                   },
+                   {
+                       "repo":  "juice-shop",
+                       "file":  ".github/workflows/ci.yml",
+                       "line":  198,
+                       "ruleId":  "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+                       "cwe":  "CWE-1357",
+                       "label":  "TP"
+                   },
+                   {
+                       "repo":  "juice-shop",
+                       "file":  "data/static/codefixes/iacLeakedKeyChallenge_3_correct.tf",
+                       "line":  121,
+                       "ruleId":  "terraform.aws.security.aws-elb-access-logs-not-enabled.aws-elb-access-logs-not-enabled",
+                       "cwe":  "CWE-326",
+                       "label":  "Noise"
+                   },
+                   {
+                       "repo":  "juice-shop",
+                       "file":  "data/static/codefixes/iacLeakedKeyChallenge_3_correct.tf",
+                       "line":  17,
+                       "ruleId":  "terraform.aws.security.aws-subnet-has-public-ip-address.aws-subnet-has-public-ip-address",
+                       "cwe":  "CWE-1220",
+                       "label":  "Noise"
+                   },
+                   {
+                       "repo":  "juice-shop",
+                       "file":  "routes/userProfile.ts",
+                       "line":  65,
+                       "ruleId":  "javascript.lang.security.audit.code-string-concat.code-string-concat",
+                       "cwe":  "CWE-95",
+                       "label":  "TP"
+                   },
+                   {
+                       "repo":  "juice-shop",
+                       "file":  ".github/workflows/update-challenges-www-legacy.yml",
+                       "line":  27,
+                       "ruleId":  "yaml.github-actions.security.run-shell-injection.run-shell-injection",
+                       "cwe":  "CWE-78",
+                       "label":  "Info"
+                   },
+                   {
+                       "repo":  "juice-shop",
+                       "file":  "terraform/networking.tf",
+                       "line":  18,
+                       "ruleId":  "terraform.aws.security.aws-subnet-has-public-ip-address.aws-subnet-has-public-ip-address",
+                       "cwe":  "CWE-1220",
+                       "label":  "Info"
+                   },
+                   {
+                       "repo":  "juice-shop",
+                       "file":  "routes/keyServer.ts",
+                       "line":  14,
+                       "ruleId":  "javascript.express.security.audit.express-res-sendfile.express-res-sendfile",
+                       "cwe":  "CWE-73",
+                       "label":  "FP"
+                   },
+                   {
+                       "repo":  "juice-shop",
+                       "file":  "frontend/src/app/app.guard.spec.ts",
+                       "line":  46,
+                       "ruleId":  "generic.secrets.security.detected-jwt-token.detected-jwt-token",
+                       "cwe":  "CWE-321",
+                       "label":  "Noise"
+                   },
+                   {
+                       "repo":  "juice-shop",
+                       "file":  ".github/workflows/update-challenges-www.yml",
+                       "line":  46,
+                       "ruleId":  "yaml.github-actions.security.run-shell-injection.run-shell-injection",
+                       "cwe":  "CWE-78",
+                       "label":  "Info"
+                   },
+                   {
+                       "repo":  "juice-shop",
+                       "file":  ".github/workflows/update-challenges-www.yml",
+                       "line":  28,
+                       "ruleId":  "yaml.github-actions.security.run-shell-injection.run-shell-injection",
+                       "cwe":  "CWE-78",
+                       "label":  "Info"
+                   },
+                   {
+                       "repo":  "immich",
+                       "file":  ".github/workflows/org-zizmor.yml",
+                       "line":  16,
+                       "ruleId":  "yaml.github-actions.security.secrets-inherit.secrets-inherit",
+                       "cwe":  "CWE-250",
+                       "label":  "Info"
+                   },
+                   {
+                       "repo":  "immich",
+                       "file":  "e2e/src/utils.ts",
+                       "line":  105,
+                       "ruleId":  "javascript.lang.security.detect-child-process.detect-child-process",
+                       "cwe":  "CWE-78",
+                       "label":  "Noise"
+                   },
+                   {
+                       "repo":  "immich",
+                       "file":  "e2e/vitest.config.ts",
+                       "line":  9,
+                       "ruleId":  "typescript.react.security.react-insecure-request.react-insecure-request",
+                       "cwe":  "CWE-319",
+                       "label":  "Noise"
+                   },
+                   {
+                       "repo":  "immich",
+                       "file":  "e2e/vitest.maintenance.config.ts",
+                       "line":  9,
+                       "ruleId":  "typescript.react.security.react-insecure-request.react-insecure-request",
+                       "cwe":  "CWE-319",
+                       "label":  "Noise"
+                   },
+                   {
+                       "repo":  "immich",
+                       "file":  "i18n/ar.json",
+                       "line":  1316,
+                       "ruleId":  "generic.unicode.security.bidi.contains-bidirectional-characters",
+                       "cwe":  "CWE-94",
+                       "label":  "FP"
+                   },
+                   {
+                       "repo":  "immich",
+                       "file":  "i18n/ar.json",
+                       "line":  1714,
+                       "ruleId":  "generic.unicode.security.bidi.contains-bidirectional-characters",
+                       "cwe":  "CWE-94",
+                       "label":  "FP"
+                   },
+                   {
+                       "repo":  "immich",
+                       "file":  "i18n/ar.json",
+                       "line":  1762,
+                       "ruleId":  "generic.unicode.security.bidi.contains-bidirectional-characters",
+                       "cwe":  "CWE-94",
+                       "label":  "FP"
+                   },
+                   {
+                       "repo":  "immich",
+                       "file":  "i18n/ar.json",
+                       "line":  1762,
+                       "ruleId":  "generic.unicode.security.bidi.contains-bidirectional-characters",
+                       "cwe":  "CWE-94",
+                       "label":  "FP"
+                   },
+                   {
+                       "repo":  "immich",
+                       "file":  "i18n/ar.json",
+                       "line":  1845,
+                       "ruleId":  "generic.unicode.security.bidi.contains-bidirectional-characters",
+                       "cwe":  "CWE-94",
+                       "label":  "FP"
+                   },
+                   {
+                       "repo":  "immich",
+                       "file":  "i18n/he.json",
+                       "line":  441,
+                       "ruleId":  "generic.unicode.security.bidi.contains-bidirectional-characters",
+                       "cwe":  "CWE-94",
+                       "label":  "FP"
+                   },
+                   {
+                       "repo":  "immich",
+                       "file":  "i18n/he.json",
+                       "line":  1280,
+                       "ruleId":  "generic.unicode.security.bidi.contains-bidirectional-characters",
+                       "cwe":  "CWE-94",
+                       "label":  "FP"
+                   },
+                   {
+                       "repo":  "immich",
+                       "file":  "machine-learning/immich_ml/sessions/ort.py",
+                       "line":  271,
+                       "ruleId":  "python.lang.security.deserialization.pickle.avoid-pickle",
+                       "cwe":  "CWE-502",
+                       "label":  "FP"
+                   },
+                   {
+                       "repo":  "immich",
+                       "file":  "machine-learning/immich_ml/sessions/prepare.py",
+                       "line":  19,
+                       "ruleId":  "python.lang.security.deserialization.pickle.avoid-pickle",
+                       "cwe":  "CWE-502",
+                       "label":  "Info"
+                   },
+                   {
+                       "repo":  "immich",
+                       "file":  "machine-learning/pyproject.toml",
+                       "line":  72,
+                       "ruleId":  "package_managers.uv.uv-missing-dependency-cooldown.uv-missing-dependency-cooldown",
+                       "cwe":  "CWE-829",
+                       "label":  "Info"
+                   },
+                   {
+                       "repo":  "immich",
+                       "file":  "machine-learning/scripts/healthcheck.py",
+                       "line":  22,
+                       "ruleId":  "python.lang.security.audit.insecure-transport.requests.request-with-http.request-with-http",
+                       "cwe":  "CWE-319",
+                       "label":  "FP"
+                   },
+                   {
+                       "repo":  "immich",
+                       "file":  "machine-learning/test_main.py",
+                       "line":  741,
+                       "ruleId":  "python.lang.security.deserialization.pickle.avoid-pickle",
+                       "cwe":  "CWE-502",
+                       "label":  "Noise"
+                   },
+                   {
+                       "repo":  "immich",
+                       "file":  "machine-learning/test_main.py",
+                       "line":  793,
+                       "ruleId":  "python.lang.security.deserialization.pickle.avoid-pickle",
+                       "cwe":  "CWE-502",
+                       "label":  "Noise"
+                   },
+                   {
+                       "repo":  "immich",
+                       "file":  "mobile/android/app/src/main/AndroidManifest.xml",
+                       "line":  141,
+                       "ruleId":  "java.android.security.exported_activity.exported_activity",
+                       "cwe":  "CWE-926",
+                       "label":  "Info"
+                   },
+                   {
+                       "repo":  "immich",
+                       "file":  "mobile/android/app/src/main/AndroidManifest.xml",
+                       "line":  181,
+                       "ruleId":  "java.android.security.exported_activity.exported_activity",
+                       "cwe":  "CWE-926",
+                       "label":  "FP"
+                   },
+                   {
+                       "repo":  "immich",
+                       "file":  "mobile/android/app/src/main/kotlin/app/alextran/immich/sync/MessagesImplBase.kt",
+                       "line":  449,
+                       "ruleId":  "kotlin.lang.security.use-of-sha1.use-of-sha1",
+                       "cwe":  "CWE-327",
+                       "label":  "FP"
+                   },
+                   {
+                       "repo":  "immich",
+                       "file":  "packages/e2e-auth-server/test-keys.ts",
+                       "line":  1,
+                       "ruleId":  "generic.secrets.security.detected-private-key.detected-private-key",
+                       "cwe":  "CWE-798",
+                       "label":  "Noise"
+                   },
+                   {
+                       "repo":  "immich",
+                       "file":  "packages/scripts/src/commands/release.ts",
+                       "line":  55,
+                       "ruleId":  "javascript.lang.security.detect-child-process.detect-child-process",
+                       "cwe":  "CWE-78",
+                       "label":  "Noise"
+                   },
+                   {
+                       "repo":  "immich",
+                       "file":  "pnpm-workspace.yaml",
+                       "line":  1,
+                       "ruleId":  "package_managers.pnpm.pnpm-block-exotic-sub-dependencies.pnpm-block-exotic-sub-dependencies",
+                       "cwe":  "CWE-829",
+                       "label":  "Info"
+                   },
+                   {
+                       "repo":  "immich",
+                       "file":  "pnpm-workspace.yaml",
+                       "line":  1,
+                       "ruleId":  "package_managers.pnpm.pnpm-missing-minimum-release-age.pnpm-minimum-release-age",
+                       "cwe":  "CWE-829",
+                       "label":  "Info"
+                   },
+                   {
+                       "repo":  "immich",
+                       "file":  "pnpm-workspace.yaml",
+                       "line":  1,
+                       "ruleId":  "package_managers.pnpm.pnpm-trust-policy.pnpm-trust-policy",
+                       "cwe":  "CWE-829",
+                       "label":  "Info"
+                   },
+                   {
+                       "repo":  "immich",
+                       "file":  "renovate.json",
+                       "line":  12,
+                       "ruleId":  "package_managers.renovate.renovate-missing-minimum-release-age.renovate-missing-minimum-release-age",
+                       "cwe":  "CWE-829",
+                       "label":  "Info"
+                   },
+                   {
+                       "repo":  "immich",
+                       "file":  "renovate.json",
+                       "line":  35,
+                       "ruleId":  "package_managers.renovate.renovate-missing-minimum-release-age.renovate-missing-minimum-release-age",
+                       "cwe":  "CWE-829",
+                       "label":  "Info"
+                   },
+                   {
+                       "repo":  "immich",
+                       "file":  "renovate.json",
+                       "line":  40,
+                       "ruleId":  "package_managers.renovate.renovate-missing-minimum-release-age.renovate-missing-minimum-release-age",
+                       "cwe":  "CWE-829",
+                       "label":  "Info"
+                   },
+                   {
+                       "repo":  "immich",
+                       "file":  "renovate.json",
+                       "line":  44,
+                       "ruleId":  "package_managers.renovate.renovate-missing-minimum-release-age.renovate-missing-minimum-release-age",
+                       "cwe":  "CWE-829",
+                       "label":  "Info"
+                   },
+                   {
+                       "repo":  "immich",
+                       "file":  "server/src/app.common.ts",
+                       "line":  60,
+                       "ruleId":  "typescript.nestjs.security.audit.nestjs-header-cors-any.nestjs-header-cors-any",
+                       "cwe":  "CWE-183",
+                       "label":  "FP"
+                   },
+                   {
+                       "repo":  "immich",
+                       "file":  "server/src/constants.ts",
+                       "line":  61,
+                       "ruleId":  "generic.secrets.security.detected-bcrypt-hash.detected-bcrypt-hash",
+                       "cwe":  "CWE-798",
+                       "label":  "FP"
+                   },
+                   {
+                       "repo":  "immich",
+                       "file":  "server/src/controllers/oauth.controller.ts",
+                       "line":  34,
+                       "ruleId":  "typescript.nestjs.security.audit.nestjs-open-redirect.nestjs-open-redirect",
+                       "cwe":  "CWE-601",
+                       "label":  "Unresolved"
+                   },
+                   {
+                       "repo":  "immich",
+                       "file":  "server/src/emails/album-invite.email.tsx",
+                       "line":  45,
+                       "ruleId":  "typescript.react.security.audit.react-dangerouslysetinnerhtml.react-dangerouslysetinnerhtml",
+                       "cwe":  "CWE-79",
+                       "label":  "Info"
+                   },
+                   {
+                       "repo":  "immich",
+                       "file":  "server/src/emails/album-update.email.tsx",
+                       "line":  48,
+                       "ruleId":  "typescript.react.security.audit.react-dangerouslysetinnerhtml.react-dangerouslysetinnerhtml",
+                       "cwe":  "CWE-79",
+                       "label":  "Info"
+                   },
+                   {
+                       "repo":  "immich",
+                       "file":  "server/src/emails/welcome.email.tsx",
+                       "line":  48,
+                       "ruleId":  "typescript.react.security.audit.react-dangerouslysetinnerhtml.react-dangerouslysetinnerhtml",
+                       "cwe":  "CWE-79",
+                       "label":  "Info"
+                   },
+                   {
+                       "repo":  "immich",
+                       "file":  "server/src/maintenance/maintenance-health.repository.ts",
+                       "line":  48,
+                       "ruleId":  "typescript.react.security.react-insecure-request.react-insecure-request",
+                       "cwe":  "CWE-319",
+                       "label":  "FP"
+                   },
+                   {
+                       "repo":  "immich",
+                       "file":  "server/src/utils/workflow.ts",
+                       "line":  82,
+                       "ruleId":  "javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp",
+                       "cwe":  "CWE-1333",
+                       "label":  "FP"
+                   },
+                   {
+                       "repo":  "immich",
+                       "file":  "web/.npmrc",
+                       "line":  1,
+                       "ruleId":  "package_managers.npm.npm-missing-minimum-release-age.npm-missing-minimum-release-age",
+                       "cwe":  "CWE-829",
+                       "label":  "Info"
+                   },
+                   {
+                       "repo":  "immich",
+                       "file":  "web/src/hooks.client.ts",
+                       "line":  40,
+                       "ruleId":  "javascript.lang.security.audit.unsafe-formatstring.unsafe-formatstring",
+                       "cwe":  "CWE-134",
+                       "label":  "FP"
+                   },
+                   {
+                       "repo":  "immich",
+                       "file":  "web/src/lib/utils.ts",
+                       "line":  363,
+                       "ruleId":  "javascript.lang.security.audit.unsafe-formatstring.unsafe-formatstring",
+                       "cwe":  "CWE-134",
+                       "label":  "FP"
+                   },
+                   {
+                       "repo":  "immich",
+                       "file":  "web/src/lib/utils/file-uploader.ts",
+                       "line":  182,
+                       "ruleId":  "javascript.lang.security.audit.unsafe-formatstring.unsafe-formatstring",
+                       "cwe":  "CWE-134",
+                       "label":  "FP"
+                   },
+                   {
+                       "repo":  "immich",
+                       "file":  "web/src/lib/utils/handle-error.ts",
+                       "line":  45,
+                       "ruleId":  "javascript.lang.security.audit.unsafe-formatstring.unsafe-formatstring",
+                       "cwe":  "CWE-134",
+                       "label":  "FP"
+                   },
+                   {
+                       "repo":  "webgoat",
+                       "file":  ".github/dependabot.yml",
+                       "line":  7,
+                       "ruleId":  "package_managers.dependabot.dependabot-missing-cooldown.dependabot-missing-cooldown",
+                       "cwe":  "CWE-829",
+                       "label":  "Info"
+                   },
+                   {
+                       "repo":  "webgoat",
+                       "file":  "src/main/resources/lessons/authbypass/html/AuthBypass.html",
+                       "line":  23,
+                       "ruleId":  "python.django.security.django-no-csrf-token.django-no-csrf-token",
+                       "cwe":  "CWE-352",
+                       "label":  "FP"
+                   },
+                   {
+                       "repo":  "webgoat",
+                       "file":  "src/main/resources/lessons/hijacksession/html/HijackSession.html",
+                       "line":  5,
+                       "ruleId":  "html.security.audit.missing-integrity.missing-integrity",
+                       "cwe":  "CWE-353",
+                       "label":  "TP"
+                   },
+                   {
+                       "repo":  "webgoat",
+                       "file":  "src/main/resources/lessons/lessontemplate/html/LessonTemplate.html",
+                       "line":  48,
+                       "ruleId":  "python.django.security.django-no-csrf-token.django-no-csrf-token",
+                       "cwe":  "CWE-352",
+                       "label":  "FP"
+                   },
+                   {
+                       "repo":  "webgoat",
+                       "file":  "src/main/java/org/owasp/webgoat/lessons/sqlinjection/advanced/SqlInjectionChallenge.java",
+                       "line":  61,
+                       "ruleId":  "java.lang.security.audit.formatted-sql-string.formatted-sql-string",
+                       "cwe":  "CWE-89",
+                       "label":  "TP"
+                   },
+                   {
+                       "repo":  "webgoat",
+                       "file":  ".github/workflows/lesson-vulnerability-triage.yml",
+                       "line":  17,
+                       "ruleId":  "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+                       "cwe":  "CWE-1357",
+                       "label":  "Info"
+                   },
+                   {
+                       "repo":  "webgoat",
+                       "file":  "src/main/resources/lessons/jwt/documentation/JWT_libraries_assignment2.adoc",
+                       "line":  7,
+                       "ruleId":  "generic.secrets.security.detected-jwt-token.detected-jwt-token",
+                       "cwe":  "CWE-321",
+                       "label":  "Noise"
+                   },
+                   {
+                       "repo":  "webgoat",
+                       "file":  "src/main/resources/lessons/cryptography/html/Cryptography.html",
+                       "line":  48,
+                       "ruleId":  "python.django.security.django-no-csrf-token.django-no-csrf-token",
+                       "cwe":  "CWE-352",
+                       "label":  "FP"
+                   },
+                   {
+                       "repo":  "webgoat",
+                       "file":  "src/main/java/org/owasp/webgoat/lessons/jwt/JWTSecretKeyEndpoint.java",
+                       "line":  38,
+                       "ruleId":  "java.lang.security.audit.crypto.weak-random.weak-random",
+                       "cwe":  "CWE-330",
+                       "label":  "TP"
+                   },
+                   {
+                       "repo":  "webgoat",
+                       "file":  "src/main/resources/lessons/sqlinjection/html/SqlInjection.html",
+                       "line":  189,
+                       "ruleId":  "python.django.security.django-no-csrf-token.django-no-csrf-token",
+                       "cwe":  "CWE-352",
+                       "label":  "FP"
+                   },
+                   {
+                       "repo":  "webgoat",
+                       "file":  "src/main/resources/lessons/httpproxies/html/HttpProxies.html",
+                       "line":  42,
+                       "ruleId":  "python.django.security.django-no-csrf-token.django-no-csrf-token",
+                       "cwe":  "CWE-352",
+                       "label":  "FP"
+                   },
+                   {
+                       "repo":  "webgoat",
+                       "file":  "src/main/resources/lessons/xss/html/CrossSiteScripting.html",
+                       "line":  134,
+                       "ruleId":  "python.django.security.django-no-csrf-token.django-no-csrf-token",
+                       "cwe":  "CWE-352",
+                       "label":  "FP"
+                   },
+                   {
+                       "repo":  "webgoat",
+                       "file":  "src/main/java/org/owasp/webgoat/lessons/challenges/challenge5/Assignment5.java",
+                       "line":  45,
+                       "ruleId":  "java.spring.security.injection.tainted-sql-string.tainted-sql-string",
+                       "cwe":  "CWE-89",
+                       "label":  "TP"
+                   },
+                   {
+                       "repo":  "webgoat",
+                       "file":  "src/main/java/org/owasp/webgoat/lessons/sqlinjection/mitigation/Servers.java",
+                       "line":  51,
+                       "ruleId":  "java.spring.security.injection.tainted-sql-string.tainted-sql-string",
+                       "cwe":  "CWE-89",
+                       "label":  "TP"
+                   },
+                   {
+                       "repo":  "webgoat",
+                       "file":  "src/main/resources/lessons/passwordstorage/html/PasswordStorage.html",
+                       "line":  104,
+                       "ruleId":  "python.django.security.django-no-csrf-token.django-no-csrf-token",
+                       "cwe":  "CWE-352",
+                       "label":  "FP"
+                   },
+                   {
+                       "repo":  "webgoat",
+                       "file":  "src/main/resources/webgoat/static/js/libs/underscore-min.js",
+                       "line":  6,
+                       "ruleId":  "javascript.lang.security.audit.prototype-pollution.prototype-pollution-loop.prototype-pollution-loop",
+                       "cwe":  "CWE-915",
+                       "label":  "Noise"
+                   },
+                   {
+                       "repo":  "webgoat",
+                       "file":  "src/main/resources/lessons/webgoatintroduction/html/WebGoatIntroduction.html",
+                       "line":  35,
+                       "ruleId":  "python.django.security.django-no-csrf-token.django-no-csrf-token",
+                       "cwe":  "CWE-352",
+                       "label":  "FP"
+                   },
+                   {
+                       "repo":  "webgoat",
+                       "file":  ".github/workflows/release.yml",
+                       "line":  47,
+                       "ruleId":  "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+                       "cwe":  "CWE-1357",
+                       "label":  "TP"
+                   },
+                   {
+                       "repo":  "webgoat",
+                       "file":  "src/main/resources/lessons/passwordreset/templates/password_reset.html",
+                       "line":  12,
+                       "ruleId":  "python.django.security.django-no-csrf-token.django-no-csrf-token",
+                       "cwe":  "CWE-352",
+                       "label":  "FP"
+                   },
+                   {
+                       "repo":  "webgoat",
+                       "file":  "src/main/resources/lessons/securepasswords/html/SecurePasswords.html",
+                       "line":  21,
+                       "ruleId":  "python.django.security.django-no-csrf-token.django-no-csrf-token",
+                       "cwe":  "CWE-352",
+                       "label":  "FP"
+                   },
+                   {
+                       "repo":  "webgoat",
+                       "file":  "src/main/java/org/owasp/webgoat/webwolf/FileServer.java",
+                       "line":  95,
+                       "ruleId":  "java.spring.security.injection.tainted-file-path.tainted-file-path",
+                       "cwe":  "CWE-23",
+                       "label":  "TP"
+                   },
+                   {
+                       "repo":  "webgoat",
+                       "file":  "src/main/resources/lessons/securitymisconfiguration/html/SecurityMisconfiguration.html",
+                       "line":  18,
+                       "ruleId":  "python.django.security.django-no-csrf-token.django-no-csrf-token",
+                       "cwe":  "CWE-352",
+                       "label":  "FP"
+                   },
+                   {
+                       "repo":  "webgoat",
+                       "file":  ".github/workflows/release.yml",
+                       "line":  24,
+                       "ruleId":  "yaml.github-actions.security.run-shell-injection.run-shell-injection",
+                       "cwe":  "CWE-78",
+                       "label":  "Info"
+                   },
+                   {
+                       "repo":  "webgoat",
+                       "file":  ".github/workflows/build.yml",
+                       "line":  29,
+                       "ruleId":  "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+                       "cwe":  "CWE-1357",
+                       "label":  "TP"
+                   },
+                   {
+                       "repo":  "webgoat",
+                       "file":  "src/main/resources/lessons/passwordstorage/html/PasswordStorage.html",
+                       "line":  42,
+                       "ruleId":  "python.django.security.django-no-csrf-token.django-no-csrf-token",
+                       "cwe":  "CWE-352",
+                       "label":  "FP"
+                   },
+                   {
+                       "repo":  "webgoat",
+                       "file":  "src/main/java/org/owasp/webgoat/lessons/sqlinjection/introduction/SqlInjectionLesson8.java",
+                       "line":  142,
+                       "ruleId":  "java.lang.security.audit.sqli.jdbc-sqli.jdbc-sqli",
+                       "cwe":  "CWE-89",
+                       "label":  "TP"
+                   },
+                   {
+                       "repo":  "webgoat",
+                       "file":  "src/main/resources/lessons/sqlinjection/html/SqlInjection.html",
+                       "line":  16,
+                       "ruleId":  "python.django.security.django-no-csrf-token.django-no-csrf-token",
+                       "cwe":  "CWE-352",
+                       "label":  "FP"
+                   },
+                   {
+                       "repo":  "webgoat",
+                       "file":  "src/main/resources/lessons/logging/html/LogSpoofing.html",
+                       "line":  17,
+                       "ruleId":  "python.django.security.django-no-csrf-token.django-no-csrf-token",
+                       "cwe":  "CWE-352",
+                       "label":  "FP"
+                   },
+                   {
+                       "repo":  "webgoat",
+                       "file":  "src/main/java/org/owasp/webgoat/lessons/hijacksession/cas/HijackSessionAuthenticationProvider.java",
+                       "line":  25,
+                       "ruleId":  "java.lang.security.audit.crypto.weak-random.weak-random",
+                       "cwe":  "CWE-330",
+                       "label":  "TP"
+                   },
+                   {
+                       "repo":  "webgoat",
+                       "file":  "src/main/resources/lessons/ssrf/html/SSRF.html",
+                       "line":  35,
+                       "ruleId":  "python.django.security.django-no-csrf-token.django-no-csrf-token",
+                       "cwe":  "CWE-352",
+                       "label":  "FP"
+                   },
+                   {
+                       "repo":  "webgoat",
+                       "file":  ".github/workflows/welcome.yml",
+                       "line":  13,
+                       "ruleId":  "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+                       "cwe":  "CWE-1357",
+                       "label":  "Info"
+                   },
+                   {
+                       "repo":  "webgoat",
+                       "file":  "src/main/java/org/owasp/webgoat/lessons/sqlinjection/advanced/SqlInjectionChallenge.java",
+                       "line":  59,
+                       "ruleId":  "java.spring.security.injection.tainted-sql-string.tainted-sql-string",
+                       "cwe":  "CWE-89",
+                       "label":  "TP"
+                   },
+                   {
+                       "repo":  "webgoat",
+                       "file":  "src/main/java/org/owasp/webgoat/lessons/sqlinjection/introduction/SqlInjectionLesson8.java",
+                       "line":  62,
+                       "ruleId":  "java.lang.security.audit.sqli.jdbc-sqli.jdbc-sqli",
+                       "cwe":  "CWE-89",
+                       "label":  "Unresolved"
+                   },
+                   {
+                       "repo":  "webgoat",
+                       "file":  "src/main/resources/lessons/csrf/html/CSRF.html",
+                       "line":  93,
+                       "ruleId":  "python.django.security.django-no-csrf-token.django-no-csrf-token",
+                       "cwe":  "CWE-352",
+                       "label":  "FP"
+                   },
+                   {
+                       "repo":  "webgoat",
+                       "file":  "src/main/resources/lessons/sqlinjection/html/SqlInjection.html",
+                       "line":  88,
+                       "ruleId":  "python.django.security.django-no-csrf-token.django-no-csrf-token",
+                       "cwe":  "CWE-352",
+                       "label":  "FP"
+                   },
+                   {
+                       "repo":  "webgoat",
+                       "file":  "src/main/resources/lessons/challenges/html/Challenge1.html",
+                       "line":  38,
+                       "ruleId":  "python.django.security.django-no-csrf-token.django-no-csrf-token",
+                       "cwe":  "CWE-352",
+                       "label":  "FP"
+                   },
+                   {
+                       "repo":  "webgoat",
+                       "file":  "src/main/resources/lessons/sqlinjection/html/SqlInjectionAdvanced.html",
+                       "line":  169,
+                       "ruleId":  "python.django.security.django-no-csrf-token.django-no-csrf-token",
+                       "cwe":  "CWE-352",
+                       "label":  "FP"
+                   },
+                   {
+                       "repo":  "webgoat",
+                       "file":  "src/main/resources/lessons/commandinjection/html/CommandInjection.html",
+                       "line":  97,
+                       "ruleId":  "python.django.security.django-no-csrf-token.django-no-csrf-token",
+                       "cwe":  "CWE-352",
+                       "label":  "FP"
+                   },
+                   {
+                       "repo":  "webgoat",
+                       "file":  "src/main/resources/lessons/commandinjection/html/CommandInjection.html",
+                       "line":  119,
+                       "ruleId":  "python.django.security.django-no-csrf-token.django-no-csrf-token",
+                       "cwe":  "CWE-352",
+                       "label":  "FP"
+                   },
+                   {
+                       "repo":  "webgoat",
+                       "file":  "src/main/java/org/owasp/webgoat/lessons/sqlinjection/introduction/SqlInjectionLesson5b.java",
+                       "line":  69,
+                       "ruleId":  "java.lang.security.audit.formatted-sql-string.formatted-sql-string",
+                       "cwe":  "CWE-89",
+                       "label":  "FP"
+                   },
+                   {
+                       "repo":  "webgoat",
+                       "file":  "src/main/resources/lessons/openredirect/html/OpenRedirect.html",
+                       "line":  48,
+                       "ruleId":  "python.django.security.django-no-csrf-token.django-no-csrf-token",
+                       "cwe":  "CWE-352",
+                       "label":  "FP"
+                   },
+                   {
+                       "repo":  "webgoat",
+                       "file":  "src/main/resources/lessons/sqlinjection/html/SqlInjection.html",
+                       "line":  245,
+                       "ruleId":  "python.django.security.django-no-csrf-token.django-no-csrf-token",
+                       "cwe":  "CWE-352",
+                       "label":  "FP"
+                   },
+                   {
+                       "repo":  "webgoat",
+                       "file":  ".github/workflows/build.yml",
+                       "line":  19,
+                       "ruleId":  "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+                       "cwe":  "CWE-1357",
+                       "label":  "Info"
+                   },
+                   {
+                       "repo":  "webgoat",
+                       "file":  "src/main/resources/lessons/sqlinjection/html/SqlInjectionMitigations.html",
+                       "line":  176,
+                       "ruleId":  "python.django.security.django-no-csrf-token.django-no-csrf-token",
+                       "cwe":  "CWE-352",
+                       "label":  "FP"
+                   },
+                   {
+                       "repo":  "webgoat",
+                       "file":  "src/main/resources/lessons/webauthn/html/WebAuthn.html",
+                       "line":  31,
+                       "ruleId":  "python.django.security.django-no-csrf-token.django-no-csrf-token",
+                       "cwe":  "CWE-352",
+                       "label":  "FP"
+                   },
+                   {
+                       "repo":  "webgoat",
+                       "file":  "src/main/resources/lessons/passwordstorage/html/PasswordStorage.html",
+                       "line":  21,
+                       "ruleId":  "python.django.security.django-no-csrf-token.django-no-csrf-token",
+                       "cwe":  "CWE-352",
+                       "label":  "FP"
+                   },
+                   {
+                       "repo":  "webgoat",
+                       "file":  "src/main/resources/lessons/csrf/html/CSRF.html",
+                       "line":  213,
+                       "ruleId":  "python.django.security.django-no-csrf-token.django-no-csrf-token",
+                       "cwe":  "CWE-352",
+                       "label":  "FP"
+                   },
+                   {
+                       "repo":  "webgoat",
+                       "file":  "src/main/resources/lessons/cryptography/html/Cryptography.html",
+                       "line":  31,
+                       "ruleId":  "python.django.security.django-no-csrf-token.django-no-csrf-token",
+                       "cwe":  "CWE-352",
+                       "label":  "FP"
+                   },
+                   {
+                       "repo":  "webgoat",
+                       "file":  "src/main/resources/lessons/httpbasics/html/HttpBasics.html",
+                       "line":  45,
+                       "ruleId":  "python.django.security.django-no-csrf-token.django-no-csrf-token",
+                       "cwe":  "CWE-352",
+                       "label":  "FP"
+                   },
+                   {
+                       "repo":  "webgoat",
+                       "file":  "src/main/java/org/owasp/webgoat/lessons/challenges/challenge2/ChainedXmlService.java",
+                       "line":  65,
+                       "ruleId":  "java.lang.security.audit.xxe.documentbuilderfactory-disallow-doctype-decl-missing.documentbuilderfactory-disallow-doctype-decl-missing",
+                       "cwe":  "CWE-611",
+                       "label":  "Info"
+                   },
+                   {
+                       "repo":  "petclinic",
+                       "file":  ".devcontainer/Dockerfile",
+                       "line":  10,
+                       "ruleId":  "dockerfile.security.no-sudo-in-dockerfile.no-sudo-in-dockerfile",
+                       "cwe":  "CWE-250",
+                       "label":  "Noise"
+                   },
+                   {
+                       "repo":  "petclinic",
+                       "file":  ".github/workflows/deploy-and-test-cluster.yml",
+                       "line":  18,
+                       "ruleId":  "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+                       "cwe":  "CWE-1357",
+                       "label":  "Info"
+                   },
+                   {
+                       "repo":  "petclinic",
+                       "file":  ".github/workflows/deploy-and-test-cluster.yml",
+                       "line":  21,
+                       "ruleId":  "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+                       "cwe":  "CWE-1357",
+                       "label":  "TP"
+                   },
+                   {
+                       "repo":  "petclinic",
+                       "file":  ".github/workflows/gradle-build.yml",
+                       "line":  21,
+                       "ruleId":  "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+                       "cwe":  "CWE-1357",
+                       "label":  "Info"
+                   },
+                   {
+                       "repo":  "petclinic",
+                       "file":  ".github/workflows/gradle-build.yml",
+                       "line":  23,
+                       "ruleId":  "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+                       "cwe":  "CWE-1357",
+                       "label":  "Info"
+                   },
+                   {
+                       "repo":  "petclinic",
+                       "file":  ".github/workflows/gradle-build.yml",
+                       "line":  29,
+                       "ruleId":  "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+                       "cwe":  "CWE-1357",
+                       "label":  "TP"
+                   },
+                   {
+                       "repo":  "petclinic",
+                       "file":  ".github/workflows/maven-build.yml",
+                       "line":  21,
+                       "ruleId":  "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+                       "cwe":  "CWE-1357",
+                       "label":  "Info"
+                   },
+                   {
+                       "repo":  "petclinic",
+                       "file":  ".github/workflows/maven-build.yml",
+                       "line":  23,
+                       "ruleId":  "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+                       "cwe":  "CWE-1357",
+                       "label":  "Info"
+                   },
+                   {
+                       "repo":  "petclinic",
+                       "file":  "k8s/db.yml",
+                       "line":  42,
+                       "ruleId":  "yaml.kubernetes.security.run-as-non-root.run-as-non-root",
+                       "cwe":  "CWE-250",
+                       "label":  "Info"
+                   },
+                   {
+                       "repo":  "petclinic",
+                       "file":  "k8s/db.yml",
+                       "line":  45,
+                       "ruleId":  "yaml.kubernetes.security.allow-privilege-escalation-no-securitycontext.allow-privilege-escalation-no-securitycontext",
+                       "cwe":  "CWE-732",
+                       "label":  "Info"
+                   },
+                   {
+                       "repo":  "petclinic",
+                       "file":  "k8s/petclinic.yml",
+                       "line":  30,
+                       "ruleId":  "yaml.kubernetes.security.run-as-non-root.run-as-non-root",
+                       "cwe":  "CWE-250",
+                       "label":  "Info"
+                   },
+                   {
+                       "repo":  "petclinic",
+                       "file":  "k8s/petclinic.yml",
+                       "line":  32,
+                       "ruleId":  "yaml.kubernetes.security.allow-privilege-escalation-no-securitycontext.allow-privilege-escalation-no-securitycontext",
+                       "cwe":  "CWE-732",
+                       "label":  "Info"
+                   },
+                   {
+                       "repo":  "petclinic",
+                       "file":  "src/main/resources/application.properties",
+                       "line":  21,
+                       "ruleId":  "java.spring.security.audit.spring-actuator-fully-enabled.spring-actuator-fully-enabled",
+                       "cwe":  "CWE-200",
+                       "label":  "Info"
+                   },
+                   {
+                       "repo":  "petclinic",
+                       "file":  "src/main/resources/templates/owners/createOrUpdateOwnerForm.html",
+                       "line":  8,
+                       "ruleId":  "python.django.security.django-no-csrf-token.django-no-csrf-token",
+                       "cwe":  "CWE-352",
+                       "label":  "Info"
+                   },
+                   {
+                       "repo":  "petclinic",
+                       "file":  "src/main/resources/templates/pets/createOrUpdatePetForm.html",
+                       "line":  11,
+                       "ruleId":  "python.django.security.django-no-csrf-token.django-no-csrf-token",
+                       "cwe":  "CWE-352",
+                       "label":  "Info"
+                   },
+                   {
+                       "repo":  "petclinic",
+                       "file":  "src/main/resources/templates/pets/createOrUpdateVisitForm.html",
+                       "line":  30,
+                       "ruleId":  "python.django.security.django-no-csrf-token.django-no-csrf-token",
+                       "cwe":  "CWE-352",
+                       "label":  "Info"
+                   }
+               ],
+    "counts":  {
+                   "TP":  25,
+                   "FP":  55,
+                   "Info":  49,
+                   "Noise":  22,
+                   "Unresolved":  7
+               }
+}

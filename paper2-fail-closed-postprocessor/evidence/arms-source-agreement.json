@@ -1,0 +1,81 @@
+{
+  "reviewers": [
+    "source-subagent-1",
+    "source-subagent-2"
+  ],
+  "notHuman": true,
+  "evidence": "pinned source window",
+  "n": 158,
+  "keyMismatch": 0,
+  "agreed": 97,
+  "po": 0.6139,
+  "pe": 0.2129,
+  "kappa": 0.509,
+  "counts": {
+    "reviewer1": {
+      "TP": 51,
+      "FP": 46,
+      "Info": 19,
+      "Noise": 19,
+      "Unresolved": 23
+    },
+    "reviewer1Actual": {
+      "TP": 51,
+      "FP": 46,
+      "Noise": 19,
+      "Info": 19,
+      "Unresolved": 23
+    },
+    "reviewer2": {
+      "TP": 25,
+      "FP": 55,
+      "Info": 49,
+      "Noise": 22,
+      "Unresolved": 7
+    },
+    "reviewer2Actual": {
+      "TP": 25,
+      "Info": 49,
+      "Noise": 22,
+      "FP": 55,
+      "Unresolved": 7
+    }
+  },
+  "matrix": {
+    "TP": {
+      "TP": 25,
+      "FP": 2,
+      "Info": 20,
+      "Noise": 2,
+      "Unresolved": 2
+    },
+    "FP": {
+      "TP": 0,
+      "FP": 41,
+      "Info": 5,
+      "Noise": 0,
+      "Unresolved": 0
+    },
+    "Info": {
+      "TP": 0,
+      "FP": 12,
+      "Info": 7,
+      "Noise": 0,
+      "Unresolved": 0
+    },
+    "Noise": {
+      "TP": 0,
+      "FP": 0,
+      "Info": 0,
+      "Noise": 19,
+      "Unresolved": 0
+    },
+    "Unresolved": {
+      "TP": 0,
+      "FP": 0,
+      "Info": 17,
+      "Noise": 1,
+      "Unresolved": 5
+    }
+  }
+}

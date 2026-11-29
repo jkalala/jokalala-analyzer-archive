@@ -1,0 +1,372 @@
+{
+  "generatedAt": "2026-11-27T15:51:13.448Z",
+  "results": [
+    {
+      "vul_id": "VUL4J-14",
+      "oracle": "vul4j_failing_test",
+      "scannerUsed": false,
+      "modelCalled": false,
+      "cve_id": "CVE-2021-29425",
+      "failing_tests": "org.apache.commons.io.FilenameUtilsTestCase#testGetPrefixLength,org.apache.commons.io.FilenameUtilsTestCase#testNormalize",
+      "repo": "apache/commons-io",
+      "testOverlay": [
+        "src/test/java/org/apache/commons/io/FilenameUtilsTestCase.java"
+      ],
+      "vulnerablePov": {
+        "status": "fail",
+        "exitCode": 1,
+        "error": null,
+        "tests": "[ERROR] Tests run: 2, Failures: 2, Errors: 0, Skipped: 0",
+        "build": "[INFO] BUILD FAILURE"
+      },
+      "deterministic": {
+        "patch": "abstained",
+        "intentionToTreat": "not_success",
+        "conditionalOnPatch": "undefined",
+        "pov": null
+      },
+      "ruleOnly": {
+        "patch": "abstained",
+        "intentionToTreat": "not_success",
+        "conditionalOnPatch": "undefined",
+        "pov": null
+      },
+      "modelOnly": {
+        "status": "not_run"
+      },
+      "noPatch": {
+        "patch": "none",
+        "pov": "fail",
+        "intentionToTreat": "fail"
+      },
+      "humanPatch": {
+        "outcome": "control",
+        "pov": {
+          "status": "pass",
+          "exitCode": 0,
+          "error": null,
+          "tests": "[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0",
+          "build": "[INFO] BUILD SUCCESS"
+        }
+      },
+      "oracleDiscriminates": true
+    },
+    {
+      "vul_id": "VUL4J-1",
+      "oracle": "vul4j_failing_test",
+      "scannerUsed": false,
+      "modelCalled": false,
+      "outcome": "untestable",
+      "reason": "no single vulnerable parent"
+    },
+    {
+      "vul_id": "VUL4J-17",
+      "oracle": "vul4j_failing_test",
+      "scannerUsed": false,
+      "modelCalled": false,
+      "outcome": "untestable",
+      "reason": "no single vulnerable parent"
+    },
+    {
+      "vul_id": "VUL4J-11",
+      "oracle": "vul4j_failing_test",
+      "scannerUsed": false,
+      "modelCalled": false,
+      "cve_id": "CVE-2014-0050",
+      "failing_tests": "org.apache.commons.fileupload.MultipartStreamTest#testSmallBuffer",
+      "repo": "apache/commons-fileupload",
+      "testOverlay": [
+        "src/test/java/org/apache/commons/fileupload/MultipartStreamTest.java"
+      ],
+      "vulnerablePov": {
+        "status": "fail",
+        "exitCode": 1,
+        "error": null,
+        "tests": "Tests run: 1, Failures: 1, Errors: 0, Skipped: 0",
+        "build": "[INFO] BUILD FAILURE"
+      },
+      "deterministic": {
+        "patch": "abstained",
+        "intentionToTreat": "not_success",
+        "conditionalOnPatch": "undefined",
+        "pov": null
+      },
+      "ruleOnly": {
+        "patch": "abstained",
+        "intentionToTreat": "not_success",
+        "conditionalOnPatch": "undefined",
+        "pov": null
+      },
+      "modelOnly": {
+        "status": "not_run"
+      },
+      "noPatch": {
+        "patch": "none",
+        "pov": "fail",
+        "intentionToTreat": "fail"
+      },
+      "humanPatch": {
+        "outcome": "control",
+        "pov": {
+          "status": "pass",
+          "exitCode": 0,
+          "error": null,
+          "tests": "Tests run: 1, Failures: 0, Errors: 0, Skipped: 0",
+          "build": "[INFO] BUILD SUCCESS"
+        }
+      },
+      "oracleDiscriminates": true
+    },
+    {
+      "vul_id": "VUL4J-5",
+      "oracle": "vul4j_failing_test",
+      "scannerUsed": false,
+      "modelCalled": false,
+      "cve_id": "APACHE-COMMONS-001",
+      "failing_tests": "org.apache.commons.compress.archivers.examples.ExpanderTest#fileCantEscapeDoubleDotPathWithSimilarSibling",
+      "repo": "apache/commons-compress",
+      "testOverlay": [
+        "src/test/java/org/apache/commons/compress/archivers/examples/ExpanderTest.java"
+      ],
+      "vulnerablePov": {
+        "status": "fail",
+        "exitCode": 1,
+        "error": null,
+        "tests": "[ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0",
+        "build": "[INFO] BUILD FAILURE"
+      },
+      "deterministic": {
+        "patch": "abstained",
+        "intentionToTreat": "not_success",
+        "conditionalOnPatch": "undefined",
+        "pov": null
+      },
+      "ruleOnly": {
+        "patch": "abstained",
+        "intentionToTreat": "not_success",
+        "conditionalOnPatch": "undefined",
+        "pov": null
+      },
+      "modelOnly": {
+        "status": "not_run"
+      },
+      "noPatch": {
+        "patch": "none",
+        "pov": "fail",
+        "intentionToTreat": "fail"
+      },
+      "humanPatch": {
+        "outcome": "control",
+        "pov": {
+          "status": "pass",
+          "exitCode": 0,
+          "error": null,
+          "tests": "[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0",
+          "build": "[INFO] BUILD SUCCESS"
+        }
+      },
+      "oracleDiscriminates": true
+    },
+    {
+      "vul_id": "VUL4J-6",
+      "oracle": "vul4j_failing_test",
+      "scannerUsed": false,
+      "modelCalled": false,
+      "cve_id": "CVE-2018-1324",
+      "failing_tests": "org.apache.commons.compress.Test_CVE_2018_1324#testCVE_2018_1324",
+      "repo": "apache/commons-compress",
+      "testOverlay": [
+        "NO_TEST_OVERLAY"
+      ],
+      "vulnerablePov": {
+        "status": "untestable",
+        "exitCode": null,
+        "error": "spawnSync docker ETIMEDOUT",
+        "tests": "",
+        "build": ""
+      },
+      "deterministic": {
+        "patch": "abstained",
+        "intentionToTreat": "not_success",
+        "conditionalOnPatch": "undefined",
+        "pov": null
+      },
+      "ruleOnly": {
+        "patch": "abstained",
+        "intentionToTreat": "not_success",
+        "conditionalOnPatch": "undefined",
+        "pov": null
+      },
+      "modelOnly": {
+        "status": "not_run"
+      },
+      "noPatch": {
+        "patch": "none",
+        "pov": "untestable",
+        "intentionToTreat": "untestable"
+      },
+      "humanPatch": {
+        "outcome": "control",
+        "pov": {
+          "status": "untestable",
+          "exitCode": null,
+          "error": "spawnSync docker ETIMEDOUT",
+          "tests": "",
+          "build": ""
+        }
+      },
+      "oracleDiscriminates": false
+    },
+    {
+      "vul_id": "VUL4J-8",
+      "oracle": "vul4j_failing_test",
+      "scannerUsed": false,
+      "modelCalled": false,
+      "cve_id": "CVE-2019-12402",
+      "failing_tests": "org.apache.commons.compress.archivers.zip.NioZipEncodingTest#partialSurrogatePair",
+      "repo": "apache/commons-compress",
+      "testOverlay": [
+        "src/test/java/org/apache/commons/compress/archivers/zip/NioZipEncodingTest.java"
+      ],
+      "vulnerablePov": {
+        "status": "untestable",
+        "exitCode": null,
+        "error": "spawnSync docker ETIMEDOUT",
+        "tests": "",
+        "build": ""
+      },
+      "deterministic": {
+        "patch": "abstained",
+        "intentionToTreat": "not_success",
+        "conditionalOnPatch": "undefined",
+        "pov": null
+      },
+      "ruleOnly": {
+        "patch": "abstained",
+        "intentionToTreat": "not_success",
+        "conditionalOnPatch": "undefined",
+        "pov": null
+      },
+      "modelOnly": {
+        "status": "not_run"
+      },
+      "noPatch": {
+        "patch": "none",
+        "pov": "untestable",
+        "intentionToTreat": "untestable"
+      },
+      "humanPatch": {
+        "outcome": "control",
+        "pov": {
+          "status": "pass",
+          "exitCode": 0,
+          "error": null,
+          "tests": "[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0",
+          "build": "[INFO] BUILD SUCCESS"
+        }
+      },
+      "oracleDiscriminates": false
+    },
+    {
+      "vul_id": "VUL4J-12",
+      "oracle": "vul4j_failing_test",
+      "scannerUsed": false,
+      "modelCalled": false,
+      "cve_id": "CVE-2018-17202",
+      "failing_tests": "org.apache.commons.imaging.formats.jpeg.decoder.JpegDecoderTest#testDecodeBadFile",
+      "repo": "apache/commons-imaging",
+      "testOverlay": [
+        "src/test/java/org/apache/commons/imaging/formats/jpeg/decoder/JpegDecoderTest.java",
+        "src/test/resources/IMAGING-220/timeout-48eb4251935b4ca8b26d1859ea525c1b42ae0c78"
+      ],
+      "vulnerablePov": {
+        "status": "fail",
+        "exitCode": 1,
+        "error": null,
+        "tests": "[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0",
+        "build": "[INFO] BUILD FAILURE"
+      },
+      "deterministic": {
+        "patch": "abstained",
+        "intentionToTreat": "not_success",
+        "conditionalOnPatch": "undefined",
+        "pov": null
+      },
+      "ruleOnly": {
+        "patch": "abstained",
+        "intentionToTreat": "not_success",
+        "conditionalOnPatch": "undefined",
+        "pov": null
+      },
+      "modelOnly": {
+        "status": "not_run"
+      },
+      "noPatch": {
+        "patch": "none",
+        "pov": "fail",
+        "intentionToTreat": "fail"
+      },
+      "humanPatch": {
+        "outcome": "control",
+        "pov": {
+          "status": "pass",
+          "exitCode": 0,
+          "error": null,
+          "tests": "[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0",
+          "build": "[INFO] BUILD SUCCESS"
+        }
+      },
+      "oracleDiscriminates": true
+    },
+    {
+      "vul_id": "VUL4J-9",
+      "oracle": "vul4j_failing_test",
+      "scannerUsed": false,
+      "modelCalled": false,
+      "cve_id": "CVE-2020-1953",
+      "failing_tests": "org.apache.commons.configuration2.TestYAMLConfiguration#testObjectCreationFromStream,org.apache.commons.configuration2.TestYAMLConfiguration#testObjectCreationFromReader",
+      "repo": "apache/commons-configuration",
+      "testOverlay": [
+        "src/test/java/org/apache/commons/configuration2/TestYAMLConfiguration.java"
+      ],
+      "vulnerablePov": {
+        "status": "fail",
+        "exitCode": 1,
+        "error": null,
+        "tests": "[ERROR] Tests run: 2, Failures: 2, Errors: 0, Skipped: 0",
+        "build": "[INFO] BUILD FAILURE"
+      },
+      "deterministic": {
+        "patch": "abstained",
+        "intentionToTreat": "not_success",
+        "conditionalOnPatch": "undefined",
+        "pov": null
+      },
+      "ruleOnly": {
+        "patch": "abstained",
+        "intentionToTreat": "not_success",
+        "conditionalOnPatch": "undefined",
+        "pov": null
+      },
+      "modelOnly": {
+        "status": "not_run"
+      },
+      "noPatch": {
+        "patch": "none",
+        "pov": "fail",
+        "intentionToTreat": "fail"
+      },
+      "humanPatch": {
+        "outcome": "control",
+        "pov": {
+          "status": "pass",
+          "exitCode": 0,
+          "error": null,
+          "tests": "[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0",
+          "build": "[INFO] BUILD SUCCESS"
+        }
+      },
+      "oracleDiscriminates": true
+    }
+  ]
+}

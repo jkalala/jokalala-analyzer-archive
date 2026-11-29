@@ -1,0 +1,7 @@
+# Reproduction
+
+The commands that were written down are in `paper1-buildless-taint/protocol/REPRODUCE.md`. The run sheet is `paper1-buildless-taint/protocol/RUN-SHEET.md`. Exclusions are `paper1-buildless-taint/protocol/EXCLUSIONS.md`.
+
+A third party cannot regenerate every paper table from this repository.
+
+The four release files that produced the headline series, the offline bag, the gate fixture, and the volume table are not here. Rebuilding `paper1-buildless-taint/source/` does not rebuild them. Human labels are empty, so precision, recall, and F1 are not computed. `draft_kappa.py` scores draft words only. CodeQL database directories were not copied. No CSV export of the paper tables is in `paper1-buildless-taint/results/tables/`.

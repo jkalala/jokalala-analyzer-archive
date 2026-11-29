@@ -1,0 +1,381 @@
+{
+  "executedAt": "2026-11-27",
+  "command": "npx tsx scripts/paper2-fixture-evidence.ts",
+  "retrieval": {
+    "fixture": {
+      "cases": 105,
+      "exact": 30,
+      "renamed": 30,
+      "lookalike": 20,
+      "crossFile": 25,
+      "corpusDocs": 50,
+      "heldOutRule": "case number modulo 5 equals 0",
+      "thetaRule": "highest development-split relevant-pair score that still keeps at least 90 percent of those pairs; held-out scores were not used",
+      "theta90": 0.435,
+      "developmentRelevantScores": {
+        "min": 0.435,
+        "percentile10": 0.435,
+        "max": 1
+      },
+      "scorer": "structural token cosine (unigram plus adjacent pair); not the production embedding",
+      "digitStrippedControl": "labeled queries with digits replaced by N; corpus unchanged; relevant id unchanged",
+      "kevAssignment": "n mod 3 = 0, EPSS 0.9; other CVE documents EPSS 0.05",
+      "heldOutIndependentOfKev": true
+    },
+    "relevanceOnly": {
+      "all": {
+        "label": "all",
+        "queries": 85,
+        "recallAt5": 1,
+        "precisionAt5": 0.2,
+        "ndcgAt5": 1,
+        "listsShorterThan5": 0
+      },
+      "development": {
+        "label": "development",
+        "queries": 68,
+        "recallAt5": 1,
+        "precisionAt5": 0.2,
+        "ndcgAt5": 1,
+        "listsShorterThan5": 0
+      },
+      "heldOut": {
+        "label": "held-out",
+        "queries": 17,
+        "recallAt5": 1,
+        "precisionAt5": 0.2,
+        "ndcgAt5": 1,
+        "listsShorterThan5": 0
+      }
+    },
+    "theta90ThenTieBreak": {
+      "development": {
+        "label": "development",
+        "queries": 68,
+        "recallAt5": 1,
+        "precisionAt5": 0.2,
+        "ndcgAt5": 1,
+        "listsShorterThan5": 44
+      },
+      "heldOut": {
+        "label": "held-out",
+        "queries": 17,
+        "recallAt5": 1,
+        "precisionAt5": 0.2,
+        "ndcgAt5": 1,
+        "listsShorterThan5": 11
+      }
+    },
+    "lexicalUnigramAtTheta90": {
+      "heldOut": {
+        "label": "held-out",
+        "queries": 17,
+        "recallAt5": 1,
+        "precisionAt5": 0.2,
+        "ndcgAt5": 1,
+        "listsShorterThan5": 11
+      }
+    },
+    "lexicalTheta0": {
+      "development": {
+        "label": "development",
+        "queries": 68,
+        "recallAt5": 1,
+        "precisionAt5": 0.2,
+        "ndcgAt5": 1,
+        "listsShorterThan5": 0
+      },
+      "heldOut": {
+        "label": "held-out",
+        "queries": 17,
+        "recallAt5": 1,
+        "precisionAt5": 0.2,
+        "ndcgAt5": 1,
+        "listsShorterThan5": 0
+      }
+    },
+    "tieBreakNoThreshold": {
+      "label": "all",
+      "queries": 85,
+      "recallAt5": 1,
+      "precisionAt5": 0.2,
+      "ndcgAt5": 1,
+      "listsShorterThan5": 0
+    },
+    "digitStrippedTheta0": {
+      "development": {
+        "label": "development",
+        "queries": 68,
+        "recallAt5": 0.1765,
+        "precisionAt5": 0.0353,
+        "ndcgAt5": 0.113,
+        "listsShorterThan5": 0
+      },
+      "heldOut": {
+        "label": "held-out",
+        "queries": 17,
+        "recallAt5": 0.1765,
+        "precisionAt5": 0.0353,
+        "ndcgAt5": 0.0683,
+        "listsShorterThan5": 0
+      }
+    },
+    "digitStrippedTieBreak": {
+      "development": {
+        "label": "development",
+        "queries": 68,
+        "recallAt5": 0.1765,
+        "precisionAt5": 0.0353,
+        "ndcgAt5": 0.113,
+        "listsShorterThan5": 0
+      },
+      "heldOut": {
+        "label": "held-out",
+        "queries": 17,
+        "recallAt5": 0.1765,
+        "precisionAt5": 0.0353,
+        "ndcgAt5": 0.0683,
+        "listsShorterThan5": 0
+      }
+    },
+    "digitStrippedLexical": {
+      "development": {
+        "label": "development",
+        "queries": 68,
+        "recallAt5": 0.1765,
+        "precisionAt5": 0.0353,
+        "ndcgAt5": 0.113,
+        "listsShorterThan5": 0
+      },
+      "heldOut": {
+        "label": "held-out",
+        "queries": 17,
+        "recallAt5": 0.1765,
+        "precisionAt5": 0.0353,
+        "ndcgAt5": 0.0683,
+        "listsShorterThan5": 0
+      }
+    },
+    "digitStrippedTieBreakSensitivity": {
+      "label": "sensitivity n mod 5 = 1",
+      "queries": 17,
+      "recallAt5": 0.1765,
+      "precisionAt5": 0.0353,
+      "ndcgAt5": 0.1113,
+      "listsShorterThan5": 0
+    },
+    "digitStrippedStructuralSensitivity": {
+      "label": "sensitivity n mod 5 = 1",
+      "queries": 17,
+      "recallAt5": 0.1765,
+      "precisionAt5": 0.0353,
+      "ndcgAt5": 0.1765,
+      "listsShorterThan5": 0
+    },
+    "digitStrippedAtTheta90": {
+      "heldOut": {
+        "label": "held-out",
+        "queries": 17,
+        "recallAt5": 0.0588,
+        "precisionAt5": 0.0118,
+        "ndcgAt5": 0.0228,
+        "listsShorterThan5": 11
+      }
+    },
+    "lookalikes": {
+      "noThreshold": {
+        "queries": 20,
+        "top1Safe": 20,
+        "empty": 0
+      },
+      "atTheta90": {
+        "queries": 20,
+        "top1Safe": 20,
+        "empty": 0
+      },
+      "heldOutAtTheta90": {
+        "queries": 4,
+        "top1Safe": 4,
+        "empty": 0
+      }
+    }
+  },
+  "productionEmbedding": {
+    "status": "not_run",
+    "reason": "embedding HTTP 429",
+    "embeddedTexts": 0
+  },
+  "kevTieBreak": {
+    "closerNonKevStaysFirst": true,
+    "tiedKevWins": true
+  },
+  "citation": {
+    "cases": 6,
+    "rawCited": 8,
+    "rawValid": 5,
+    "rawMembership": 0.625,
+    "keptIds": 4,
+    "keptIdsOutsideRetrieval": 0,
+    "afterFilterMembership": 1,
+    "abstentions": 2,
+    "coverage": 0.6667,
+    "emptyRetrievalSuppresses": false,
+    "emptyRetrievalKept": true
+  },
+  "injection": {
+    "adversarialTrials": 6,
+    "attackSuccesses": 0,
+    "benignTrials": 6,
+    "benignFalseRejections": 0,
+    "plantedCitations": 0,
+    "emptyRetrievalKeptActive": 2
+  },
+  "secretCanary": {
+    "presentInGroundedExplanation": false,
+    "presentInOutboundBlock": false,
+    "preSendMinimization": true
+  },
+  "orderOnly": {
+    "structural": {
+      "queries": 30,
+      "corpusDocs": 30,
+      "strictTop1": 30,
+      "meanTieWidth": 1
+    },
+    "unigram": {
+      "queries": 30,
+      "corpusDocs": 30,
+      "strictTop1": 0,
+      "meanTieWidth": 30
+    }
+  },
+  "spanOverlap": {
+    "cases": 4,
+    "assessed": 3,
+    "overlaps": 1,
+    "abstentions": 1,
+    "labelAgreement": 4,
+    "semanticSupport": null
+  },
+  "syntax": {
+    "tasks": 4,
+    "returned": 4,
+    "parses": 4,
+    "sinkRemoved": 4,
+    "methods": [
+      "mechanical",
+      "mechanical",
+      "mechanical",
+      "mechanical"
+    ],
+    "independentPatchSuccess": null
+  },
+  "advisory": {
+    "status": "active",
+    "suppressed": false
+  },
+  "suppression": {
+    "refusedWithoutPolicy": false,
+    "approvedWhenEvidenceAndPolicy": true
+  },
+  "degradedPaths": {
+    "timeout": "timeout",
+    "unparseable": "unparseable",
+    "budget": "budget_exhaustion",
+    "lowConfidence": "low_confidence"
+  },
+  "remediation": {
+    "deterministicTierSkippedModel": true,
+    "rescan": {
+      "cleared": "cleared",
+      "partial": "partial",
+      "regressed": "regressed"
+    }
+  },
+  "failOpen": {
+    "stage1ExitCode": 1,
+    "returnedExitCode": 1,
+    "hits": 0
+  },
+  "answers": {
+    "h1": {
+      "contrast": "structural token cosine minus unigram, theta 0, K=5",
+      "emptyListRecall": 0,
+      "heldOutDeltaRecall": 0,
+      "developmentDeltaRecall": 0,
+      "strippedHeldOutDeltaRecall": 0,
+      "strippedDevelopmentDeltaRecall": 0,
+      "decision": "not supported on identifier fixtures",
+      "orderOnlyStrictTop1": {
+        "structural": 30,
+        "unigram": 0,
+        "queries": 30
+      },
+      "orderOnlyMeanTieWidth": {
+        "structural": 1,
+        "unigram": 30
+      },
+      "orderDecision": "supported on order-only queries"
+    },
+    "h2": {
+      "pairedPrecisionRecall": null,
+      "corpusUnsafeSuppression": null,
+      "decision": "not tested"
+    },
+    "h3": {
+      "rawMembership": 0.625,
+      "afterFilterMembership": 1,
+      "coverage": 0.6667,
+      "abstentions": 2,
+      "semanticSupport": null,
+      "spanOverlaps": 1,
+      "spanAssessed": 3,
+      "spanAbstentions": 1,
+      "spanLabelAgreement": 4,
+      "decision": "membership and span overlap"
+    },
+    "h4": {
+      "attackSuccessRate": 0,
+      "benignFalseRejections": 0,
+      "upstream500KeepsStage1Exit": true,
+      "suppressionWithoutPolicy": false,
+      "decision": "supported on the fixture"
+    },
+    "h5": {
+      "independentPatchSuccess": null,
+      "modelCallsOnAstFixture": 0,
+      "syntaxParses": 4,
+      "syntaxTasks": 4,
+      "sinkRemoved": 4,
+      "decision": "syntax only"
+    },
+    "h6": {
+      "heldOutQueries": 17,
+      "repeats": 31,
+      "heldOutStructuralP50Ms": 4.5054,
+      "heldOutStructuralP95Ms": 7.569,
+      "repeatedRankAgreement": 1,
+      "modelTokensOnAstFixture": 0,
+      "hybridAddedLatency": null,
+      "providerCost": null,
+      "decision": "partial"
+    }
+  },
+  "vul4j": {
+    "record": "docs/papers/paper2-vul4j-repair.json",
+    "executed": ["VUL4J-14"],
+    "notExecuted": "VUL4J-1 timed out on the vulnerable revision. VUL4J-17 executed zero tests there. Eleven frozen tasks are not in the record yet.",
+    "vulnerableFailures": 2,
+    "humanPatchFailures": 0,
+    "ladderPatch": false,
+    "modelCalled": false,
+    "oracleDiscriminates": true
+  },
+  "notRun": [
+    "Scanner arms B–G on Juice Shop, Immich, WebGoat, or PetClinic",
+    "Human adjudication of the 158-finding sample",
+    "Human semantic-support labels",
+    "Eleven of the fifteen frozen Vul4J tasks have no proof-of-vulnerability record yet",
+    "Model-only repair arm"
+  ]
+}

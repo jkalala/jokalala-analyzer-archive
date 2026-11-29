@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: Cite this archive with the DOI that resolves to the latest version.
+title: Jokalala analyzer archive
+type: software
+authors:
+  - family-names: Kalala
+    given-names: Joaquim
+    affiliation: JOKALALA TECNOLOGIAS, LDA
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.24644980
+    description: All versions of this archive
+repository-code: https://github.com/jkalala/jokalala-analyzer-archive
+url: https://doi.org/10.5281/zenodo.24644980
