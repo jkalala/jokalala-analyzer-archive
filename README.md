@@ -4,7 +4,7 @@ This repository is the public archive for the Jokalala analyzer papers. It is no
 
 The extension is a separate repository: https://github.com/jkalala/jokalala-code-analyzer-vscode
 
-The index deposit is [10.5281/zenodo.24644981](https://doi.org/10.5281/zenodo.24644981), release `v1.0.0-index`. Release `v1.1.0-materials` is [10.5281/zenodo.24655322](https://doi.org/10.5281/zenodo.24655322). This tree adds the four pinned corpora and the redacted result files. It is still not a source for a Paper 1 or Paper 2 number. The rows marked missing are not in this tree.
+The index deposit is [10.5281/zenodo.24644981](https://doi.org/10.5281/zenodo.24644981), release `v1.0.0-index`. Release `v1.1.0-materials` is [10.5281/zenodo.24655322](https://doi.org/10.5281/zenodo.24655322). The pinned corpora and redacted result files are [10.5281/zenodo.24655556](https://doi.org/10.5281/zenodo.24655556), release `v1.2.0-corpora`. This repository is still not a source for a Paper 1 or Paper 2 number. The rows marked missing are not in this tree.
 
 | Category | Status | Where |
 | --- | --- | --- |
