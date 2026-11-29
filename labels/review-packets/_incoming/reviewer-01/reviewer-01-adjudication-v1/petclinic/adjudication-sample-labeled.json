@@ -1,0 +1,116 @@
+{
+  "findings": [
+    {
+      "file": ".devcontainer/Dockerfile",
+      "line": 10,
+      "ruleId": "dockerfile.security.no-sudo-in-dockerfile.no-sudo-in-dockerfile",
+      "cwe": "CWE-250",
+      "label": "Info"
+    },
+    {
+      "file": ".github/workflows/deploy-and-test-cluster.yml",
+      "line": 18,
+      "ruleId": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+      "cwe": "CWE-1357",
+      "label": "TP"
+    },
+    {
+      "file": ".github/workflows/deploy-and-test-cluster.yml",
+      "line": 21,
+      "ruleId": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+      "cwe": "CWE-1357",
+      "label": "TP"
+    },
+    {
+      "file": ".github/workflows/gradle-build.yml",
+      "line": 21,
+      "ruleId": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+      "cwe": "CWE-1357",
+      "label": "TP"
+    },
+    {
+      "file": ".github/workflows/gradle-build.yml",
+      "line": 23,
+      "ruleId": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+      "cwe": "CWE-1357",
+      "label": "TP"
+    },
+    {
+      "file": ".github/workflows/gradle-build.yml",
+      "line": 29,
+      "ruleId": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+      "cwe": "CWE-1357",
+      "label": "TP"
+    },
+    {
+      "file": ".github/workflows/maven-build.yml",
+      "line": 21,
+      "ruleId": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+      "cwe": "CWE-1357",
+      "label": "TP"
+    },
+    {
+      "file": ".github/workflows/maven-build.yml",
+      "line": 23,
+      "ruleId": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+      "cwe": "CWE-1357",
+      "label": "TP"
+    },
+    {
+      "file": "k8s/db.yml",
+      "line": 42,
+      "ruleId": "yaml.kubernetes.security.run-as-non-root.run-as-non-root",
+      "cwe": "CWE-250",
+      "label": "Info"
+    },
+    {
+      "file": "k8s/db.yml",
+      "line": 45,
+      "ruleId": "yaml.kubernetes.security.allow-privilege-escalation-no-securitycontext.allow-privilege-escalation-no-securitycontext",
+      "cwe": "CWE-732",
+      "label": "Info"
+    },
+    {
+      "file": "k8s/petclinic.yml",
+      "line": 30,
+      "ruleId": "yaml.kubernetes.security.run-as-non-root.run-as-non-root",
+      "cwe": "CWE-250",
+      "label": "Info"
+    },
+    {
+      "file": "k8s/petclinic.yml",
+      "line": 32,
+      "ruleId": "yaml.kubernetes.security.allow-privilege-escalation-no-securitycontext.allow-privilege-escalation-no-securitycontext",
+      "cwe": "CWE-732",
+      "label": "Info"
+    },
+    {
+      "file": "src/main/resources/application.properties",
+      "line": 21,
+      "ruleId": "java.spring.security.audit.spring-actuator-fully-enabled.spring-actuator-fully-enabled",
+      "cwe": "CWE-200",
+      "label": "TP"
+    },
+    {
+      "file": "src/main/resources/templates/owners/createOrUpdateOwnerForm.html",
+      "line": 8,
+      "ruleId": "python.django.security.django-no-csrf-token.django-no-csrf-token",
+      "cwe": "CWE-352",
+      "label": ""
+    },
+    {
+      "file": "src/main/resources/templates/pets/createOrUpdatePetForm.html",
+      "line": 11,
+      "ruleId": "python.django.security.django-no-csrf-token.django-no-csrf-token",
+      "cwe": "CWE-352",
+      "label": ""
+    },
+    {
+      "file": "src/main/resources/templates/pets/createOrUpdateVisitForm.html",
+      "line": 30,
+      "ruleId": "python.django.security.django-no-csrf-token.django-no-csrf-token",
+      "cwe": "CWE-352",
+      "label": ""
+    }
+  ]
+}

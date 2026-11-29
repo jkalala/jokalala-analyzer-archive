@@ -1,0 +1,6 @@
+Repository,Sample,TP,FP,Info,Noise,Unresolved
+juice-shop,50,20,13,6,11,0
+immich,42,0,22,9,6,5
+webgoat,50,17,0,1,1,31
+petclinic,16,8,0,5,0,3
+Total,158,45,35,21,18,39

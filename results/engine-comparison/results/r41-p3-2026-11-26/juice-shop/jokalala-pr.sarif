@@ -1,0 +1,5753 @@
+{
+  "$schema": "https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "Jokalala Security Analyzer",
+          "version": "0.2.21",
+          "informationUri": "https://jokalala.com",
+          "rules": [
+            {
+              "id": "CWE-328",
+              "name": "Weak Cryptography",
+              "shortDescription": {
+                "text": "Weak Cryptography"
+              },
+              "fullDescription": {
+                "text": "MD5 is cryptographically weak"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "helpUri": "https://cwe.mitre.org/data/definitions/328.html",
+              "help": {
+                "text": "MD5 is cryptographically weak",
+                "markdown": "**Weak Cryptography**\n\nMD5 is cryptographically weak\n\nMD5 is cryptographically weak"
+              },
+              "properties": {
+                "security-severity": "5.0",
+                "tags": [
+                  "security",
+                  "CWE-328"
+                ]
+              }
+            },
+            {
+              "id": "CWE-22",
+              "name": "Path Traversal",
+              "shortDescription": {
+                "text": "Path Traversal"
+              },
+              "fullDescription": {
+                "text": "Potential path traversal pattern"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "helpUri": "https://cwe.mitre.org/data/definitions/22.html",
+              "help": {
+                "text": "Potential path traversal pattern",
+                "markdown": "**Path Traversal**\n\nPotential path traversal pattern\n\nPotential path traversal pattern"
+              },
+              "properties": {
+                "security-severity": "5.0",
+                "tags": [
+                  "security",
+                  "CWE-22"
+                ]
+              }
+            },
+            {
+              "id": "CWE-798",
+              "name": "Hardcoded Credentials",
+              "shortDescription": {
+                "text": "Hardcoded Credentials"
+              },
+              "fullDescription": {
+                "text": "Possible hardcoded password detected"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "helpUri": "https://cwe.mitre.org/data/definitions/798.html",
+              "help": {
+                "text": "Possible hardcoded password detected",
+                "markdown": "**Hardcoded Credentials**\n\nPossible hardcoded password detected\n\nPossible hardcoded password detected"
+              },
+              "properties": {
+                "security-severity": "7.0",
+                "tags": [
+                  "security",
+                  "CWE-798"
+                ]
+              }
+            },
+            {
+              "id": "CWE-79",
+              "name": "XSS Risk",
+              "shortDescription": {
+                "text": "XSS Risk"
+              },
+              "fullDescription": {
+                "text": "document.write can lead to XSS vulnerabilities"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "helpUri": "https://cwe.mitre.org/data/definitions/79.html",
+              "help": {
+                "text": "document.write can lead to XSS vulnerabilities",
+                "markdown": "**XSS Risk**\n\ndocument.write can lead to XSS vulnerabilities\n\ndocument.write can lead to XSS vulnerabilities"
+              },
+              "properties": {
+                "security-severity": "7.0",
+                "tags": [
+                  "security",
+                  "CWE-79"
+                ]
+              }
+            },
+            {
+              "id": "CWE-95",
+              "name": "Code Injection",
+              "shortDescription": {
+                "text": "Code Injection"
+              },
+              "fullDescription": {
+                "text": "new Function() can lead to code injection"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "helpUri": "https://cwe.mitre.org/data/definitions/95.html",
+              "help": {
+                "text": "new Function() can lead to code injection",
+                "markdown": "**Code Injection**\n\nnew Function() can lead to code injection\n\nnew Function() can lead to code injection"
+              },
+              "properties": {
+                "security-severity": "7.0",
+                "tags": [
+                  "security",
+                  "CWE-95"
+                ]
+              }
+            },
+            {
+              "id": "CWE-89",
+              "name": "SQL Injection Risk",
+              "shortDescription": {
+                "text": "SQL Injection Risk"
+              },
+              "fullDescription": {
+                "text": "Potential SQL query - ensure parameterized queries are used"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "helpUri": "https://cwe.mitre.org/data/definitions/89.html",
+              "help": {
+                "text": "Potential SQL query - ensure parameterized queries are used",
+                "markdown": "**SQL Injection Risk**\n\nPotential SQL query - ensure parameterized queries are used\n\nPotential SQL query - ensure parameterized queries are used"
+              },
+              "properties": {
+                "security-severity": "7.0",
+                "tags": [
+                  "security",
+                  "CWE-89"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".ai/skills/verify-challenge/SKILL.md",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 142,
+                  "snippet": {
+                    "text": "-   Every new/changed challenge **must** have a Cypress E2E test proving it can be solved. This skill only verifies that such a test **exists** and is correctly gated; for **how to author** the E2E solve test (and unit/API tests), follow the [write-tests skill](../write-tests/SKILL.md)."
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "4e62e7f966c982460c28c83ee1883c8e52ed7b8158f44efab1fb6348b5e87c4c",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".ai/skills/write-tests/SKILL.md",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 164,
+                  "snippet": {
+                    "text": "- [ ] **RSN Check**: If you modified source inside a `// vuln-code-snippet` block, run `npm run rsn` (see [verify-rsn-fix skill](../verify-rsn-fix/SKILL.md))."
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "28308c60f2008d256171f617769143b26803f8247ea8bc5387c0ba1a9b407632",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".ai/skills/write-tests/patterns/cypress.md",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 46,
+                  "snippet": {
+                    "text": "If the challenge sets `disabledEnv` in `challenges.yml`, guard the test so it does not run where the challenge is disabled (same idea as the API `utils.isChallengeEnabled` guard). Mirror how an existing spec for a similarly-gated challenge does it, and confirm gating with the [verify-challenge skill](../../verify-challenge/SKILL.md)."
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "50ddbbd3f54700a499aec33e32cffeaedf99134786b09c0112d5908a10191fc8",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/ci.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 297,
+                  "snippet": {
+                    "text": "cd ../.."
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "2c5f043ec59e43b98b495bfc1a8cc6153df96e7ead80c81145982602d18c1c4e",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".junie/config.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 2,
+                  "snippet": {
+                    "text": "\"skill-locations\": [\"../.ai/skills\"],"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "d5e37cc34c730f96e4466aa90801aded1079cdee03ed6310e655fc177b2e9f06",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".junie/config.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 3,
+                  "snippet": {
+                    "text": "\"mcp-locations\": [\"../.ai/mcp\"]"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "8bac97fe7be774bb6c834ce2f923bde07861c6563198af3cff08be2adb1a9174",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-89",
+          "level": "error",
+          "message": {
+            "text": "Potential SQL query - ensure parameterized queries are used"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "data/static/codefixes/dbSchemaChallenge_1.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 5,
+                  "snippet": {
+                    "text": "models.sequelize.query(\"SELECT * FROM Products WHERE ((name LIKE '%\"+criteria+\"%' OR description LIKE '%\"+criteria+\"%') AND deletedAt IS NULL) ORDER BY name\")"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "6e45b57ac23b06fcaa17265b917f6d898d76c6b26d9747337661d62446e026d6",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 65
+          }
+        },
+        {
+          "ruleId": "CWE-89",
+          "level": "error",
+          "message": {
+            "text": "Potential SQL query - ensure parameterized queries are used"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "data/static/codefixes/dbSchemaChallenge_2_correct.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 6,
+                  "snippet": {
+                    "text": "`SELECT * FROM Products WHERE ((name LIKE '%:criteria%' OR description LIKE '%:criteria%') AND deletedAt IS NULL) ORDER BY name`,"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "bf49a43f5c5cf6d54efcf759ec8b6b1f4838177260fc94982606a448446ee290",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 65
+          }
+        },
+        {
+          "ruleId": "CWE-89",
+          "level": "error",
+          "message": {
+            "text": "Potential SQL query - ensure parameterized queries are used"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "data/static/codefixes/dbSchemaChallenge_3.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 11,
+                  "snippet": {
+                    "text": "models.sequelize.query(`SELECT * FROM Products WHERE ((name LIKE '%${criteria}%' OR description LIKE '%${criteria}%') AND deletedAt IS NULL) ORDER BY name`)"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "f6d9e93356181b5c97bf654b3c95c13d81e5b72ce63afcb93cbc3ecb638db79a",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 65
+          }
+        },
+        {
+          "ruleId": "CWE-798",
+          "level": "error",
+          "message": {
+            "text": "Possible hardcoded password detected"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "data/static/codefixes/loginAdminChallenge_1.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 18,
+                  "snippet": {
+                    "text": "models.sequelize.query(`SELECT * FROM Users WHERE email = '${req.body.email || ''}' AND password = '${security.hash(req.body.password || '')}' AND deletedAt IS NULL`, { model: models.User, plain: true })"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "1c3a70608f1cd3fc8d6b89f2b83359801ad47f3135077aee81f15557bcc29b46",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 75
+          }
+        },
+        {
+          "ruleId": "CWE-798",
+          "level": "error",
+          "message": {
+            "text": "Possible hardcoded password detected"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "data/static/codefixes/loginAdminChallenge_2.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 15,
+                  "snippet": {
+                    "text": "models.sequelize.query(`SELECT * FROM Users WHERE email = $1 AND password = '${security.hash(req.body.password || '')}' AND deletedAt IS NULL`,"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "a3aaa6b58e1619eb1a65ec4848aca64da34d37a9c75a461956761ab72ee4b29f",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 75
+          }
+        },
+        {
+          "ruleId": "CWE-89",
+          "level": "error",
+          "message": {
+            "text": "Potential SQL query - ensure parameterized queries are used"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "data/static/codefixes/loginAdminChallenge_3.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 15,
+                  "snippet": {
+                    "text": "models.sequelize.query(`SELECT * FROM Users WHERE email = $1 AND password = $2 AND deletedAt IS NULL`,"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "063590f510e7fa97dd61831e708e769d317ba972800f013038f1f19a93b0dd9a",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 65
+          }
+        },
+        {
+          "ruleId": "CWE-89",
+          "level": "error",
+          "message": {
+            "text": "Potential SQL query - ensure parameterized queries are used"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "data/static/codefixes/loginAdminChallenge_4_correct.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 15,
+                  "snippet": {
+                    "text": "models.sequelize.query(`SELECT * FROM Users WHERE email = $1 AND password = $2 AND deletedAt IS NULL`,"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "6d664cf56c64785117ddb216ca264a7fe6bbbf9d1ac77c5a16d830831e974360",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 65
+          }
+        },
+        {
+          "ruleId": "CWE-798",
+          "level": "error",
+          "message": {
+            "text": "Possible hardcoded password detected"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "data/static/codefixes/loginBenderChallenge_1.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 18,
+                  "snippet": {
+                    "text": "models.sequelize.query(`SELECT * FROM Users WHERE email = '${req.body.email || ''}' AND password = '${security.hash(req.body.password || '')}' AND deletedAt IS NULL`, { model: models.User, plain: true })"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "3d677f7a86e2db03b3627a0c3ab2d31bbfb15afbb1b614d800d4e578d7e4594e",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 75
+          }
+        },
+        {
+          "ruleId": "CWE-89",
+          "level": "error",
+          "message": {
+            "text": "Potential SQL query - ensure parameterized queries are used"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "data/static/codefixes/loginBenderChallenge_2_correct.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 15,
+                  "snippet": {
+                    "text": "models.sequelize.query(`SELECT * FROM Users WHERE email = $mail AND password = $pass AND deletedAt IS NULL`,"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "d9b89258d8fad5cc9842e750704665bb0b149a21479366eb7141ec7723ec6cae",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 65
+          }
+        },
+        {
+          "ruleId": "CWE-798",
+          "level": "error",
+          "message": {
+            "text": "Possible hardcoded password detected"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "data/static/codefixes/loginBenderChallenge_3.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 15,
+                  "snippet": {
+                    "text": "models.sequelize.query(`SELECT * FROM Users WHERE email = :mail AND password = '${security.hash(req.body.password || '')}' AND deletedAt IS NULL`,"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "463b83783352076f45b4429de963b1f9d286329a844c925bcef41d06d408fe1b",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 75
+          }
+        },
+        {
+          "ruleId": "CWE-798",
+          "level": "error",
+          "message": {
+            "text": "Possible hardcoded password detected"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "data/static/codefixes/loginBenderChallenge_4.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 15,
+                  "snippet": {
+                    "text": "models.sequelize.query(`SELECT * FROM Users WHERE email = '${req.body.email || ''}' AND password = '${security.hash(req.body.password || '')}' AND deletedAt IS NULL`, { model: models.User, plain: false })"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "bc571f59e3170c946e763cd78182a1e10f3422058ae9934ced1d84c622844759",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 75
+          }
+        },
+        {
+          "ruleId": "CWE-89",
+          "level": "error",
+          "message": {
+            "text": "Potential SQL query - ensure parameterized queries are used"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "data/static/codefixes/loginJimChallenge_1_correct.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 15,
+                  "snippet": {
+                    "text": "models.sequelize.query(`SELECT * FROM Users WHERE email = $1 AND password = $2 AND deletedAt IS NULL`,"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "eb26c0424c9ce49e1fb9b92edb2fd3a034df42050daacb9b6b4dc41ce1995563",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 65
+          }
+        },
+        {
+          "ruleId": "CWE-798",
+          "level": "error",
+          "message": {
+            "text": "Possible hardcoded password detected"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "data/static/codefixes/loginJimChallenge_2.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 15,
+                  "snippet": {
+                    "text": "models.sequelize.query(`SELECT * FROM Users WHERE email = '${req.body.email || ''}' AND password = '${security.hash(req.body.password || '')}' AND deletedAt IS NULL`, { model: models.User, plain: false })"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "98983f06f9c96022ab272c85de9a9c7449ac9a955d976f488d7a59c39ba28e78",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 75
+          }
+        },
+        {
+          "ruleId": "CWE-89",
+          "level": "error",
+          "message": {
+            "text": "Potential SQL query - ensure parameterized queries are used"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "data/static/codefixes/loginJimChallenge_3.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 15,
+                  "snippet": {
+                    "text": "models.sequelize.query(`SELECT * FROM Users WHERE email = ? AND password = ? AND deletedAt IS NULL`,"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "36e646abc524b01f1d02f800fab40a11244789856155d758815a94317f3381fe",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 65
+          }
+        },
+        {
+          "ruleId": "CWE-798",
+          "level": "error",
+          "message": {
+            "text": "Possible hardcoded password detected"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "data/static/codefixes/loginJimChallenge_4.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 18,
+                  "snippet": {
+                    "text": "models.sequelize.query(`SELECT * FROM Users WHERE email = '${req.body.email || ''}' AND password = '${security.hash(req.body.password || '')}' AND deletedAt IS NULL`, { model: models.User, plain: true })"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "c24c872c44bd713c8973c091999b51e1ac6dd07cc7bdd36643d0c2d8d3f25707",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 75
+          }
+        },
+        {
+          "ruleId": "CWE-89",
+          "level": "error",
+          "message": {
+            "text": "Potential SQL query - ensure parameterized queries are used"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "data/static/codefixes/unionSqlInjectionChallenge_1.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 6,
+                  "snippet": {
+                    "text": "models.sequelize.query(`SELECT * FROM Products WHERE ((name LIKE '%${criteria}%' OR description LIKE '%${criteria}%') AND deletedAt IS NULL) ORDER BY name`)"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "68e10dbd99ccf6a938cbc2f92ca20305e6b56bdd755bf94580b5ca16e1ae9067",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 65
+          }
+        },
+        {
+          "ruleId": "CWE-89",
+          "level": "error",
+          "message": {
+            "text": "Potential SQL query - ensure parameterized queries are used"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "data/static/codefixes/unionSqlInjectionChallenge_2_correct.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 6,
+                  "snippet": {
+                    "text": "`SELECT * FROM Products WHERE ((name LIKE '%:criteria%' OR description LIKE '%:criteria%') AND deletedAt IS NULL) ORDER BY name`,"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "97e0de429e489daec16b09d7ccbae2ae7af150621bfe2ce4bf9a1bd672cd955a",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 65
+          }
+        },
+        {
+          "ruleId": "CWE-89",
+          "level": "error",
+          "message": {
+            "text": "Potential SQL query - ensure parameterized queries are used"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "data/static/codefixes/unionSqlInjectionChallenge_3.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 10,
+                  "snippet": {
+                    "text": "models.sequelize.query(`SELECT * FROM Products WHERE ((name LIKE '%${criteria}%' OR description LIKE '%${criteria}%') AND deletedAt IS NULL) ORDER BY name`)"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "55ecfeaaf6a0cd7badd04136543dca3a0cb9dd8ced8d5ac25ad0a02275024a96",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 65
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "data/static/codefixes/vulnerableDockerImageChallenge_1.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 18,
+                  "snippet": {
+                    "text": "context: ../"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "26bd19e8160314161f78cc02a72906f5f79d8cace3905ae69ca14bed9d6c9b92",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "data/static/codefixes/vulnerableDockerImageChallenge_2.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 18,
+                  "snippet": {
+                    "text": "context: ../"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "2581220e0dc4a45ff36f16f4372d24b58d2925e5e9bad169d2472e727188430e",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "data/static/codefixes/vulnerableDockerImageChallenge_3_correct.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 18,
+                  "snippet": {
+                    "text": "context: ../"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "fc0302aa2a6f37ba9e58e19740db1e81c7ce305f5e5f117349eca50c7c278f7a",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "frontend/src/app/about/about.component.scss",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 6,
+                  "snippet": {
+                    "text": "@use '../../styles/variables' as *;"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "75721f5866d8f8c61185121a91ff2ce7becceb5b5dd7313733815ca453cec647",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "frontend/src/app/accounting/accounting.component.scss",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 6,
+                  "snippet": {
+                    "text": "@use '../../styles/variables' as *;"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "b2e062dc26df49003cbde87e4c03e395dcc52b6bf3f3f32e1365993f2008feb3",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "frontend/src/app/address/address.component.scss",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 6,
+                  "snippet": {
+                    "text": "@use '../../styles/variables' as *;"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "69d770193706dffec1d483d1403ef5a58bacd8a21b6940b9b78808cab9000be4",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "frontend/src/app/address-create/address-create.component.scss",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 6,
+                  "snippet": {
+                    "text": "@use '../../styles/variables' as *;"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "93459e55b7bb30201512827889894ca31f4dad1fa6a92b9e52271aee4451a019",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "frontend/src/app/administration/administration.component.scss",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 6,
+                  "snippet": {
+                    "text": "@use '../../styles/variables' as *;"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "b69513836b7a7c42d044b26b5ac15177636d8085366da26469130327e64e926a",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "frontend/src/app/app.component.scss",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 6,
+                  "snippet": {
+                    "text": "@use '../styles/variables' as *;"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "1ba4a76edb9ca1b222647c9386b3e4088a40cbfb52daae9bce958685f32319ad",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "frontend/src/app/basket/basket.component.scss",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 6,
+                  "snippet": {
+                    "text": "@use '../../styles/variables' as *;"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "ba7c2680b334fd4e6100fded306350a920ad57b965f48fd797d64a1f1bc7997a",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "frontend/src/app/challenge-solved-notification/challenge-solved-notification.component.scss",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 6,
+                  "snippet": {
+                    "text": "@use '../../styles/variables' as *;"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "c248a142b92d9bbc81094caae7e710acd35df674d0ff889f28e51dbffbaa2675",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "frontend/src/app/change-password/change-password.component.scss",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 6,
+                  "snippet": {
+                    "text": "@use '../../styles/variables' as *;"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "c31823893efb04f3a585aa70498f2e7a3e6ca2f6856f4e9009c1a55df2d98259",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "frontend/src/app/chatbot/chat-conversation/chat-conversation.component.scss",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 6,
+                  "snippet": {
+                    "text": "@use '../../../styles/variables' as *;"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "99ce7ecd45ce9cf245a5e9efa68cc099e0a1297e9af8a0a651dc8c8303a44edf",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "frontend/src/app/chatbot/chat-input-box/chat-input-box.component.scss",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 6,
+                  "snippet": {
+                    "text": "@use '../../../styles/variables' as *;"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "5ffeab63c166cbd9a67ba83a28f34526733dbe05236cf03da4713234ca45802f",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "frontend/src/app/chatbot/chat-welcome-screen/chat-welcome-screen.component.scss",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 6,
+                  "snippet": {
+                    "text": "@use '../../../styles/variables' as *;"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "a294f8a31faca61978b07617927fa7528bebba9f6cdb417c8147a0ab4cde13da",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "frontend/src/app/chatbot/chatbot.component.scss",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 6,
+                  "snippet": {
+                    "text": "@use '../../styles/variables' as *;"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "d80569fcff9a0c18ae7014e77f39b3bb69561f1802b20eb366658b7aad7b13d8",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "frontend/src/app/coding-challenge-page/coding-challenge-page.component.scss",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 6,
+                  "snippet": {
+                    "text": "@use '../../styles/variables' as *;"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "2ea3cac86580623ed06c2743207aa43165df1b1b92f4f2b6000ad961370cf9b5",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "frontend/src/app/coding-challenge-page/components/coding-challenge-find-it/coding-challenge-find-it.component.scss",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 6,
+                  "snippet": {
+                    "text": "@use '../../../../styles/variables' as *;"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "a81ef7cf397990d8a54bd01ea0f434c67efe7467198b29ce903b4c421eacb55b",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "frontend/src/app/coding-challenge-page/components/coding-challenge-fix-it/coding-challenge-fix-it.component.scss",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 6,
+                  "snippet": {
+                    "text": "@use '../../../../styles/variables' as *;"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "5f7f80d8efdd01f0adee1e2767962796ed1f38c81d6b8307e7f8f2131a26d8af",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "frontend/src/app/coding-challenge-page/components/coding-challenge-section/coding-challenge-section.component.scss",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 6,
+                  "snippet": {
+                    "text": "@use '../../../../styles/variables' as *;"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "09551421db55ac256ed2db634abffc23a4fc8ea0dd46b165d0143d3e30d67883",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "frontend/src/app/complaint/complaint.component.scss",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 6,
+                  "snippet": {
+                    "text": "@use '../../styles/variables' as *;"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "f3e9e9d909753a7da094c5cd70f6030deb33633cf9f3ff166a660ef44ece0339",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "frontend/src/app/contact/contact.component.scss",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 6,
+                  "snippet": {
+                    "text": "@use '../../styles/variables' as *;"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "7681e8d973483a41c07a9f3ff37bfe98fe5919e1b36d373059f6f17ba7b5a56c",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "frontend/src/app/ctf-system-wide-notification/ctf-system-wide-notification.component.scss",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 6,
+                  "snippet": {
+                    "text": "@use '../../styles/variables' as *;"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "70e8171bb4cd25aa19a744499b6cd621c6f05aafcde8513eebee45a891cde2af",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "frontend/src/app/data-export/data-export.component.scss",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 6,
+                  "snippet": {
+                    "text": "@use '../../styles/variables' as *;"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "af48e3dd936fa77e18c642ec645b2c95250c9d5514ce855db81ce5f4e78be402",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-79",
+          "level": "error",
+          "message": {
+            "text": "document.write can lead to XSS vulnerabilities"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "frontend/src/app/data-export/data-export.component.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 72,
+                  "snippet": {
+                    "text": "window.open('', '_blank', 'width=500')?.document.write(this.userData)"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "56fcc7bcac1970c54dfa968db68b5e979dc794a0005bd2690184c0d2b238fca2",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 78
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "frontend/src/app/delivery-method/delivery-method.component.scss",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 6,
+                  "snippet": {
+                    "text": "@use '../../styles/variables' as *;"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "d45c9b5c62a404e939e27d09450ea0859c7323fedefd23631bb8c50998e6ce19",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "frontend/src/app/deluxe-user/deluxe-user.component.scss",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 6,
+                  "snippet": {
+                    "text": "@use '../../styles/variables' as *;"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "defd1854bb596cefe74ebe70f3030097930b1b0bf35a175ba8631a05c0a1c3e1",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "frontend/src/app/faucet/faucet.component.scss",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 6,
+                  "snippet": {
+                    "text": "@use '../../styles/variables' as *;"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "68531d4b5c2fdeae62116cfb47560043b75460f1baedd857bad3e03b35f2512e",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "frontend/src/app/feedback-details/feedback-details.component.scss",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 6,
+                  "snippet": {
+                    "text": "@use '../../styles/variables' as *;"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "fee90f05dc18d3257563ed70fe872f4f8e5a5b8c51e7e7218a55047c1ef5f499",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "frontend/src/app/forgot-password/forgot-password.component.scss",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 6,
+                  "snippet": {
+                    "text": "@use '../../styles/variables' as *;"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "b47763f290a9389118da1ebf5d82d5546ee09f5e5561c90c0b3902b449a57852",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "frontend/src/app/last-login-ip/last-login-ip.component.scss",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 6,
+                  "snippet": {
+                    "text": "@use '../../styles/variables' as *;"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "66f2571431dc9f6a0bfa7ecc71d62fc7459925f213a29923122d1962f355d6f4",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "frontend/src/app/login/login.component.scss",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 6,
+                  "snippet": {
+                    "text": "@use '../../styles/variables' as *;"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "e38d6fcf5ca70ffdd2c3313f3a962279b95ef05e8f9545b8820bd56ac941e7bd",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-798",
+          "level": "error",
+          "message": {
+            "text": "Possible hardcoded password detected"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "frontend/src/app/login/login.component.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 73,
+                  "snippet": {
+                    "text": "public testingPassword = 'IamUsedForTesting'"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "c6515d1f02236ac4a26429cfe3182286405ac26d19df6f60371cac74778241fe",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 75
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "frontend/src/app/manage-passkeys/manage-passkeys.component.scss",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 6,
+                  "snippet": {
+                    "text": "@use '../../styles/variables' as *;"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "21ec07d4b1d8acc05587cee9e46d3510c02d39abb7673c19c84e46c946c2d554",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-798",
+          "level": "error",
+          "message": {
+            "text": "Possible hardcoded password detected"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "frontend/src/app/manage-passkeys/manage-passkeys.component.spec.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 16,
+                  "snippet": {
+                    "text": "const ONE_PASSWORD = 'bada5566-a7aa-401f-bd96-45619a55120d'"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "1cd967def98df31944eefc1beda37a719862ae871cd95faba17a7f1dcd9ec6d2",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 75
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "frontend/src/app/mat-search-bar/mat-search-bar.component.scss",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 6,
+                  "snippet": {
+                    "text": "@use '../../styles/variables' as *;"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "69215550889b4081601e5c840d78335b049ba6c787043da1ca0fa14b13f29572",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "frontend/src/app/navbar/navbar.component.scss",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 6,
+                  "snippet": {
+                    "text": "@use '../../styles/variables' as *;"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "317354f2f91e051712507a8468098ab0b99c01668168e0361e9e7f000a9dc79c",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "frontend/src/app/nft-unlock/nft-unlock.component.scss",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 6,
+                  "snippet": {
+                    "text": "@use '../../styles/variables' as *;"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "6ac197ddc44b94d2c47a5e5f5bbb0d44950ab6ca8806970eeca33696aff71583",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "frontend/src/app/order-completion/order-completion.component.scss",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 6,
+                  "snippet": {
+                    "text": "@use '../../styles/variables' as *;"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "41c9744d592c67e548f1547a646eb1e276f036d8a452d0e760f8de5e3c04b90d",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "frontend/src/app/order-history/order-history.component.scss",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 6,
+                  "snippet": {
+                    "text": "@use '../../styles/variables' as *;"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "0071d81ad7cef0952befbe0e0fdbc5da59581a07178ccc80493851fcb1e4e3fc",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "frontend/src/app/order-summary/order-summary.component.scss",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 6,
+                  "snippet": {
+                    "text": "@use '../../styles/variables' as *;"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "260089de5afe260346ce8a08f150c947869874d3ce74eeb811b9a71de1b8128d",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-798",
+          "level": "error",
+          "message": {
+            "text": "Possible hardcoded password detected"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "frontend/src/app/password-strength/password-strength.component.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 19,
+                  "snippet": {
+                    "text": "@Input() password = ''"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "5abf4f36f793bdf27531072a77e88ca1faa390f9627d314e7773f15184f8685f",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 75
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "frontend/src/app/password-strength-info/password-strength-info.component.scss",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 6,
+                  "snippet": {
+                    "text": "@use '../../styles/variables' as *;"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "31b7654fd42f4665da972a958e3f3c9cd9ba0cc6d69aa4c02fc18089e90fb9f4",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "frontend/src/app/payment/payment.component.scss",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 6,
+                  "snippet": {
+                    "text": "@use '../../styles/variables' as *;"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "0edbafcf8da8779c71534b2ee0a0f2bb1a3ad1ab49536a9d0ed516eaf2d360e2",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "frontend/src/app/payment-method/payment-method.component.scss",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 6,
+                  "snippet": {
+                    "text": "@use '../../styles/variables' as *;"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "3ff7abf60fef3b7109d30c97624ee5a2ad7eb49a7e235534c1c0d302edd1e429",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "frontend/src/app/photo-wall/photo-wall.component.scss",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 6,
+                  "snippet": {
+                    "text": "@use '../../styles/variables' as *;"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "82058a5e8637eb7624aacf4b0a978984868d87dd7e2219ae017e30aa1a03e7df",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "frontend/src/app/privacy-policy/privacy-policy.component.scss",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 6,
+                  "snippet": {
+                    "text": "@use '../../styles/variables' as *;"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "1b3e1809440979db0e4f0ac071faab21539ab728da948d7915833747a152b1f7",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "frontend/src/app/product/product.component.scss",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 6,
+                  "snippet": {
+                    "text": "@use './../../styles/variables' as *;"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "cc0111ae1b6c06b1cb493f44b5efba91dbef883e32fe878f4ba95de4964dbac2",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "frontend/src/app/product-details/product-details.component.scss",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 6,
+                  "snippet": {
+                    "text": "@use '../../styles/variables' as *;"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "e50b52dfc025b0e5d99d58097a523bb4edfec2a7a607f8fd076afb5a025c9a03",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "frontend/src/app/product-review-edit/product-review-edit.component.scss",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 6,
+                  "snippet": {
+                    "text": "@use '../../styles/variables' as *;"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "bc03bf96b4047e8ab64f145b5a9a332068be12bc21088f38eb59919302b66fb3",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "frontend/src/app/purchase-basket/purchase-basket.component.scss",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 6,
+                  "snippet": {
+                    "text": "@use '../../styles/variables' as *;"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "1f5063481ca7fd481dfde883f789b41c7eb9cfefe3223ae250fd73237815b600",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "frontend/src/app/qr-code/qr-code.component.scss",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 6,
+                  "snippet": {
+                    "text": "@use '../../styles/variables' as *;"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "8309bbcb2ecf1e8ecde379a1318dcdd16d031ed3abd215a05418f2c39b145697",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "frontend/src/app/recycle/recycle.component.scss",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 6,
+                  "snippet": {
+                    "text": "@use '../../styles/variables' as *;"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "b32c216c3adce2fbeb1ace62d2cdb37ee465377e085a7e49472d515aff050b3d",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "frontend/src/app/register/register.component.scss",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 6,
+                  "snippet": {
+                    "text": "@use '../../styles/variables' as *;"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "9b7f6ac203fde12f750afaa37e21e28b66bde2b1d0e1e25a36c7a31ae9e83d7f",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-798",
+          "level": "error",
+          "message": {
+            "text": "Possible hardcoded password detected"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "frontend/src/app/register/register.component.spec.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 116,
+                  "snippet": {
+                    "text": "let password = ''"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "f23db65a102bccac3c9997466ea4d28a7cd7da9179402e2a845b0fe0d5e97b0a",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 75
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "frontend/src/app/saved-payment-methods/saved-payment-methods.component.scss",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 6,
+                  "snippet": {
+                    "text": "@use '../../styles/variables' as *;"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "bb4c09bfb95ee4f64c7c6a8e23c874633404548d5a47c4d12e78f483cb2bc6a8",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "frontend/src/app/score-board/components/challenge-card/challenge-card.component.scss",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 6,
+                  "snippet": {
+                    "text": "@use '../../../../styles/variables' as *;"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "e2bec07e5798d618c654e05a5403b6ffd122edffc5ff31e5a5285c49b8763eae",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-79",
+          "level": "error",
+          "message": {
+            "text": "innerHTML can lead to XSS vulnerabilities"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "frontend/src/app/score-board/components/challenge-card/challenge-card.component.spec.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 242,
+                  "snippet": {
+                    "text": "expect(compiled.querySelector('.description-row')?.innerHTML).toContain('<b>boom</b>')"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "91067c7ce6c37c7c33cf659e31bf777b38a4dc453f17225806bdaefb1f5db31e",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 80
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "frontend/src/app/score-board/components/challenges-unavailable-warning/challenges-unavailable-warning.component.scss",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 6,
+                  "snippet": {
+                    "text": "@use '../../../../styles/variables' as *;"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "9970c47a6f8c4827bdd551ff1cff32e903cdc63d8e6735b8ff7e8be8923a1e42",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "frontend/src/app/score-board/components/difficulty-overview-score-card/difficulty-overview-score-card.component.scss",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 6,
+                  "snippet": {
+                    "text": "@use '../../../../styles/variables' as *;"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "1c11d85ae8930be6325fbfe19f017d7e653b5d52e3a54d3bd8ecf29ea05c4a52",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "frontend/src/app/score-board/components/filter-settings/components/category-filter/category-filter.component.scss",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 6,
+                  "snippet": {
+                    "text": "@use '../../../../../../styles/variables' as *;"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "ba1362d19a1426635a27ce2987d856ddae7c89085a2dcf15737d3a108714fbe3",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "frontend/src/app/score-board/components/filter-settings/components/score-board-additional-settings-dialog/score-board-additional-settings-dialog.component.scss",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 6,
+                  "snippet": {
+                    "text": "@use '../../../../../../styles/variables' as *;"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "f25efd1d3f8856713676f054cd65cd5884831b4781de1542314e2409804433f3",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "frontend/src/app/score-board/components/filter-settings/filter-settings.component.scss",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 6,
+                  "snippet": {
+                    "text": "@use '../../../../styles/variables' as *;"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "3618197311e86f3888c88a8cf9cbb603ad747fbc431634e36cc4393af32f64b7",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "frontend/src/app/score-board/components/score-card/score-card.component.scss",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 6,
+                  "snippet": {
+                    "text": "@use '../../../../styles/variables' as *;"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "c5bd554ff317fb10cca9337e84c985dc2bd72e1778114d34b24149b9fb0d2782",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "frontend/src/app/score-board/components/warning-card/warning-card.component.scss",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 6,
+                  "snippet": {
+                    "text": "@use '../../../../styles/variables' as *;"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "f53ae8075bf0119766b39ac77b49d6e69e016ed0c0539b5bb6ff9f1c5f34a17f",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "frontend/src/app/score-board/score-board.component.scss",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 6,
+                  "snippet": {
+                    "text": "@use '../../styles/variables' as *;"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "b6c17b6efb26435afbf22540b899ed24ad8de54e5dd9ece530815b37356e2a39",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "frontend/src/app/search-result/search-result.component.scss",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 6,
+                  "snippet": {
+                    "text": "@use '../../styles/variables' as *;"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "fba5b0d2e2dde99ee1ad5a31245ca6d5f3812fadfe08b9ba6bb002de39c3fcf1",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "frontend/src/app/server-started-notification/server-started-notification.component.scss",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 6,
+                  "snippet": {
+                    "text": "@use '../../styles/variables' as *;"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "4dfaeee25c5569c2c0ac84e285c743e002b182425fa2fd5c430275fa0f433be6",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "frontend/src/app/sidenav/sidenav.component.scss",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 6,
+                  "snippet": {
+                    "text": "@use '../../styles/variables' as *;"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "9df0f9833b0f94f01d2beeb41b42d650b7f3ceab45b7688193062de6bedbb297",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "frontend/src/app/token-sale/token-sale.component.scss",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 6,
+                  "snippet": {
+                    "text": "@use '../../styles/variables' as *;"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "177b2b34f8ec0af04ea3c5d6225ddf237a30bc1cfb5fed1ba6ba42cc27cb97ac",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "frontend/src/app/track-result/track-result.component.scss",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 6,
+                  "snippet": {
+                    "text": "@use '../../styles/variables' as *;"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "0e11750995e32b01acd7171c42501172ad54ff71feec14792b344c911f317686",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "frontend/src/app/two-factor-auth/two-factor-auth.component.scss",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 6,
+                  "snippet": {
+                    "text": "@use '../../styles/variables' as *;"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "b8fb8cef009a3be163465a5532b786e35dd769927ac7ea1ce730ccbfef3b6a50",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "frontend/src/app/two-factor-auth-enter/two-factor-auth-enter.component.scss",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 6,
+                  "snippet": {
+                    "text": "@use '../../styles/variables' as *;"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "3f05e319c0b00e81118f93a3f8deaeebffae9570b85e4d14e08ed8b7d62e3258",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "frontend/src/app/user-details/user-details.component.scss",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 6,
+                  "snippet": {
+                    "text": "@use '../../styles/variables' as *;"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "db782c7c275e354791dcce3f54fa7d5d136bc36837e37e2b8e9cbe0767b6104b",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "frontend/src/app/wallet/wallet.component.scss",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 6,
+                  "snippet": {
+                    "text": "@use '../../styles/variables' as *;"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "7ae91066a78cfbe5655a96976f7b75df0a5348b4c99f454ab028bd43bf8a100b",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "frontend/src/app/wallet-web3/wallet-web3.component.scss",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 6,
+                  "snippet": {
+                    "text": "@use '../../styles/variables' as *;"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "5943dcc17c329c3ed2db171e93370b8385343a716e8b4c04cb15fb4d082b080e",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "frontend/src/app/web3-sandbox/web3-sandbox.component.scss",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 6,
+                  "snippet": {
+                    "text": "@use '../../styles/variables' as *;"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "ce669cfae60016fd7a134f29480d5e8180f785d5b19e4cd9614f94d108b1f4e7",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "frontend/src/app/welcome/welcome.component.scss",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 6,
+                  "snippet": {
+                    "text": "@use '../../styles/variables' as *;"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "4080d6d8920e82d4df1447e791d06440008c3aea17ff9fb8446f97cf77cddc01",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "frontend/src/app/welcome-banner/welcome-banner.component.scss",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 6,
+                  "snippet": {
+                    "text": "@use '../../styles/variables' as *;"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "c45cb3a4a6b32e85bedee01a7a1ff3b1f2759892c86396cb65f4b5cb26efc106",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-79",
+          "level": "error",
+          "message": {
+            "text": "innerHTML can lead to XSS vulnerabilities"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "frontend/src/assets/private/three.js",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 11354,
+                  "snippet": {
+                    "text": "e.innerHTML = \"Loading ...\";"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "2b521b0163b7bdf1c14950cb1e24c06252845b9f0a0b38008f3ced42d96af2e9",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 80
+          }
+        },
+        {
+          "ruleId": "CWE-79",
+          "level": "error",
+          "message": {
+            "text": "innerHTML can lead to XSS vulnerabilities"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "frontend/src/assets/private/three.js",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 11375,
+                  "snippet": {
+                    "text": "this.statusDomElement.innerHTML = message;"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "51c3289fca468947108c5d9be87d210ab93b19bf7b7b67b8aef5cc62c3825448",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 80
+          }
+        },
+        {
+          "ruleId": "CWE-79",
+          "level": "error",
+          "message": {
+            "text": "innerHTML can lead to XSS vulnerabilities"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "frontend/src/hacking-instructor/helpers/helpers.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 138,
+                  "snippet": {
+                    "text": "if (element && element.innerHTML === value) {"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "f635bdf6c96daef06871093c00f935a0871f89bd73e4fa089a7abed00eb3d665",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 80
+          }
+        },
+        {
+          "ruleId": "CWE-79",
+          "level": "error",
+          "message": {
+            "text": "innerHTML can lead to XSS vulnerabilities"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "frontend/src/hacking-instructor/index.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 126,
+                  "snippet": {
+                    "text": "textBox.innerHTML = snarkdown(hint.text)"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "45ed1077d51891019298329a2b9ad001b33ecaa6b0f6da2c7c44b798ea109937",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 80
+          }
+        },
+        {
+          "ruleId": "CWE-79",
+          "level": "error",
+          "message": {
+            "text": "innerHTML can lead to XSS vulnerabilities"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "frontend/src/hacking-instructor/index.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 142,
+                  "snippet": {
+                    "text": "cancelButton.innerHTML = '<div>&times;</div>'"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "7c7423b65d7809c7cfd083f3db11977c1a712fe4d7ce666ffe8caa3dd9fc2b69",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 80
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "frontend/src/tsconfig.app.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 2,
+                  "snippet": {
+                    "text": "\"extends\": \"../tsconfig.base.json\","
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "d44a1bf21ddaa87955654ccfeab7d0c4f4d62a839a8a4718b1d6b0f73e870866",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "frontend/src/tsconfig.app.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 4,
+                  "snippet": {
+                    "text": "\"outDir\": \"../out-tsc/app\","
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "660a82fa7e210316c7798ca81200cf2d15aad591d41b3097de24ccce2443320b",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "frontend/src/tsconfig.spec.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 2,
+                  "snippet": {
+                    "text": "\"extends\": \"../tsconfig.base.json\","
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "0aac2e76e6e6a3ed9c563d1edaf5ca2f3da8b5d4336c20b18a1cee28505dd428",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "frontend/src/tsconfig.spec.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 4,
+                  "snippet": {
+                    "text": "\"outDir\": \"../out-tsc/spec\","
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "b8921f37cd3f88346d64c0b8e0d02e95244acb316e1fbdb23840d4113c36451f",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "infrastructure/docker-compose.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 19,
+                  "snippet": {
+                    "text": "context: ../"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "cd50142b938253d457b83961079febe568e5b52daa792bf5704ac7daf574fbff",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-328",
+          "level": "warning",
+          "message": {
+            "text": "MD5 is cryptographically weak"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "infrastructure/terraform/main.tf",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 7,
+                  "snippet": {
+                    "text": "dockerfile_hash = filemd5(\"${path.module}/../Dockerfile\")"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "40048a1da0b65ec16342a1eaf3b6eed4cd4db2d7df30ca93e07e4fe1427f4062",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 85
+          }
+        },
+        {
+          "ruleId": "CWE-328",
+          "level": "warning",
+          "message": {
+            "text": "MD5 is cryptographically weak"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "infrastructure/terraform/main.tf",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 8,
+                  "snippet": {
+                    "text": "compose_hash    = filemd5(\"${path.module}/../docker-compose.yml\")"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "5afbd61d3e371b7a85cc68755873393cd2387974c92669be40da4f906bc4f2fe",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 85
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "infrastructure/terraform/main.tf",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 12,
+                  "snippet": {
+                    "text": "command = \"docker build -t ${var.ecr_repository_url}:${var.container_tag} -f ${path.module}/../Dockerfile ${path.module}/..\""
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "bc908f09c56ff903fa3fd60c3a9f5a0fef6bc9167a340ade83cb95afa1c988c2",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-328",
+          "level": "warning",
+          "message": {
+            "text": "MD5 is cryptographically weak"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/insecurity.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 41,
+                  "snippet": {
+                    "text": "export const hash = (data: string) => crypto.createHash('md5').update(data).digest('hex')"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "04ad20c50211328fca8a2b06f522f8bcc693809c8c1f6a69d21a9983f39cf8d7",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 88
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/scripts/lintConfig.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 17,
+                  "snippet": {
+                    "text": "const configDir = path.resolve(__dirname, '../../config')"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "3c5b6324ad64923ffec6b1cdba0de08fb35751ef9783a08cd496d7e9358646ac",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-95",
+          "level": "error",
+          "message": {
+            "text": "new Function() can lead to code injection"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "lib/xml.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 12,
+                  "snippet": {
+                    "text": "const dynamicImport = new Function('specifier', 'return import(specifier)') as (specifier: string) => Promise<any>"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "5395fb879058dc672e860877869e7f4dbd0cf3c7704cc0096c483bdf74c4cc68",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 85
+          }
+        },
+        {
+          "ruleId": "CWE-95",
+          "level": "error",
+          "message": {
+            "text": "eval() can lead to code injection"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "routes/b2bOrder.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 23,
+                  "snippet": {
+                    "text": "vm.runInContext('safeEval(orderLinesData)', sandbox, { timeout: 2000 })"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "10cf48f56f260365467f961bd92eb626cfeb4b2ac7848a99a6db995dc419ce5d",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 80
+          }
+        },
+        {
+          "ruleId": "CWE-95",
+          "level": "error",
+          "message": {
+            "text": "eval() can lead to code injection"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "routes/captcha.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 22,
+                  "snippet": {
+                    "text": "const answer = eval(expression).toString() // eslint-disable-line no-eval"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "f1e45d87a290a09eee65c7f2c8d03e06842011aea3d81018b2c43d50f3d9980e",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 80
+          }
+        },
+        {
+          "ruleId": "CWE-798",
+          "level": "error",
+          "message": {
+            "text": "Possible hardcoded password detected"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "routes/login.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 34,
+                  "snippet": {
+                    "text": "models.sequelize.query(`SELECT * FROM Users WHERE email = '${req.body.email || ''}' AND password = '${security.hash(req.body.password || '')}' AND deletedAt IS NULL`, { model: UserModel, plain: true }) // vuln-code-snippet vuln-line loginAdminChallenge loginBenderChallenge loginJimChallenge"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "0920932b55930922fbf9131198710f84afaeb2d04ac4a3c78e90f573d92f319a",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 75
+          }
+        },
+        {
+          "ruleId": "CWE-89",
+          "level": "error",
+          "message": {
+            "text": "Potential SQL query - ensure parameterized queries are used"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "routes/search.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 23,
+                  "snippet": {
+                    "text": "models.sequelize.query(`SELECT * FROM Products WHERE ((name LIKE '%${criteria}%' OR description LIKE '%${criteria}%') AND deletedAt IS NULL) ORDER BY name`) // vuln-code-snippet vuln-line unionSqlInjectionChallenge dbSchemaChallenge"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "1daf5d71f6f82b3866b3303e88dd2916d153be28f39fea8703404db13bfc9725",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 65
+          }
+        },
+        {
+          "ruleId": "CWE-95",
+          "level": "error",
+          "message": {
+            "text": "eval() can lead to code injection"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "routes/userProfile.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 65,
+                  "snippet": {
+                    "text": "username = eval(code) // eslint-disable-line no-eval"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "f7a173b7b2c9c110e6ba5778840e17b810c38da5d63c06c9003db0d76b5bb922",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 80
+          }
+        },
+        {
+          "ruleId": "CWE-328",
+          "level": "warning",
+          "message": {
+            "text": "MD5 is cryptographically weak"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "scripts/package.mjs",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 122,
+                  "snippet": {
+                    "text": "const hash = crypto.createHash('md5').update(content).digest('hex')"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "936edbaf0cf44cdfd1fd7ab2f5bd86b24907779c8c58e0403ec4479994d88673",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 88
+          }
+        },
+        {
+          "ruleId": "CWE-328",
+          "level": "warning",
+          "message": {
+            "text": "MD5 is cryptographically weak"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/main.tf",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 7,
+                  "snippet": {
+                    "text": "dockerfile_hash = filemd5(\"${path.module}/../infrastructure/Dockerfile\")"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "8ad1a4b46cca1c77cd594e9469fb32f50fc0a971a1fa82ecc0b07ad96e93de5a",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 85
+          }
+        },
+        {
+          "ruleId": "CWE-328",
+          "level": "warning",
+          "message": {
+            "text": "MD5 is cryptographically weak"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/main.tf",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 8,
+                  "snippet": {
+                    "text": "compose_hash    = filemd5(\"${path.module}/../infrastructure/docker-compose.yml\")"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "94358799d41c1d84ff6f7cb38ec3fae76446a74f59c6755ead434882cc89c3d9",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 85
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "terraform/main.tf",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 12,
+                  "snippet": {
+                    "text": "command = \"docker build -t ${var.ecr_repository_url}:${var.container_tag} -f ${path.module}/../infrastructure/Dockerfile ${path.module}/..\""
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "1524eb17be35cccc8f57a317b929abf2575081a99f4eb1304dc565233df967fd",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-798",
+          "level": "error",
+          "message": {
+            "text": "Possible hardcoded password detected"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "test/api/2fa.test.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 181,
+                  "snippet": {
+                    "text": "const password = '123456'"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "3d8fd9a346fa297d95db991fde32e72997904200118f2f5775e0f322df52c6f8",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 75
+          }
+        },
+        {
+          "ruleId": "CWE-798",
+          "level": "error",
+          "message": {
+            "text": "Possible hardcoded password detected"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "test/api/2fa.test.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 291,
+                  "snippet": {
+                    "text": "const password = 'EinBelegtesBrotMitSchinkenSCHINKEN!'"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "14b3c06f46976b4eb6e8ce60d09565ba06ec47c2131eeb824dd7d5485db8f14b",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 75
+          }
+        },
+        {
+          "ruleId": "CWE-798",
+          "level": "error",
+          "message": {
+            "text": "Possible hardcoded password detected"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "test/api/2fa.test.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 405,
+                  "snippet": {
+                    "text": "const password = '123456'"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "d6d30d14e04b122d1d9d77313310e9937dbff4473bbddcc94318bb79a8784f46",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 75
+          }
+        },
+        {
+          "ruleId": "CWE-798",
+          "level": "error",
+          "message": {
+            "text": "Possible hardcoded password detected"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "test/api/2fa.test.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 239,
+                  "snippet": {
+                    "text": "const password = '123456'"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "83741fac1db8068724a4c71223a5d37a748958b279e40cc43bf2c886f7b92fce",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 75
+          }
+        },
+        {
+          "ruleId": "CWE-798",
+          "level": "error",
+          "message": {
+            "text": "Possible hardcoded password detected"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "test/api/2fa.test.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 213,
+                  "snippet": {
+                    "text": "const password = '123456'"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "42424e322ec765a9257517ddd2b4d9a18e3ee231d7c2902f04c9c740d0bb0655",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 75
+          }
+        },
+        {
+          "ruleId": "CWE-798",
+          "level": "error",
+          "message": {
+            "text": "Possible hardcoded password detected"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "test/api/2fa.test.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 265,
+                  "snippet": {
+                    "text": "const password = '123456'"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "05243697e58d30e5032e6b3c6b37f9b3b2490ccec39c0d172d161fbd02b694a9",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 75
+          }
+        },
+        {
+          "ruleId": "CWE-798",
+          "level": "error",
+          "message": {
+            "text": "Possible hardcoded password detected"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "test/api/2fa.test.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 316,
+                  "snippet": {
+                    "text": "const password = '123456'"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "c60c3185542d58865f154aa3bff2969de25470744a2d78b291cb180e696e5f70",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 75
+          }
+        },
+        {
+          "ruleId": "CWE-798",
+          "level": "error",
+          "message": {
+            "text": "Possible hardcoded password detected"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "test/api/2fa.test.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 378,
+                  "snippet": {
+                    "text": "const password = '123456'"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "46349a7c1d634df15664ba0961957af66211f36f0a074a9124cb6b2110216d2d",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 75
+          }
+        },
+        {
+          "ruleId": "CWE-798",
+          "level": "error",
+          "message": {
+            "text": "Possible hardcoded password detected"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "test/api/2fa.test.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 351,
+                  "snippet": {
+                    "text": "const password = '123456'"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "eb4e41c6e682f7d41c6635cd50196369448d1da057c2bd6f094fd020dfca83b3",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 75
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "test/api/data-export.test.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 192,
+                  "snippet": {
+                    "text": "const file = path.resolve(__dirname, '../files/validProfileImage.jpg')"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "8e032f3ebf292d32f787eacda1d1319f79208a0a072193e9d5318abbfddfdb43",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "test/api/data-export.test.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 288,
+                  "snippet": {
+                    "text": "const file = path.resolve(__dirname, '../files/validProfileImage.jpg')"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "8e032f3ebf292d32f787eacda1d1319f79208a0a072193e9d5318abbfddfdb43",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "test/api/erasure-request.test.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 99,
+                  "snippet": {
+                    "text": ".send({ layout: '../this/file/does/not/exist' })"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "ae1906580d9633406f1130d94a86197ead4c927ed7ef78b06b472ccbc6b9b094",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "test/api/erasure-request.test.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 111,
+                  "snippet": {
+                    "text": ".send({ layout: '../package.json' })"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "9cc52f05fad77790aaf94bf3dc3c9d9c4e61d2df4ee33a1495da8f0c496c6365",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "test/api/file-upload.test.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 24,
+                  "snippet": {
+                    "text": "const file = path.resolve(__dirname, '../files/validSizeAndTypeForClient.pdf')"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "c42f3cd4aa989c6034f49c628e35ecc0ad8257071a0e33d97509ad6bd2b8c584",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "test/api/file-upload.test.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 32,
+                  "snippet": {
+                    "text": "const file = path.resolve(__dirname, '../files/invalidSizeForClient.pdf')"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "842ea93bf31d9373438e099c719cfcaef9df18f798b4e2520f1a3fe9703a52ab",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "test/api/file-upload.test.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 40,
+                  "snippet": {
+                    "text": "const file = path.resolve(__dirname, '../files/invalidTypeForClient.exe')"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "6db4c24f370e879646068ec30662004acd84133f8f07b4654eaa1dd2d7778f71",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "test/api/file-upload.test.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 48,
+                  "snippet": {
+                    "text": "const file = path.resolve(__dirname, '../files/deprecatedTypeForServer.xml')"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "bbedd305dde051669f78a3926384c102238ce78044fb69e031e0922d34e712d5",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "test/api/file-upload.test.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 56,
+                  "snippet": {
+                    "text": "const file = path.resolve(__dirname, '../files/maxSizeForServer.xml')"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "9a27c5acc2f2e5b6a9622eaa2e88b20e48711f937289a0c39aeac6eb48fdc479",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "test/api/file-upload.test.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 65,
+                  "snippet": {
+                    "text": "const file = path.resolve(__dirname, '../files/xxeForWindows.xml')"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "83ce320c89568ceeb8bbf7fa7396538942ecab5858481329c8968b48de59a4c1",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "test/api/file-upload.test.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 73,
+                  "snippet": {
+                    "text": "const file = path.resolve(__dirname, '../files/xxeForLinux.xml')"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "62436e51b13108795aa982a319f85f2af58dff07e76d73097464d1b0bf1fead8",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "test/api/file-upload.test.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 81,
+                  "snippet": {
+                    "text": "const file = path.resolve(__dirname, '../files/xxeBillionLaughs.xml')"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "0c4f1d76e2c9911fa470bf42307c309d4b70b981dc5ba07146eca145959471ae",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "test/api/file-upload.test.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 90,
+                  "snippet": {
+                    "text": "const file = path.resolve(__dirname, '../files/xxeQuadraticBlowup.xml')"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "4955c158ca0d62f95c5c8ee5d1a6b44566facfd6b8e7f65f0968c7a772405151",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "test/api/file-upload.test.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 98,
+                  "snippet": {
+                    "text": "const file = path.resolve(__dirname, '../files/xxeDevRandom.xml')"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "d13a81691c404da770b6491d17ed5ea5eaab7644af5729b0bc81f48b43726737",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "test/api/file-upload.test.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 108,
+                  "snippet": {
+                    "text": "const file = path.resolve(__dirname, '../files/yamlBomb.yml')"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "1f2ae7da78bdd5abc1229a68d871c69eec1b9b5b9d2f0ecae48fa1891628321f",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "test/api/file-upload.test.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 117,
+                  "snippet": {
+                    "text": "const file = path.resolve(__dirname, '../files/invalidSizeForServer.pdf')"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "3f5390b32286b5dd7688d0b2126da728c5e4d182a0b54fc31e860fcd4afa5dec",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "test/api/file-upload.test.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 125,
+                  "snippet": {
+                    "text": "const file = path.resolve(__dirname, '../files/arbitraryFileWrite.zip')"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "9030b50998d05faa2b401f6d3ede16f1f1c3cad89c91c7bec4d3f2d2b7163a3c",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "test/api/file-upload.test.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 133,
+                  "snippet": {
+                    "text": "const file = path.resolve(__dirname, '../files/passwordProtected.zip')"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "9306da22afa809941889bf31fbeb06ced62e461307de3d6c6781b3dae08e0768",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "test/api/file-upload.test.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 141,
+                  "snippet": {
+                    "text": "const file = path.resolve(__dirname, '../files/validSizeAndTypeForClient.pdf')"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "c91b779dd1836ac542099c69cdcaaf5ac715540a11453a22e016624a58250bbe",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-89",
+          "level": "error",
+          "message": {
+            "text": "Potential SQL query - ensure parameterized queries are used"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "test/api/login.test.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 216,
+                  "snippet": {
+                    "text": "email: `' UNION SELECT * FROM (SELECT 15 as 'id', '' as 'username', 'acc0unt4nt@${config.get<string>('application.domain')}' as 'email', '12345' as 'password', 'accounting' as 'role', '' as deluxeToken, '1.2.3.4' as 'lastLoginIp' , '/assets/public/images/uploads/default.svg' as 'profileImage', '' as 'totpSecret', 1 as 'isActive', '1999-08-16 14:14:41.644 +00:00' as 'createdAt', '1999-08-16 14:33:41.930 +00:00' as 'updatedAt', null as 'deletedAt')--`,"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "ace1c56771232310d0a13fd56704a56bf4d4352936f891c98aa10d7e1d05514d",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 65
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "test/api/memory.test.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 41,
+                  "snippet": {
+                    "text": "const file = path.resolve(__dirname, '../files/validProfileImage.jpg')"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "10493265342ff4df87c1225b6e81c3f045c9cfd15ff5f6cda6e1c75c7477bd88",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "test/api/memory.test.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 50,
+                  "snippet": {
+                    "text": "const file = path.resolve(__dirname, '../files/invalidProfileImageType.docx')"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "d992629c96748aa07d7aa2b61c1f2470dcb9741717bac0e7e24d6b254ce432bd",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "test/api/memory.test.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 90,
+                  "snippet": {
+                    "text": "const file = path.resolve(__dirname, '../files/validProfileImage.jpg')"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "3aa9cc4a42bd51fd1182ddb33694f022e1ffac962943651039f7714bed5fc5e2",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "test/api/metrics.test.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 128,
+                  "snippet": {
+                    "text": "const file = path.resolve(__dirname, '../files/validSizeAndTypeForClient.pdf')"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "91e3f425733c502eab6303e9de0a1d8a09163f48ffc0638ab6f2986797aa3d2f",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-798",
+          "level": "error",
+          "message": {
+            "text": "Possible hardcoded API key detected"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "test/api/nftMint.test.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 37,
+                  "snippet": {
+                    "text": "process.env.ALCHEMY_API_KEY = ' ' // Space makes URL invalid in some contexts or at least ethers should fail it"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "eb9e5b0e698a0e2bd75db32e39d62cc1c440cec55435998c979c6ec86693be49",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 78
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "test/api/profile-image-upload.test.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 27,
+                  "snippet": {
+                    "text": "const file = path.resolve(__dirname, '../files/validProfileImage.jpg')"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "fb9fcb521edae203ba74c229282929fa8e61520d04235fe10c6e72377c064431",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "test/api/profile-image-upload.test.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 44,
+                  "snippet": {
+                    "text": "const file = path.resolve(__dirname, '../files/invalidProfileImageType.docx')"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "8d721f3a951cca87bc6a12c20c8aabeb16a69e3a3d03950eb988cf1d741cb39c",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "test/api/profile-image-upload.test.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 63,
+                  "snippet": {
+                    "text": "const file = path.resolve(__dirname, '../files/validProfileImage.jpg')"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "a0bee951fcbe221c754fddfa9a152a73cf3d48db7b10b0859bdf66110860fc5d",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "test/api/profile-image-upload.test.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 133,
+                  "snippet": {
+                    "text": "const file = path.resolve(__dirname, '../files/validProfileImage.jpg')"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "923a72086c7be14213ed85d172646c5d9a5fbf40d535e48dc64924f78d4a4594",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "test/api/profile-image-upload.test.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 166,
+                  "snippet": {
+                    "text": "const imageBuffer = fs.readFileSync(path.resolve(__dirname, '../files/validProfileImage.jpg'))"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "3a900b3b171fa1e4d1a5e9624b816575a07e6ced03b4f48e01ca9a258355780d",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "test/api/quarantine-server.test.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 29,
+                  "snippet": {
+                    "text": ".get('/ftp/quarantine/' + encodeURIComponent('../package.json'))"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "3978c3f381c41c4425ae5867e9170cab5efb0aefe2f586b104b0a80aa54d7b08",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-89",
+          "level": "error",
+          "message": {
+            "text": "Potential SQL query - ensure parameterized queries are used"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "test/api/search.test.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 69,
+                  "snippet": {
+                    "text": "void it('GET product search SQL Injection fails for SELECT * FROM attack due to wrong number of returned columns', async () => {"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "d8c651f6ecdcc871e379673b075d74462a2e237c59a8905c1c83932bd34d77bd",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 65
+          }
+        },
+        {
+          "ruleId": "CWE-89",
+          "level": "error",
+          "message": {
+            "text": "Potential SQL query - ensure parameterized queries are used"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "test/api/search.test.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 71,
+                  "snippet": {
+                    "text": ".get(\"/rest/products/search?q=')) union select * from users--\")"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "a1410886ed0011d34597b2e254b2cca8abe3cc4a0ddb358d09207fe4ab208e2c",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 65
+          }
+        },
+        {
+          "ruleId": "CWE-95",
+          "level": "error",
+          "message": {
+            "text": "eval() can lead to code injection"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "test/cypress/e2e/basket.spec.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 90,
+                  "snippet": {
+                    "text": "win.eval("
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "b74bd88a3930d2a3e44c73fc638989585c543a756480efb38b8e3599791ff920",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 80
+          }
+        },
+        {
+          "ruleId": "CWE-95",
+          "level": "error",
+          "message": {
+            "text": "eval() can lead to code injection"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "test/cypress/e2e/contact.spec.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 263,
+                  "snippet": {
+                    "text": "const answer = eval(val).toString()"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "e4d5e64dd27f9e3c9246814e777fc322f60153488b21e2424168efd89c124c75",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 80
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "test/cypress/e2e/dataErasure.spec.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 11,
+                  "snippet": {
+                    "text": "const params = 'layout=../package.json'"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "2430473a000d1fd7bb40ac3994f74f714151f81945b646d8615a148baf13ef74",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "test/cypress/e2e/deluxe.spec.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 8,
+                  "snippet": {
+                    "text": "`../../..${loc.pathname}/redirect?to=https://cataas.com/cat?x=https://github.com/juice-shop/juice-shop`"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "b936d6734457bbbf773c1fad1805e1309f5f35c9a7d44a6317e70780cdc52c01",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-89",
+          "level": "error",
+          "message": {
+            "text": "Potential SQL query - ensure parameterized queries are used"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "test/cypress/e2e/login.spec.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 168,
+                  "snippet": {
+                    "text": "\"' UNION SELECT * FROM (SELECT 15 as 'id', '' as 'username', 'acc0unt4nt@juice-sh.op' as 'email', '12345' as 'password', 'accounting' as 'role', '123' as 'deluxeToken', '1.2.3.4' as 'lastLoginIp' , '/assets/public/images/uploads/default.svg' as 'profileImage', '' as 'totpSecret', 1 as 'isActive', '1999-08-16 14:14:41.644 +00:00' as 'createdAt', '1999-08-16 14:33:41.930 +00:00' as 'updatedAt', null as 'deletedAt')--\","
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "819ba4ecef5b22119d5427f5b09a73a970cabb938915f98fd587c6951cbe5925",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 65
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "test/server/challengeTag.unit.test.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 12,
+                  "snippet": {
+                    "text": "const challenges = load(fs.readFileSync(path.resolve(__dirname, '../../data/static/challenges.yml'), 'utf8'))"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "98dddb4fd6f857e882125c42517753e2d7f5f99f90c28e8f6830784b5ee1868d",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "test/server/challengeTag.unit.test.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 13,
+                  "snippet": {
+                    "text": "const en = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../../frontend/src/assets/i18n/en.json'), 'utf8'))"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "175db4129dc6fc525d31a0dfb012ab18ccfedeb38427142172a129b5dba7bf0d",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "test/server/fileServer.unit.test.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 55,
+                  "snippet": {
+                    "text": "req.params.file = '../../../../nice.try'"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "503e90ca4da358216bff4d27fdca2b5f4da8b418b7fc868bdda89673720b825c",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "test/server/insecurity.unit.test.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 271,
+                  "snippet": {
+                    "text": "assert.equal(security.sanitizeFilename('../../etc/passwd'), '....etcpasswd')"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "54d4d4f5ce8dfe59898afd959ab8dafdd557c8c885558a9176f04d60495d3acb",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "test/server/is-docker.unit.test.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 47,
+                  "snippet": {
+                    "text": "if (path === '/proc/self/mountinfo') return '.../docker/containers/...'"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "6680cf25be5f36bc008cb799ea34d076e276e83b623394e6f23927356ccf3666",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "test/server/keyServer.unit.test.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 31,
+                  "snippet": {
+                    "text": "req.params.file = '../../../../nice.try'"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "5cb73445d4d6702e48ccc7686143e47b986c356865406f49755adf5b4bf8fb9b",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-798",
+          "level": "error",
+          "message": {
+            "text": "Possible hardcoded API key detected"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "test/server/preconditionValidation.unit.test.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 171,
+                  "snippet": {
+                    "text": "process.env.LLM_API_KEY = 'test-token'"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "31276125eab94bfb6794529089960a0d5cebcc29fecbc70908d78f9c1bdfc675",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 78
+          }
+        },
+        {
+          "ruleId": "CWE-798",
+          "level": "error",
+          "message": {
+            "text": "Possible hardcoded API key detected"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "test/server/preconditionValidation.unit.test.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 80,
+                  "snippet": {
+                    "text": "process.env.ALCHEMY_API_KEY = 'test-key'"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "c891d7e734539ede4caf7c87315cd71f3bec9fc7e10328addd1de535281c4e47",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 78
+          }
+        }
+      ],
+      "invocations": [
+        {
+          "executionSuccessful": true,
+          "properties": {
+            "jokalalaProvenance": {
+              "analyzerPackage": "jokalala-cli@0.2.21",
+              "argv": [
+                "C:\\Users\\joaqu\\jokalala\\sprint-p2-wt\\cli-rust\\target\\release\\jokalala.exe",
+                "scan",
+                ".",
+                "--backend",
+                "offline",
+                "--precision",
+                "high",
+                "--no-llm",
+                "--output",
+                "sarif",
+                "--output-file",
+                "C:\\Users\\joaqu\\jokalala\\sprint-p2-wt\\benchmarks\\engine-comparison\\results\\r41-p3-2026-11-26\\juice-shop\\jokalala-pr.sarif"
+              ],
+              "backend": "offline",
+              "backendFallback": false,
+              "backendLabel": "offline (forced)",
+              "cliBinarySha256": "e99e9d89553503a6c217a3ad1e0d484c83a9405e69ab282f5cafc26aab01a674",
+              "cliVersion": "0.2.21",
+              "gitCommit": "c9f99228d9d56afb5f5ca7925376292f7fa44b13",
+              "gitDirty": false,
+              "host": {
+                "arch": "x86_64",
+                "os": "windows"
+              },
+              "policyPacks": [],
+              "profile": "pr",
+              "schemaVersion": "jokalala-provenance-1"
+            }
+          },
+          "commandLine": "C:\\Users\\joaqu\\jokalala\\sprint-p2-wt\\cli-rust\\target\\release\\jokalala.exe scan . --backend offline --precision high --no-llm --output sarif --output-file C:\\Users\\joaqu\\jokalala\\sprint-p2-wt\\benchmarks\\engine-comparison\\results\\r41-p3-2026-11-26\\juice-shop\\jokalala-pr.sarif",
+          "arguments": [
+            "C:\\Users\\joaqu\\jokalala\\sprint-p2-wt\\cli-rust\\target\\release\\jokalala.exe",
+            "scan",
+            ".",
+            "--backend",
+            "offline",
+            "--precision",
+            "high",
+            "--no-llm",
+            "--output",
+            "sarif",
+            "--output-file",
+            "C:\\Users\\joaqu\\jokalala\\sprint-p2-wt\\benchmarks\\engine-comparison\\results\\r41-p3-2026-11-26\\juice-shop\\jokalala-pr.sarif"
+          ]
+        }
+      ],
+      "originalUriBaseIds": {
+        "%SRCROOT%": {
+          "description": {
+            "text": "Repository root"
+          },
+          "uri": "file:///C:/Users/joaqu/jokalala/sprint-p2-wt/benchmarks/engine-comparison/checkouts/juice-shop/"
+        }
+      },
+      "properties": {
+        "jokalalaProvenance": {
+          "analyzerPackage": "jokalala-cli@0.2.21",
+          "argv": [
+            "C:\\Users\\joaqu\\jokalala\\sprint-p2-wt\\cli-rust\\target\\release\\jokalala.exe",
+            "scan",
+            ".",
+            "--backend",
+            "offline",
+            "--precision",
+            "high",
+            "--no-llm",
+            "--output",
+            "sarif",
+            "--output-file",
+            "C:\\Users\\joaqu\\jokalala\\sprint-p2-wt\\benchmarks\\engine-comparison\\results\\r41-p3-2026-11-26\\juice-shop\\jokalala-pr.sarif"
+          ],
+          "backend": "offline",
+          "backendFallback": false,
+          "backendLabel": "offline (forced)",
+          "cliBinarySha256": "e99e9d89553503a6c217a3ad1e0d484c83a9405e69ab282f5cafc26aab01a674",
+          "cliVersion": "0.2.21",
+          "gitCommit": "c9f99228d9d56afb5f5ca7925376292f7fa44b13",
+          "gitDirty": false,
+          "host": {
+            "arch": "x86_64",
+            "os": "windows"
+          },
+          "policyPacks": [],
+          "profile": "pr",
+          "schemaVersion": "jokalala-provenance-1"
+        }
+      }
+    }
+  ]
+}

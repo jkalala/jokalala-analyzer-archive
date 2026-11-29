@@ -1,0 +1,57 @@
+﻿codeql=C:\Users\joaqu\AppData\Local\codeql-2.27.5\codeql\codeql.exe
+version=2.27.5
+suite=codeql/java-queries:codeql-suites/java-security-extended.qls
+build_mode=none
+scope=git diff-tree files, not the whole repository
+VUL4J-2 parent create exit=0 wall_s=135.838
+VUL4J-2 parent analyze exit=0 wall_s=175.771
+VUL4J-2 patch create exit=0 wall_s=112.084
+VUL4J-2 patch analyze exit=0 wall_s=154.586
+VUL4J-3 parent create exit=0 wall_s=196.13
+VUL4J-3 parent analyze exit=0 wall_s=199.224
+VUL4J-3 patch create exit=0 wall_s=329.368
+VUL4J-3 patch analyze exit=0 wall_s=207.38
+VUL4J-4 parent create exit=0 wall_s=178.686
+VUL4J-4 parent analyze exit=0 wall_s=186.853
+VUL4J-4 patch create exit=0 wall_s=176.824
+VUL4J-4 patch analyze exit=0 wall_s=163.537
+VUL4J-5 parent create exit=0 wall_s=127.432
+VUL4J-5 parent analyze exit=0 wall_s=141.556
+VUL4J-5 patch create exit=0 wall_s=131.296
+VUL4J-5 patch analyze exit=0 wall_s=142.32
+VUL4J-6 parent create exit=0 wall_s=130.391
+VUL4J-6 parent analyze exit=0 wall_s=158.801
+VUL4J-6 patch create exit=0 wall_s=123.33
+VUL4J-6 patch analyze exit=0 wall_s=150.51
+VUL4J-8 parent create exit=0 wall_s=133.544
+VUL4J-8 parent analyze exit=0 wall_s=225.851
+VUL4J-8 patch create exit=0 wall_s=160.637
+VUL4J-8 patch analyze exit=0 wall_s=218.488
+VUL4J-9 parent create exit=0 wall_s=156.211
+VUL4J-9 parent analyze exit=0 wall_s=212.408
+VUL4J-9 patch create exit=0 wall_s=181.622
+VUL4J-9 patch analyze exit=0 wall_s=137.396
+VUL4J-11 parent create exit=0 wall_s=120.006
+VUL4J-11 parent analyze exit=0 wall_s=128.852
+VUL4J-11 patch create exit=0 wall_s=108.119
+VUL4J-11 patch analyze exit=0 wall_s=206.828
+VUL4J-12 parent create exit=0 wall_s=170.848
+VUL4J-12 parent analyze exit=0 wall_s=185.116
+VUL4J-12 patch create exit=0 wall_s=161.21
+VUL4J-12 patch analyze exit=0 wall_s=97.011
+VUL4J-14 parent create exit=0 wall_s=90.021
+VUL4J-14 parent analyze exit=0 wall_s=93.865
+VUL4J-14 patch create exit=0 wall_s=88.803
+VUL4J-14 patch analyze exit=0 wall_s=97.965
+VUL4J-16 parent create exit=0 wall_s=140.364
+VUL4J-16 parent analyze exit=0 wall_s=110.236
+VUL4J-16 patch create exit=0 wall_s=134.269
+VUL4J-16 patch analyze exit=0 wall_s=94.941
+VUL4J-18 parent create exit=0 wall_s=122.718
+VUL4J-18 parent analyze exit=0 wall_s=104.028
+VUL4J-18 patch create exit=0 wall_s=162.413
+VUL4J-18 patch analyze exit=0 wall_s=178.378
+VUL4J-19 parent create exit=0 wall_s=186.97
+VUL4J-19 parent analyze exit=0 wall_s=408.608
+VUL4J-19 patch create exit=0 wall_s=282.094
+VUL4J-19 patch analyze exit=0 wall_s=165.77

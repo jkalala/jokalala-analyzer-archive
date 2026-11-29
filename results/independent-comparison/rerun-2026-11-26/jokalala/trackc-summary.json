@@ -1,0 +1,43 @@
+{
+  "kind": "same-corpus-rescore",
+  "note": "These trees were already scored by the P2 proxy. This file is not a fresh Round 3.",
+  "started": "2026-11-26T00:06:36.490Z",
+  "which": "trackc",
+  "trackc": {
+    "outDir": "C:\\Users\\joaqu\\jokalala\\sprint-p2-wt\\benchmarks\\independent-comparison\\rerun-2026-11-26\\jokalala\\trackc2",
+    "counts": {
+      "VUL4J-7-vuln": 2,
+      "VUL4J-7-fixed": 2,
+      "VUL4J-10-vuln": 1,
+      "VUL4J-10-fixed": 1,
+      "VUL4J-13-vuln": 0,
+      "VUL4J-13-fixed": 0,
+      "VUL4J-15-vuln": 0,
+      "VUL4J-15-fixed": 0,
+      "VUL4J-24-vuln": 1,
+      "VUL4J-24-fixed": 0,
+      "VUL4J-29-vuln": 2,
+      "VUL4J-29-fixed": 2,
+      "VUL4J-32-vuln": 0,
+      "VUL4J-32-fixed": 0,
+      "VUL4J-33-vuln": 0,
+      "VUL4J-33-fixed": 0,
+      "VUL4J-35-vuln": 1,
+      "VUL4J-35-fixed": 0,
+      "VUL4J-37-vuln": 27,
+      "VUL4J-37-fixed": 27,
+      "VUL4J-43-vuln": 2,
+      "VUL4J-43-fixed": 1,
+      "VUL4J-47-vuln": 0,
+      "VUL4J-47-fixed": 0,
+      "VUL4J-51-vuln": 0,
+      "VUL4J-51-fixed": 0,
+      "VUL4J-58-vuln": 7,
+      "VUL4J-58-fixed": 7,
+      "VUL4J-79-vuln": 6,
+      "VUL4J-79-fixed": 1
+    },
+    "elapsedMs": 96989
+  },
+  "finished": "2026-11-26T00:08:13.483Z"
+}

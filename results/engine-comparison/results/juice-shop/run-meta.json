@@ -1,0 +1,26 @@
+{
+  "target": "juice-shop",
+  "role": "recall",
+  "language": "javascript",
+  "commit": "c9f99228d9d56afb5f5ca7925376292f7fa44b13",
+  "diffBase": null,
+  "notes": [],
+  "runs": [
+    {
+      "engine": "semgrep-pr",
+      "seconds": 168.76,
+      "exitCode": 0,
+      "argv": [
+        "semgrep",
+        "scan",
+        "--config",
+        "p/default",
+        "--metrics=off",
+        "--sarif",
+        "--output",
+        "C:\\Users\\joaqu\\jokalala\\sprint-p2-wt\\benchmarks\\engine-comparison\\results\\juice-shop\\semgrep-pr.sarif",
+        "."
+      ]
+    }
+  ]
+}

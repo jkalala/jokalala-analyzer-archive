@@ -1,0 +1,25 @@
+{
+  "name": "@jokalala-cli/cli-{{PLATFORM}}",
+  "version": "0.2.4",
+  "description": "Jokalala CLI binary for {{PLATFORM}}",
+  "os": [
+    "{{OS}}"
+  ],
+  "cpu": [
+    "{{CPU}}"
+  ],
+  "files": [
+    "bin",
+    "LICENSE"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jkalala/jokalala.git",
+    "directory": "cli-rust"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "preferUnplugged": true
+}

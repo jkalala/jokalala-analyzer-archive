@@ -1,0 +1,14 @@
+Initializing database at c:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\independent-comparison\rerun-2026-11-26\diff-base\petclinic-codeql\db.
+Running build command: []
+Running command in C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\petclinic: [C:\Users\joaqu\AppData\Local\codeql-2.27.5\codeql\java\tools\autobuild.cmd]
+Finalizing database at c:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\independent-comparison\rerun-2026-11-26\diff-base\petclinic-codeql\db.
+Running pre-finalize script C:\Users\joaqu\AppData\Local\codeql-2.27.5\codeql\java\tools\pre-finalize.cmd in C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\petclinic.
+Running command in C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\petclinic: [C:\Users\joaqu\AppData\Local\codeql-2.27.5\codeql\java\tools\pre-finalize.cmd]
+Pre-finalize script C:\Users\joaqu\AppData\Local\codeql-2.27.5\codeql\java\tools\pre-finalize.cmd completed in 18784 ms.
+Running TRAP import for CodeQL database at c:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\independent-comparison\rerun-2026-11-26\diff-base\petclinic-codeql\db...
+Importing TRAP files
+Merging relations
+Finished writing database (relations: 6.70 MiB; string pool: 11.03 MiB).
+TRAP import complete (3m45s).
+Finished zipping source archive (104.74 KiB).
+Successfully created database at c:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\independent-comparison\rerun-2026-11-26\diff-base\petclinic-codeql\db.

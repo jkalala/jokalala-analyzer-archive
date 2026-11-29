@@ -1,0 +1,97 @@
+{
+  "target": "webgoat",
+  "role": "recall",
+  "language": "java",
+  "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+  "diffBase": null,
+  "notes": [],
+  "runs": [
+    {
+      "engine": "semgrep-pr",
+      "seconds": 155.41,
+      "exitCode": 0,
+      "argv": [
+        "semgrep",
+        "scan",
+        "--config",
+        "p/default",
+        "--metrics=off",
+        "--sarif",
+        "--output",
+        "C:\\Users\\joaqu\\jokalala\\sprint-p2-wt\\benchmarks\\engine-comparison\\results\\r41-p3-2026-11-26\\webgoat\\semgrep-pr.sarif",
+        "."
+      ]
+    },
+    {
+      "engine": "codeql-db-pr",
+      "seconds": 878.61,
+      "exitCode": 0,
+      "argv": [
+        "C:\\Users\\joaqu\\codeql-tools\\codeql\\codeql.cmd",
+        "database",
+        "create",
+        "C:\\Users\\joaqu\\jokalala\\sprint-p2-wt\\benchmarks\\engine-comparison\\results\\r41-p3-2026-11-26\\webgoat\\codeql-db-pr",
+        "--language=java",
+        "--overwrite",
+        "--source-root",
+        ".",
+        "--build-mode",
+        "none"
+      ]
+    },
+    {
+      "engine": "codeql-pr",
+      "seconds": 270.21,
+      "exitCode": 0,
+      "argv": [
+        "C:\\Users\\joaqu\\codeql-tools\\codeql\\codeql.cmd",
+        "database",
+        "analyze",
+        "C:\\Users\\joaqu\\jokalala\\sprint-p2-wt\\benchmarks\\engine-comparison\\results\\r41-p3-2026-11-26\\webgoat\\codeql-db-pr",
+        "codeql/java-queries:codeql-suites/java-security-extended.qls",
+        "--format=sarif-latest",
+        "--output=C:\\Users\\joaqu\\jokalala\\sprint-p2-wt\\benchmarks\\engine-comparison\\results\\r41-p3-2026-11-26\\webgoat\\codeql-pr.sarif"
+      ]
+    },
+    {
+      "engine": "jokalala-pr",
+      "seconds": 38.88,
+      "exitCode": 0,
+      "argv": [
+        "C:\\Users\\joaqu\\jokalala\\sprint-p2-wt\\cli-rust\\target\\release\\jokalala.exe",
+        "scan",
+        ".",
+        "--backend",
+        "offline",
+        "--precision",
+        "high",
+        "--no-llm",
+        "--output",
+        "sarif",
+        "--output-file",
+        "C:\\Users\\joaqu\\jokalala\\sprint-p2-wt\\benchmarks\\engine-comparison\\results\\r41-p3-2026-11-26\\webgoat\\jokalala-pr.sarif"
+      ]
+    }
+  ],
+  "provenance": {
+    "schemaVersion": "jokalala-provenance-1",
+    "harnessCommit": "bd37e16b6366ce3718ec7c758abccd8f2a13e508",
+    "harnessDirty": true,
+    "corpusCommit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+    "jokalalaBinary": "C:\\Users\\joaqu\\jokalala\\sprint-p2-wt\\cli-rust\\target\\release\\jokalala.exe",
+    "jokalalaBinarySha256": "e99e9d89553503a6c217a3ad1e0d484c83a9405e69ab282f5cafc26aab01a674",
+    "jokalalaBackend": "offline",
+    "backendFallback": false,
+    "codeqlBinary": "C:\\Users\\joaqu\\codeql-tools\\codeql\\codeql.cmd",
+    "codeqlJavaMode": "none",
+    "cacheState": "cold",
+    "host": {
+      "os": "win32",
+      "python": "3.13.13",
+      "machine": "AMD64",
+      "processor": "Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",
+      "cpuCount": 12,
+      "ramGb": null
+    }
+  }
+}

@@ -1,0 +1,42 @@
+$ semgrep scan --config p/default --metrics=off --sarif --output C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\results\r41-p3-2026-11-26\webgoat\semgrep-pr.sarif .
+
+
+               
+               
+┌─────────────┐
+│ Scan Status │
+└─────────────┘
+  Scanning 1133 files tracked by git with 1074 Code rules:
+                                                                                
+  Language      Rules   Files          Origin      Rules                        
+ ─────────────────────────────        ───────────────────                       
+  <multilang>      61    1133          Community    1074                        
+  java            118     389                                                   
+  js              153      85                                                   
+  html              1      76                                                   
+  yaml             36      10                                                   
+  json              4      10                                                   
+  bash              4       3                                                   
+  dockerfile        6       1                                                   
+                                                                                
+                
+                
+┌──────────────┐
+│ Scan Summary │
+└──────────────┘
+✅ Scan completed successfully.
+ • Findings: 209 (209 blocking)
+ • Rules run: 378
+ • Targets scanned: 1133
+ • Parsed lines: ~99.9%
+ • Scan skipped: 
+   ◦ Files larger than  files 1.0 MB: 2
+   ◦ Files matching .semgrepignore patterns: 123
+ • Scan was limited to files tracked by git
+ • For a detailed list of skipped files and lines, run semgrep with the --verbose flag
+Ran 378 rules on 1133 files: 209 findings.
+
+A new version of Semgrep is available. See https://semgrep.dev/docs/upgrading
+
+📢 Too many findings? Try Semgrep Pro for more powerful queries and less noise.
+   See https://sg.run/false-positives.

@@ -1,0 +1,2 @@
+medium core/src/main/java/org/apache/struts2/interceptor/I18nInterceptor.java:145 CWE-614 finding
+medium core/src/main/java/org/apache/struts2/interceptor/I18nInterceptor.java:143 CWE-1004 finding

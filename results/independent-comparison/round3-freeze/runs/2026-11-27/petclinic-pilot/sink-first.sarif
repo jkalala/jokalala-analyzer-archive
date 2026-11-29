@@ -1,0 +1,142 @@
+{
+  "$schema": "https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "Jokalala Security Analyzer",
+          "version": "0.2.21",
+          "informationUri": "https://jokalala.com",
+          "rules": []
+        }
+      },
+      "results": [],
+      "invocations": [
+        {
+          "executionSuccessful": true,
+          "properties": {
+            "jokalalaProvenance": {
+              "analyzerPackage": "jokalala-cli@0.2.21",
+              "argv": [
+                "c:\\Users\\joaqu\\jokalala\\sprint-p2-wt\\cli-rust\\target\\release\\jokalala.exe",
+                "scan",
+                ".",
+                "--backend",
+                "local",
+                "--precision",
+                "high",
+                "--no-llm",
+                "--output",
+                "sarif",
+                "--output-file",
+                "c:\\Users\\joaqu\\jokalala\\sprint-p2-wt\\benchmarks\\independent-comparison\\round3-freeze\\runs\\2026-11-27\\petclinic-pilot\\sink-first.sarif",
+                "--skip-cache",
+                "--diff-base",
+                "0d064b04958da7715a9138459bafbde3bd10949d"
+              ],
+              "backend": "local",
+              "backendFallback": false,
+              "backendLabel": "local analyzer service",
+              "cliBinarySha256": "aa6db2c9d6178980568897146f872535bc186c8fcc96a0e36a372075d186d220",
+              "cliVersion": "0.2.21",
+              "gitCommit": "500158f732419217507c7656904b8e6aa1bcc0d6",
+              "gitDirty": false,
+              "host": {
+                "arch": "x86_64",
+                "os": "windows"
+              },
+              "policyPacks": [],
+              "profile": "pr",
+              "schemaVersion": "jokalala-provenance-1",
+              "stageMs": {
+                "analyzeWall": 5648,
+                "dfg": 30,
+                "diffFilter": 0,
+                "discovery": 2920,
+                "gate": 929,
+                "parse": 39,
+                "pattern": 1372,
+                "startup": 1164,
+                "taint": 73
+              }
+            }
+          },
+          "commandLine": "c:\\Users\\joaqu\\jokalala\\sprint-p2-wt\\cli-rust\\target\\release\\jokalala.exe scan . --backend local --precision high --no-llm --output sarif --output-file c:\\Users\\joaqu\\jokalala\\sprint-p2-wt\\benchmarks\\independent-comparison\\round3-freeze\\runs\\2026-11-27\\petclinic-pilot\\sink-first.sarif --skip-cache --diff-base 0d064b04958da7715a9138459bafbde3bd10949d",
+          "arguments": [
+            "c:\\Users\\joaqu\\jokalala\\sprint-p2-wt\\cli-rust\\target\\release\\jokalala.exe",
+            "scan",
+            ".",
+            "--backend",
+            "local",
+            "--precision",
+            "high",
+            "--no-llm",
+            "--output",
+            "sarif",
+            "--output-file",
+            "c:\\Users\\joaqu\\jokalala\\sprint-p2-wt\\benchmarks\\independent-comparison\\round3-freeze\\runs\\2026-11-27\\petclinic-pilot\\sink-first.sarif",
+            "--skip-cache",
+            "--diff-base",
+            "0d064b04958da7715a9138459bafbde3bd10949d"
+          ]
+        }
+      ],
+      "originalUriBaseIds": {
+        "%SRCROOT%": {
+          "description": {
+            "text": "Repository root"
+          },
+          "uri": "file:///c:/Users/joaqu/jokalala/sprint-p2-wt/benchmarks/engine-comparison/checkouts/petclinic/"
+        }
+      },
+      "properties": {
+        "jokalalaProvenance": {
+          "analyzerPackage": "jokalala-cli@0.2.21",
+          "argv": [
+            "c:\\Users\\joaqu\\jokalala\\sprint-p2-wt\\cli-rust\\target\\release\\jokalala.exe",
+            "scan",
+            ".",
+            "--backend",
+            "local",
+            "--precision",
+            "high",
+            "--no-llm",
+            "--output",
+            "sarif",
+            "--output-file",
+            "c:\\Users\\joaqu\\jokalala\\sprint-p2-wt\\benchmarks\\independent-comparison\\round3-freeze\\runs\\2026-11-27\\petclinic-pilot\\sink-first.sarif",
+            "--skip-cache",
+            "--diff-base",
+            "0d064b04958da7715a9138459bafbde3bd10949d"
+          ],
+          "backend": "local",
+          "backendFallback": false,
+          "backendLabel": "local analyzer service",
+          "cliBinarySha256": "aa6db2c9d6178980568897146f872535bc186c8fcc96a0e36a372075d186d220",
+          "cliVersion": "0.2.21",
+          "gitCommit": "500158f732419217507c7656904b8e6aa1bcc0d6",
+          "gitDirty": false,
+          "host": {
+            "arch": "x86_64",
+            "os": "windows"
+          },
+          "policyPacks": [],
+          "profile": "pr",
+          "schemaVersion": "jokalala-provenance-1",
+          "stageMs": {
+            "analyzeWall": 5648,
+            "dfg": 30,
+            "diffFilter": 0,
+            "discovery": 2920,
+            "gate": 929,
+            "parse": 39,
+            "pattern": 1372,
+            "startup": 1164,
+            "taint": 73
+          }
+        }
+      }
+    }
+  ]
+}

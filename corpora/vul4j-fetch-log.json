@@ -1,0 +1,243 @@
+[
+    {
+        "vul_id":  "VUL4J-1",
+        "patch_url_owner_repo":  "alibaba/fastjson",
+        "repo_slug":  "alibaba/fastjson",
+        "csv_patch_commit":  "f5903fa56497c00ed0703ac875b511f9bd5f1d8e",
+        "url_hash":  "f5903fa56497c00ed0703ac875b511f9bd5f1d8e",
+        "url_hash_len":  40,
+        "fetch_exit":  0,
+        "object_id":  "f5903fa56497c00ed0703ac875b511f9bd5f1d8e",
+        "hash_match":  "exact",
+        "parent_count":  2,
+        "parents":  [
+                        "e099de773d7138c0c2de8fbf3712a68cf32140fc",
+                        "52b765f61de3df445e9b2260239fae39786af34e"
+                    ],
+        "error":  null
+    },
+    {
+        "vul_id":  "VUL4J-2",
+        "patch_url_owner_repo":  "apache/xmlgraphics-batik",
+        "repo_slug":  "apache/batik",
+        "csv_patch_commit":  "660ef628d637af636ea113243fe73f170ac43958",
+        "url_hash":  "660ef628d637af636ea113243fe73f170ac43958",
+        "url_hash_len":  40,
+        "fetch_exit":  0,
+        "object_id":  "660ef628d637af636ea113243fe73f170ac43958",
+        "hash_match":  "exact",
+        "parent_count":  1,
+        "parents":  [
+                        "efb98a96b9b64a557a1caf030e2c16c3902b9712"
+                    ],
+        "error":  null
+    },
+    {
+        "vul_id":  "VUL4J-3",
+        "patch_url_owner_repo":  "apache/camel",
+        "repo_slug":  "apache/camel",
+        "csv_patch_commit":  "7d19340bcdb42f7aae584d9c5003ac4f7ddaee36",
+        "url_hash":  "7d19340bcdb42f7aae584d9c5003ac4f7ddaee36",
+        "url_hash_len":  40,
+        "fetch_exit":  0,
+        "object_id":  "7d19340bcdb42f7aae584d9c5003ac4f7ddaee36",
+        "hash_match":  "exact",
+        "parent_count":  1,
+        "parents":  [
+                        "1df559649a96a1ca0368373387e542f46e4820da"
+                    ],
+        "error":  null
+    },
+    {
+        "vul_id":  "VUL4J-4",
+        "patch_url_owner_repo":  "apache/camel",
+        "repo_slug":  "apache/camel",
+        "csv_patch_commit":  "1df559649a96a1ca0368373387e542f46e4820da",
+        "url_hash":  "1df559649a96a1ca0368373387e542f46e4820da",
+        "url_hash_len":  40,
+        "fetch_exit":  0,
+        "object_id":  "1df559649a96a1ca0368373387e542f46e4820da",
+        "hash_match":  "exact",
+        "parent_count":  1,
+        "parents":  [
+                        "504cf03deba0726754f05152f7d8606fb76a72b4"
+                    ],
+        "error":  null
+    },
+    {
+        "vul_id":  "VUL4J-5",
+        "patch_url_owner_repo":  "apache/commons-compress",
+        "repo_slug":  "apache/commons-compress",
+        "csv_patch_commit":  "a080293da69f3fe3d11d5214432e1469ee195870",
+        "url_hash":  "a080293da69f3fe3d11d5214432e1469ee195870",
+        "url_hash_len":  40,
+        "fetch_exit":  0,
+        "object_id":  "a080293da69f3fe3d11d5214432e1469ee195870",
+        "hash_match":  "exact",
+        "parent_count":  1,
+        "parents":  [
+                        "ba12419e6b73441a5a5c1e697ff32c9a9d28e855"
+                    ],
+        "error":  null
+    },
+    {
+        "vul_id":  "VUL4J-6",
+        "patch_url_owner_repo":  "apache/commons-compress",
+        "repo_slug":  "apache/commons-compress",
+        "csv_patch_commit":  "2a2f1dc48e22a34ddb72321a4db211da91aa933b",
+        "url_hash":  "2a2f1dc48e22a34ddb72321a4db211da91aa933b",
+        "url_hash_len":  40,
+        "fetch_exit":  0,
+        "object_id":  "2a2f1dc48e22a34ddb72321a4db211da91aa933b",
+        "hash_match":  "exact",
+        "parent_count":  1,
+        "parents":  [
+                        "dcb0486fb4cb2b6592c04d6ec2edbd3f690df5f2"
+                    ],
+        "error":  null
+    },
+    {
+        "vul_id":  "VUL4J-8",
+        "patch_url_owner_repo":  "apache/commons-compress",
+        "repo_slug":  "apache/commons-compress",
+        "csv_patch_commit":  "4ad5d80a6272e007f64a6ac66829ca189a8093b9",
+        "url_hash":  "4ad5d80a6272e007f64a6ac66829ca189a8093b9",
+        "url_hash_len":  40,
+        "fetch_exit":  0,
+        "object_id":  "4ad5d80a6272e007f64a6ac66829ca189a8093b9",
+        "hash_match":  "exact",
+        "parent_count":  1,
+        "parents":  [
+                        "16a0c84e84b93cc8c107b7ff3080bd11317ab581"
+                    ],
+        "error":  null
+    },
+    {
+        "vul_id":  "VUL4J-9",
+        "patch_url_owner_repo":  "apache/commons-configuration",
+        "repo_slug":  "apache/commons-configuration",
+        "csv_patch_commit":  "add7375cf37fd316d4838c6c56b054fc293b4641",
+        "url_hash":  "add7375cf37fd316d4838c6c56b054fc293b4641",
+        "url_hash_len":  40,
+        "fetch_exit":  0,
+        "object_id":  "add7375cf37fd316d4838c6c56b054fc293b4641",
+        "hash_match":  "exact",
+        "parent_count":  1,
+        "parents":  [
+                        "342f3b3be52bbbb188ad2fe81bb19ad688012123"
+                    ],
+        "error":  null
+    },
+    {
+        "vul_id":  "VUL4J-11",
+        "patch_url_owner_repo":  "apache/commons-fileupload",
+        "repo_slug":  "apache/commons-fileupload",
+        "csv_patch_commit":  "c61ff05b3241cb14d989b67209e57aa71540417a",
+        "url_hash":  "c61ff05b3241cb14d989b67209e57aa71540417a",
+        "url_hash_len":  40,
+        "fetch_exit":  0,
+        "object_id":  "c61ff05b3241cb14d989b67209e57aa71540417a",
+        "hash_match":  "exact",
+        "parent_count":  1,
+        "parents":  [
+                        "401ba23732e9ae96c3e4797eb624d357cb9ae2d0"
+                    ],
+        "error":  null
+    },
+    {
+        "vul_id":  "VUL4J-12",
+        "patch_url_owner_repo":  "apache/commons-imaging",
+        "repo_slug":  "apache/commons-imaging",
+        "csv_patch_commit":  "6a79d35d6654d895d0a4b73b3a9282ec9aaeeb06",
+        "url_hash":  "6a79d35d6654d895d0a4b73b3a9282ec9aaeeb06",
+        "url_hash_len":  40,
+        "fetch_exit":  0,
+        "object_id":  "6a79d35d6654d895d0a4b73b3a9282ec9aaeeb06",
+        "hash_match":  "exact",
+        "parent_count":  1,
+        "parents":  [
+                        "9519e44ebf045fdc84262327e076556806aec932"
+                    ],
+        "error":  null
+    },
+    {
+        "vul_id":  "VUL4J-14",
+        "patch_url_owner_repo":  "apache/commons-io",
+        "repo_slug":  "apache/commons-io",
+        "csv_patch_commit":  "2736b6fe0b3fa22ec8e2b4184897ecadb021fc78",
+        "url_hash":  "2736b6fe0b3fa22ec8e2b4184897ecadb021fc78",
+        "url_hash_len":  40,
+        "fetch_exit":  0,
+        "object_id":  "2736b6fe0b3fa22ec8e2b4184897ecadb021fc78",
+        "hash_match":  "exact",
+        "parent_count":  1,
+        "parents":  [
+                        "7791a851c4a303f47743b156007fb19c6ed8ed81"
+                    ],
+        "error":  null
+    },
+    {
+        "vul_id":  "VUL4J-16",
+        "patch_url_owner_repo":  "apache/cxf",
+        "repo_slug":  "apache/cxf",
+        "csv_patch_commit":  "845eccb6484b43ba02875c71e824db23ae4f20c0",
+        "url_hash":  "845eccb6484b43ba02875c71e824db23ae4f20c0",
+        "url_hash_len":  40,
+        "fetch_exit":  0,
+        "object_id":  "845eccb6484b43ba02875c71e824db23ae4f20c0",
+        "hash_match":  "exact",
+        "parent_count":  1,
+        "parents":  [
+                        "b32c5d0cbf61ae599c33e401679066d92b8e2024"
+                    ],
+        "error":  null
+    },
+    {
+        "vul_id":  "VUL4J-17",
+        "patch_url_owner_repo":  "apache/httpcomponents-client",
+        "repo_slug":  "apache/httpcomponents-client",
+        "csv_patch_commit":  "0554271750599756d4946c0d7ba43d04b1a7b22",
+        "url_hash":  "0554271750599756d4946c0d7ba43d04b1a7b22",
+        "url_hash_len":  39,
+        "fetch_exit":  128,
+        "object_id":  null,
+        "hash_match":  "fetch_failed",
+        "parent_count":  null,
+        "parents":  [
+
+                    ],
+        "error":  "git : fatal: couldn\u0027t find remote ref 0554271750599756d4946c0d7ba43d04b1a7b22 At line:41 char:15 + ... $fetchOut = git -C $dest fetch --depth=2 --filter=blob:none origin $u ... + ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ + CategoryInfo : NotSpecified: (fatal: couldn\u0027t...7ba43d04b1a7b22:String) [], RemoteException + FullyQualifiedErrorId : NativeCommandError"
+    },
+    {
+        "vul_id":  "VUL4J-18",
+        "patch_url_owner_repo":  "apache/jspwiki",
+        "repo_slug":  "apache/jspwiki",
+        "csv_patch_commit":  "88d89d6523802c044cfcb7930cba40d8eeb21da2",
+        "url_hash":  "88d89d6523802c044cfcb7930cba40d8eeb21da2",
+        "url_hash_len":  40,
+        "fetch_exit":  0,
+        "object_id":  "88d89d6523802c044cfcb7930cba40d8eeb21da2",
+        "hash_match":  "exact",
+        "parent_count":  1,
+        "parents":  [
+                        "f140a2a4371735ad24d04a1d78c6e1d9ceaed76f"
+                    ],
+        "error":  null
+    },
+    {
+        "vul_id":  "VUL4J-19",
+        "patch_url_owner_repo":  "bqcuong/vul4j",
+        "repo_slug":  "apache/pdfbox",
+        "csv_patch_commit":  "c90825da4d28d7b1ae9b1484b9a010206be3dec5",
+        "url_hash":  "c90825da4d28d7b1ae9b1484b9a010206be3dec5",
+        "url_hash_len":  40,
+        "fetch_exit":  0,
+        "object_id":  "c90825da4d28d7b1ae9b1484b9a010206be3dec5",
+        "hash_match":  "exact",
+        "parent_count":  1,
+        "parents":  [
+                        "7fac6878513b110a3daae4e45d3b88f20eb74841"
+                    ],
+        "error":  null
+    }
+]

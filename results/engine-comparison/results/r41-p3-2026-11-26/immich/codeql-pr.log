@@ -1,0 +1,327 @@
+$ C:\Users\joaqu\codeql-tools\codeql\codeql.cmd database analyze C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\results\r41-p3-2026-11-26\immich\codeql-db-pr codeql/javascript-queries:codeql-suites/javascript-security-extended.qls --format=sarif-latest --output=C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\results\r41-p3-2026-11-26\immich\codeql-pr.sarif
+
+CodeQL scanned 1260 out of 1260 JavaScript/TypeScript files and 27 out of 27 GitHub Actions files in this invocation. Typically CodeQL is configured to analyze a single CodeQL language per invocation, so check other invocations to determine overall coverage information.
+
+Running queries.
+Resolving data extensions.
+Finished resolving data extensions.
+Merging data extensions.
+Finished merging data extensions.
+WARNING: Not caching stages during query-loading, since max heap size is only 1800 MB.
+[1/105] Loaded C:\Users\joaqu\.codeql\packages\codeql\javascript-queries\2.5.1\AngularJS\DisablingSce.qlx.
+[2/105] Loaded C:\Users\joaqu\.codeql\packages\codeql\javascript-queries\2.5.1\AngularJS\DoubleCompilation.qlx.
+[3/105] Loaded C:\Users\joaqu\.codeql\packages\codeql\javascript-queries\2.5.1\AngularJS\InsecureUrlWhitelist.qlx.
+[4/105] Loaded C:\Users\joaqu\.codeql\packages\codeql\javascript-queries\2.5.1\Electron\AllowRunningInsecureContent.qlx.
+[5/105] Loaded C:\Users\joaqu\.codeql\packages\codeql\javascript-queries\2.5.1\Electron\DisablingWebSecurity.qlx.
+[6/105] Loaded C:\Users\joaqu\.codeql\packages\codeql\javascript-queries\2.5.1\Performance\PolynomialReDoS.qlx.
+[7/105] Loaded C:\Users\joaqu\.codeql\packages\codeql\javascript-queries\2.5.1\Performance\ReDoS.qlx.
+[8/105] Loaded C:\Users\joaqu\.codeql\packages\codeql\javascript-queries\2.5.1\RegExp\IdentityReplacement.qlx.
+[9/105] Loaded C:\Users\joaqu\.codeql\packages\codeql\javascript-queries\2.5.1\Security\CWE-020\IncompleteHostnameRegExp.qlx.
+[10/105] Loaded C:\Users\joaqu\.codeql\packages\codeql\javascript-queries\2.5.1\Security\CWE-020\IncompleteUrlSchemeCheck.qlx.
+[11/105] Loaded C:\Users\joaqu\.codeql\packages\codeql\javascript-queries\2.5.1\Security\CWE-020\IncompleteUrlSubstringSanitization.qlx.
+[12/105] Loaded C:\Users\joaqu\.codeql\packages\codeql\javascript-queries\2.5.1\Security\CWE-020\IncorrectSuffixCheck.qlx.
+[13/105] Loaded C:\Users\joaqu\.codeql\packages\codeql\javascript-queries\2.5.1\Security\CWE-020\OverlyLargeRange.qlx.
+[14/105] Loaded C:\Users\joaqu\.codeql\packages\codeql\javascript-queries\2.5.1\Security\CWE-020\UselessRegExpCharacterEscape.qlx.
+[15/105] Loaded C:\Users\joaqu\.codeql\packages\codeql\javascript-queries\2.5.1\Security\CWE-022\TaintedPath.qlx.
+[16/105] Loaded C:\Users\joaqu\.codeql\packages\codeql\javascript-queries\2.5.1\Security\CWE-022\ZipSlip.qlx.
+[17/105] Loaded C:\Users\joaqu\.codeql\packages\codeql\javascript-queries\2.5.1\Security\CWE-073\TemplateObjectInjection.qlx.
+[18/105] Loaded C:\Users\joaqu\.codeql\packages\codeql\javascript-queries\2.5.1\Security\CWE-078\CommandInjection.qlx.
+[19/105] Loaded C:\Users\joaqu\.codeql\packages\codeql\javascript-queries\2.5.1\Security\CWE-078\SecondOrderCommandInjection.qlx.
+[20/105] Loaded C:\Users\joaqu\.codeql\packages\codeql\javascript-queries\2.5.1\Security\CWE-078\ShellCommandInjectionFromEnvironment.qlx.
+[21/105] Loaded C:\Users\joaqu\.codeql\packages\codeql\javascript-queries\2.5.1\Security\CWE-078\UnsafeShellCommandConstruction.qlx.
+[22/105] Loaded C:\Users\joaqu\.codeql\packages\codeql\javascript-queries\2.5.1\Security\CWE-078\UselessUseOfCat.qlx.
+[23/105] Loaded C:\Users\joaqu\.codeql\packages\codeql\javascript-queries\2.5.1\Security\CWE-079\ExceptionXss.qlx.
+[24/105] Loaded C:\Users\joaqu\.codeql\packages\codeql\javascript-queries\2.5.1\Security\CWE-079\ReflectedXss.qlx.
+[25/105] Loaded C:\Users\joaqu\.codeql\packages\codeql\javascript-queries\2.5.1\Security\CWE-079\StoredXss.qlx.
+[26/105] Loaded C:\Users\joaqu\.codeql\packages\codeql\javascript-queries\2.5.1\Security\CWE-079\UnsafeHtmlConstruction.qlx.
+[27/105] Loaded C:\Users\joaqu\.codeql\packages\codeql\javascript-queries\2.5.1\Security\CWE-079\UnsafeJQueryPlugin.qlx.
+[28/105] Loaded C:\Users\joaqu\.codeql\packages\codeql\javascript-queries\2.5.1\Security\CWE-079\Xss.qlx.
+[29/105] Loaded C:\Users\joaqu\.codeql\packages\codeql\javascript-queries\2.5.1\Security\CWE-079\XssThroughDom.qlx.
+[30/105] Loaded C:\Users\joaqu\.codeql\packages\codeql\javascript-queries\2.5.1\Security\CWE-089\SqlInjection.qlx.
+[31/105] Loaded C:\Users\joaqu\.codeql\packages\codeql\javascript-queries\2.5.1\Security\CWE-094\CodeInjection.qlx.
+[32/105] Loaded C:\Users\joaqu\.codeql\packages\codeql\javascript-queries\2.5.1\Security\CWE-094\ImproperCodeSanitization.qlx.
+[33/105] Loaded C:\Users\joaqu\.codeql\packages\codeql\javascript-queries\2.5.1\Security\CWE-094\UnsafeDynamicMethodAccess.qlx.
+[34/105] Loaded C:\Users\joaqu\.codeql\packages\codeql\javascript-queries\2.5.1\Security\CWE-1004\ClientExposedCookie.qlx.
+[35/105] Loaded C:\Users\joaqu\.codeql\packages\codeql\javascript-queries\2.5.1\Security\CWE-116\BadTagFilter.qlx.
+[36/105] Loaded C:\Users\joaqu\.codeql\packages\codeql\javascript-queries\2.5.1\Security\CWE-116\DoubleEscaping.qlx.
+[37/105] Loaded C:\Users\joaqu\.codeql\packages\codeql\javascript-queries\2.5.1\Security\CWE-116\IncompleteHtmlAttributeSanitization.qlx.
+[38/105] Loaded C:\Users\joaqu\.codeql\packages\codeql\javascript-queries\2.5.1\Security\CWE-116\IncompleteMultiCharacterSanitization.qlx.
+[39/105] Loaded C:\Users\joaqu\.codeql\packages\codeql\javascript-queries\2.5.1\Security\CWE-116\IncompleteSanitization.qlx.
+[40/105] Loaded C:\Users\joaqu\.codeql\packages\codeql\javascript-queries\2.5.1\Security\CWE-116\UnsafeHtmlExpansion.qlx.
+[41/105] Loaded C:\Users\joaqu\.codeql\packages\codeql\javascript-queries\2.5.1\Security\CWE-134\TaintedFormatString.qlx.
+[42/105] Loaded C:\Users\joaqu\.codeql\packages\codeql\javascript-queries\2.5.1\Security\CWE-1427\SystemPromptInjection.qlx.
+[43/105] Loaded C:\Users\joaqu\.codeql\packages\codeql\javascript-queries\2.5.1\Security\CWE-178\CaseSensitiveMiddlewarePath.qlx.
+[44/105] Loaded C:\Users\joaqu\.codeql\packages\codeql\javascript-queries\2.5.1\Security\CWE-200\PrivateFileExposure.qlx.
+[45/105] Loaded C:\Users\joaqu\.codeql\packages\codeql\javascript-queries\2.5.1\Security\CWE-201\PostMessageStar.qlx.
+[46/105] Loaded C:\Users\joaqu\.codeql\packages\codeql\javascript-queries\2.5.1\Security\CWE-209\StackTraceExposure.qlx.
+[47/105] Loaded C:\Users\joaqu\.codeql\packages\codeql\javascript-queries\2.5.1\Security\CWE-295\DisablingCertificateValidation.qlx.
+[48/105] Loaded C:\Users\joaqu\.codeql\packages\codeql\javascript-queries\2.5.1\Security\CWE-300\InsecureDependencyResolution.qlx.
+[49/105] Loaded C:\Users\joaqu\.codeql\packages\codeql\javascript-queries\2.5.1\Security\CWE-312\BuildArtifactLeak.qlx.
+[50/105] Loaded C:\Users\joaqu\.codeql\packages\codeql\javascript-queries\2.5.1\Security\CWE-312\CleartextLogging.qlx.
+[51/105] Loaded C:\Users\joaqu\.codeql\packages\codeql\javascript-queries\2.5.1\Security\CWE-312\CleartextStorage.qlx.
+[52/105] Loaded C:\Users\joaqu\.codeql\packages\codeql\javascript-queries\2.5.1\Security\CWE-326\InsufficientKeySize.qlx.
+[53/105] Loaded C:\Users\joaqu\.codeql\packages\codeql\javascript-queries\2.5.1\Security\CWE-327\BadRandomness.qlx.
+[54/105] Loaded C:\Users\joaqu\.codeql\packages\codeql\javascript-queries\2.5.1\Security\CWE-327\BrokenCryptoAlgorithm.qlx.
+[55/105] Loaded C:\Users\joaqu\.codeql\packages\codeql\javascript-queries\2.5.1\Security\CWE-338\InsecureRandomness.qlx.
+[56/105] Loaded C:\Users\joaqu\.codeql\packages\codeql\javascript-queries\2.5.1\Security\CWE-346\CorsMisconfigurationForCredentials.qlx.
+[57/105] Loaded C:\Users\joaqu\.codeql\packages\codeql\javascript-queries\2.5.1\Security\CWE-347\MissingJWTKeyVerification.qlx.
+[58/105] Loaded C:\Users\joaqu\.codeql\packages\codeql\javascript-queries\2.5.1\Security\CWE-352\MissingCsrfMiddleware.qlx.
+[59/105] Loaded C:\Users\joaqu\.codeql\packages\codeql\javascript-queries\2.5.1\Security\CWE-400\DeepObjectResourceExhaustion.qlx.
+[60/105] Loaded C:\Users\joaqu\.codeql\packages\codeql\javascript-queries\2.5.1\Security\CWE-502\UnsafeDeserialization.qlx.
+[61/105] Loaded C:\Users\joaqu\.codeql\packages\codeql\javascript-queries\2.5.1\Security\CWE-598\SensitiveGetQuery.qlx.
+[62/105] Loaded C:\Users\joaqu\.codeql\packages\codeql\javascript-queries\2.5.1\Security\CWE-601\ClientSideUrlRedirect.qlx.
+[63/105] Loaded C:\Users\joaqu\.codeql\packages\codeql\javascript-queries\2.5.1\Security\CWE-601\ServerSideUrlRedirect.qlx.
+[64/105] Loaded C:\Users\joaqu\.codeql\packages\codeql\javascript-queries\2.5.1\Security\CWE-611\Xxe.qlx.
+[65/105] Loaded C:\Users\joaqu\.codeql\packages\codeql\javascript-queries\2.5.1\Security\CWE-614\ClearTextCookie.qlx.
+[66/105] Loaded C:\Users\joaqu\.codeql\packages\codeql\javascript-queries\2.5.1\Security\CWE-640\HostHeaderPoisoningInEmailGeneration.qlx.
+[67/105] Loaded C:\Users\joaqu\.codeql\packages\codeql\javascript-queries\2.5.1\Security\CWE-643\XpathInjection.qlx.
+[68/105] Loaded C:\Users\joaqu\.codeql\packages\codeql\javascript-queries\2.5.1\Security\CWE-693\InsecureHelmet.qlx.
+[69/105] Loaded C:\Users\joaqu\.codeql\packages\codeql\javascript-queries\2.5.1\Security\CWE-730\RegExpInjection.qlx.
+[70/105] Loaded C:\Users\joaqu\.codeql\packages\codeql\javascript-queries\2.5.1\Security\CWE-730\ServerCrash.qlx.
+[71/105] Loaded C:\Users\joaqu\.codeql\packages\codeql\javascript-queries\2.5.1\Security\CWE-754\UnvalidatedDynamicMethodCall.qlx.
+[72/105] Loaded C:\Users\joaqu\.codeql\packages\codeql\javascript-queries\2.5.1\Security\CWE-770\MissingRateLimiting.qlx.
+[73/105] Loaded C:\Users\joaqu\.codeql\packages\codeql\javascript-queries\2.5.1\Security\CWE-770\ResourceExhaustion.qlx.
+[74/105] Loaded C:\Users\joaqu\.codeql\packages\codeql\javascript-queries\2.5.1\Security\CWE-776\XmlBomb.qlx.
+[75/105] Loaded C:\Users\joaqu\.codeql\packages\codeql\javascript-queries\2.5.1\Security\CWE-829\InsecureDownload.qlx.
+[76/105] Loaded C:\Users\joaqu\.codeql\packages\codeql\javascript-queries\2.5.1\Security\CWE-830\FunctionalityFromUntrustedDomain.qlx.
+[77/105] Loaded C:\Users\joaqu\.codeql\packages\codeql\javascript-queries\2.5.1\Security\CWE-830\FunctionalityFromUntrustedSource.qlx.
+[78/105] Loaded C:\Users\joaqu\.codeql\packages\codeql\javascript-queries\2.5.1\Security\CWE-834\LoopBoundInjection.qlx.
+[79/105] Loaded C:\Users\joaqu\.codeql\packages\codeql\javascript-queries\2.5.1\Security\CWE-843\TypeConfusionThroughParameterTampering.qlx.
+[80/105] Loaded C:\Users\joaqu\.codeql\packages\codeql\javascript-queries\2.5.1\Security\CWE-915\PrototypePollutingAssignment.qlx.
+[81/105] Loaded C:\Users\joaqu\.codeql\packages\codeql\javascript-queries\2.5.1\Security\CWE-915\PrototypePollutingFunction.qlx.
+[82/105] Loaded C:\Users\joaqu\.codeql\packages\codeql\javascript-queries\2.5.1\Security\CWE-915\PrototypePollutingMergeCall.qlx.
+[83/105] Loaded C:\Users\joaqu\.codeql\packages\codeql\javascript-queries\2.5.1\Security\CWE-916\InsufficientPasswordHash.qlx.
+[84/105] Loaded C:\Users\joaqu\.codeql\packages\codeql\javascript-queries\2.5.1\Security\CWE-918\RequestForgery.qlx.
+[85/105] Loaded C:\Users\joaqu\.codeql\packages\codeql\javascript-queries\2.5.1\Security\CWE-942\CorsPermissiveConfiguration.qlx.
+[86/105] Loaded C:\Users\joaqu\.codeql\packages\codeql\javascript-queries\2.5.1\Security\CWE-020\MissingOriginCheck.qlx.
+[87/105] Loaded C:\Users\joaqu\.codeql\packages\codeql\javascript-queries\2.5.1\Security\CWE-020\MissingRegExpAnchor.qlx.
+[88/105] Loaded C:\Users\joaqu\.codeql\packages\codeql\javascript-queries\2.5.1\Security\CWE-078\IndirectCommandInjection.qlx.
+[89/105] Loaded C:\Users\joaqu\.codeql\packages\codeql\javascript-queries\2.5.1\Security\CWE-094\UnsafeCodeConstruction.qlx.
+[90/105] Loaded C:\Users\joaqu\.codeql\packages\codeql\javascript-queries\2.5.1\Security\CWE-117\LogInjection.qlx.
+[91/105] Loaded C:\Users\joaqu\.codeql\packages\codeql\javascript-queries\2.5.1\Security\CWE-1275\SameSiteNoneCookie.qlx.
+[92/105] Loaded C:\Users\joaqu\.codeql\packages\codeql\javascript-queries\2.5.1\Security\CWE-200\FileAccessToHttp.qlx.
+[93/105] Loaded C:\Users\joaqu\.codeql\packages\codeql\javascript-queries\2.5.1\Security\CWE-367\FileSystemRace.qlx.
+[94/105] Loaded C:\Users\joaqu\.codeql\packages\codeql\javascript-queries\2.5.1\Security\CWE-377\InsecureTemporaryFile.qlx.
+[95/105] Loaded C:\Users\joaqu\.codeql\packages\codeql\javascript-queries\2.5.1\Security\CWE-384\SessionFixation.qlx.
+[96/105] Loaded C:\Users\joaqu\.codeql\packages\codeql\javascript-queries\2.5.1\Security\CWE-400\RemotePropertyInjection.qlx.
+[97/105] Loaded C:\Users\joaqu\.codeql\packages\codeql\javascript-queries\2.5.1\Security\CWE-506\HardcodedDataInterpretedAsCode.qlx.
+[98/105] Loaded C:\Users\joaqu\.codeql\packages\codeql\javascript-queries\2.5.1\Security\CWE-807\ConditionalBypass.qlx.
+[99/105] Loaded C:\Users\joaqu\.codeql\packages\codeql\javascript-queries\2.5.1\Security\CWE-862\EmptyPasswordInConfigurationFile.qlx.
+[100/105] Loaded C:\Users\joaqu\.codeql\packages\codeql\javascript-queries\2.5.1\Security\CWE-912\HttpToFileAccess.qlx.
+[101/105] Loaded C:\Users\joaqu\.codeql\packages\codeql\javascript-queries\2.5.1\Security\CWE-918\ClientSideRequestForgery.qlx.
+[102/105] Loaded C:\Users\joaqu\.codeql\packages\codeql\javascript-queries\2.5.1\Diagnostics\ExtractedFiles.qlx.
+[103/105] Loaded C:\Users\joaqu\.codeql\packages\codeql\javascript-queries\2.5.1\Diagnostics\ExtractionErrors.qlx.
+[104/105] Loaded C:\Users\joaqu\.codeql\packages\codeql\javascript-queries\2.5.1\Summary\LinesOfCode.qlx.
+[105/105] Loaded C:\Users\joaqu\.codeql\packages\codeql\javascript-queries\2.5.1\Summary\LinesOfUserCode.qlx.
+Starting evaluation of codeql\javascript-queries\AngularJS\DisablingSce.ql.
+Starting evaluation of codeql\javascript-queries\AngularJS\DoubleCompilation.ql.
+[1/105 eval 3m4s] Evaluation done; writing results to codeql\javascript-queries\AngularJS\DisablingSce.bqrs.
+Starting evaluation of codeql\javascript-queries\AngularJS\InsecureUrlWhitelist.ql.
+[2/105 eval 1.2s] Evaluation done; writing results to codeql\javascript-queries\AngularJS\DoubleCompilation.bqrs.
+Starting evaluation of codeql\javascript-queries\Diagnostics\ExtractedFiles.ql.
+[3/105 eval 8ms] Evaluation done; writing results to codeql\javascript-queries\AngularJS\InsecureUrlWhitelist.bqrs.
+Starting evaluation of codeql\javascript-queries\Diagnostics\ExtractionErrors.ql.
+[4/105 eval 167ms] Evaluation done; writing results to codeql\javascript-queries\Diagnostics\ExtractedFiles.bqrs.
+Starting evaluation of codeql\javascript-queries\Electron\AllowRunningInsecureContent.ql.
+[5/105 eval 5ms] Evaluation done; writing results to codeql\javascript-queries\Diagnostics\ExtractionErrors.bqrs.
+Starting evaluation of codeql\javascript-queries\Electron\DisablingWebSecurity.ql.
+[6/105 eval 835ms] Evaluation done; writing results to codeql\javascript-queries\Electron\AllowRunningInsecureContent.bqrs.
+Starting evaluation of codeql\javascript-queries\Performance\PolynomialReDoS.ql.
+[7/105 eval 4ms] Evaluation done; writing results to codeql\javascript-queries\Electron\DisablingWebSecurity.bqrs.
+[8/105 eval 1m47s] Evaluation done; writing results to codeql\javascript-queries\Performance\PolynomialReDoS.bqrs.
+Starting evaluation of codeql\javascript-queries\Performance\ReDoS.ql.
+Starting evaluation of codeql\javascript-queries\RegExp\IdentityReplacement.ql.
+[9/105 eval 1.7s] Evaluation done; writing results to codeql\javascript-queries\Performance\ReDoS.bqrs.
+Starting evaluation of codeql\javascript-queries\Security\CWE-020\IncompleteHostnameRegExp.ql.
+[10/105 eval 226ms] Evaluation done; writing results to codeql\javascript-queries\RegExp\IdentityReplacement.bqrs.
+Starting evaluation of codeql\javascript-queries\Security\CWE-020\IncompleteUrlSchemeCheck.ql.
+[11/105 eval 233ms] Evaluation done; writing results to codeql\javascript-queries\Security\CWE-020\IncompleteHostnameRegExp.bqrs.
+Starting evaluation of codeql\javascript-queries\Security\CWE-020\IncompleteUrlSubstringSanitization.ql.
+[12/105 eval 1.6s] Evaluation done; writing results to codeql\javascript-queries\Security\CWE-020\IncompleteUrlSchemeCheck.bqrs.
+[13/105 eval 574ms] Evaluation done; writing results to codeql\javascript-queries\Security\CWE-020\IncompleteUrlSubstringSanitization.bqrs.
+Starting evaluation of codeql\javascript-queries\Security\CWE-020\IncorrectSuffixCheck.ql.
+Starting evaluation of codeql\javascript-queries\Security\CWE-020\MissingOriginCheck.ql.
+[14/105 eval 1.7s] Evaluation done; writing results to codeql\javascript-queries\Security\CWE-020\IncorrectSuffixCheck.bqrs.
+Starting evaluation of codeql\javascript-queries\Security\CWE-020\MissingRegExpAnchor.ql.
+[15/105 eval 6.2s] Evaluation done; writing results to codeql\javascript-queries\Security\CWE-020\MissingOriginCheck.bqrs.
+Starting evaluation of codeql\javascript-queries\Security\CWE-020\OverlyLargeRange.ql.
+[16/105 eval 1.2s] Evaluation done; writing results to codeql\javascript-queries\Security\CWE-020\MissingRegExpAnchor.bqrs.
+Starting evaluation of codeql\javascript-queries\Security\CWE-020\UselessRegExpCharacterEscape.ql.
+[17/105 eval 94ms] Evaluation done; writing results to codeql\javascript-queries\Security\CWE-020\OverlyLargeRange.bqrs.
+Starting evaluation of codeql\javascript-queries\Security\CWE-022\TaintedPath.ql.
+[18/105 eval 1.2s] Evaluation done; writing results to codeql\javascript-queries\Security\CWE-020\UselessRegExpCharacterEscape.bqrs.
+Starting evaluation of codeql\javascript-queries\Security\CWE-022\ZipSlip.ql.
+[19/105 eval 42.2s] Evaluation done; writing results to codeql\javascript-queries\Security\CWE-022\TaintedPath.bqrs.
+Starting evaluation of codeql\javascript-queries\Security\CWE-073\TemplateObjectInjection.ql.
+[20/105 eval 3.9s] Evaluation done; writing results to codeql\javascript-queries\Security\CWE-022\ZipSlip.bqrs.
+[21/105 eval 870ms] Evaluation done; writing results to codeql\javascript-queries\Security\CWE-073\TemplateObjectInjection.bqrs.
+Starting evaluation of codeql\javascript-queries\Security\CWE-078\CommandInjection.ql.
+Starting evaluation of codeql\javascript-queries\Security\CWE-078\IndirectCommandInjection.ql.
+[22/105 eval 14s] Evaluation done; writing results to codeql\javascript-queries\Security\CWE-078\CommandInjection.bqrs.
+Starting evaluation of codeql\javascript-queries\Security\CWE-078\SecondOrderCommandInjection.ql.
+[23/105 eval 6s] Evaluation done; writing results to codeql\javascript-queries\Security\CWE-078\IndirectCommandInjection.bqrs.
+Starting evaluation of codeql\javascript-queries\Security\CWE-078\ShellCommandInjectionFromEnvironment.ql.
+[24/105 eval 5.7s] Evaluation done; writing results to codeql\javascript-queries\Security\CWE-078\SecondOrderCommandInjection.bqrs.
+Starting evaluation of codeql\javascript-queries\Security\CWE-078\UnsafeShellCommandConstruction.ql.
+[25/105 eval 5.5s] Evaluation done; writing results to codeql\javascript-queries\Security\CWE-078\ShellCommandInjectionFromEnvironment.bqrs.
+Starting evaluation of codeql\javascript-queries\Security\CWE-078\UselessUseOfCat.ql.
+[26/105 eval 7.1s] Evaluation done; writing results to codeql\javascript-queries\Security\CWE-078\UnsafeShellCommandConstruction.bqrs.
+Starting evaluation of codeql\javascript-queries\Security\CWE-079\ExceptionXss.ql.
+[27/105 eval 1.9s] Evaluation done; writing results to codeql\javascript-queries\Security\CWE-078\UselessUseOfCat.bqrs.
+Starting evaluation of codeql\javascript-queries\Security\CWE-079\ReflectedXss.ql.
+[28/105 eval 14.7s] Evaluation done; writing results to codeql\javascript-queries\Security\CWE-079\ExceptionXss.bqrs.
+Starting evaluation of codeql\javascript-queries\Security\CWE-079\StoredXss.ql.
+[29/105 eval 4.3s] Evaluation done; writing results to codeql\javascript-queries\Security\CWE-079\ReflectedXss.bqrs.
+Starting evaluation of codeql\javascript-queries\Security\CWE-079\UnsafeHtmlConstruction.ql.
+[30/105 eval 2.6s] Evaluation done; writing results to codeql\javascript-queries\Security\CWE-079\StoredXss.bqrs.
+Starting evaluation of codeql\javascript-queries\Security\CWE-079\UnsafeJQueryPlugin.ql.
+[31/105 eval 730ms] Evaluation done; writing results to codeql\javascript-queries\Security\CWE-079\UnsafeHtmlConstruction.bqrs.
+Starting evaluation of codeql\javascript-queries\Security\CWE-079\Xss.ql.
+[32/105 eval 387ms] Evaluation done; writing results to codeql\javascript-queries\Security\CWE-079\UnsafeJQueryPlugin.bqrs.
+Starting evaluation of codeql\javascript-queries\Security\CWE-079\XssThroughDom.ql.
+[33/105 eval 4.6s] Evaluation done; writing results to codeql\javascript-queries\Security\CWE-079\Xss.bqrs.
+Starting evaluation of codeql\javascript-queries\Security\CWE-089\SqlInjection.ql.
+[34/105 eval 6.7s] Evaluation done; writing results to codeql\javascript-queries\Security\CWE-079\XssThroughDom.bqrs.
+Starting evaluation of codeql\javascript-queries\Security\CWE-094\CodeInjection.ql.
+[35/105 eval 7.1s] Evaluation done; writing results to codeql\javascript-queries\Security\CWE-089\SqlInjection.bqrs.
+Starting evaluation of codeql\javascript-queries\Security\CWE-094\ImproperCodeSanitization.ql.
+[36/105 eval 34.5s] Evaluation done; writing results to codeql\javascript-queries\Security\CWE-094\CodeInjection.bqrs.
+Starting evaluation of codeql\javascript-queries\Security\CWE-094\UnsafeCodeConstruction.ql.
+[37/105 eval 1.4s] Evaluation done; writing results to codeql\javascript-queries\Security\CWE-094\ImproperCodeSanitization.bqrs.
+Starting evaluation of codeql\javascript-queries\Security\CWE-094\UnsafeDynamicMethodAccess.ql.
+[38/105 eval 1.9s] Evaluation done; writing results to codeql\javascript-queries\Security\CWE-094\UnsafeCodeConstruction.bqrs.
+Starting evaluation of codeql\javascript-queries\Security\CWE-1004\ClientExposedCookie.ql.
+[39/105 eval 5.1s] Evaluation done; writing results to codeql\javascript-queries\Security\CWE-094\UnsafeDynamicMethodAccess.bqrs.
+Starting evaluation of codeql\javascript-queries\Security\CWE-116\BadTagFilter.ql.
+[40/105 eval 15.1s] Evaluation done; writing results to codeql\javascript-queries\Security\CWE-1004\ClientExposedCookie.bqrs.
+Starting evaluation of codeql\javascript-queries\Security\CWE-116\DoubleEscaping.ql.
+[41/105 eval 1.4s] Evaluation done; writing results to codeql\javascript-queries\Security\CWE-116\BadTagFilter.bqrs.
+Starting evaluation of codeql\javascript-queries\Security\CWE-116\IncompleteHtmlAttributeSanitization.ql.
+[42/105 eval 842ms] Evaluation done; writing results to codeql\javascript-queries\Security\CWE-116\DoubleEscaping.bqrs.
+Starting evaluation of codeql\javascript-queries\Security\CWE-116\IncompleteMultiCharacterSanitization.ql.
+[43/105 eval 1.2s] Evaluation done; writing results to codeql\javascript-queries\Security\CWE-116\IncompleteHtmlAttributeSanitization.bqrs.
+Starting evaluation of codeql\javascript-queries\Security\CWE-116\IncompleteSanitization.ql.
+[44/105 eval 885ms] Evaluation done; writing results to codeql\javascript-queries\Security\CWE-116\IncompleteMultiCharacterSanitization.bqrs.
+Starting evaluation of codeql\javascript-queries\Security\CWE-116\UnsafeHtmlExpansion.ql.
+[45/105 eval 238ms] Evaluation done; writing results to codeql\javascript-queries\Security\CWE-116\IncompleteSanitization.bqrs.
+Starting evaluation of codeql\javascript-queries\Security\CWE-117\LogInjection.ql.
+[46/105 eval 86ms] Evaluation done; writing results to codeql\javascript-queries\Security\CWE-116\UnsafeHtmlExpansion.bqrs.
+Starting evaluation of codeql\javascript-queries\Security\CWE-1275\SameSiteNoneCookie.ql.
+[47/105 eval 2.6s] Evaluation done; writing results to codeql\javascript-queries\Security\CWE-117\LogInjection.bqrs.
+Starting evaluation of codeql\javascript-queries\Security\CWE-134\TaintedFormatString.ql.
+[48/105 eval 5ms] Evaluation done; writing results to codeql\javascript-queries\Security\CWE-1275\SameSiteNoneCookie.bqrs.
+[49/105 eval 6s] Evaluation done; writing results to codeql\javascript-queries\Security\CWE-134\TaintedFormatString.bqrs.
+Starting evaluation of codeql\javascript-queries\Security\CWE-1427\SystemPromptInjection.ql.
+Starting evaluation of codeql\javascript-queries\Security\CWE-178\CaseSensitiveMiddlewarePath.ql.
+[50/105 eval 208ms] Evaluation done; writing results to codeql\javascript-queries\Security\CWE-1427\SystemPromptInjection.bqrs.
+Starting evaluation of codeql\javascript-queries\Security\CWE-200\FileAccessToHttp.ql.
+[51/105 eval 300ms] Evaluation done; writing results to codeql\javascript-queries\Security\CWE-178\CaseSensitiveMiddlewarePath.bqrs.
+Starting evaluation of codeql\javascript-queries\Security\CWE-200\PrivateFileExposure.ql.
+[52/105 eval 7.3s] Evaluation done; writing results to codeql\javascript-queries\Security\CWE-200\FileAccessToHttp.bqrs.
+Starting evaluation of codeql\javascript-queries\Security\CWE-201\PostMessageStar.ql.
+[53/105 eval 668ms] Evaluation done; writing results to codeql\javascript-queries\Security\CWE-200\PrivateFileExposure.bqrs.
+Starting evaluation of codeql\javascript-queries\Security\CWE-209\StackTraceExposure.ql.
+[54/105 eval 26ms] Evaluation done; writing results to codeql\javascript-queries\Security\CWE-201\PostMessageStar.bqrs.
+[55/105 eval 3.7s] Evaluation done; writing results to codeql\javascript-queries\Security\CWE-209\StackTraceExposure.bqrs.
+Starting evaluation of codeql\javascript-queries\Security\CWE-295\DisablingCertificateValidation.ql.
+Starting evaluation of codeql\javascript-queries\Security\CWE-300\InsecureDependencyResolution.ql.
+[56/105 eval 878ms] Evaluation done; writing results to codeql\javascript-queries\Security\CWE-295\DisablingCertificateValidation.bqrs.
+Starting evaluation of codeql\javascript-queries\Security\CWE-312\BuildArtifactLeak.ql.
+[57/105 eval 55ms] Evaluation done; writing results to codeql\javascript-queries\Security\CWE-300\InsecureDependencyResolution.bqrs.
+Starting evaluation of codeql\javascript-queries\Security\CWE-312\CleartextLogging.ql.
+[58/105 eval 28ms] Evaluation done; writing results to codeql\javascript-queries\Security\CWE-312\BuildArtifactLeak.bqrs.
+Starting evaluation of codeql\javascript-queries\Security\CWE-312\CleartextStorage.ql.
+[59/105 eval 15.8s] Evaluation done; writing results to codeql\javascript-queries\Security\CWE-312\CleartextLogging.bqrs.
+Starting evaluation of codeql\javascript-queries\Security\CWE-326\InsufficientKeySize.ql.
+[60/105 eval 6.1s] Evaluation done; writing results to codeql\javascript-queries\Security\CWE-312\CleartextStorage.bqrs.
+Starting evaluation of codeql\javascript-queries\Security\CWE-327\BadRandomness.ql.
+[61/105 eval 622ms] Evaluation done; writing results to codeql\javascript-queries\Security\CWE-326\InsufficientKeySize.bqrs.
+Starting evaluation of codeql\javascript-queries\Security\CWE-327\BrokenCryptoAlgorithm.ql.
+[62/105 eval 547ms] Evaluation done; writing results to codeql\javascript-queries\Security\CWE-327\BadRandomness.bqrs.
+Starting evaluation of codeql\javascript-queries\Security\CWE-338\InsecureRandomness.ql.
+[63/105 eval 7.2s] Evaluation done; writing results to codeql\javascript-queries\Security\CWE-327\BrokenCryptoAlgorithm.bqrs.
+Starting evaluation of codeql\javascript-queries\Security\CWE-346\CorsMisconfigurationForCredentials.ql.
+[64/105 eval 6.8s] Evaluation done; writing results to codeql\javascript-queries\Security\CWE-338\InsecureRandomness.bqrs.
+Starting evaluation of codeql\javascript-queries\Security\CWE-347\MissingJWTKeyVerification.ql.
+[65/105 eval 816ms] Evaluation done; writing results to codeql\javascript-queries\Security\CWE-346\CorsMisconfigurationForCredentials.bqrs.
+Starting evaluation of codeql\javascript-queries\Security\CWE-352\MissingCsrfMiddleware.ql.
+[66/105 eval 62ms] Evaluation done; writing results to codeql\javascript-queries\Security\CWE-347\MissingJWTKeyVerification.bqrs.
+Starting evaluation of codeql\javascript-queries\Security\CWE-367\FileSystemRace.ql.
+[67/105 eval 46ms] Evaluation done; writing results to codeql\javascript-queries\Security\CWE-352\MissingCsrfMiddleware.bqrs.
+Starting evaluation of codeql\javascript-queries\Security\CWE-377\InsecureTemporaryFile.ql.
+[68/105 eval 1.8s] Evaluation done; writing results to codeql\javascript-queries\Security\CWE-367\FileSystemRace.bqrs.
+Starting evaluation of codeql\javascript-queries\Security\CWE-384\SessionFixation.ql.
+[69/105 eval 4.2s] Evaluation done; writing results to codeql\javascript-queries\Security\CWE-377\InsecureTemporaryFile.bqrs.
+[70/105 eval 27ms] Evaluation done; writing results to codeql\javascript-queries\Security\CWE-384\SessionFixation.bqrs.
+Starting evaluation of codeql\javascript-queries\Security\CWE-400\DeepObjectResourceExhaustion.ql.
+Starting evaluation of codeql\javascript-queries\Security\CWE-400\RemotePropertyInjection.ql.
+[71/105 eval 140ms] Evaluation done; writing results to codeql\javascript-queries\Security\CWE-400\DeepObjectResourceExhaustion.bqrs.
+Starting evaluation of codeql\javascript-queries\Security\CWE-502\UnsafeDeserialization.ql.
+[72/105 eval 5.1s] Evaluation done; writing results to codeql\javascript-queries\Security\CWE-400\RemotePropertyInjection.bqrs.
+Starting evaluation of codeql\javascript-queries\Security\CWE-506\HardcodedDataInterpretedAsCode.ql.
+[73/105 eval 264ms] Evaluation done; writing results to codeql\javascript-queries\Security\CWE-502\UnsafeDeserialization.bqrs.
+Starting evaluation of codeql\javascript-queries\Security\CWE-598\SensitiveGetQuery.ql.
+[74/105 eval 1.7s] Evaluation done; writing results to codeql\javascript-queries\Security\CWE-506\HardcodedDataInterpretedAsCode.bqrs.
+Starting evaluation of codeql\javascript-queries\Security\CWE-601\ClientSideUrlRedirect.ql.
+[75/105 eval 1.6s] Evaluation done; writing results to codeql\javascript-queries\Security\CWE-598\SensitiveGetQuery.bqrs.
+Starting evaluation of codeql\javascript-queries\Security\CWE-601\ServerSideUrlRedirect.ql.
+[76/105 eval 17.6s] Evaluation done; writing results to codeql\javascript-queries\Security\CWE-601\ClientSideUrlRedirect.bqrs.
+Starting evaluation of codeql\javascript-queries\Security\CWE-611\Xxe.ql.
+[77/105 eval 8s] Evaluation done; writing results to codeql\javascript-queries\Security\CWE-601\ServerSideUrlRedirect.bqrs.
+Starting evaluation of codeql\javascript-queries\Security\CWE-614\ClearTextCookie.ql.
+[78/105 eval 916ms] Evaluation done; writing results to codeql\javascript-queries\Security\CWE-611\Xxe.bqrs.
+Starting evaluation of codeql\javascript-queries\Security\CWE-640\HostHeaderPoisoningInEmailGeneration.ql.
+[79/105 eval 3ms] Evaluation done; writing results to codeql\javascript-queries\Security\CWE-614\ClearTextCookie.bqrs.
+[80/105 eval 17ms] Evaluation done; writing results to codeql\javascript-queries\Security\CWE-640\HostHeaderPoisoningInEmailGeneration.bqrs.
+Starting evaluation of codeql\javascript-queries\Security\CWE-643\XpathInjection.ql.
+Starting evaluation of codeql\javascript-queries\Security\CWE-693\InsecureHelmet.ql.
+[81/105 eval 26ms] Evaluation done; writing results to codeql\javascript-queries\Security\CWE-643\XpathInjection.bqrs.
+Starting evaluation of codeql\javascript-queries\Security\CWE-730\RegExpInjection.ql.
+[82/105 eval 315ms] Evaluation done; writing results to codeql\javascript-queries\Security\CWE-693\InsecureHelmet.bqrs.
+Starting evaluation of codeql\javascript-queries\Security\CWE-730\ServerCrash.ql.
+[83/105 eval 2.2s] Evaluation done; writing results to codeql\javascript-queries\Security\CWE-730\RegExpInjection.bqrs.
+Starting evaluation of codeql\javascript-queries\Security\CWE-754\UnvalidatedDynamicMethodCall.ql.
+[84/105 eval 140ms] Evaluation done; writing results to codeql\javascript-queries\Security\CWE-730\ServerCrash.bqrs.
+Starting evaluation of codeql\javascript-queries\Security\CWE-770\MissingRateLimiting.ql.
+[85/105 eval 8.8s] Evaluation done; writing results to codeql\javascript-queries\Security\CWE-754\UnvalidatedDynamicMethodCall.bqrs.
+Starting evaluation of codeql\javascript-queries\Security\CWE-770\ResourceExhaustion.ql.
+[86/105 eval 8ms] Evaluation done; writing results to codeql\javascript-queries\Security\CWE-770\MissingRateLimiting.bqrs.
+Starting evaluation of codeql\javascript-queries\Security\CWE-776\XmlBomb.ql.
+[87/105 eval 3.8s] Evaluation done; writing results to codeql\javascript-queries\Security\CWE-770\ResourceExhaustion.bqrs.
+Starting evaluation of codeql\javascript-queries\Security\CWE-807\ConditionalBypass.ql.
+[88/105 eval 121ms] Evaluation done; writing results to codeql\javascript-queries\Security\CWE-776\XmlBomb.bqrs.
+Starting evaluation of codeql\javascript-queries\Security\CWE-829\InsecureDownload.ql.
+[89/105 eval 8s] Evaluation done; writing results to codeql\javascript-queries\Security\CWE-807\ConditionalBypass.bqrs.
+Starting evaluation of codeql\javascript-queries\Security\CWE-830\FunctionalityFromUntrustedDomain.ql.
+[90/105 eval 5.2s] Evaluation done; writing results to codeql\javascript-queries\Security\CWE-829\InsecureDownload.bqrs.
+Starting evaluation of codeql\javascript-queries\Security\CWE-830\FunctionalityFromUntrustedSource.ql.
+[91/105 eval 368ms] Evaluation done; writing results to codeql\javascript-queries\Security\CWE-830\FunctionalityFromUntrustedDomain.bqrs.
+Starting evaluation of codeql\javascript-queries\Security\CWE-834\LoopBoundInjection.ql.
+[92/105 eval 5ms] Evaluation done; writing results to codeql\javascript-queries\Security\CWE-830\FunctionalityFromUntrustedSource.bqrs.
+Starting evaluation of codeql\javascript-queries\Security\CWE-843\TypeConfusionThroughParameterTampering.ql.
+[93/105 eval 11.4s] Evaluation done; writing results to codeql\javascript-queries\Security\CWE-834\LoopBoundInjection.bqrs.
+Starting evaluation of codeql\javascript-queries\Security\CWE-862\EmptyPasswordInConfigurationFile.ql.
+[94/105 eval 3.3s] Evaluation done; writing results to codeql\javascript-queries\Security\CWE-843\TypeConfusionThroughParameterTampering.bqrs.
+Starting evaluation of codeql\javascript-queries\Security\CWE-912\HttpToFileAccess.ql.
+[95/105 eval 2.6s] Evaluation done; writing results to codeql\javascript-queries\Security\CWE-862\EmptyPasswordInConfigurationFile.bqrs.
+Starting evaluation of codeql\javascript-queries\Security\CWE-915\PrototypePollutingAssignment.ql.
+[96/105 eval 4.6s] Evaluation done; writing results to codeql\javascript-queries\Security\CWE-912\HttpToFileAccess.bqrs.
+Starting evaluation of codeql\javascript-queries\Security\CWE-915\PrototypePollutingFunction.ql.
+[97/105 eval 3s] Evaluation done; writing results to codeql\javascript-queries\Security\CWE-915\PrototypePollutingAssignment.bqrs.
+Starting evaluation of codeql\javascript-queries\Security\CWE-915\PrototypePollutingMergeCall.ql.
+[98/105 eval 7.2s] Evaluation done; writing results to codeql\javascript-queries\Security\CWE-915\PrototypePollutingFunction.bqrs.
+[99/105 eval 627ms] Evaluation done; writing results to codeql\javascript-queries\Security\CWE-915\PrototypePollutingMergeCall.bqrs.
+Starting evaluation of codeql\javascript-queries\Security\CWE-916\InsufficientPasswordHash.ql.
+Starting evaluation of codeql\javascript-queries\Security\CWE-918\ClientSideRequestForgery.ql.
+[100/105 eval 5.9s] Evaluation done; writing results to codeql\javascript-queries\Security\CWE-916\InsufficientPasswordHash.bqrs.
+Starting evaluation of codeql\javascript-queries\Security\CWE-918\RequestForgery.ql.
+[101/105 eval 6.8s] Evaluation done; writing results to codeql\javascript-queries\Security\CWE-918\ClientSideRequestForgery.bqrs.
+Starting evaluation of codeql\javascript-queries\Security\CWE-942\CorsPermissiveConfiguration.ql.
+[102/105 eval 537ms] Evaluation done; writing results to codeql\javascript-queries\Security\CWE-918\RequestForgery.bqrs.
+Starting evaluation of codeql\javascript-queries\Summary\LinesOfCode.ql.
+[103/105 eval 88ms] Evaluation done; writing results to codeql\javascript-queries\Security\CWE-942\CorsPermissiveConfiguration.bqrs.
+Starting evaluation of codeql\javascript-queries\Summary\LinesOfUserCode.ql.
+[104/105 eval 687ms] Evaluation done; writing results to codeql\javascript-queries\Summary\LinesOfCode.bqrs.
+[105/105 eval 21.5s] Evaluation done; writing results to codeql\javascript-queries\Summary\LinesOfUserCode.bqrs.
+Shutting down query evaluator.
+Interpreting results.

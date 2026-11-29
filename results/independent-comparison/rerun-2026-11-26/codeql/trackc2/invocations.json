@@ -1,0 +1,242 @@
+﻿[
+    {
+        "name":  "VUL4J-7-vuln",
+        "files":  52,
+        "create_exit":  0,
+        "create_s":  162.64,
+        "analyze_exit":  0,
+        "analyze_s":  147.43
+    },
+    {
+        "name":  "VUL4J-7-fixed",
+        "files":  52,
+        "create_exit":  0,
+        "create_s":  164.55,
+        "analyze_exit":  0,
+        "analyze_s":  143.52
+    },
+    {
+        "name":  "VUL4J-10-vuln",
+        "files":  3,
+        "create_exit":  0,
+        "create_s":  139.19,
+        "analyze_exit":  0,
+        "analyze_s":  76.95
+    },
+    {
+        "name":  "VUL4J-10-fixed",
+        "files":  3,
+        "create_exit":  0,
+        "create_s":  93.31,
+        "analyze_exit":  0,
+        "analyze_s":  88.01
+    },
+    {
+        "name":  "VUL4J-13-vuln",
+        "files":  4,
+        "create_exit":  0,
+        "create_s":  128.04,
+        "analyze_exit":  0,
+        "analyze_s":  89.66
+    },
+    {
+        "name":  "VUL4J-13-fixed",
+        "files":  4,
+        "create_exit":  0,
+        "create_s":  128.41,
+        "analyze_exit":  0,
+        "analyze_s":  92.53
+    },
+    {
+        "name":  "VUL4J-15-vuln",
+        "files":  9,
+        "create_exit":  0,
+        "create_s":  168.59,
+        "analyze_exit":  0,
+        "analyze_s":  121.27
+    },
+    {
+        "name":  "VUL4J-15-fixed",
+        "files":  9,
+        "create_exit":  0,
+        "create_s":  154.52,
+        "analyze_exit":  0,
+        "analyze_s":  94.81
+    },
+    {
+        "name":  "VUL4J-24-vuln",
+        "files":  8,
+        "create_exit":  0,
+        "create_s":  135.52,
+        "analyze_exit":  0,
+        "analyze_s":  82.76
+    },
+    {
+        "name":  "VUL4J-24-fixed",
+        "files":  8,
+        "create_exit":  0,
+        "create_s":  120.29,
+        "analyze_exit":  0,
+        "analyze_s":  90.8
+    },
+    {
+        "name":  "VUL4J-29-vuln",
+        "files":  31,
+        "create_exit":  0,
+        "create_s":  155.18,
+        "analyze_exit":  0,
+        "analyze_s":  91.56
+    },
+    {
+        "name":  "VUL4J-29-fixed",
+        "files":  31,
+        "create_exit":  0,
+        "create_s":  149.61,
+        "analyze_exit":  0,
+        "analyze_s":  103.6
+    },
+    {
+        "name":  "VUL4J-32-vuln",
+        "files":  4,
+        "create_exit":  0,
+        "create_s":  108.56,
+        "analyze_exit":  0,
+        "analyze_s":  88.6
+    },
+    {
+        "name":  "VUL4J-32-fixed",
+        "files":  4,
+        "create_exit":  0,
+        "create_s":  104.13,
+        "analyze_exit":  0,
+        "analyze_s":  80.54
+    },
+    {
+        "name":  "VUL4J-33-vuln",
+        "files":  11,
+        "create_exit":  0,
+        "create_s":  147.79,
+        "analyze_exit":  0,
+        "analyze_s":  117.13
+    },
+    {
+        "name":  "VUL4J-33-fixed",
+        "files":  11,
+        "create_exit":  0,
+        "create_s":  128.65,
+        "analyze_exit":  0,
+        "analyze_s":  76.91
+    },
+    {
+        "name":  "VUL4J-35-vuln",
+        "files":  29,
+        "create_exit":  0,
+        "create_s":  2788.33,
+        "analyze_exit":  0,
+        "analyze_s":  98.24
+    },
+    {
+        "name":  "VUL4J-35-fixed",
+        "files":  29,
+        "create_exit":  0,
+        "create_s":  173.76,
+        "analyze_exit":  0,
+        "analyze_s":  124.11
+    },
+    {
+        "name":  "VUL4J-37-vuln",
+        "files":  142,
+        "create_exit":  0,
+        "create_s":  16528.33,
+        "analyze_exit":  0,
+        "analyze_s":  154.4
+    },
+    {
+        "name":  "VUL4J-37-fixed",
+        "files":  142,
+        "create_exit":  0,
+        "create_s":  347.84,
+        "analyze_exit":  0,
+        "analyze_s":  163.25
+    },
+    {
+        "name":  "VUL4J-43-vuln",
+        "files":  11,
+        "create_exit":  0,
+        "create_s":  179.53,
+        "analyze_exit":  0,
+        "analyze_s":  135.58
+    },
+    {
+        "name":  "VUL4J-43-fixed",
+        "files":  11,
+        "create_exit":  0,
+        "create_s":  219.04,
+        "analyze_exit":  0,
+        "analyze_s":  209.38
+    },
+    {
+        "name":  "VUL4J-47-vuln",
+        "files":  8,
+        "create_exit":  0,
+        "create_s":  349.1,
+        "analyze_exit":  0,
+        "analyze_s":  127.09
+    },
+    {
+        "name":  "VUL4J-47-fixed",
+        "files":  8,
+        "create_exit":  0,
+        "create_s":  152.46,
+        "analyze_exit":  0,
+        "analyze_s":  101.81
+    },
+    {
+        "name":  "VUL4J-51-vuln",
+        "files":  4,
+        "create_exit":  0,
+        "create_s":  288.21,
+        "analyze_exit":  0,
+        "analyze_s":  148.52
+    },
+    {
+        "name":  "VUL4J-51-fixed",
+        "files":  4,
+        "create_exit":  0,
+        "create_s":  412.31,
+        "analyze_exit":  0,
+        "analyze_s":  234.24
+    },
+    {
+        "name":  "VUL4J-58-vuln",
+        "files":  27,
+        "create_exit":  0,
+        "create_s":  453.2,
+        "analyze_exit":  0,
+        "analyze_s":  230.7
+    },
+    {
+        "name":  "VUL4J-58-fixed",
+        "files":  27,
+        "create_exit":  0,
+        "create_s":  470.03,
+        "analyze_exit":  0,
+        "analyze_s":  186.61
+    },
+    {
+        "name":  "VUL4J-79-vuln",
+        "files":  23,
+        "create_exit":  0,
+        "create_s":  193.7,
+        "analyze_exit":  0,
+        "analyze_s":  105.32
+    },
+    {
+        "name":  "VUL4J-79-fixed",
+        "files":  23,
+        "create_exit":  0,
+        "create_s":  136.24,
+        "analyze_exit":  0,
+        "analyze_s":  91.79
+    }
+]

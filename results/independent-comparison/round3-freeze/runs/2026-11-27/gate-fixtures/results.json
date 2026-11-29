@@ -1,0 +1,65 @@
+﻿[
+    {
+        "name":  "clean-diff",
+        "exit":  1,
+        "results":  1,
+        "rules":  "aws-access-key-id error Secret.java",
+        "stage":  "STAGE_MS startup=826 discovery=212 analyze_wall=3907 parse=14 dfg=1 taint=7 pattern=76 gate=172 diff=0 sarif=2"
+    },
+    {
+        "name":  "worktree-ignore",
+        "exit":  0,
+        "results":  0,
+        "rules":  "",
+        "stage":  "STAGE_MS startup=282 discovery=4 analyze_wall=1415 parse=1 dfg=2 taint=2 pattern=31 gate=7 diff=0 sarif=4"
+    },
+    {
+        "name":  "base-ignore",
+        "exit":  1,
+        "results":  1,
+        "rules":  "aws-access-key-id error Secret.java",
+        "stage":  "STAGE_MS startup=927 discovery=42 analyze_wall=597 parse=1 dfg=0 taint=0 pattern=22 gate=202 diff=0 sarif=4"
+    },
+    {
+        "name":  "worktree-config",
+        "exit":  0,
+        "results":  0,
+        "rules":  "",
+        "stage":  "STAGE_MS startup=348 discovery=5 analyze_wall=1848 parse=2 dfg=2 taint=1 pattern=343 gate=5 diff=0 sarif=2"
+    },
+    {
+        "name":  "base-config",
+        "exit":  1,
+        "results":  1,
+        "rules":  "aws-access-key-id error Secret.java",
+        "stage":  "STAGE_MS startup=876 discovery=38 analyze_wall=596 parse=0 dfg=1 taint=1 pattern=33 gate=321 diff=0 sarif=2"
+    },
+    {
+        "name":  "worktree-baseline",
+        "exit":  0,
+        "results":  0,
+        "rules":  "",
+        "stage":  "STAGE_MS startup=228 discovery=4 analyze_wall=987 parse=0 dfg=2 taint=0 pattern=38 gate=8 diff=0 sarif=2"
+    },
+    {
+        "name":  "base-baseline",
+        "exit":  1,
+        "results":  1,
+        "rules":  "aws-access-key-id error Secret.java",
+        "stage":  "STAGE_MS startup=843 discovery=38 analyze_wall=548 parse=0 dfg=1 taint=0 pattern=22 gate=382 diff=0 sarif=2"
+    },
+    {
+        "name":  "prose",
+        "exit":  0,
+        "results":  "no-sarif",
+        "rules":  "",
+        "stage":  ""
+    },
+    {
+        "name":  "parse",
+        "exit":  1,
+        "results":  "",
+        "rules":  "",
+        "stage":  "STAGE_MS startup=499 discovery=1 analyze_wall=91 parse=0 dfg=0 taint=1 pattern=7 gate=6 diff=0 sarif=2"
+    }
+]

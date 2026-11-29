@@ -1,0 +1,78 @@
+[package]
+name = "jokalala"
+version = "0.2.21"
+edition = "2021"
+authors = ["Jokalala Tecnologias"]
+description = "Jokalala Static Code Analyzer - Enterprise-grade security scanning CLI"
+license = "MIT"
+repository = "https://github.com/jkalala/jokalala"
+keywords = ["security", "static-analysis", "vulnerability", "scanner", "cli"]
+categories = ["command-line-utilities", "development-tools"]
+
+[[bin]]
+name = "jokalala"
+path = "src/main.rs"
+
+[dependencies]
+# CLI Framework
+clap = { version = "4.4", features = ["derive", "env", "color"] }
+
+# Async Runtime
+tokio = { version = "1.35", features = ["full"] }
+
+# HTTP Client
+reqwest = { version = "0.11", features = ["json", "rustls-tls"], default-features = false }
+
+# Serialization
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+# Terminal UI
+colored = "2.1"
+indicatif = { version = "0.17", features = ["tokio"] }
+dialoguer = { version = "0.11", features = ["fuzzy-select"] }
+console = "0.15"
+
+# File Operations
+glob = "0.3"
+walkdir = "2.4"
+ignore = "0.4"
+
+# Git Integration (vendored OpenSSL so CI cross-builds don't need system openssl)
+git2 = { version = "0.18", features = ["vendored-libgit2", "vendored-openssl"] }
+
+# Error Handling
+anyhow = "1.0"
+thiserror = "1.0"
+
+# Utilities
+sha2 = "0.10"
+chrono = { version = "0.4", features = ["serde"] }
+regex = "1.10"
+url = "2.5"
+
+# Async utilities
+async-trait = "0.1"
+
+# Configuration
+toml = "0.8"
+unicode-width = "0.1"
+similar = { version = "2.4", features = ["inline"] }
+
+[build-dependencies]
+chrono = "0.4"
+
+[dev-dependencies]
+tempfile = "3.9"
+mockall = "0.12"
+
+[profile.release]
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
+opt-level = "z"
+
+[profile.dev]
+opt-level = 0
+debug = true

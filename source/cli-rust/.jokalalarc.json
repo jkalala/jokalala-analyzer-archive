@@ -1,0 +1,73 @@
+{
+  "files": [
+    "src/**/*.ts",
+    "src/**/*.js",
+    "src/**/*.py",
+    "src/**/*.java",
+    "src/**/*.go",
+    "src/**/*.rs",
+    "lib/**/*.ts",
+    "lib/**/*.js"
+  ],
+  "exclude": [
+    "**/node_modules/**",
+    "**/bower_components/**",
+    "**/vendor/**",
+    "**/.git/**",
+    "**/dist/**",
+    "**/build/**",
+    "**/out/**",
+    "**/target/**",
+    "**/coverage/**",
+    "**/.next/**",
+    "**/.nuxt/**",
+    "**/.turbo/**",
+    "**/.cache/**",
+    "**/__pycache__/**",
+    "**/.venv/**",
+    "**/venv/**",
+    "**/*.min.js",
+    "**/*.bundle.js",
+    "**/*.generated.*",
+    "**/*.test.ts",
+    "**/*.spec.ts",
+    "**/*.test.js",
+    "**/*.spec.js"
+  ],
+  "analyzer": {
+    "performance": {
+      "parallelAnalysis": true,
+      "maxConcurrentAnalyses": 2,
+      "timeoutMs": 120000
+    },
+    "security": {
+      "enableTaintAnalysis": true,
+      "enableDataFlowAnalysis": true,
+      "maxTaintDepth": 10
+    }
+  },
+  "rulePacks": [
+    { "id": "jokalala.javascript" },
+    { "id": "jokalala.ai-code" },
+    { "id": "jokalala.python" },
+    { "id": "jokalala.java" },
+    { "id": "jokalala.secrets" }
+  ],
+  "llm": {
+    "enabled": true,
+    "provider": "openai",
+    "model": "gpt-4",
+    "endpoint": null,
+    "temperature": 0.1,
+    "maxTokens": 2000
+  },
+  "cve": {
+    "enabled": true,
+    "topK": 5,
+    "similarityThreshold": 0.7
+  },
+  "github": {
+    "enabled": false,
+    "autoCreatePr": false
+  }
+}

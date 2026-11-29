@@ -1,0 +1,6 @@
+critical src/main/java/org/zeroturnaround/zip/ZipUtil.java:1152 CWE-22 finding
+critical src/main/java/org/zeroturnaround/zip/ZipUtil.java:1225 CWE-22 finding
+critical src/main/java/org/zeroturnaround/zip/ZipUtil.java:1260 CWE-22 finding
+critical src/main/java/org/zeroturnaround/zip/ZipUtil.java:1214 CWE-22 finding
+critical src/main/java/org/zeroturnaround/zip/ZipUtil.java:1220 CWE-22 finding
+critical src/main/java/org/zeroturnaround/zip/Zips.java:683 CWE-22 finding

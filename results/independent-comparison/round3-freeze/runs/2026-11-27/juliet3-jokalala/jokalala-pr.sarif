@@ -1,0 +1,4946 @@
+{
+  "$schema": "https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "Jokalala Security Analyzer",
+          "version": "0.2.21",
+          "informationUri": "https://jokalala.com",
+          "rules": [
+            {
+              "id": "java-sql-concat",
+              "name": "SQL executed with string concatenation",
+              "shortDescription": {
+                "text": "SQL executed with string concatenation"
+              },
+              "fullDescription": {
+                "text": "Concatenating values into SQL enables injection"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "helpUri": "https://cwe.mitre.org/data/definitions/89.html",
+              "help": {
+                "text": "Use PreparedStatement with ? placeholders and setString/setInt",
+                "markdown": "**SQL executed with string concatenation**\n\nConcatenating values into SQL enables injection\n\nUse PreparedStatement with ? placeholders and setString/setInt"
+              },
+              "properties": {
+                "security-severity": "9.0",
+                "tags": [
+                  "security",
+                  "CWE-89"
+                ]
+              }
+            },
+            {
+              "id": "CWE-22",
+              "name": "path_traversal",
+              "shortDescription": {
+                "text": "path_traversal"
+              },
+              "fullDescription": {
+                "text": "File path built from user input without canonicalization (Detected by 2 analyzers via pattern)"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "helpUri": "https://cwe.mitre.org/data/definitions/22.html",
+              "help": {
+                "text": "Resolve the user-supplied name against a fixed base directory, normalize it, and require the result to stay inside that directory before opening it. Reject \"..\" segments and absolute paths.\n\nRecommended libraries: java.nio.file.Path.normalize(), File.getCanonicalPath(), Spring StringUtils.cleanPath\n\nExample:\n// Java\nPath base = Paths.get(\"/safe/directory\").toRealPath();\nPath target = base.resolve(userInput).normalize();\nif (!target.startsWith(base)) {\n  throw new SecurityException(\"Invalid path\");\n}",
+                "markdown": "**path_traversal**\n\nFile path built from user input without canonicalization (Detected by 2 analyzers via pattern)\n\nResolve the user-supplied name against a fixed base directory, normalize it, and require the result to stay inside that directory before opening it. Reject \"..\" segments and absolute paths.\n\nRecommended libraries: java.nio.file.Path.normalize(), File.getCanonicalPath(), Spring StringUtils.cleanPath\n\nExample:\n// Java\nPath base = Paths.get(\"/safe/directory\").toRealPath();\nPath target = base.resolve(userInput).normalize();\nif (!target.startsWith(base)) {\n  throw new SecurityException(\"Invalid path\");\n}"
+              },
+              "properties": {
+                "security-severity": "9.0",
+                "tags": [
+                  "security",
+                  "CWE-22"
+                ]
+              }
+            },
+            {
+              "id": "CWE-78",
+              "name": "OS Command Injection",
+              "shortDescription": {
+                "text": "OS Command Injection"
+              },
+              "fullDescription": {
+                "text": "Untrusted data used in OS command execution (Detected by 2 patterns) (Detected by 2 analyzers via pattern)"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "helpUri": "https://cwe.mitre.org/data/definitions/78.html",
+              "help": {
+                "text": "Avoid executing shell commands with user input, use allowlists or parameterized commands OR Use ProcessBuilder with a string array, avoid shell",
+                "markdown": "**OS Command Injection**\n\nUntrusted data used in OS command execution (Detected by 2 patterns) (Detected by 2 analyzers via pattern)\n\nAvoid executing shell commands with user input, use allowlists or parameterized commands OR Use ProcessBuilder with a string array, avoid shell"
+              },
+              "properties": {
+                "security-severity": "9.0",
+                "tags": [
+                  "security",
+                  "CWE-78"
+                ]
+              }
+            },
+            {
+              "id": "CWE-79",
+              "name": "xss",
+              "shortDescription": {
+                "text": "xss"
+              },
+              "fullDescription": {
+                "text": "Untrusted data flow: User input flows to Dangerous operation through 1 steps without sanitization\nRelated detections: Unescaped data written to HTTP response (XSS)"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "helpUri": "https://cwe.mitre.org/data/definitions/79.html",
+              "help": {
+                "text": "HTML-encode untrusted data before it is written into a response: OWASP Java Encoder Encode.forHtml(), Spring HtmlUtils.htmlEscape(), or a template engine that escapes by default (Thymeleaf th:text, JSP c:out). Do not print raw request data with getWriter().print() or sendError().\n\nRecommended libraries: OWASP Java Encoder (Encode.forHtml), Spring HtmlUtils.htmlEscape, Thymeleaf th:text (auto-escaping)\n\nExample:\n// Java\nimport org.owasp.encoder.Encode;\nresponse.getWriter().print(Encode.forHtml(userInput));",
+                "markdown": "**xss**\n\nUntrusted data flow: User input flows to Dangerous operation through 1 steps without sanitization\nRelated detections: Unescaped data written to HTTP response (XSS)\n\nHTML-encode untrusted data before it is written into a response: OWASP Java Encoder Encode.forHtml(), Spring HtmlUtils.htmlEscape(), or a template engine that escapes by default (Thymeleaf th:text, JSP c:out). Do not print raw request data with getWriter().print() or sendError().\n\nRecommended libraries: OWASP Java Encoder (Encode.forHtml), Spring HtmlUtils.htmlEscape, Thymeleaf th:text (auto-escaping)\n\nExample:\n// Java\nimport org.owasp.encoder.Encode;\nresponse.getWriter().print(Encode.forHtml(userInput));"
+              },
+              "properties": {
+                "security-severity": "9.0",
+                "tags": [
+                  "security",
+                  "CWE-79"
+                ]
+              }
+            },
+            {
+              "id": "CWE-330",
+              "name": "Use of Insufficiently Random Values",
+              "shortDescription": {
+                "text": "Use of Insufficiently Random Values"
+              },
+              "fullDescription": {
+                "text": "Weak random number generator used for security-sensitive values (Detected by 2 patterns)"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "helpUri": "https://cwe.mitre.org/data/definitions/330.html",
+              "help": {
+                "text": "Use cryptographically secure random: crypto.randomBytes (Node.js), secrets (Python), SecureRandom (Java)",
+                "markdown": "**Use of Insufficiently Random Values**\n\nWeak random number generator used for security-sensitive values (Detected by 2 patterns)\n\nUse cryptographically secure random: crypto.randomBytes (Node.js), secrets (Python), SecureRandom (Java)"
+              },
+              "properties": {
+                "security-severity": "7.0",
+                "tags": [
+                  "security",
+                  "CWE-330"
+                ]
+              }
+            },
+            {
+              "id": "java-ldap-search-concat",
+              "name": "LDAP search filter built with string concatenation",
+              "shortDescription": {
+                "text": "LDAP search filter built with string concatenation"
+              },
+              "fullDescription": {
+                "text": "Concatenating values into an LDAP search filter enables LDAP injection"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "helpUri": "https://cwe.mitre.org/data/definitions/90.html",
+              "help": {
+                "text": "Escape special filter characters (e.g. LdapEncoder.filterEncode) before building the filter",
+                "markdown": "**LDAP search filter built with string concatenation**\n\nConcatenating values into an LDAP search filter enables LDAP injection\n\nEscape special filter characters (e.g. LdapEncoder.filterEncode) before building the filter"
+              },
+              "properties": {
+                "security-severity": "9.0",
+                "tags": [
+                  "security",
+                  "CWE-90"
+                ]
+              }
+            },
+            {
+              "id": "java-object-deserialization",
+              "name": "Java native deserialization",
+              "shortDescription": {
+                "text": "Java native deserialization"
+              },
+              "fullDescription": {
+                "text": "Deserializing untrusted data can execute gadget chains"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "helpUri": "https://cwe.mitre.org/data/definitions/502.html",
+              "help": {
+                "text": "Avoid native serialization; use JSON with strict types or an ObjectInputFilter",
+                "markdown": "**Java native deserialization**\n\nDeserializing untrusted data can execute gadget chains\n\nAvoid native serialization; use JSON with strict types or an ObjectInputFilter"
+              },
+              "properties": {
+                "security-severity": "7.0",
+                "tags": [
+                  "security",
+                  "CWE-502"
+                ]
+              }
+            },
+            {
+              "id": "CWE-798",
+              "name": "Hard-coded Credentials",
+              "shortDescription": {
+                "text": "Hard-coded Credentials"
+              },
+              "fullDescription": {
+                "text": "Hard-coded credentials found in source code"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "helpUri": "https://cwe.mitre.org/data/definitions/798.html",
+              "help": {
+                "text": "Use environment variables or secure credential storage",
+                "markdown": "**Hard-coded Credentials**\n\nHard-coded credentials found in source code\n\nUse environment variables or secure credential storage"
+              },
+              "properties": {
+                "security-severity": "7.0",
+                "tags": [
+                  "security",
+                  "CWE-798"
+                ]
+              }
+            },
+            {
+              "id": "CWE-338",
+              "name": "weak_prng",
+              "shortDescription": {
+                "text": "weak_prng"
+              },
+              "fullDescription": {
+                "text": "Cryptographically weak PRNG (Math.random / java.util.Random)"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "helpUri": "https://cwe.mitre.org/data/definitions/338.html",
+              "help": {
+                "text": "Use java.security.SecureRandom for security-sensitive values",
+                "markdown": "**weak_prng**\n\nCryptographically weak PRNG (Math.random / java.util.Random)\n\nUse java.security.SecureRandom for security-sensitive values"
+              },
+              "properties": {
+                "security-severity": "7.0",
+                "tags": [
+                  "security",
+                  "CWE-338"
+                ]
+              }
+            },
+            {
+              "id": "CWE-259",
+              "name": "hardcoded_password",
+              "shortDescription": {
+                "text": "hardcoded_password"
+              },
+              "fullDescription": {
+                "text": "Hard-coded password used for authentication / key derivation"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "helpUri": "https://cwe.mitre.org/data/definitions/259.html",
+              "help": {
+                "text": "Load secrets from a vault / env / secure config — never hard-code passwords",
+                "markdown": "**hardcoded_password**\n\nHard-coded password used for authentication / key derivation\n\nLoad secrets from a vault / env / secure config — never hard-code passwords"
+              },
+              "properties": {
+                "security-severity": "9.0",
+                "tags": [
+                  "security",
+                  "CWE-259"
+                ]
+              }
+            },
+            {
+              "id": "CWE-502",
+              "name": "Deserialization of Untrusted Data",
+              "shortDescription": {
+                "text": "Deserialization of Untrusted Data"
+              },
+              "fullDescription": {
+                "text": "Untrusted data deserialized without validation - may lead to Remote Code Execution (RCE)"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "helpUri": "https://cwe.mitre.org/data/definitions/502.html",
+              "help": {
+                "text": "Never deserialize untrusted data. For Java, use ObjectInputFilter or avoid ObjectInputStream entirely. For Python, use yaml.safe_load() instead of yaml.load(). For PHP, avoid unserialize() with user input.",
+                "markdown": "**Deserialization of Untrusted Data**\n\nUntrusted data deserialized without validation - may lead to Remote Code Execution (RCE)\n\nNever deserialize untrusted data. For Java, use ObjectInputFilter or avoid ObjectInputStream entirely. For Python, use yaml.safe_load() instead of yaml.load(). For PHP, avoid unserialize() with user input."
+              },
+              "properties": {
+                "security-severity": "9.0",
+                "tags": [
+                  "security",
+                  "CWE-502"
+                ]
+              }
+            },
+            {
+              "id": "java-runtime-exec-concat",
+              "name": "Runtime.exec with concatenated command",
+              "shortDescription": {
+                "text": "Runtime.exec with concatenated command"
+              },
+              "fullDescription": {
+                "text": "Concatenating input into an exec command enables injection"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "helpUri": "https://cwe.mitre.org/data/definitions/78.html",
+              "help": {
+                "text": "Use ProcessBuilder with a fixed argument list; validate inputs",
+                "markdown": "**Runtime.exec with concatenated command**\n\nConcatenating input into an exec command enables injection\n\nUse ProcessBuilder with a fixed argument list; validate inputs"
+              },
+              "properties": {
+                "security-severity": "9.0",
+                "tags": [
+                  "security",
+                  "CWE-78"
+                ]
+              }
+            },
+            {
+              "id": "CWE-89",
+              "name": "sql_injection",
+              "shortDescription": {
+                "text": "sql_injection"
+              },
+              "fullDescription": {
+                "text": "SQL query built via string concatenation in Java (Detected by 2 analyzers via pattern)\nRelated detections: Untrusted data flow: HTTP request parameter flows to SQL query through 2 steps without sanitization"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "helpUri": "https://cwe.mitre.org/data/definitions/89.html",
+              "help": {
+                "text": "Use PreparedStatement with ? placeholders and setters OR Use parameterized queries or prepared statements to prevent SQL injection OR Use PreparedStatement with ? placeholders and setString/setInt OR Use parameterized queries or prepared statements",
+                "markdown": "**sql_injection**\n\nSQL query built via string concatenation in Java (Detected by 2 analyzers via pattern)\nRelated detections: Untrusted data flow: HTTP request parameter flows to SQL query through 2 steps without sanitization\n\nUse PreparedStatement with ? placeholders and setters OR Use parameterized queries or prepared statements to prevent SQL injection OR Use PreparedStatement with ? placeholders and setString/setInt OR Use parameterized queries or prepared statements"
+              },
+              "properties": {
+                "security-severity": "9.0",
+                "tags": [
+                  "security",
+                  "CWE-89"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "CWE-502",
+          "level": "error",
+          "message": {
+            "text": "Untrusted data deserialized without validation - may lead to Remote Code Execution (RCE)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE113_HTTP_Response_Splitting/s01/CWE113_HTTP_Response_Splitting__Environment_setHeaderServlet_75b.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 40,
+                  "startColumn": 33,
+                  "snippet": {
+                    "text": "new ObjectInputStream("
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "c9ef5d70e4830716fcf66ef7f62de2b4b7c998cbdc496134bf96d3d79059e655",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 85,
+            "detectionSources": [
+              "pattern"
+            ]
+          }
+        },
+        {
+          "ruleId": "CWE-502",
+          "level": "error",
+          "message": {
+            "text": "Untrusted data deserialized without validation - may lead to Remote Code Execution (RCE)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE113_HTTP_Response_Splitting/s01/CWE113_HTTP_Response_Splitting__Environment_setHeaderServlet_75b.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 96,
+                  "startColumn": 33,
+                  "snippet": {
+                    "text": "new ObjectInputStream("
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "c9ef5d70e4830716fcf66ef7f62de2b4b7c998cbdc496134bf96d3d79059e655",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 85,
+            "detectionSources": [
+              "pattern"
+            ]
+          }
+        },
+        {
+          "ruleId": "CWE-502",
+          "level": "error",
+          "message": {
+            "text": "Untrusted data deserialized without validation - may lead to Remote Code Execution (RCE)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE113_HTTP_Response_Splitting/s01/CWE113_HTTP_Response_Splitting__Environment_setHeaderServlet_75b.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 153,
+                  "startColumn": 33,
+                  "snippet": {
+                    "text": "new ObjectInputStream("
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "c9ef5d70e4830716fcf66ef7f62de2b4b7c998cbdc496134bf96d3d79059e655",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 85,
+            "detectionSources": [
+              "pattern"
+            ]
+          }
+        },
+        {
+          "ruleId": "java-object-deserialization",
+          "level": "error",
+          "message": {
+            "text": "Deserializing untrusted data can execute gadget chains"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE113_HTTP_Response_Splitting/s01/CWE113_HTTP_Response_Splitting__Environment_setHeaderServlet_75b.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 40,
+                  "startColumn": 33,
+                  "endLine": 40,
+                  "snippet": {
+                    "text": "new ObjectInputStream(streamByteArrayInput)"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "1dd46ba53c876b6d4f20aba05d53ab1a4090b46f469770446bad665b625f3eeb",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 90,
+            "detectionSources": [
+              "pack-ast"
+            ]
+          }
+        },
+        {
+          "ruleId": "java-object-deserialization",
+          "level": "error",
+          "message": {
+            "text": "Deserializing untrusted data can execute gadget chains"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE113_HTTP_Response_Splitting/s01/CWE113_HTTP_Response_Splitting__Environment_setHeaderServlet_75b.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 96,
+                  "startColumn": 33,
+                  "endLine": 96,
+                  "snippet": {
+                    "text": "new ObjectInputStream(streamByteArrayInput)"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "1dd46ba53c876b6d4f20aba05d53ab1a4090b46f469770446bad665b625f3eeb",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 90,
+            "detectionSources": [
+              "pack-ast"
+            ]
+          }
+        },
+        {
+          "ruleId": "java-object-deserialization",
+          "level": "error",
+          "message": {
+            "text": "Deserializing untrusted data can execute gadget chains"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE113_HTTP_Response_Splitting/s01/CWE113_HTTP_Response_Splitting__Environment_setHeaderServlet_75b.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 153,
+                  "startColumn": 33,
+                  "endLine": 153,
+                  "snippet": {
+                    "text": "new ObjectInputStream(streamByteArrayInput)"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "1dd46ba53c876b6d4f20aba05d53ab1a4090b46f469770446bad665b625f3eeb",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 90,
+            "detectionSources": [
+              "pack-ast"
+            ]
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "error",
+          "message": {
+            "text": "File path built from user input without canonicalization (Detected by 2 analyzers via pattern)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE23_Relative_Path_Traversal/CWE23_Relative_Path_Traversal__Environment_74b.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 48,
+                  "startColumn": 24,
+                  "snippet": {
+                    "text": "path_traversal"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "0b563bb134eb2a782c97752300fd8d7df42d00a59060e2ee6efc587d46185a74",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 88,
+            "detectionSources": [
+              "pattern"
+            ]
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "error",
+          "message": {
+            "text": "File path built from user input without canonicalization (Detected by 2 analyzers via pattern)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE23_Relative_Path_Traversal/CWE23_Relative_Path_Traversal__Environment_74b.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 129,
+                  "startColumn": 24,
+                  "snippet": {
+                    "text": "path_traversal"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "0b563bb134eb2a782c97752300fd8d7df42d00a59060e2ee6efc587d46185a74",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 88,
+            "detectionSources": [
+              "pattern"
+            ]
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "error",
+          "message": {
+            "text": "Untrusted data used in file path (Detected by 2 patterns)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE23_Relative_Path_Traversal/CWE23_Relative_Path_Traversal__Environment_74b.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 56,
+                  "startColumn": 43,
+                  "snippet": {
+                    "text": "new FileInputStream(file)"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "46e4ed7fd4205313b9b2762e3a8e0c15e287cd5158960e597501bf50d34bb4c0",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 73,
+            "detectionSources": [
+              "pattern"
+            ]
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "error",
+          "message": {
+            "text": "Untrusted data used in file path (Detected by 2 patterns)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE23_Relative_Path_Traversal/CWE23_Relative_Path_Traversal__Environment_74b.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 137,
+                  "startColumn": 43,
+                  "snippet": {
+                    "text": "new FileInputStream(file)"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "46e4ed7fd4205313b9b2762e3a8e0c15e287cd5158960e597501bf50d34bb4c0",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 73,
+            "detectionSources": [
+              "pattern"
+            ]
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "error",
+          "message": {
+            "text": "File path built from user input without canonicalization (Detected by 2 analyzers via pattern)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE23_Relative_Path_Traversal/CWE23_Relative_Path_Traversal__File_04.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 56,
+                  "startColumn": 38,
+                  "snippet": {
+                    "text": "path_traversal"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "4724cf78e6b5b8407cc5e6f76a0816faf4f134a788f08693d76f264da1ea5304",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 88,
+            "detectionSources": [
+              "pattern"
+            ]
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "error",
+          "message": {
+            "text": "File path built from user input without canonicalization (Detected by 2 analyzers via pattern)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE23_Relative_Path_Traversal/CWE23_Relative_Path_Traversal__File_04.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 131,
+                  "startColumn": 24,
+                  "snippet": {
+                    "text": "path_traversal"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "9efc976713eaa9804a1478f207b4695c9ee94fecd2866d4976524c0ba362add6",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 88,
+            "detectionSources": [
+              "pattern"
+            ]
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "error",
+          "message": {
+            "text": "File path built from user input without canonicalization (Detected by 2 analyzers via pattern)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE23_Relative_Path_Traversal/CWE23_Relative_Path_Traversal__File_04.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 139,
+                  "startColumn": 42,
+                  "snippet": {
+                    "text": "path_traversal"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "68e83f7ea290d59680813c68db95a58ad5d848afbe85cc1895eafc6ca37bbea0",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 88,
+            "detectionSources": [
+              "pattern"
+            ]
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "error",
+          "message": {
+            "text": "File path built from user input without canonicalization (Detected by 2 analyzers via pattern)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE23_Relative_Path_Traversal/CWE23_Relative_Path_Traversal__PropertiesFile_15.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 96,
+                  "startColumn": 24,
+                  "snippet": {
+                    "text": "path_traversal"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "7452b087f0ab686156fca0946d7381aee32b0e5546e1c447b97c7eb2b520fa00",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 88,
+            "detectionSources": [
+              "pattern"
+            ]
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "error",
+          "message": {
+            "text": "Untrusted data used in file path (Detected by 2 patterns)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE23_Relative_Path_Traversal/CWE23_Relative_Path_Traversal__PropertiesFile_15.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 104,
+                  "startColumn": 43,
+                  "snippet": {
+                    "text": "new FileInputStream(file)"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "11a282c5c00081396f2c83d5dbec345300b76c8574ac6cbca7827ef022c0b173",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 73,
+            "detectionSources": [
+              "pattern"
+            ]
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "error",
+          "message": {
+            "text": "File path built from user input without canonicalization (Detected by 2 analyzers via pattern)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE23_Relative_Path_Traversal/CWE23_Relative_Path_Traversal__URLConnection_21.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 60,
+                  "startColumn": 24,
+                  "snippet": {
+                    "text": "path_traversal"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "eaea533c9bd68659ddad32e5766c8e07657b97bdfb19fc41f048a04b533295d5",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 88,
+            "detectionSources": [
+              "pattern"
+            ]
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "error",
+          "message": {
+            "text": "File path built from user input without canonicalization (Detected by 2 analyzers via pattern)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE23_Relative_Path_Traversal/CWE23_Relative_Path_Traversal__URLConnection_21.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 68,
+                  "startColumn": 42,
+                  "snippet": {
+                    "text": "path_traversal"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "58cd0f72c40e6666a3e62376e94d13fd8fb61ea4f67dd638e3b9d7b0f3d53891",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 88,
+            "detectionSources": [
+              "pattern"
+            ]
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "error",
+          "message": {
+            "text": "File path built from user input without canonicalization (Detected by 2 analyzers via pattern)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE23_Relative_Path_Traversal/CWE23_Relative_Path_Traversal__URLConnection_68b.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 46,
+                  "startColumn": 24,
+                  "snippet": {
+                    "text": "path_traversal"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "bb9d943503a21f66c5c6b0b22ac30bf08d0842bad11761b3d8f1a3b7f3e3f00b",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 88,
+            "detectionSources": [
+              "pattern"
+            ]
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "error",
+          "message": {
+            "text": "File path built from user input without canonicalization (Detected by 2 analyzers via pattern)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE23_Relative_Path_Traversal/CWE23_Relative_Path_Traversal__URLConnection_68b.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 54,
+                  "startColumn": 42,
+                  "snippet": {
+                    "text": "path_traversal"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "b3ed5b610d7443b9260c4e4494cc3edd02b7bc264c80f96dc6714d2af27814bf",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 88,
+            "detectionSources": [
+              "pattern"
+            ]
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "error",
+          "message": {
+            "text": "File path built from user input without canonicalization (Detected by 2 analyzers via pattern)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE23_Relative_Path_Traversal/CWE23_Relative_Path_Traversal__URLConnection_68b.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 127,
+                  "startColumn": 24,
+                  "snippet": {
+                    "text": "path_traversal"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "bb9d943503a21f66c5c6b0b22ac30bf08d0842bad11761b3d8f1a3b7f3e3f00b",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 88,
+            "detectionSources": [
+              "pattern"
+            ]
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "error",
+          "message": {
+            "text": "File path built from user input without canonicalization (Detected by 2 analyzers via pattern)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE23_Relative_Path_Traversal/CWE23_Relative_Path_Traversal__URLConnection_68b.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 135,
+                  "startColumn": 42,
+                  "snippet": {
+                    "text": "path_traversal"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "b3ed5b610d7443b9260c4e4494cc3edd02b7bc264c80f96dc6714d2af27814bf",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 88,
+            "detectionSources": [
+              "pattern"
+            ]
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "error",
+          "message": {
+            "text": "File path built from user input without canonicalization (Detected by 2 analyzers via pattern)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE23_Relative_Path_Traversal/CWE23_Relative_Path_Traversal__console_readLine_53d.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 46,
+                  "startColumn": 24,
+                  "snippet": {
+                    "text": "path_traversal"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "d4683918506994ba73d2df2444365722045ef7d77b4674cf114a3562a4a6b0c0",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 88,
+            "detectionSources": [
+              "pattern"
+            ]
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "error",
+          "message": {
+            "text": "File path built from user input without canonicalization (Detected by 2 analyzers via pattern)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE23_Relative_Path_Traversal/CWE23_Relative_Path_Traversal__console_readLine_53d.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 126,
+                  "startColumn": 24,
+                  "snippet": {
+                    "text": "path_traversal"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "d4683918506994ba73d2df2444365722045ef7d77b4674cf114a3562a4a6b0c0",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 88,
+            "detectionSources": [
+              "pattern"
+            ]
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "error",
+          "message": {
+            "text": "Untrusted data used in file path (Detected by 2 patterns)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE23_Relative_Path_Traversal/CWE23_Relative_Path_Traversal__console_readLine_53d.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 54,
+                  "startColumn": 43,
+                  "snippet": {
+                    "text": "new FileInputStream(file)"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "6c8830ca3aa1864bead25635867932175215a8ff131e69625e37b455b1dfc8db",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 73,
+            "detectionSources": [
+              "pattern"
+            ]
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "error",
+          "message": {
+            "text": "Untrusted data used in file path (Detected by 2 patterns)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE23_Relative_Path_Traversal/CWE23_Relative_Path_Traversal__console_readLine_53d.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 134,
+                  "startColumn": 43,
+                  "snippet": {
+                    "text": "new FileInputStream(file)"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "6c8830ca3aa1864bead25635867932175215a8ff131e69625e37b455b1dfc8db",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 73,
+            "detectionSources": [
+              "pattern"
+            ]
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "error",
+          "message": {
+            "text": "File path built from user input without canonicalization (Detected by 2 analyzers via pattern)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE23_Relative_Path_Traversal/CWE23_Relative_Path_Traversal__database_05.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 129,
+                  "startColumn": 24,
+                  "snippet": {
+                    "text": "path_traversal"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "4eb9373c4df39acadcc362930f9c29084367d0b145f767ac83762aa5c01e8e40",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 88,
+            "detectionSources": [
+              "pattern"
+            ]
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "error",
+          "message": {
+            "text": "File path built from user input without canonicalization (Detected by 2 analyzers via pattern)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE23_Relative_Path_Traversal/CWE23_Relative_Path_Traversal__database_05.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 137,
+                  "startColumn": 42,
+                  "snippet": {
+                    "text": "path_traversal"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "663d75f586a872a49e0d958da46c1bdf16cff55503a9e4c1a01eb10230773378",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 88,
+            "detectionSources": [
+              "pattern"
+            ]
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "error",
+          "message": {
+            "text": "File path built from user input without canonicalization (Detected by 2 analyzers via pattern)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE23_Relative_Path_Traversal/CWE23_Relative_Path_Traversal__database_45.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 56,
+                  "startColumn": 24,
+                  "snippet": {
+                    "text": "path_traversal"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "5b1593a71df629d30ac124f6f8141f6dd6bd49ee0b0fd90ca43ec8c20cc3a518",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 88,
+            "detectionSources": [
+              "pattern"
+            ]
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "error",
+          "message": {
+            "text": "File path built from user input without canonicalization (Detected by 2 analyzers via pattern)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE23_Relative_Path_Traversal/CWE23_Relative_Path_Traversal__database_45.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 64,
+                  "startColumn": 42,
+                  "snippet": {
+                    "text": "path_traversal"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "4172f6b43c0cdadad54591ad099bbc0f1a32c4ad11aceafd158396e9250f778e",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 88,
+            "detectionSources": [
+              "pattern"
+            ]
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "error",
+          "message": {
+            "text": "File path built from user input without canonicalization (Detected by 2 analyzers via pattern)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE23_Relative_Path_Traversal/CWE23_Relative_Path_Traversal__getParameter_Servlet_72b.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 48,
+                  "startColumn": 24,
+                  "snippet": {
+                    "text": "path_traversal"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "1712ebc8d7340a1580601511228e992acd1809d00e430afebf86e8f953528c02",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 88,
+            "detectionSources": [
+              "pattern"
+            ]
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "error",
+          "message": {
+            "text": "File path built from user input without canonicalization (Detected by 2 analyzers via pattern)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE23_Relative_Path_Traversal/CWE23_Relative_Path_Traversal__getParameter_Servlet_72b.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 129,
+                  "startColumn": 24,
+                  "snippet": {
+                    "text": "path_traversal"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "1712ebc8d7340a1580601511228e992acd1809d00e430afebf86e8f953528c02",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 88,
+            "detectionSources": [
+              "pattern"
+            ]
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "error",
+          "message": {
+            "text": "Untrusted data used in file path (Detected by 2 patterns)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE23_Relative_Path_Traversal/CWE23_Relative_Path_Traversal__getParameter_Servlet_72b.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 56,
+                  "startColumn": 43,
+                  "snippet": {
+                    "text": "new FileInputStream(file)"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "925b1e2524533c07215d5362cd458ddff43aed7e239d8b07f635578cd8dabd2c",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 73,
+            "detectionSources": [
+              "pattern"
+            ]
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "error",
+          "message": {
+            "text": "Untrusted data used in file path (Detected by 2 patterns)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE23_Relative_Path_Traversal/CWE23_Relative_Path_Traversal__getParameter_Servlet_72b.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 137,
+                  "startColumn": 43,
+                  "snippet": {
+                    "text": "new FileInputStream(file)"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "925b1e2524533c07215d5362cd458ddff43aed7e239d8b07f635578cd8dabd2c",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 73,
+            "detectionSources": [
+              "pattern"
+            ]
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "error",
+          "message": {
+            "text": "File path built from user input without canonicalization (Detected by 2 analyzers via pattern)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE23_Relative_Path_Traversal/CWE23_Relative_Path_Traversal__getQueryString_Servlet_74b.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 48,
+                  "startColumn": 24,
+                  "snippet": {
+                    "text": "path_traversal"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "696461c3bd825b369b603f5c6f28a8eab406f75e74eb8834ce4172317a7f79ca",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 88,
+            "detectionSources": [
+              "pattern"
+            ]
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "error",
+          "message": {
+            "text": "File path built from user input without canonicalization (Detected by 2 analyzers via pattern)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE23_Relative_Path_Traversal/CWE23_Relative_Path_Traversal__getQueryString_Servlet_74b.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 129,
+                  "startColumn": 24,
+                  "snippet": {
+                    "text": "path_traversal"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "696461c3bd825b369b603f5c6f28a8eab406f75e74eb8834ce4172317a7f79ca",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 88,
+            "detectionSources": [
+              "pattern"
+            ]
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "error",
+          "message": {
+            "text": "Untrusted data used in file path (Detected by 2 patterns)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE23_Relative_Path_Traversal/CWE23_Relative_Path_Traversal__getQueryString_Servlet_74b.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 56,
+                  "startColumn": 43,
+                  "snippet": {
+                    "text": "new FileInputStream(file)"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "b6977ab1bef610e1af39816b2b19841564de96c40388cb097dc0eceb978941a1",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 73,
+            "detectionSources": [
+              "pattern"
+            ]
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "error",
+          "message": {
+            "text": "Untrusted data used in file path (Detected by 2 patterns)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE23_Relative_Path_Traversal/CWE23_Relative_Path_Traversal__getQueryString_Servlet_74b.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 137,
+                  "startColumn": 43,
+                  "snippet": {
+                    "text": "new FileInputStream(file)"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "b6977ab1bef610e1af39816b2b19841564de96c40388cb097dc0eceb978941a1",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 73,
+            "detectionSources": [
+              "pattern"
+            ]
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "error",
+          "message": {
+            "text": "File path built from user input without canonicalization (Detected by 2 analyzers via pattern)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE23_Relative_Path_Traversal/CWE23_Relative_Path_Traversal__listen_tcp_52c.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 46,
+                  "startColumn": 24,
+                  "snippet": {
+                    "text": "path_traversal"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "621b0e0aee246ca9093619f5defd426a6a6a5353278ec9edecee5aabf9af6bda",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 88,
+            "detectionSources": [
+              "pattern"
+            ]
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "error",
+          "message": {
+            "text": "File path built from user input without canonicalization (Detected by 2 analyzers via pattern)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE23_Relative_Path_Traversal/CWE23_Relative_Path_Traversal__listen_tcp_52c.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 126,
+                  "startColumn": 24,
+                  "snippet": {
+                    "text": "path_traversal"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "621b0e0aee246ca9093619f5defd426a6a6a5353278ec9edecee5aabf9af6bda",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 88,
+            "detectionSources": [
+              "pattern"
+            ]
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "error",
+          "message": {
+            "text": "Untrusted data used in file path (Detected by 2 patterns)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE23_Relative_Path_Traversal/CWE23_Relative_Path_Traversal__listen_tcp_52c.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 54,
+                  "startColumn": 43,
+                  "snippet": {
+                    "text": "new FileInputStream(file)"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "6dfd279cff04e8dd1bc8356b633378aee6ac4fbde522656598b57418d5248964",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 73,
+            "detectionSources": [
+              "pattern"
+            ]
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "error",
+          "message": {
+            "text": "Untrusted data used in file path (Detected by 2 patterns)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE23_Relative_Path_Traversal/CWE23_Relative_Path_Traversal__listen_tcp_52c.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 134,
+                  "startColumn": 43,
+                  "snippet": {
+                    "text": "new FileInputStream(file)"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "6dfd279cff04e8dd1bc8356b633378aee6ac4fbde522656598b57418d5248964",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 73,
+            "detectionSources": [
+              "pattern"
+            ]
+          }
+        },
+        {
+          "ruleId": "CWE-259",
+          "level": "error",
+          "message": {
+            "text": "Hard-coded password used for authentication / key derivation"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE259_Hard_Coded_Password/CWE259_Hard_Coded_Password__driverManager_15.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 54,
+                  "startColumn": 0,
+                  "snippet": {
+                    "text": "hardcoded_password"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "bbca653c77be816b5ce92bd48232e5112ef5d770f95af3b4900620ab9306c76b",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 85
+          }
+        },
+        {
+          "ruleId": "CWE-259",
+          "level": "error",
+          "message": {
+            "text": "Hard-coded password used for authentication / key derivation"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE259_Hard_Coded_Password/CWE259_Hard_Coded_Password__driverManager_31.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 52,
+                  "startColumn": 0,
+                  "snippet": {
+                    "text": "hardcoded_password"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "f2b2dc22950546532f85ef2a6a0392c66f0c7ea144907def456dafb685b5c246",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 85
+          }
+        },
+        {
+          "ruleId": "CWE-259",
+          "level": "error",
+          "message": {
+            "text": "Hard-coded password used for authentication / key derivation"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE259_Hard_Coded_Password/CWE259_Hard_Coded_Password__kerberosKey_16.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 44,
+                  "startColumn": 0,
+                  "snippet": {
+                    "text": "hardcoded_password"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "4c0e81bc02508de5691bdcd2dc92d0f10ce8ab603b9b22a4e0d2f235f051b811",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 85
+          }
+        },
+        {
+          "ruleId": "CWE-259",
+          "level": "error",
+          "message": {
+            "text": "Hard-coded password used for authentication / key derivation"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE259_Hard_Coded_Password/CWE259_Hard_Coded_Password__passwordAuth_08.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 60,
+                  "startColumn": 0,
+                  "snippet": {
+                    "text": "hardcoded_password"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "501677b3717a8062c10911ac3a9459c3b99140a557bc42e89081c3d19734ff63",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 85
+          }
+        },
+        {
+          "ruleId": "CWE-259",
+          "level": "error",
+          "message": {
+            "text": "Hard-coded password used for authentication / key derivation"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE259_Hard_Coded_Password/CWE259_Hard_Coded_Password__passwordAuth_09.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 46,
+                  "startColumn": 0,
+                  "snippet": {
+                    "text": "hardcoded_password"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "a0039b5cb6b416236ec78a32da6ae10e6aeccddd17cfb562336b3048c9c40e86",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 85
+          }
+        },
+        {
+          "ruleId": "CWE-259",
+          "level": "error",
+          "message": {
+            "text": "Hard-coded password used for authentication / key derivation"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE259_Hard_Coded_Password/CWE259_Hard_Coded_Password__passwordAuth_21.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 41,
+                  "startColumn": 0,
+                  "snippet": {
+                    "text": "hardcoded_password"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "932df894b49c83cd1f15886dec721b123b55bea6b7a55f1dd309fe843d8e5963",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 85
+          }
+        },
+        {
+          "ruleId": "CWE-259",
+          "level": "error",
+          "message": {
+            "text": "Hard-coded password used for authentication / key derivation"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE319_Cleartext_Tx_Sensitive_Info/CWE319_Cleartext_Tx_Sensitive_Info__URLConnection_driverManager_14.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 183,
+                  "startColumn": 0,
+                  "snippet": {
+                    "text": "hardcoded_password"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "9d53378acfcc5ef90f2daa4cc0ba339ecfe36761e6f99b18d82406519522d231",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 85
+          }
+        },
+        {
+          "ruleId": "CWE-259",
+          "level": "error",
+          "message": {
+            "text": "Hard-coded password used for authentication / key derivation"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE319_Cleartext_Tx_Sensitive_Info/CWE319_Cleartext_Tx_Sensitive_Info__URLConnection_driverManager_14.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 257,
+                  "startColumn": 0,
+                  "snippet": {
+                    "text": "hardcoded_password"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "9d53378acfcc5ef90f2daa4cc0ba339ecfe36761e6f99b18d82406519522d231",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 85
+          }
+        },
+        {
+          "ruleId": "CWE-798",
+          "level": "error",
+          "message": {
+            "text": "Hard-coded credentials found in source code"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE319_Cleartext_Tx_Sensitive_Info/CWE319_Cleartext_Tx_Sensitive_Info__URLConnection_driverManager_14.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 171,
+                  "startColumn": 13,
+                  "snippet": {
+                    "text": "password = \"Password1234!\""
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "36c1f18152b3c7e66f4c722753a3c06706afb06b80eca50a89ac9e93b5a32eda",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 70,
+            "detectionSources": [
+              "pattern"
+            ]
+          }
+        },
+        {
+          "ruleId": "CWE-798",
+          "level": "error",
+          "message": {
+            "text": "Hard-coded credentials found in source code"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE319_Cleartext_Tx_Sensitive_Info/CWE319_Cleartext_Tx_Sensitive_Info__URLConnection_driverManager_14.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 240,
+                  "startColumn": 13,
+                  "snippet": {
+                    "text": "password = \"Password1234!\""
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "2f3306b53b5d8d7569baaabdb6c054295a23928da27153a45d51c88c8ce802ab",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 70,
+            "detectionSources": [
+              "pattern"
+            ]
+          }
+        },
+        {
+          "ruleId": "CWE-798",
+          "level": "error",
+          "message": {
+            "text": "Hard-coded credentials found in source code"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE319_Cleartext_Tx_Sensitive_Info/CWE319_Cleartext_Tx_Sensitive_Info__URLConnection_kerberosKey_68a.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 103,
+                  "startColumn": 9,
+                  "snippet": {
+                    "text": "password = \"Password1234!\""
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "1dce7fa02a182e34cd313b6c18b8c71db29184a66d897bd58e9338268a49557c",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 70,
+            "detectionSources": [
+              "pattern"
+            ]
+          }
+        },
+        {
+          "ruleId": "CWE-798",
+          "level": "error",
+          "message": {
+            "text": "Hard-coded credentials found in source code"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE319_Cleartext_Tx_Sensitive_Info/CWE319_Cleartext_Tx_Sensitive_Info__URLConnection_kerberosKey_71a.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 103,
+                  "startColumn": 9,
+                  "snippet": {
+                    "text": "password = \"Password1234!\""
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "1dad3c79538ab27f39fe8f2ebd3d0b979a6b68875598b6ef90b35a1f168b0796",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 70,
+            "detectionSources": [
+              "pattern"
+            ]
+          }
+        },
+        {
+          "ruleId": "CWE-259",
+          "level": "error",
+          "message": {
+            "text": "Hard-coded password used for authentication / key derivation"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE319_Cleartext_Tx_Sensitive_Info/CWE319_Cleartext_Tx_Sensitive_Info__connect_tcp_driverManager_14.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 196,
+                  "startColumn": 0,
+                  "snippet": {
+                    "text": "hardcoded_password"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "fd62f2637a20af8ac4b0faeaee35b13107ba4e149190a807fd6082bce38dd3de",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 85
+          }
+        },
+        {
+          "ruleId": "CWE-259",
+          "level": "error",
+          "message": {
+            "text": "Hard-coded password used for authentication / key derivation"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE319_Cleartext_Tx_Sensitive_Info/CWE319_Cleartext_Tx_Sensitive_Info__connect_tcp_driverManager_14.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 270,
+                  "startColumn": 0,
+                  "snippet": {
+                    "text": "hardcoded_password"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "fd62f2637a20af8ac4b0faeaee35b13107ba4e149190a807fd6082bce38dd3de",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 85
+          }
+        },
+        {
+          "ruleId": "CWE-798",
+          "level": "error",
+          "message": {
+            "text": "Hard-coded credentials found in source code"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE319_Cleartext_Tx_Sensitive_Info/CWE319_Cleartext_Tx_Sensitive_Info__connect_tcp_driverManager_14.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 253,
+                  "startColumn": 13,
+                  "snippet": {
+                    "text": "password = \"Password1234!\""
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "e0498808da9e7226eb6fce6514d428894483bb0156a55d9d510dff3ae35134eb",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 70,
+            "detectionSources": [
+              "pattern"
+            ]
+          }
+        },
+        {
+          "ruleId": "CWE-798",
+          "level": "error",
+          "message": {
+            "text": "Hard-coded credentials found in source code"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE319_Cleartext_Tx_Sensitive_Info/CWE319_Cleartext_Tx_Sensitive_Info__connect_tcp_driverManager_14.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 184,
+                  "startColumn": 13,
+                  "snippet": {
+                    "text": "password = \"Password1234!\""
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "6f472ee639fd9beff57378d5fb80ff47a65312f9cd83c613aa9adc599082a7e7",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 70,
+            "detectionSources": [
+              "pattern"
+            ]
+          }
+        },
+        {
+          "ruleId": "CWE-259",
+          "level": "error",
+          "message": {
+            "text": "Hard-coded password used for authentication / key derivation"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE319_Cleartext_Tx_Sensitive_Info/CWE319_Cleartext_Tx_Sensitive_Info__connect_tcp_passwordAuth_03.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 145,
+                  "startColumn": 0,
+                  "snippet": {
+                    "text": "hardcoded_password"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "55022b12fc1c1fb736864d3551dbb09cdd089f230ab73c7ccd764211feac63ca",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 85
+          }
+        },
+        {
+          "ruleId": "CWE-259",
+          "level": "error",
+          "message": {
+            "text": "Hard-coded password used for authentication / key derivation"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE319_Cleartext_Tx_Sensitive_Info/CWE319_Cleartext_Tx_Sensitive_Info__connect_tcp_passwordAuth_03.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 173,
+                  "startColumn": 0,
+                  "snippet": {
+                    "text": "hardcoded_password"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "55022b12fc1c1fb736864d3551dbb09cdd089f230ab73c7ccd764211feac63ca",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 85
+          }
+        },
+        {
+          "ruleId": "CWE-798",
+          "level": "error",
+          "message": {
+            "text": "Hard-coded credentials found in source code"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE319_Cleartext_Tx_Sensitive_Info/CWE319_Cleartext_Tx_Sensitive_Info__connect_tcp_passwordAuth_03.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 136,
+                  "startColumn": 13,
+                  "snippet": {
+                    "text": "password = \"Password1234!\""
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "688a0586df29aab9bb9685d9c08b58cc91bfd43347890f80232aa4086e4872c7",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 70,
+            "detectionSources": [
+              "pattern"
+            ]
+          }
+        },
+        {
+          "ruleId": "CWE-798",
+          "level": "error",
+          "message": {
+            "text": "Hard-coded credentials found in source code"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE319_Cleartext_Tx_Sensitive_Info/CWE319_Cleartext_Tx_Sensitive_Info__connect_tcp_passwordAuth_03.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 159,
+                  "startColumn": 13,
+                  "snippet": {
+                    "text": "password = \"Password1234!\""
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "8608d33a52a047918c2cf379232c0ab0e9b2f62cccb90447f3f355eb64dc2dea",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 70,
+            "detectionSources": [
+              "pattern"
+            ]
+          }
+        },
+        {
+          "ruleId": "CWE-259",
+          "level": "error",
+          "message": {
+            "text": "Hard-coded password used for authentication / key derivation"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE319_Cleartext_Tx_Sensitive_Info/CWE319_Cleartext_Tx_Sensitive_Info__send_53a.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 33,
+                  "startColumn": 0,
+                  "snippet": {
+                    "text": "hardcoded_password"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "4ff9d5f2ca6e67d1ebcb8a38031edd7baf425991c1b6c18aa172bd962940dd5a",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 85
+          }
+        },
+        {
+          "ruleId": "CWE-259",
+          "level": "error",
+          "message": {
+            "text": "Hard-coded password used for authentication / key derivation"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE319_Cleartext_Tx_Sensitive_Info/CWE319_Cleartext_Tx_Sensitive_Info__send_53a.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 65,
+                  "startColumn": 0,
+                  "snippet": {
+                    "text": "hardcoded_password"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "4ff9d5f2ca6e67d1ebcb8a38031edd7baf425991c1b6c18aa172bd962940dd5a",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 85
+          }
+        },
+        {
+          "ruleId": "CWE-259",
+          "level": "error",
+          "message": {
+            "text": "Hard-coded password used for authentication / key derivation"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE319_Cleartext_Tx_Sensitive_Info/CWE319_Cleartext_Tx_Sensitive_Info__send_81a.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 33,
+                  "startColumn": 0,
+                  "snippet": {
+                    "text": "hardcoded_password"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "a5c4dbd7abf7742a44899b850fb23f01509a4151865927184bef27f49545aee9",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 85
+          }
+        },
+        {
+          "ruleId": "CWE-259",
+          "level": "error",
+          "message": {
+            "text": "Hard-coded password used for authentication / key derivation"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE319_Cleartext_Tx_Sensitive_Info/CWE319_Cleartext_Tx_Sensitive_Info__send_81a.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 67,
+                  "startColumn": 0,
+                  "snippet": {
+                    "text": "hardcoded_password"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "a5c4dbd7abf7742a44899b850fb23f01509a4151865927184bef27f49545aee9",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 85
+          }
+        },
+        {
+          "ruleId": "CWE-338",
+          "level": "error",
+          "message": {
+            "text": "Cryptographically weak PRNG (Math.random / java.util.Random)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE338_Weak_PRNG/CWE338_Weak_PRNG__math_01.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 28,
+                  "startColumn": 0,
+                  "snippet": {
+                    "text": "weak_prng"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "52d5d02a2b28a13ba47e7faede582000b92578ac27f71a9bfbe9d90fa06e3135",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 85
+          }
+        },
+        {
+          "ruleId": "CWE-338",
+          "level": "error",
+          "message": {
+            "text": "Cryptographically weak PRNG (Math.random / java.util.Random)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE338_Weak_PRNG/CWE338_Weak_PRNG__math_06.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 35,
+                  "startColumn": 0,
+                  "snippet": {
+                    "text": "weak_prng"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "ee798f9209f0ee2ac53aaf1e116815727b661f16c16ac317d2beca2ed721cbf3",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 85
+          }
+        },
+        {
+          "ruleId": "CWE-338",
+          "level": "error",
+          "message": {
+            "text": "Cryptographically weak PRNG (Math.random / java.util.Random)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE338_Weak_PRNG/CWE338_Weak_PRNG__math_07.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 35,
+                  "startColumn": 0,
+                  "snippet": {
+                    "text": "weak_prng"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "0d0fd41ab5f80bc6f4865ef724a23a67f41f1812cecfc2bf0852d1c3c8ba9f63",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 85
+          }
+        },
+        {
+          "ruleId": "CWE-338",
+          "level": "error",
+          "message": {
+            "text": "Cryptographically weak PRNG (Math.random / java.util.Random)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE338_Weak_PRNG/CWE338_Weak_PRNG__math_17.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 29,
+                  "startColumn": 0,
+                  "snippet": {
+                    "text": "weak_prng"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "ee54bc425c1183e177338447ef832672cf2aa7a8b8eea2914c3405e48d29b625",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 85
+          }
+        },
+        {
+          "ruleId": "CWE-330",
+          "level": "error",
+          "message": {
+            "text": "Weak random number generator used for security-sensitive values (Detected by 2 patterns)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE338_Weak_PRNG/CWE338_Weak_PRNG__util_01.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 30,
+                  "startColumn": 25,
+                  "snippet": {
+                    "text": "new Random()"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "06061f41c930de6fdefad6210574bbdd531a55b76a039806e8be81a7bac8e6a6",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 70,
+            "detectionSources": [
+              "pattern"
+            ]
+          }
+        },
+        {
+          "ruleId": "CWE-330",
+          "level": "error",
+          "message": {
+            "text": "Weak random number generator used for security-sensitive values (Detected by 2 patterns)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE338_Weak_PRNG/CWE338_Weak_PRNG__util_08.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 45,
+                  "startColumn": 29,
+                  "snippet": {
+                    "text": "new Random()"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "cc49530d06fd36a0d44ab78507cfb1eea1eec4f2621c9f9f697bf7e2a5a5b5da",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 70,
+            "detectionSources": [
+              "pattern"
+            ]
+          }
+        },
+        {
+          "ruleId": "CWE-330",
+          "level": "error",
+          "message": {
+            "text": "Weak random number generator used for security-sensitive values (Detected by 2 patterns)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE338_Weak_PRNG/CWE338_Weak_PRNG__util_09.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 31,
+                  "startColumn": 29,
+                  "snippet": {
+                    "text": "new Random()"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "836c8b0f257deacd39cbb4160889d4198336f1bbabaddf221176abc8163ae501",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 70,
+            "detectionSources": [
+              "pattern"
+            ]
+          }
+        },
+        {
+          "ruleId": "CWE-330",
+          "level": "error",
+          "message": {
+            "text": "Weak random number generator used for security-sensitive values (Detected by 2 patterns)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE338_Weak_PRNG/CWE338_Weak_PRNG__util_14.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 31,
+                  "startColumn": 29,
+                  "snippet": {
+                    "text": "new Random()"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "5a1914b17b3eacaf47beef5077dafe4264c09399951c26c615e3f32839291203",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 70,
+            "detectionSources": [
+              "pattern"
+            ]
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "error",
+          "message": {
+            "text": "File path built from user input without canonicalization (Detected by 2 analyzers via pattern)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE36_Absolute_Path_Traversal/CWE36_Absolute_Path_Traversal__File_12.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 49,
+                  "startColumn": 38,
+                  "snippet": {
+                    "text": "path_traversal"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "e1ac28fa920859daea66033ffad40d8843004ba616e7ca7462054bd821bbad2b",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 88,
+            "detectionSources": [
+              "pattern"
+            ]
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "error",
+          "message": {
+            "text": "File path built from user input without canonicalization (Detected by 2 analyzers via pattern)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE36_Absolute_Path_Traversal/CWE36_Absolute_Path_Traversal__File_12.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 121,
+                  "startColumn": 42,
+                  "snippet": {
+                    "text": "path_traversal"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "6cf746263f2c60987f9edc0ba223b1341dd7f17b122657b62939d2b40d415ec2",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 88,
+            "detectionSources": [
+              "pattern"
+            ]
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "error",
+          "message": {
+            "text": "File path built from user input without canonicalization"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE36_Absolute_Path_Traversal/CWE36_Absolute_Path_Traversal__File_12.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 113,
+                  "startColumn": 24,
+                  "snippet": {
+                    "text": "path_traversal"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "cb7ed3d4f5c7baf370d60732e9a77094131c27418db9bcfa86c7ece9cc38d894",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 88
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "error",
+          "message": {
+            "text": "File path built from user input without canonicalization (Detected by 2 analyzers via pattern)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE36_Absolute_Path_Traversal/CWE36_Absolute_Path_Traversal__URLConnection_08.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 120,
+                  "startColumn": 42,
+                  "snippet": {
+                    "text": "path_traversal"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "8358b8d2a7040eb038e46b3ae412d7c4daa226813be9bde72bf18eebb58b1752",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 88,
+            "detectionSources": [
+              "pattern"
+            ]
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "error",
+          "message": {
+            "text": "File path built from user input without canonicalization"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE36_Absolute_Path_Traversal/CWE36_Absolute_Path_Traversal__URLConnection_08.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 112,
+                  "startColumn": 24,
+                  "snippet": {
+                    "text": "path_traversal"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "3e8342578763e157ace99eee700c31b285b1bc26943a9d9309c7a893f12e57ab",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 88
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "error",
+          "message": {
+            "text": "File path built from user input without canonicalization (Detected by 2 analyzers via pattern)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE36_Absolute_Path_Traversal/CWE36_Absolute_Path_Traversal__URLConnection_13.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 106,
+                  "startColumn": 42,
+                  "snippet": {
+                    "text": "path_traversal"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "1c8efcbd8cc91d5209f9f3f5c5b6a9c3142b856bf404930f7c2c6c1c01266b09",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 88,
+            "detectionSources": [
+              "pattern"
+            ]
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "error",
+          "message": {
+            "text": "File path built from user input without canonicalization"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE36_Absolute_Path_Traversal/CWE36_Absolute_Path_Traversal__URLConnection_13.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 98,
+                  "startColumn": 24,
+                  "snippet": {
+                    "text": "path_traversal"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "24cba3e06dd2e7ff4b9f45762a8398198cc1286e0fdfbf2317d304961a0c1963",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 88
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "error",
+          "message": {
+            "text": "File path taken from a variable without canonicalization / base-dir check"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE36_Absolute_Path_Traversal/CWE36_Absolute_Path_Traversal__connect_tcp_75b.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 46,
+                  "startColumn": 0,
+                  "snippet": {
+                    "text": "path_traversal"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "cd386bc7fd25db33dbbc39eb1bfd040af461ea489efe398133b527f103c38902",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 88
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "error",
+          "message": {
+            "text": "File path taken from a variable without canonicalization / base-dir check"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE36_Absolute_Path_Traversal/CWE36_Absolute_Path_Traversal__connect_tcp_75b.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 159,
+                  "startColumn": 0,
+                  "snippet": {
+                    "text": "path_traversal"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "cd386bc7fd25db33dbbc39eb1bfd040af461ea489efe398133b527f103c38902",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 88
+          }
+        },
+        {
+          "ruleId": "CWE-502",
+          "level": "error",
+          "message": {
+            "text": "Untrusted data deserialized without validation - may lead to Remote Code Execution (RCE)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE36_Absolute_Path_Traversal/CWE36_Absolute_Path_Traversal__connect_tcp_75b.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 40,
+                  "startColumn": 33,
+                  "snippet": {
+                    "text": "new ObjectInputStream("
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "c42fd6ae9d8847435ac3db0a141afc12b53e2b26befe9f8bd80da804c931fdcf",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 85,
+            "detectionSources": [
+              "pattern"
+            ]
+          }
+        },
+        {
+          "ruleId": "CWE-502",
+          "level": "error",
+          "message": {
+            "text": "Untrusted data deserialized without validation - may lead to Remote Code Execution (RCE)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE36_Absolute_Path_Traversal/CWE36_Absolute_Path_Traversal__connect_tcp_75b.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 153,
+                  "startColumn": 33,
+                  "snippet": {
+                    "text": "new ObjectInputStream("
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "c42fd6ae9d8847435ac3db0a141afc12b53e2b26befe9f8bd80da804c931fdcf",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 85,
+            "detectionSources": [
+              "pattern"
+            ]
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "error",
+          "message": {
+            "text": "Untrusted data used in file path (Detected by 2 patterns)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE36_Absolute_Path_Traversal/CWE36_Absolute_Path_Traversal__connect_tcp_75b.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 54,
+                  "startColumn": 47,
+                  "snippet": {
+                    "text": "new FileInputStream(file)"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "7dacf4fe506f4f287d1ab33f50bf5c99a3d6cee29cd3ed83a2615608556ca08f",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 73,
+            "detectionSources": [
+              "pattern"
+            ]
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "error",
+          "message": {
+            "text": "Untrusted data used in file path (Detected by 2 patterns)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE36_Absolute_Path_Traversal/CWE36_Absolute_Path_Traversal__connect_tcp_75b.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 167,
+                  "startColumn": 47,
+                  "snippet": {
+                    "text": "new FileInputStream(file)"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "7dacf4fe506f4f287d1ab33f50bf5c99a3d6cee29cd3ed83a2615608556ca08f",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 73,
+            "detectionSources": [
+              "pattern"
+            ]
+          }
+        },
+        {
+          "ruleId": "java-object-deserialization",
+          "level": "error",
+          "message": {
+            "text": "Deserializing untrusted data can execute gadget chains"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE36_Absolute_Path_Traversal/CWE36_Absolute_Path_Traversal__connect_tcp_75b.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 40,
+                  "startColumn": 33,
+                  "endLine": 40,
+                  "snippet": {
+                    "text": "new ObjectInputStream(streamByteArrayInput)"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "65c1f6c65953ad9eaac0a551393c79790491639e1afc3fdf6abe2516fbdf71f6",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 90,
+            "detectionSources": [
+              "pack-ast"
+            ]
+          }
+        },
+        {
+          "ruleId": "java-object-deserialization",
+          "level": "error",
+          "message": {
+            "text": "Deserializing untrusted data can execute gadget chains"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE36_Absolute_Path_Traversal/CWE36_Absolute_Path_Traversal__connect_tcp_75b.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 153,
+                  "startColumn": 33,
+                  "endLine": 153,
+                  "snippet": {
+                    "text": "new ObjectInputStream(streamByteArrayInput)"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "65c1f6c65953ad9eaac0a551393c79790491639e1afc3fdf6abe2516fbdf71f6",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 90,
+            "detectionSources": [
+              "pack-ast"
+            ]
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "error",
+          "message": {
+            "text": "File path taken from a variable without canonicalization / base-dir check"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE36_Absolute_Path_Traversal/CWE36_Absolute_Path_Traversal__getParameter_Servlet_74b.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 36,
+                  "startColumn": 0,
+                  "snippet": {
+                    "text": "path_traversal"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "14b01f40af8a25baffb67de20c50ba6f26198d7fb0b8e88bb662f9a889376fd4",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 88
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "error",
+          "message": {
+            "text": "File path taken from a variable without canonicalization / base-dir check"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE36_Absolute_Path_Traversal/CWE36_Absolute_Path_Traversal__getParameter_Servlet_74b.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 105,
+                  "startColumn": 0,
+                  "snippet": {
+                    "text": "path_traversal"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "14b01f40af8a25baffb67de20c50ba6f26198d7fb0b8e88bb662f9a889376fd4",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 88
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "error",
+          "message": {
+            "text": "Untrusted data used in file path (Detected by 2 patterns)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE36_Absolute_Path_Traversal/CWE36_Absolute_Path_Traversal__getParameter_Servlet_74b.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 44,
+                  "startColumn": 43,
+                  "snippet": {
+                    "text": "new FileInputStream(file)"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "bb727739aeac80b0581cfd987911cd9f2aa4c4a9dafd11317cbf1fe889d065e5",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 73,
+            "detectionSources": [
+              "pattern"
+            ]
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "error",
+          "message": {
+            "text": "Untrusted data used in file path (Detected by 2 patterns)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE36_Absolute_Path_Traversal/CWE36_Absolute_Path_Traversal__getParameter_Servlet_74b.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 113,
+                  "startColumn": 43,
+                  "snippet": {
+                    "text": "new FileInputStream(file)"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "bb727739aeac80b0581cfd987911cd9f2aa4c4a9dafd11317cbf1fe889d065e5",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 73,
+            "detectionSources": [
+              "pattern"
+            ]
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "error",
+          "message": {
+            "text": "File path taken from a variable without canonicalization / base-dir check"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE36_Absolute_Path_Traversal/CWE36_Absolute_Path_Traversal__listen_tcp_81_bad.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 34,
+                  "startColumn": 0,
+                  "snippet": {
+                    "text": "path_traversal"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "4ff2d4319994ce563c15860bc72c681cdb169c91df74041ccd3f8931560aca6c",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 88
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "error",
+          "message": {
+            "text": "Untrusted data used in file path (Detected by 2 patterns)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE36_Absolute_Path_Traversal/CWE36_Absolute_Path_Traversal__listen_tcp_81_bad.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 42,
+                  "startColumn": 43,
+                  "snippet": {
+                    "text": "new FileInputStream(file)"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "56aecca76ec7cbfc814c1ed15d58c53c8ac51176ceb89b2ae68da5d662bfe232",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 73,
+            "detectionSources": [
+              "pattern"
+            ]
+          }
+        },
+        {
+          "ruleId": "java-runtime-exec-concat",
+          "level": "error",
+          "message": {
+            "text": "Concatenating input into an exec command enables injection"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE78_OS_Command_Injection/CWE78_OS_Command_Injection__Property_14.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 54,
+                  "startColumn": 27,
+                  "endLine": 54,
+                  "snippet": {
+                    "text": "Runtime.getRuntime().exec(osCommand + data)"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "ae85dbb1608895201bf91d975e6a305ba1d6fd6ae3c2eb51a330dc6f98b5b68c",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 90,
+            "detectionSources": [
+              "pack-ast"
+            ]
+          }
+        },
+        {
+          "ruleId": "java-runtime-exec-concat",
+          "level": "error",
+          "message": {
+            "text": "Concatenating input into an exec command enables injection"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE78_OS_Command_Injection/CWE78_OS_Command_Injection__URLConnection_21.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 56,
+                  "startColumn": 27,
+                  "endLine": 56,
+                  "snippet": {
+                    "text": "Runtime.getRuntime().exec(osCommand + data)"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "2691e54fa5d191421c6438f9e7865f63730883abfc991d21b1bfae7119aadd2f",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 90,
+            "detectionSources": [
+              "pack-ast"
+            ]
+          }
+        },
+        {
+          "ruleId": "java-runtime-exec-concat",
+          "level": "error",
+          "message": {
+            "text": "Concatenating input into an exec command enables injection"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE78_OS_Command_Injection/CWE78_OS_Command_Injection__getParameter_Servlet_41.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 41,
+                  "startColumn": 27,
+                  "endLine": 41,
+                  "snippet": {
+                    "text": "Runtime.getRuntime().exec(osCommand + data)"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "d501f29fc7d0525883b2e51de2054789ac44dd1db77e5e3e5b9bd1cb377d8cdc",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 90,
+            "detectionSources": [
+              "pack-ast"
+            ]
+          }
+        },
+        {
+          "ruleId": "CWE-78",
+          "level": "error",
+          "message": {
+            "text": "Untrusted data used in OS command execution (Detected by 2 patterns) (Detected by 2 analyzers via pattern)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE78_OS_Command_Injection/CWE78_OS_Command_Injection__getQueryString_Servlet_08.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 81,
+                  "startColumn": 27,
+                  "snippet": {
+                    "text": "Runtime.getRuntime().exec(osCommand + data)"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "16bf5e46201243078c6ee91dfd06232a288214139156feaace75b12850eed921",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 85,
+            "detectionSources": [
+              "pattern"
+            ]
+          }
+        },
+        {
+          "ruleId": "java-runtime-exec-concat",
+          "level": "error",
+          "message": {
+            "text": "Concatenating input into an exec command enables injection"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE78_OS_Command_Injection/CWE78_OS_Command_Injection__getQueryString_Servlet_08.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 81,
+                  "startColumn": 27,
+                  "endLine": 81,
+                  "snippet": {
+                    "text": "Runtime.getRuntime().exec(osCommand + data)"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "9c08b129989d5e0ca65be80716d069a5c4e0dc463acf4c13775c2e143bcb6f1b",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 90,
+            "detectionSources": [
+              "pack-ast"
+            ]
+          }
+        },
+        {
+          "ruleId": "CWE-78",
+          "level": "error",
+          "message": {
+            "text": "OS command built via string concatenation (Runtime.exec) (Detected by 2 analyzers via pattern)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE78_OS_Command_Injection/CWE78_OS_Command_Injection__listen_tcp_22a.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 49,
+                  "startColumn": 26,
+                  "snippet": {
+                    "text": "command_injection"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "89ab7f3d6a37e5a9dc5594fb927faec58f1e7828851a56ebafc8ccb215c8af21",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 85,
+            "detectionSources": [
+              "pattern"
+            ]
+          }
+        },
+        {
+          "ruleId": "CWE-78",
+          "level": "error",
+          "message": {
+            "text": "OS command built via string concatenation (Runtime.exec) (Detected by 2 analyzers via pattern)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE78_OS_Command_Injection/CWE78_OS_Command_Injection__listen_tcp_22a.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 86,
+                  "startColumn": 26,
+                  "snippet": {
+                    "text": "command_injection"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "89ab7f3d6a37e5a9dc5594fb927faec58f1e7828851a56ebafc8ccb215c8af21",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 85,
+            "detectionSources": [
+              "pattern"
+            ]
+          }
+        },
+        {
+          "ruleId": "CWE-78",
+          "level": "error",
+          "message": {
+            "text": "OS command built via string concatenation (Runtime.exec) (Detected by 2 analyzers via pattern)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE78_OS_Command_Injection/CWE78_OS_Command_Injection__listen_tcp_22a.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 112,
+                  "startColumn": 26,
+                  "snippet": {
+                    "text": "command_injection"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "89ab7f3d6a37e5a9dc5594fb927faec58f1e7828851a56ebafc8ccb215c8af21",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 85,
+            "detectionSources": [
+              "pattern"
+            ]
+          }
+        },
+        {
+          "ruleId": "java-runtime-exec-concat",
+          "level": "error",
+          "message": {
+            "text": "Concatenating input into an exec command enables injection"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE78_OS_Command_Injection/CWE78_OS_Command_Injection__listen_tcp_22a.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 49,
+                  "startColumn": 27,
+                  "endLine": 49,
+                  "snippet": {
+                    "text": "Runtime.getRuntime().exec(osCommand + data)"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "d6e9a777301b9cc638cc9ff43e6fa9d1feba7bb20c8dc75b6649952f219b3150",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 90,
+            "detectionSources": [
+              "pack-ast"
+            ]
+          }
+        },
+        {
+          "ruleId": "java-runtime-exec-concat",
+          "level": "error",
+          "message": {
+            "text": "Concatenating input into an exec command enables injection"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE78_OS_Command_Injection/CWE78_OS_Command_Injection__listen_tcp_22a.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 86,
+                  "startColumn": 27,
+                  "endLine": 86,
+                  "snippet": {
+                    "text": "Runtime.getRuntime().exec(osCommand + data)"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "d6e9a777301b9cc638cc9ff43e6fa9d1feba7bb20c8dc75b6649952f219b3150",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 90,
+            "detectionSources": [
+              "pack-ast"
+            ]
+          }
+        },
+        {
+          "ruleId": "java-runtime-exec-concat",
+          "level": "error",
+          "message": {
+            "text": "Concatenating input into an exec command enables injection"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE78_OS_Command_Injection/CWE78_OS_Command_Injection__listen_tcp_22a.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 112,
+                  "startColumn": 27,
+                  "endLine": 112,
+                  "snippet": {
+                    "text": "Runtime.getRuntime().exec(osCommand + data)"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "d6e9a777301b9cc638cc9ff43e6fa9d1feba7bb20c8dc75b6649952f219b3150",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 90,
+            "detectionSources": [
+              "pack-ast"
+            ]
+          }
+        },
+        {
+          "ruleId": "CWE-79",
+          "level": "error",
+          "message": {
+            "text": "Untrusted data flow: User input flows to Dangerous operation through 1 steps without sanitization\nRelated detections: Unescaped data written to HTTP response (XSS)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE80_XSS/s01/CWE80_XSS__CWE182_Servlet_URLConnection_03.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 95,
+                  "startColumn": 12,
+                  "snippet": {
+                    "text": "xss"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "c02c6fd58b5277e5b2be3a6d544972b6263b1a37a8ed04e63a84a8cdb77d5080",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 90
+          }
+        },
+        {
+          "ruleId": "CWE-79",
+          "level": "error",
+          "message": {
+            "text": "Untrusted data flow: User input flows to Dangerous operation through 1 steps without sanitization\nRelated detections: Unescaped data written to HTTP response (XSS)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE80_XSS/s01/CWE80_XSS__Servlet_File_09.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 109,
+                  "startColumn": 12,
+                  "snippet": {
+                    "text": "xss"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "ef684d4b810b665ab5ec8a2539bba557cbd7b9852563459be8f873413ed9f881",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 90
+          }
+        },
+        {
+          "ruleId": "CWE-79",
+          "level": "error",
+          "message": {
+            "text": "Untrusted data flow: User input flows to Dangerous operation through 1 steps without sanitization\nRelated detections: Unescaped data written to HTTP response (XSS)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE80_XSS/s01/CWE80_XSS__Servlet_File_11.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 109,
+                  "startColumn": 12,
+                  "snippet": {
+                    "text": "xss"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "7a1b248eff369eff8bd50513704f43b754245da0c068894c0f18e68d4bce24b6",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 90
+          }
+        },
+        {
+          "ruleId": "CWE-79",
+          "level": "error",
+          "message": {
+            "text": "Untrusted data flow: HTTP request parameter flows to Dangerous operation through 1 steps without sanitization\nRelated detections: Unescaped data written to HTTP response (XSS)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE80_XSS/s01/CWE80_XSS__Servlet_getParameter_Servlet_15.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 45,
+                  "startColumn": 12,
+                  "snippet": {
+                    "text": "xss"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "6a5d786b4427f69a520d43782a5f75f6763d923d84014cd4c857daeab0b7b34a",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 90
+          }
+        },
+        {
+          "ruleId": "CWE-79",
+          "level": "error",
+          "message": {
+            "text": "Untrusted data flow: User input flows to Dangerous operation through 2 steps without sanitization\nRelated detections: Unescaped data written to HTTP response (XSS)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE83_XSS_Attribute/CWE83_XSS_Attribute__Servlet_connect_tcp_21.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 45,
+                  "startColumn": 12,
+                  "snippet": {
+                    "text": "xss"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "ac496d35513a6f5e69c631852e6c1107831293c1f7855ebd8e9442aa0f7f6a51",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 90
+          }
+        },
+        {
+          "ruleId": "java-sql-concat",
+          "level": "error",
+          "message": {
+            "text": "Concatenating values into SQL enables injection"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE89_SQL_Injection/s02/CWE89_SQL_Injection__Environment_executeQuery_53d.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 42,
+                  "startColumn": 38,
+                  "endLine": 42,
+                  "snippet": {
+                    "text": "executeQuery(\"select * from users where name='\"+"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "27e09880b41f2607bb0cc58847705ca191a98c885d029d089bf6b120252e077a",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 80,
+            "detectionSources": [
+              "pack-ast",
+              "pattern"
+            ]
+          }
+        },
+        {
+          "ruleId": "java-sql-concat",
+          "level": "error",
+          "message": {
+            "text": "Concatenating values into SQL enables injection"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE89_SQL_Injection/s02/CWE89_SQL_Injection__Environment_executeQuery_53d.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 105,
+                  "startColumn": 38,
+                  "endLine": 105,
+                  "snippet": {
+                    "text": "executeQuery(\"select * from users where name='\"+"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "27e09880b41f2607bb0cc58847705ca191a98c885d029d089bf6b120252e077a",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 80,
+            "detectionSources": [
+              "pack-ast",
+              "pattern"
+            ]
+          }
+        },
+        {
+          "ruleId": "java-sql-concat",
+          "level": "error",
+          "message": {
+            "text": "Concatenating values into SQL enables injection"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE89_SQL_Injection/s02/CWE89_SQL_Injection__getParameter_Servlet_executeBatch_71b.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 46,
+                  "startColumn": 34,
+                  "endLine": 46,
+                  "snippet": {
+                    "text": "addBatch(\"update users set hitcount=hitcount+1 where name='\" +"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "c72ddfe0696dcc41b640e4682e5933b80e1a8d7a69f6ca90736b6b430eed65b3",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 80,
+            "detectionSources": [
+              "pack-ast",
+              "pattern"
+            ]
+          }
+        },
+        {
+          "ruleId": "java-sql-concat",
+          "level": "error",
+          "message": {
+            "text": "Concatenating values into SQL enables injection"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE89_SQL_Injection/s02/CWE89_SQL_Injection__getParameter_Servlet_executeBatch_71b.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 110,
+                  "startColumn": 34,
+                  "endLine": 110,
+                  "snippet": {
+                    "text": "addBatch(\"update users set hitcount=hitcount+1 where name='\" +"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "c72ddfe0696dcc41b640e4682e5933b80e1a8d7a69f6ca90736b6b430eed65b3",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 80,
+            "detectionSources": [
+              "pack-ast",
+              "pattern"
+            ]
+          }
+        },
+        {
+          "ruleId": "java-sql-concat",
+          "level": "error",
+          "message": {
+            "text": "Concatenating values into SQL enables injection"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE89_SQL_Injection/s03/CWE89_SQL_Injection__getParameter_Servlet_prepareStatement_14.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 53,
+                  "startColumn": 45,
+                  "endLine": 53,
+                  "snippet": {
+                    "text": "prepareStatement(\"insert into users (status) values ('updated') where name='\"+"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "b4b2b37495d0a48cc7ba01eaafbab6987a13a49a4360a45b026a337947b8e28f",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 80,
+            "detectionSources": [
+              "pack-ast"
+            ]
+          }
+        },
+        {
+          "ruleId": "CWE-89",
+          "level": "error",
+          "message": {
+            "text": "SQL query built via string concatenation in Java (Detected by 2 analyzers via pattern)\nRelated detections: Untrusted data flow: HTTP request parameter flows to SQL query through 2 steps without sanitization"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE89_SQL_Injection/s03/CWE89_SQL_Injection__getParameter_Servlet_prepareStatement_14.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 54,
+                  "startColumn": 37,
+                  "snippet": {
+                    "text": "Boolean result = sqlStatement.execute();"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "87ee108c134ca61c8dee6cb25fa29308a97e91c5f0160b8a0ae6b051fb0119c1",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 95,
+            "detectionSources": [
+              "dfg-taint"
+            ]
+          }
+        },
+        {
+          "ruleId": "java-sql-concat",
+          "level": "error",
+          "message": {
+            "text": "Concatenating values into SQL enables injection"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE89_SQL_Injection/s04/CWE89_SQL_Injection__Property_prepareStatement_14.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 53,
+                  "startColumn": 45,
+                  "endLine": 53,
+                  "snippet": {
+                    "text": "prepareStatement(\"insert into users (status) values ('updated') where name='\"+"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "cb83c7849adc94d0c76517e578050dc08bb4baba92568bdf0d68097a73968ce1",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 80,
+            "detectionSources": [
+              "pack-ast"
+            ]
+          }
+        },
+        {
+          "ruleId": "CWE-89",
+          "level": "error",
+          "message": {
+            "text": "SQL query built via string concatenation in Java (Detected by 2 analyzers via pattern)\nRelated detections: Untrusted data flow: Environment variable flows to SQL query through 2 steps without sanitization"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE89_SQL_Injection/s04/CWE89_SQL_Injection__Property_prepareStatement_14.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 54,
+                  "startColumn": 37,
+                  "snippet": {
+                    "text": "Boolean result = sqlStatement.execute();"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "582a6917d798e53810da5cb65ed9f54e62179edc75226b9db9dafee7f5ad6dce",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 95,
+            "detectionSources": [
+              "dfg-taint"
+            ]
+          }
+        },
+        {
+          "ruleId": "java-sql-concat",
+          "level": "error",
+          "message": {
+            "text": "Concatenating values into SQL enables injection"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE89_SQL_Injection/s04/CWE89_SQL_Injection__URLConnection_executeUpdate_71b.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 42,
+                  "startColumn": 41,
+                  "endLine": 42,
+                  "snippet": {
+                    "text": "executeUpdate(\"insert into users (status) values ('updated') where name='\"+"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "259b792a439f5a820a86d50ddf43ff615380ddecf131bb5a7eb8fabd662889c2",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 80,
+            "detectionSources": [
+              "pack-ast",
+              "pattern"
+            ]
+          }
+        },
+        {
+          "ruleId": "java-sql-concat",
+          "level": "error",
+          "message": {
+            "text": "Concatenating values into SQL enables injection"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE89_SQL_Injection/s04/CWE89_SQL_Injection__URLConnection_executeUpdate_71b.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 93,
+                  "startColumn": 41,
+                  "endLine": 93,
+                  "snippet": {
+                    "text": "executeUpdate(\"insert into users (status) values ('updated') where name='\"+"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "259b792a439f5a820a86d50ddf43ff615380ddecf131bb5a7eb8fabd662889c2",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 80,
+            "detectionSources": [
+              "pack-ast",
+              "pattern"
+            ]
+          }
+        },
+        {
+          "ruleId": "java-sql-concat",
+          "level": "error",
+          "message": {
+            "text": "Concatenating values into SQL enables injection"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE89_SQL_Injection/s04/CWE89_SQL_Injection__URLConnection_prepareStatement_15.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 107,
+                  "startColumn": 45,
+                  "endLine": 107,
+                  "snippet": {
+                    "text": "prepareStatement(\"insert into users (status) values ('updated') where name='\"+"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "a29439464e92d2878d229773e50fe094a44ab3ae8105b2e346deb4ee24aa3a50",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 80,
+            "detectionSources": [
+              "pack-ast"
+            ]
+          }
+        },
+        {
+          "ruleId": "CWE-89",
+          "level": "error",
+          "message": {
+            "text": "SQL query built via string concatenation in Java (Detected by 2 analyzers via pattern)\nRelated detections: Untrusted data flow: User input flows to SQL query through 2 steps without sanitization"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE89_SQL_Injection/s04/CWE89_SQL_Injection__URLConnection_prepareStatement_15.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 108,
+                  "startColumn": 37,
+                  "snippet": {
+                    "text": "Boolean result = sqlStatement.execute();"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "cc6ffc505820b39085bd35e928925e0a8928261610478af35fe65ec29635bf6c",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 95,
+            "detectionSources": [
+              "dfg-taint"
+            ]
+          }
+        },
+        {
+          "ruleId": "java-ldap-search-concat",
+          "level": "error",
+          "message": {
+            "text": "Concatenating values into an LDAP search filter enables LDAP injection"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE90_LDAP_Injection/CWE90_LDAP_Injection__URLConnection_61a.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 44,
+                  "startColumn": 29,
+                  "endLine": 44,
+                  "snippet": {
+                    "text": "\"(cn=\" + data"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "dfae4a2e41377bbd03c8ae8af33b91fa7494125d72464925d2fe646cbb6eee26",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 80,
+            "detectionSources": [
+              "pack-ast",
+              "pattern"
+            ]
+          }
+        },
+        {
+          "ruleId": "java-ldap-search-concat",
+          "level": "error",
+          "message": {
+            "text": "Concatenating values into an LDAP search filter enables LDAP injection"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE90_LDAP_Injection/CWE90_LDAP_Injection__URLConnection_61a.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 103,
+                  "startColumn": 29,
+                  "endLine": 103,
+                  "snippet": {
+                    "text": "\"(cn=\" + data"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "dfae4a2e41377bbd03c8ae8af33b91fa7494125d72464925d2fe646cbb6eee26",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 80,
+            "detectionSources": [
+              "pack-ast",
+              "pattern"
+            ]
+          }
+        },
+        {
+          "ruleId": "java-ldap-search-concat",
+          "level": "error",
+          "message": {
+            "text": "Concatenating values into an LDAP search filter enables LDAP injection"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE90_LDAP_Injection/CWE90_LDAP_Injection__URLConnection_68b.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 43,
+                  "startColumn": 29,
+                  "endLine": 43,
+                  "snippet": {
+                    "text": "\"(cn=\" + data"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "4375bf177930fd212262297a14b0f293f09cf67924229faba69997ab938188bc",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 80,
+            "detectionSources": [
+              "pack-ast",
+              "pattern"
+            ]
+          }
+        },
+        {
+          "ruleId": "java-ldap-search-concat",
+          "level": "error",
+          "message": {
+            "text": "Concatenating values into an LDAP search filter enables LDAP injection"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE90_LDAP_Injection/CWE90_LDAP_Injection__URLConnection_68b.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 97,
+                  "startColumn": 29,
+                  "endLine": 97,
+                  "snippet": {
+                    "text": "\"(cn=\" + data"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "4375bf177930fd212262297a14b0f293f09cf67924229faba69997ab938188bc",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 80,
+            "detectionSources": [
+              "pack-ast",
+              "pattern"
+            ]
+          }
+        },
+        {
+          "ruleId": "java-ldap-search-concat",
+          "level": "error",
+          "message": {
+            "text": "Concatenating values into an LDAP search filter enables LDAP injection"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE90_LDAP_Injection/CWE90_LDAP_Injection__console_readLine_73b.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 45,
+                  "startColumn": 29,
+                  "endLine": 45,
+                  "snippet": {
+                    "text": "\"(cn=\" + data"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "fd366f0c324ec35ef1e2cc0bc9e5c24288b7513f7fab0c256a606fde8055c28a",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 80,
+            "detectionSources": [
+              "pack-ast",
+              "pattern"
+            ]
+          }
+        },
+        {
+          "ruleId": "java-ldap-search-concat",
+          "level": "error",
+          "message": {
+            "text": "Concatenating values into an LDAP search filter enables LDAP injection"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE90_LDAP_Injection/CWE90_LDAP_Injection__console_readLine_73b.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 99,
+                  "startColumn": 29,
+                  "endLine": 99,
+                  "snippet": {
+                    "text": "\"(cn=\" + data"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "fd366f0c324ec35ef1e2cc0bc9e5c24288b7513f7fab0c256a606fde8055c28a",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 80,
+            "detectionSources": [
+              "pack-ast",
+              "pattern"
+            ]
+          }
+        },
+        {
+          "ruleId": "java-ldap-search-concat",
+          "level": "error",
+          "message": {
+            "text": "Concatenating values into an LDAP search filter enables LDAP injection"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE90_LDAP_Injection/CWE90_LDAP_Injection__getQueryString_Servlet_71b.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 44,
+                  "startColumn": 29,
+                  "endLine": 44,
+                  "snippet": {
+                    "text": "\"(cn=\" + data"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "786aa343a6d5bb87150f302757b1273f186238eb9d2d385092afd97372d5269f",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 80,
+            "detectionSources": [
+              "pack-ast",
+              "pattern"
+            ]
+          }
+        },
+        {
+          "ruleId": "java-ldap-search-concat",
+          "level": "error",
+          "message": {
+            "text": "Concatenating values into an LDAP search filter enables LDAP injection"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE90_LDAP_Injection/CWE90_LDAP_Injection__getQueryString_Servlet_71b.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 98,
+                  "startColumn": 29,
+                  "endLine": 98,
+                  "snippet": {
+                    "text": "\"(cn=\" + data"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "786aa343a6d5bb87150f302757b1273f186238eb9d2d385092afd97372d5269f",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 80,
+            "detectionSources": [
+              "pack-ast",
+              "pattern"
+            ]
+          }
+        },
+        {
+          "ruleId": "java-ldap-search-concat",
+          "level": "error",
+          "message": {
+            "text": "Concatenating values into an LDAP search filter enables LDAP injection"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE90_LDAP_Injection/CWE90_LDAP_Injection__listen_tcp_15.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 137,
+                  "startColumn": 29,
+                  "endLine": 137,
+                  "snippet": {
+                    "text": "\"(cn=\" + data"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "f9228420fb5e06b782a21447b46f44b88fb2392a46986d52f2ca9917d51ec6f5",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 80,
+            "detectionSources": [
+              "pack-ast",
+              "pattern"
+            ]
+          }
+        },
+        {
+          "ruleId": "java-ldap-search-concat",
+          "level": "error",
+          "message": {
+            "text": "Concatenating values into an LDAP search filter enables LDAP injection"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE90_LDAP_Injection/CWE90_LDAP_Injection__listen_tcp_22a.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 51,
+                  "startColumn": 29,
+                  "endLine": 51,
+                  "snippet": {
+                    "text": "\"(cn=\" + data"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "019ae7d29c5e15165976a3b3e62330155e26c8198bafc28d19376f419fddc26d",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 80,
+            "detectionSources": [
+              "pack-ast",
+              "pattern"
+            ]
+          }
+        },
+        {
+          "ruleId": "java-ldap-search-concat",
+          "level": "error",
+          "message": {
+            "text": "Concatenating values into an LDAP search filter enables LDAP injection"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE90_LDAP_Injection/CWE90_LDAP_Injection__listen_tcp_22a.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 119,
+                  "startColumn": 29,
+                  "endLine": 119,
+                  "snippet": {
+                    "text": "\"(cn=\" + data"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "019ae7d29c5e15165976a3b3e62330155e26c8198bafc28d19376f419fddc26d",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 80,
+            "detectionSources": [
+              "pack-ast",
+              "pattern"
+            ]
+          }
+        },
+        {
+          "ruleId": "java-ldap-search-concat",
+          "level": "error",
+          "message": {
+            "text": "Concatenating values into an LDAP search filter enables LDAP injection"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "x/Java/src/testcases/CWE90_LDAP_Injection/CWE90_LDAP_Injection__listen_tcp_22a.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 176,
+                  "startColumn": 29,
+                  "endLine": 176,
+                  "snippet": {
+                    "text": "\"(cn=\" + data"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "019ae7d29c5e15165976a3b3e62330155e26c8198bafc28d19376f419fddc26d",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 80,
+            "detectionSources": [
+              "pack-ast",
+              "pattern"
+            ]
+          }
+        }
+      ],
+      "invocations": [
+        {
+          "executionSuccessful": true,
+          "properties": {
+            "jokalalaProvenance": {
+              "analyzerPackage": "jokalala-cli@0.2.21",
+              "argv": [
+                "C:\\Users\\joaqu\\jokalala\\sprint-p2-wt\\cli-rust\\target\\release\\jokalala.exe",
+                "scan",
+                ".",
+                "--backend",
+                "local",
+                "--precision",
+                "high",
+                "--no-llm",
+                "--output",
+                "sarif",
+                "--output-file",
+                "C:\\Users\\joaqu\\jokalala\\sprint-p2-wt\\benchmarks\\independent-comparison\\round3-freeze\\runs\\2026-11-27\\juliet3-jokalala\\jokalala-pr.sarif"
+              ],
+              "backend": "local",
+              "backendFallback": false,
+              "backendLabel": "local analyzer service",
+              "cliBinarySha256": "e99e9d89553503a6c217a3ad1e0d484c83a9405e69ab282f5cafc26aab01a674",
+              "cliVersion": "0.2.21",
+              "gitCommit": "a8d8ae87257a579b4a3c62b293db8b2ce3cf7171",
+              "gitDirty": true,
+              "host": {
+                "arch": "x86_64",
+                "os": "windows"
+              },
+              "policyPacks": [],
+              "profile": "pr",
+              "schemaVersion": "jokalala-provenance-1"
+            }
+          },
+          "commandLine": "C:\\Users\\joaqu\\jokalala\\sprint-p2-wt\\cli-rust\\target\\release\\jokalala.exe scan . --backend local --precision high --no-llm --output sarif --output-file C:\\Users\\joaqu\\jokalala\\sprint-p2-wt\\benchmarks\\independent-comparison\\round3-freeze\\runs\\2026-11-27\\juliet3-jokalala\\jokalala-pr.sarif",
+          "arguments": [
+            "C:\\Users\\joaqu\\jokalala\\sprint-p2-wt\\cli-rust\\target\\release\\jokalala.exe",
+            "scan",
+            ".",
+            "--backend",
+            "local",
+            "--precision",
+            "high",
+            "--no-llm",
+            "--output",
+            "sarif",
+            "--output-file",
+            "C:\\Users\\joaqu\\jokalala\\sprint-p2-wt\\benchmarks\\independent-comparison\\round3-freeze\\runs\\2026-11-27\\juliet3-jokalala\\jokalala-pr.sarif"
+          ]
+        }
+      ],
+      "originalUriBaseIds": {
+        "%SRCROOT%": {
+          "description": {
+            "text": "Repository root"
+          },
+          "uri": "file:///C:/Users/joaqu/jokalala/sprint-p2-wt/benchmarks/independent-comparison/round3-freeze/runs/2026-11-27/juliet3-src/"
+        }
+      },
+      "properties": {
+        "jokalalaProvenance": {
+          "analyzerPackage": "jokalala-cli@0.2.21",
+          "argv": [
+            "C:\\Users\\joaqu\\jokalala\\sprint-p2-wt\\cli-rust\\target\\release\\jokalala.exe",
+            "scan",
+            ".",
+            "--backend",
+            "local",
+            "--precision",
+            "high",
+            "--no-llm",
+            "--output",
+            "sarif",
+            "--output-file",
+            "C:\\Users\\joaqu\\jokalala\\sprint-p2-wt\\benchmarks\\independent-comparison\\round3-freeze\\runs\\2026-11-27\\juliet3-jokalala\\jokalala-pr.sarif"
+          ],
+          "backend": "local",
+          "backendFallback": false,
+          "backendLabel": "local analyzer service",
+          "cliBinarySha256": "e99e9d89553503a6c217a3ad1e0d484c83a9405e69ab282f5cafc26aab01a674",
+          "cliVersion": "0.2.21",
+          "gitCommit": "a8d8ae87257a579b4a3c62b293db8b2ce3cf7171",
+          "gitDirty": true,
+          "host": {
+            "arch": "x86_64",
+            "os": "windows"
+          },
+          "policyPacks": [],
+          "profile": "pr",
+          "schemaVersion": "jokalala-provenance-1"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+codeql=C:\Users\joaqu\AppData\Local\codeql-2.27.5\codeql\codeql.exe
+VUL4J-1-parent create exit=0 wall_s=150.73
+VUL4J-1-parent analyze exit=0 wall_s=140.999
+VUL4J-1-patch create exit=0 wall_s=143.956
+VUL4J-1-patch analyze exit=0 wall_s=1681.759
+VUL4J-17-parent create exit=0 wall_s=208.961
+VUL4J-17-parent analyze exit=0 wall_s=122.924
+VUL4J-17-patch create exit=0 wall_s=195.053
+VUL4J-17-patch analyze exit=0 wall_s=154.412

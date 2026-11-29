@@ -1,0 +1,14 @@
+Initializing database at C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\independent-comparison\round3-freeze\runs\2026-11-27\vul4j-codeql\VUL4J-6\patch\db.
+Running build command: []
+Running command in C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\independent-comparison\round3-freeze\vul4j-filesets\VUL4J-6\patch: [C:\Users\joaqu\AppData\Local\codeql-2.27.5\codeql\java\tools\autobuild.cmd]
+Finalizing database at C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\independent-comparison\round3-freeze\runs\2026-11-27\vul4j-codeql\VUL4J-6\patch\db.
+Running pre-finalize script C:\Users\joaqu\AppData\Local\codeql-2.27.5\codeql\java\tools\pre-finalize.cmd in C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\independent-comparison\round3-freeze\vul4j-filesets\VUL4J-6\patch.
+Running command in C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\independent-comparison\round3-freeze\vul4j-filesets\VUL4J-6\patch: [C:\Users\joaqu\AppData\Local\codeql-2.27.5\codeql\java\tools\pre-finalize.cmd]
+Pre-finalize script C:\Users\joaqu\AppData\Local\codeql-2.27.5\codeql\java\tools\pre-finalize.cmd completed in 6375 ms.
+Running TRAP import for CodeQL database at C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\independent-comparison\round3-freeze\runs\2026-11-27\vul4j-codeql\VUL4J-6\patch\db...
+Importing TRAP files
+Merging relations
+Finished writing database (relations: 437.71 KiB; string pool: 2.41 MiB).
+TRAP import complete (32.3s).
+Finished zipping source archive (4.41 KiB).
+Successfully created database at C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\independent-comparison\round3-freeze\runs\2026-11-27\vul4j-codeql\VUL4J-6\patch\db.

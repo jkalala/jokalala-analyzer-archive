@@ -1,0 +1,20 @@
+
+╭────────────────────────────────────────────────────────╮
+│ 🔍 Jokalala Security Scan • Standard                   │
+│ v0.2.21 • Local Analysis                               │
+╰────────────────────────────────────────────────────────╯
+
+  ⚙️  Configuration
+  ├─ Backend        Local (local analyzer service)
+  ├─ Language       Auto-detected (Java)
+  ├─ Concurrency    2 workers
+  ├─ Features       LLM ✗ • CVE ✓ • DFG ✓ • Quality ✗
+  ├─ Files          519
+  └─ Min severity   low
+
+  ⚡ Scanning 519 files...
+  ⚙ CVE ✓ · LLM ✗ · Cross-file ✓
+
+---stderr---
+
+wrapper_s=2319.982 exit=-1

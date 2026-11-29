@@ -1,0 +1,3433 @@
+{
+  "$schema": "https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "Jokalala Security Analyzer",
+          "version": "0.2.21",
+          "informationUri": "https://jokalala.com",
+          "rules": [
+            {
+              "id": "CWE-22",
+              "name": "Path Traversal",
+              "shortDescription": {
+                "text": "Path Traversal"
+              },
+              "fullDescription": {
+                "text": "Potential path traversal pattern"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "helpUri": "https://cwe.mitre.org/data/definitions/22.html",
+              "help": {
+                "text": "Potential path traversal pattern",
+                "markdown": "**Path Traversal**\n\nPotential path traversal pattern\n\nPotential path traversal pattern"
+              },
+              "properties": {
+                "security-severity": "5.0",
+                "tags": [
+                  "security",
+                  "CWE-22"
+                ]
+              }
+            },
+            {
+              "id": "CWE-89",
+              "name": "SQL Injection Risk",
+              "shortDescription": {
+                "text": "SQL Injection Risk"
+              },
+              "fullDescription": {
+                "text": "Potential SQL query - ensure parameterized queries are used"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "helpUri": "https://cwe.mitre.org/data/definitions/89.html",
+              "help": {
+                "text": "Potential SQL query - ensure parameterized queries are used",
+                "markdown": "**SQL Injection Risk**\n\nPotential SQL query - ensure parameterized queries are used\n\nPotential SQL query - ensure parameterized queries are used"
+              },
+              "properties": {
+                "security-severity": "7.0",
+                "tags": [
+                  "security",
+                  "CWE-89"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "CWE-89",
+          "level": "error",
+          "message": {
+            "text": "Potential SQL query - ensure parameterized queries are used"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/resources/db/h2/data.sql",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1,
+                  "snippet": {
+                    "text": "INSERT INTO vets VALUES (default, 'James', 'Carter');"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "aa41b015bbbfc760b3eaa63bd218e695630f18ca69d1d02345711ebb60a8e880",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 65
+          }
+        },
+        {
+          "ruleId": "CWE-89",
+          "level": "error",
+          "message": {
+            "text": "Potential SQL query - ensure parameterized queries are used"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/resources/db/h2/data.sql",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 2,
+                  "snippet": {
+                    "text": "INSERT INTO vets VALUES (default, 'Helen', 'Leary');"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "0a7eb64f7471c936d7b4d67417fdcde5b7840520f0fcac151645ea28f53530e7",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 65
+          }
+        },
+        {
+          "ruleId": "CWE-89",
+          "level": "error",
+          "message": {
+            "text": "Potential SQL query - ensure parameterized queries are used"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/resources/db/h2/data.sql",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 3,
+                  "snippet": {
+                    "text": "INSERT INTO vets VALUES (default, 'Linda', 'Douglas');"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "87b56b9a4103f0427f97138b5315565defaa9a891babd3266b078127aaddae4a",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 65
+          }
+        },
+        {
+          "ruleId": "CWE-89",
+          "level": "error",
+          "message": {
+            "text": "Potential SQL query - ensure parameterized queries are used"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/resources/db/h2/data.sql",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 4,
+                  "snippet": {
+                    "text": "INSERT INTO vets VALUES (default, 'Rafael', 'Ortega');"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "cfc26cc84c141d328c6474db666da823ae2f764e8366e718dd80d1d06c1d5e6c",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 65
+          }
+        },
+        {
+          "ruleId": "CWE-89",
+          "level": "error",
+          "message": {
+            "text": "Potential SQL query - ensure parameterized queries are used"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/resources/db/h2/data.sql",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 5,
+                  "snippet": {
+                    "text": "INSERT INTO vets VALUES (default, 'Henry', 'Stevens');"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "6987c78cd4fb78afc69cd5cc970f6e11f4ff9823bd2c386fa244e926f674c008",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 65
+          }
+        },
+        {
+          "ruleId": "CWE-89",
+          "level": "error",
+          "message": {
+            "text": "Potential SQL query - ensure parameterized queries are used"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/resources/db/h2/data.sql",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 6,
+                  "snippet": {
+                    "text": "INSERT INTO vets VALUES (default, 'Sharon', 'Jenkins');"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "77614717636d0edf0849d4883afbb4e10819339ca212d4a6e4e74811191d92ae",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 65
+          }
+        },
+        {
+          "ruleId": "CWE-89",
+          "level": "error",
+          "message": {
+            "text": "Potential SQL query - ensure parameterized queries are used"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/resources/db/h2/data.sql",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 8,
+                  "snippet": {
+                    "text": "INSERT INTO specialties VALUES (default, 'radiology');"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "71a58bfd9a5f04ed59b2822757ff6ef454db1169e4adbd0957770eda005c2041",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 65
+          }
+        },
+        {
+          "ruleId": "CWE-89",
+          "level": "error",
+          "message": {
+            "text": "Potential SQL query - ensure parameterized queries are used"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/resources/db/h2/data.sql",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 9,
+                  "snippet": {
+                    "text": "INSERT INTO specialties VALUES (default, 'surgery');"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "1905b153c830f241ce40401233c143ac12ba51140140ecbff7876ae2654d0d27",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 65
+          }
+        },
+        {
+          "ruleId": "CWE-89",
+          "level": "error",
+          "message": {
+            "text": "Potential SQL query - ensure parameterized queries are used"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/resources/db/h2/data.sql",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 10,
+                  "snippet": {
+                    "text": "INSERT INTO specialties VALUES (default, 'dentistry');"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "c2d1dfb444e0104fdd69e2384e094fdeb39065c983e1629ef83ff4b09139b206",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 65
+          }
+        },
+        {
+          "ruleId": "CWE-89",
+          "level": "error",
+          "message": {
+            "text": "Potential SQL query - ensure parameterized queries are used"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/resources/db/h2/data.sql",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 18,
+                  "snippet": {
+                    "text": "INSERT INTO types VALUES (default, 'cat');"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "378d3ab5836ec96d23c5845ac9343c92f0d3c2d4b22e391e4c192fbba654f003",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 65
+          }
+        },
+        {
+          "ruleId": "CWE-89",
+          "level": "error",
+          "message": {
+            "text": "Potential SQL query - ensure parameterized queries are used"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/resources/db/h2/data.sql",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 19,
+                  "snippet": {
+                    "text": "INSERT INTO types VALUES (default, 'dog');"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "6a76a65b30fc2c85165dd085864ba68d5e4616365a5e7e3208064969f2777496",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 65
+          }
+        },
+        {
+          "ruleId": "CWE-89",
+          "level": "error",
+          "message": {
+            "text": "Potential SQL query - ensure parameterized queries are used"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/resources/db/h2/data.sql",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 20,
+                  "snippet": {
+                    "text": "INSERT INTO types VALUES (default, 'lizard');"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "61a8203acff9fd280a0b14daa8364009c71ce3d5afbf6dc74b4a315878e71e93",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 65
+          }
+        },
+        {
+          "ruleId": "CWE-89",
+          "level": "error",
+          "message": {
+            "text": "Potential SQL query - ensure parameterized queries are used"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/resources/db/h2/data.sql",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 21,
+                  "snippet": {
+                    "text": "INSERT INTO types VALUES (default, 'snake');"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "734b5df80faa944e3dc90809adcbb7dfe01deffa270ca558c74a3b427245fac1",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 65
+          }
+        },
+        {
+          "ruleId": "CWE-89",
+          "level": "error",
+          "message": {
+            "text": "Potential SQL query - ensure parameterized queries are used"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/resources/db/h2/data.sql",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 22,
+                  "snippet": {
+                    "text": "INSERT INTO types VALUES (default, 'bird');"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "e62d2dff04171f3545972df0253a833533b9a5fe47a241bc927f4d069afb64df",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 65
+          }
+        },
+        {
+          "ruleId": "CWE-89",
+          "level": "error",
+          "message": {
+            "text": "Potential SQL query - ensure parameterized queries are used"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/resources/db/h2/data.sql",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 23,
+                  "snippet": {
+                    "text": "INSERT INTO types VALUES (default, 'hamster');"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "20817bf5fca58fc9399034ad503a5bc93430dbc96372bdcab869715a72a8fa2d",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 65
+          }
+        },
+        {
+          "ruleId": "CWE-89",
+          "level": "error",
+          "message": {
+            "text": "Potential SQL query - ensure parameterized queries are used"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/resources/db/h2/data.sql",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 25,
+                  "snippet": {
+                    "text": "INSERT INTO owners VALUES (default, 'George', 'Franklin', '110 W. Liberty St.', 'Madison', '6085551023');"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "6c0f6461d8c397e20ced593a3cd96e1038819c6b4adda7c37d3e901bc68b13d4",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 65
+          }
+        },
+        {
+          "ruleId": "CWE-89",
+          "level": "error",
+          "message": {
+            "text": "Potential SQL query - ensure parameterized queries are used"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/resources/db/h2/data.sql",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 26,
+                  "snippet": {
+                    "text": "INSERT INTO owners VALUES (default, 'Betty', 'Davis', '638 Cardinal Ave.', 'Sun Prairie', '6085551749');"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "c53647b0f4e6e5f7ffa7af208820323274b4cd4ca0c0def9f9a06fb28d96d2b3",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 65
+          }
+        },
+        {
+          "ruleId": "CWE-89",
+          "level": "error",
+          "message": {
+            "text": "Potential SQL query - ensure parameterized queries are used"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/resources/db/h2/data.sql",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 27,
+                  "snippet": {
+                    "text": "INSERT INTO owners VALUES (default, 'Eduardo', 'Rodriquez', '2693 Commerce St.', 'McFarland', '6085558763');"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "6b2434e083a957728e0363c5abf7b7eadd7100c6c383fd63111241dfdb727dc8",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 65
+          }
+        },
+        {
+          "ruleId": "CWE-89",
+          "level": "error",
+          "message": {
+            "text": "Potential SQL query - ensure parameterized queries are used"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/resources/db/h2/data.sql",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 28,
+                  "snippet": {
+                    "text": "INSERT INTO owners VALUES (default, 'Harold', 'Davis', '563 Friendly St.', 'Windsor', '6085553198');"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "43d6e6bcf59f7c4fd571fda8bfb30d9e15b8b0bf8f33e43d84d4d94d830baa7a",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 65
+          }
+        },
+        {
+          "ruleId": "CWE-89",
+          "level": "error",
+          "message": {
+            "text": "Potential SQL query - ensure parameterized queries are used"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/resources/db/h2/data.sql",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 29,
+                  "snippet": {
+                    "text": "INSERT INTO owners VALUES (default, 'Peter', 'McTavish', '2387 S. Fair Way', 'Madison', '6085552765');"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "e79a360505331144ca483a0f42343783cdafd37ec5e3ebbe3c0214321c8528d2",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 65
+          }
+        },
+        {
+          "ruleId": "CWE-89",
+          "level": "error",
+          "message": {
+            "text": "Potential SQL query - ensure parameterized queries are used"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/resources/db/h2/data.sql",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 30,
+                  "snippet": {
+                    "text": "INSERT INTO owners VALUES (default, 'Jean', 'Coleman', '105 N. Lake St.', 'Monona', '6085552654');"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "6761ce9d9b0ed811f90722c3e66b707e2c60e01fd1afbc2f497a6696bfe3a849",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 65
+          }
+        },
+        {
+          "ruleId": "CWE-89",
+          "level": "error",
+          "message": {
+            "text": "Potential SQL query - ensure parameterized queries are used"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/resources/db/h2/data.sql",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 31,
+                  "snippet": {
+                    "text": "INSERT INTO owners VALUES (default, 'Jeff', 'Black', '1450 Oak Blvd.', 'Monona', '6085555387');"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "31c9aa9bc5a7af08d2d93097615da457a03a59818e9c122683d5dc1ffdc861b4",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 65
+          }
+        },
+        {
+          "ruleId": "CWE-89",
+          "level": "error",
+          "message": {
+            "text": "Potential SQL query - ensure parameterized queries are used"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/resources/db/h2/data.sql",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 32,
+                  "snippet": {
+                    "text": "INSERT INTO owners VALUES (default, 'Maria', 'Escobito', '345 Maple St.', 'Madison', '6085557683');"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "be7f4855fd73f009012c61529996e9d8f25d15c4eabfd9f0c73d76daab34133b",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 65
+          }
+        },
+        {
+          "ruleId": "CWE-89",
+          "level": "error",
+          "message": {
+            "text": "Potential SQL query - ensure parameterized queries are used"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/resources/db/h2/data.sql",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 33,
+                  "snippet": {
+                    "text": "INSERT INTO owners VALUES (default, 'David', 'Schroeder', '2749 Blackhawk Trail', 'Madison', '6085559435');"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "6c4cba544be2a02c6052ce7881882bccc5d3cbbb820ca32a15830eb78befa3c6",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 65
+          }
+        },
+        {
+          "ruleId": "CWE-89",
+          "level": "error",
+          "message": {
+            "text": "Potential SQL query - ensure parameterized queries are used"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/resources/db/h2/data.sql",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 34,
+                  "snippet": {
+                    "text": "INSERT INTO owners VALUES (default, 'Carlos', 'Estaban', '2335 Independence La.', 'Waunakee', '6085555487');"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "c17af57d26cf299b9a0a7dee7b95d22a12dbef61aa9e3f66b79ff093717ad2f8",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 65
+          }
+        },
+        {
+          "ruleId": "CWE-89",
+          "level": "error",
+          "message": {
+            "text": "Potential SQL query - ensure parameterized queries are used"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/resources/db/h2/data.sql",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 36,
+                  "snippet": {
+                    "text": "INSERT INTO pets VALUES (default, 'Leo', '2010-09-07', 1, 1);"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "7ae1a16bc30c43a1f05dc46a14be1ca2ca040c694a5c94e03820324c2e90b449",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 65
+          }
+        },
+        {
+          "ruleId": "CWE-89",
+          "level": "error",
+          "message": {
+            "text": "Potential SQL query - ensure parameterized queries are used"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/resources/db/h2/data.sql",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 37,
+                  "snippet": {
+                    "text": "INSERT INTO pets VALUES (default, 'Basil', '2012-08-06', 6, 2);"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "1963f251f39715a86855049e70dde20ad1d1ad9afbd2f72cd61d730fe7d76f96",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 65
+          }
+        },
+        {
+          "ruleId": "CWE-89",
+          "level": "error",
+          "message": {
+            "text": "Potential SQL query - ensure parameterized queries are used"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/resources/db/h2/data.sql",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 38,
+                  "snippet": {
+                    "text": "INSERT INTO pets VALUES (default, 'Rosy', '2011-04-17', 2, 3);"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "a535905d47df3663bdba3e5fe713388fb07b856b5d3e299fe066de352b0f7241",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 65
+          }
+        },
+        {
+          "ruleId": "CWE-89",
+          "level": "error",
+          "message": {
+            "text": "Potential SQL query - ensure parameterized queries are used"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/resources/db/h2/data.sql",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 39,
+                  "snippet": {
+                    "text": "INSERT INTO pets VALUES (default, 'Jewel', '2010-03-07', 2, 3);"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "fc93f5d4525d6ee562f87cbb243a4fdaf7e543daf779958fa09d208d95740db1",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 65
+          }
+        },
+        {
+          "ruleId": "CWE-89",
+          "level": "error",
+          "message": {
+            "text": "Potential SQL query - ensure parameterized queries are used"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/resources/db/h2/data.sql",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 40,
+                  "snippet": {
+                    "text": "INSERT INTO pets VALUES (default, 'Iggy', '2010-11-30', 3, 4);"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "2c0bdfcfba81c6d626399d465fad076e4c934f61fe8f138903ac70d2f8f86417",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 65
+          }
+        },
+        {
+          "ruleId": "CWE-89",
+          "level": "error",
+          "message": {
+            "text": "Potential SQL query - ensure parameterized queries are used"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/resources/db/h2/data.sql",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 41,
+                  "snippet": {
+                    "text": "INSERT INTO pets VALUES (default, 'George', '2010-01-20', 4, 5);"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "2d0c9da90aa5cb572d4295d1d65a43c4718b663ac99b26c8d5416d0568198959",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 65
+          }
+        },
+        {
+          "ruleId": "CWE-89",
+          "level": "error",
+          "message": {
+            "text": "Potential SQL query - ensure parameterized queries are used"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/resources/db/h2/data.sql",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 42,
+                  "snippet": {
+                    "text": "INSERT INTO pets VALUES (default, 'Samantha', '2012-09-04', 1, 6);"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "2df8efad256c4abaca4ebef45ca50453d7869683673a46878568f49bf8e653c7",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 65
+          }
+        },
+        {
+          "ruleId": "CWE-89",
+          "level": "error",
+          "message": {
+            "text": "Potential SQL query - ensure parameterized queries are used"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/resources/db/h2/data.sql",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 43,
+                  "snippet": {
+                    "text": "INSERT INTO pets VALUES (default, 'Max', '2012-09-04', 1, 6);"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "cd66275c41b562f6771cbaa76876c3faeb377a337876a27519411ecfdec0d749",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 65
+          }
+        },
+        {
+          "ruleId": "CWE-89",
+          "level": "error",
+          "message": {
+            "text": "Potential SQL query - ensure parameterized queries are used"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/resources/db/h2/data.sql",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 44,
+                  "snippet": {
+                    "text": "INSERT INTO pets VALUES (default, 'Lucky', '2011-08-06', 5, 7);"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "842c3f93eeabbd7e9d54adf520865dbd8a3edef5ca9f3f1e5a174fbb167503cf",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 65
+          }
+        },
+        {
+          "ruleId": "CWE-89",
+          "level": "error",
+          "message": {
+            "text": "Potential SQL query - ensure parameterized queries are used"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/resources/db/h2/data.sql",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 45,
+                  "snippet": {
+                    "text": "INSERT INTO pets VALUES (default, 'Mulligan', '2007-02-24', 2, 8);"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "8b1ac1ff5161dbae7fbc3b64e83e4e93fbe2964a51217de4c7b955b70e686c78",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 65
+          }
+        },
+        {
+          "ruleId": "CWE-89",
+          "level": "error",
+          "message": {
+            "text": "Potential SQL query - ensure parameterized queries are used"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/resources/db/h2/data.sql",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 46,
+                  "snippet": {
+                    "text": "INSERT INTO pets VALUES (default, 'Freddy', '2010-03-09', 5, 9);"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "dcd83f92758513ea414d65266b45a0e52e2aa9735d0d1af9d6baed1b347ae99f",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 65
+          }
+        },
+        {
+          "ruleId": "CWE-89",
+          "level": "error",
+          "message": {
+            "text": "Potential SQL query - ensure parameterized queries are used"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/resources/db/h2/data.sql",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 47,
+                  "snippet": {
+                    "text": "INSERT INTO pets VALUES (default, 'Lucky', '2010-06-24', 2, 10);"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "deffbb4c65b83b80024b17ed013813c7fe3a9fcea71afa96f62099df5fcc99b9",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 65
+          }
+        },
+        {
+          "ruleId": "CWE-89",
+          "level": "error",
+          "message": {
+            "text": "Potential SQL query - ensure parameterized queries are used"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/resources/db/h2/data.sql",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 48,
+                  "snippet": {
+                    "text": "INSERT INTO pets VALUES (default, 'Sly', '2012-06-08', 1, 10);"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "aabd4d86db0aec97f6c401d5592b3775e09dfa6579e2ae1110adde3a2206336d",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 65
+          }
+        },
+        {
+          "ruleId": "CWE-89",
+          "level": "error",
+          "message": {
+            "text": "Potential SQL query - ensure parameterized queries are used"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/resources/db/h2/data.sql",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 50,
+                  "snippet": {
+                    "text": "INSERT INTO visits VALUES (default, 7, '2013-01-01', 'rabies shot');"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "c129700fc8f5860c1abdefb2b3efb33792486d3dfb6c47a1d18dea10d3dd14b4",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 65
+          }
+        },
+        {
+          "ruleId": "CWE-89",
+          "level": "error",
+          "message": {
+            "text": "Potential SQL query - ensure parameterized queries are used"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/resources/db/h2/data.sql",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 51,
+                  "snippet": {
+                    "text": "INSERT INTO visits VALUES (default, 8, '2013-01-02', 'rabies shot');"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "0315deb54eb357d3681a0ca6c23eefe4bf2d8c6e8699cf46ddeb4526563b190c",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 65
+          }
+        },
+        {
+          "ruleId": "CWE-89",
+          "level": "error",
+          "message": {
+            "text": "Potential SQL query - ensure parameterized queries are used"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/resources/db/h2/data.sql",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 52,
+                  "snippet": {
+                    "text": "INSERT INTO visits VALUES (default, 8, '2013-01-03', 'neutered');"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "73622680ef25cfde9d15cebc6c6548cc67f6e3bb507bfa8fc76472ea2b8c5f8d",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 65
+          }
+        },
+        {
+          "ruleId": "CWE-89",
+          "level": "error",
+          "message": {
+            "text": "Potential SQL query - ensure parameterized queries are used"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/resources/db/h2/data.sql",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 53,
+                  "snippet": {
+                    "text": "INSERT INTO visits VALUES (default, 7, '2013-01-04', 'spayed');"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "96a11a3a561c66b69a67761245a017eb3cc34bd3d94a1045abc43b7fb3f4fd8f",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 65
+          }
+        },
+        {
+          "ruleId": "CWE-89",
+          "level": "error",
+          "message": {
+            "text": "Potential SQL query - ensure parameterized queries are used"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/resources/db/postgres/data.sql",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1,
+                  "snippet": {
+                    "text": "INSERT INTO vets (first_name, last_name) SELECT 'James', 'Carter' WHERE NOT EXISTS (SELECT * FROM vets WHERE id=1);"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "af0105b8f3495088dabf32f549aedee1a65df1078f5c87b8a7427072f534e806",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 65
+          }
+        },
+        {
+          "ruleId": "CWE-89",
+          "level": "error",
+          "message": {
+            "text": "Potential SQL query - ensure parameterized queries are used"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/resources/db/postgres/data.sql",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 2,
+                  "snippet": {
+                    "text": "INSERT INTO vets (first_name, last_name) SELECT 'Helen', 'Leary' WHERE NOT EXISTS (SELECT * FROM vets WHERE id=2);"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "4ef8b08bd530c6a15af80941389f549dd0b6b5d9562cdaafc36033c9bd28d3e1",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 65
+          }
+        },
+        {
+          "ruleId": "CWE-89",
+          "level": "error",
+          "message": {
+            "text": "Potential SQL query - ensure parameterized queries are used"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/resources/db/postgres/data.sql",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 3,
+                  "snippet": {
+                    "text": "INSERT INTO vets (first_name, last_name) SELECT 'Linda', 'Douglas' WHERE NOT EXISTS (SELECT * FROM vets WHERE id=3);"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "acf27e68f08e6e798542d0279211d1b7257caa799a3bfe7ff87ac7fadd49c3aa",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 65
+          }
+        },
+        {
+          "ruleId": "CWE-89",
+          "level": "error",
+          "message": {
+            "text": "Potential SQL query - ensure parameterized queries are used"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/resources/db/postgres/data.sql",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 4,
+                  "snippet": {
+                    "text": "INSERT INTO vets (first_name, last_name) SELECT 'Rafael', 'Ortega' WHERE NOT EXISTS (SELECT * FROM vets WHERE id=4);"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "3d2b5485dd4a5ab7bc97667e774737f6305e2f98a7b782191ff2566844a770de",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 65
+          }
+        },
+        {
+          "ruleId": "CWE-89",
+          "level": "error",
+          "message": {
+            "text": "Potential SQL query - ensure parameterized queries are used"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/resources/db/postgres/data.sql",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 5,
+                  "snippet": {
+                    "text": "INSERT INTO vets (first_name, last_name) SELECT 'Henry', 'Stevens' WHERE NOT EXISTS (SELECT * FROM vets WHERE id=5);"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "bdd63f5d6de402ad4c96864bd9d4c06d8b08654dd121c68b0b6985e5c9e02260",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 65
+          }
+        },
+        {
+          "ruleId": "CWE-89",
+          "level": "error",
+          "message": {
+            "text": "Potential SQL query - ensure parameterized queries are used"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/resources/db/postgres/data.sql",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 6,
+                  "snippet": {
+                    "text": "INSERT INTO vets (first_name, last_name) SELECT 'Sharon', 'Jenkins' WHERE NOT EXISTS (SELECT * FROM vets WHERE id=6);"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "26f4087772a040f27dbc16a5b1aa056c1d967dc2910463e73f86c9368443c869",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 65
+          }
+        },
+        {
+          "ruleId": "CWE-89",
+          "level": "error",
+          "message": {
+            "text": "Potential SQL query - ensure parameterized queries are used"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/resources/db/postgres/data.sql",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 8,
+                  "snippet": {
+                    "text": "INSERT INTO specialties (name) SELECT 'radiology' WHERE NOT EXISTS (SELECT * FROM specialties WHERE name='radiology');"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "10937f0d8b659d1bbe6f4b308f6cf969ee93ed0557a7c5dd2b015093d09b15b3",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 65
+          }
+        },
+        {
+          "ruleId": "CWE-89",
+          "level": "error",
+          "message": {
+            "text": "Potential SQL query - ensure parameterized queries are used"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/resources/db/postgres/data.sql",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 9,
+                  "snippet": {
+                    "text": "INSERT INTO specialties (name) SELECT 'surgery' WHERE NOT EXISTS (SELECT * FROM specialties WHERE name='surgery');"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "4ecd54d05423571920405ded8eef75b1a21122f2aec0726a4a4db5fb9cd2521f",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 65
+          }
+        },
+        {
+          "ruleId": "CWE-89",
+          "level": "error",
+          "message": {
+            "text": "Potential SQL query - ensure parameterized queries are used"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/resources/db/postgres/data.sql",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 10,
+                  "snippet": {
+                    "text": "INSERT INTO specialties (name) SELECT 'dentistry' WHERE NOT EXISTS (SELECT * FROM specialties WHERE name='dentistry');"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "79d93aa5fb49b7652ff19ab677f5cda9b9f36a7e3206fde016a32a848b69f116",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 65
+          }
+        },
+        {
+          "ruleId": "CWE-89",
+          "level": "error",
+          "message": {
+            "text": "Potential SQL query - ensure parameterized queries are used"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/resources/db/postgres/data.sql",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 18,
+                  "snippet": {
+                    "text": "INSERT INTO types (name) SELECT 'cat' WHERE NOT EXISTS (SELECT * FROM types WHERE name='cat');"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "05b436c92a4b455ad9e87a5513751af7e82d2939ec90ff91551921e8f9cfae24",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 65
+          }
+        },
+        {
+          "ruleId": "CWE-89",
+          "level": "error",
+          "message": {
+            "text": "Potential SQL query - ensure parameterized queries are used"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/resources/db/postgres/data.sql",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 19,
+                  "snippet": {
+                    "text": "INSERT INTO types (name) SELECT 'dog' WHERE NOT EXISTS (SELECT * FROM types WHERE name='dog');"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "bc3f695581d4298f307f75ce549952a19237209652130d6d5a6299d5b83eee33",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 65
+          }
+        },
+        {
+          "ruleId": "CWE-89",
+          "level": "error",
+          "message": {
+            "text": "Potential SQL query - ensure parameterized queries are used"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/resources/db/postgres/data.sql",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 20,
+                  "snippet": {
+                    "text": "INSERT INTO types (name) SELECT 'lizard' WHERE NOT EXISTS (SELECT * FROM types WHERE name='lizard');"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "477a40fea428a31a5bc689b00a9d69f87e35319058ace0c3695b55dfb7120bba",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 65
+          }
+        },
+        {
+          "ruleId": "CWE-89",
+          "level": "error",
+          "message": {
+            "text": "Potential SQL query - ensure parameterized queries are used"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/resources/db/postgres/data.sql",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 21,
+                  "snippet": {
+                    "text": "INSERT INTO types (name) SELECT 'snake' WHERE NOT EXISTS (SELECT * FROM types WHERE name='snake');"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "5358763b0558fd131285565ee46a48c0e433172768ccc7d34fba60eadd789303",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 65
+          }
+        },
+        {
+          "ruleId": "CWE-89",
+          "level": "error",
+          "message": {
+            "text": "Potential SQL query - ensure parameterized queries are used"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/resources/db/postgres/data.sql",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 22,
+                  "snippet": {
+                    "text": "INSERT INTO types (name) SELECT 'bird' WHERE NOT EXISTS (SELECT * FROM types WHERE name='bird');"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "6bda1a90b53b6cd6774400d09d9268b3a6dc6849fdb15c26864308b32b0c439b",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 65
+          }
+        },
+        {
+          "ruleId": "CWE-89",
+          "level": "error",
+          "message": {
+            "text": "Potential SQL query - ensure parameterized queries are used"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/resources/db/postgres/data.sql",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 23,
+                  "snippet": {
+                    "text": "INSERT INTO types (name) SELECT 'hamster' WHERE NOT EXISTS (SELECT * FROM types WHERE name='hamster');"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "04b2aabe9bf2c4a1f76228d78e2fc08f09621b15e61d4ecff99b73626fd69835",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 65
+          }
+        },
+        {
+          "ruleId": "CWE-89",
+          "level": "error",
+          "message": {
+            "text": "Potential SQL query - ensure parameterized queries are used"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/resources/db/postgres/data.sql",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 25,
+                  "snippet": {
+                    "text": "INSERT INTO owners (first_name, last_name, address, city, telephone) SELECT 'George', 'Franklin', '110 W. Liberty St.', 'Madison', '6085551023' WHERE NOT EXISTS (SELECT * FROM owners WHERE id=1);"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "dd4e0871728f0b183c241e6b94f1efaa67b45c0fd5818a899fd6b35a132d57b3",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 65
+          }
+        },
+        {
+          "ruleId": "CWE-89",
+          "level": "error",
+          "message": {
+            "text": "Potential SQL query - ensure parameterized queries are used"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/resources/db/postgres/data.sql",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 26,
+                  "snippet": {
+                    "text": "INSERT INTO owners (first_name, last_name, address, city, telephone) SELECT 'Betty', 'Davis', '638 Cardinal Ave.', 'Sun Prairie', '6085551749' WHERE NOT EXISTS (SELECT * FROM owners WHERE id=2);"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "34dbe843efd77b086ac91ca69846e54800d25690cacd662fb8cc016caf260137",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 65
+          }
+        },
+        {
+          "ruleId": "CWE-89",
+          "level": "error",
+          "message": {
+            "text": "Potential SQL query - ensure parameterized queries are used"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/resources/db/postgres/data.sql",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 27,
+                  "snippet": {
+                    "text": "INSERT INTO owners (first_name, last_name, address, city, telephone) SELECT 'Eduardo', 'Rodriquez', '2693 Commerce St.', 'McFarland', '6085558763' WHERE NOT EXISTS (SELECT * FROM owners WHERE id=3);"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "c7f25b856298c46814cd4826683e2a73a91bedf1d6e81d670ba14c22dc737e2d",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 65
+          }
+        },
+        {
+          "ruleId": "CWE-89",
+          "level": "error",
+          "message": {
+            "text": "Potential SQL query - ensure parameterized queries are used"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/resources/db/postgres/data.sql",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 28,
+                  "snippet": {
+                    "text": "INSERT INTO owners (first_name, last_name, address, city, telephone) SELECT 'Harold', 'Davis', '563 Friendly St.', 'Windsor', '6085553198' WHERE NOT EXISTS (SELECT * FROM owners WHERE id=4);"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "475bf12b704293fff9cadc69a464349cfa0fc4475107aeaad31c3ed58c439394",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 65
+          }
+        },
+        {
+          "ruleId": "CWE-89",
+          "level": "error",
+          "message": {
+            "text": "Potential SQL query - ensure parameterized queries are used"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/resources/db/postgres/data.sql",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 29,
+                  "snippet": {
+                    "text": "INSERT INTO owners (first_name, last_name, address, city, telephone) SELECT 'Peter', 'McTavish', '2387 S. Fair Way', 'Madison', '6085552765' WHERE NOT EXISTS (SELECT * FROM owners WHERE id=5);"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "5a06f872577e282ec4ea3b87d2d6fd554ac456566f90f36162f64f1299143290",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 65
+          }
+        },
+        {
+          "ruleId": "CWE-89",
+          "level": "error",
+          "message": {
+            "text": "Potential SQL query - ensure parameterized queries are used"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/resources/db/postgres/data.sql",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 30,
+                  "snippet": {
+                    "text": "INSERT INTO owners (first_name, last_name, address, city, telephone) SELECT 'Jean', 'Coleman', '105 N. Lake St.', 'Monona', '6085552654' WHERE NOT EXISTS (SELECT * FROM owners WHERE id=6);"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "eeb50631f7645980cd09df4d298c3eb3370d244d24868f6e1e2e5abe6d583e4e",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 65
+          }
+        },
+        {
+          "ruleId": "CWE-89",
+          "level": "error",
+          "message": {
+            "text": "Potential SQL query - ensure parameterized queries are used"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/resources/db/postgres/data.sql",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 31,
+                  "snippet": {
+                    "text": "INSERT INTO owners (first_name, last_name, address, city, telephone) SELECT 'Jeff', 'Black', '1450 Oak Blvd.', 'Monona', '6085555387' WHERE NOT EXISTS (SELECT * FROM owners WHERE id=7);"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "1a8680c5c2b1ea611139c80011c35ab4745839751835d0758bbb7c977e2985e7",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 65
+          }
+        },
+        {
+          "ruleId": "CWE-89",
+          "level": "error",
+          "message": {
+            "text": "Potential SQL query - ensure parameterized queries are used"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/resources/db/postgres/data.sql",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 32,
+                  "snippet": {
+                    "text": "INSERT INTO owners (first_name, last_name, address, city, telephone) SELECT 'Maria', 'Escobito', '345 Maple St.', 'Madison', '6085557683' WHERE NOT EXISTS (SELECT * FROM owners WHERE id=8);"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "3fa50eeef647df002ad25c79003d7e7c29c68680ee082ee80ab779357a6e6156",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 65
+          }
+        },
+        {
+          "ruleId": "CWE-89",
+          "level": "error",
+          "message": {
+            "text": "Potential SQL query - ensure parameterized queries are used"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/resources/db/postgres/data.sql",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 33,
+                  "snippet": {
+                    "text": "INSERT INTO owners (first_name, last_name, address, city, telephone) SELECT 'David', 'Schroeder', '2749 Blackhawk Trail', 'Madison', '6085559435' WHERE NOT EXISTS (SELECT * FROM owners WHERE id=9);"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "01d1d89a550ec2c0b1583db30f15237546b3f986f2376bc263f6d41fcd9b00f8",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 65
+          }
+        },
+        {
+          "ruleId": "CWE-89",
+          "level": "error",
+          "message": {
+            "text": "Potential SQL query - ensure parameterized queries are used"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/resources/db/postgres/data.sql",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 34,
+                  "snippet": {
+                    "text": "INSERT INTO owners (first_name, last_name, address, city, telephone) SELECT 'Carlos', 'Estaban', '2335 Independence La.', 'Waunakee', '6085555487' WHERE NOT EXISTS (SELECT * FROM owners WHERE id=10);"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "171e3605d12936215b513ccaf53a55cbe4c99f0ccb1fae8ebaa3d09c6556e6f7",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 65
+          }
+        },
+        {
+          "ruleId": "CWE-89",
+          "level": "error",
+          "message": {
+            "text": "Potential SQL query - ensure parameterized queries are used"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/resources/db/postgres/data.sql",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 36,
+                  "snippet": {
+                    "text": "INSERT INTO pets (name, birth_date, type_id, owner_id) SELECT 'Leo', '2000-09-07', 1, 1 WHERE NOT EXISTS (SELECT * FROM pets WHERE id=1);"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "2cca7f9cae906020bde2ec3eab1dfacd90226ead42a061908d58d4120b40816c",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 65
+          }
+        },
+        {
+          "ruleId": "CWE-89",
+          "level": "error",
+          "message": {
+            "text": "Potential SQL query - ensure parameterized queries are used"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/resources/db/postgres/data.sql",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 37,
+                  "snippet": {
+                    "text": "INSERT INTO pets (name, birth_date, type_id, owner_id) SELECT 'Basil', '2002-08-06', 6, 2 WHERE NOT EXISTS (SELECT * FROM pets WHERE id=2);"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "40a7d45d70ccb38aa8d452b7fec9ef581f796a179e72a79ad708f71f0f052cff",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 65
+          }
+        },
+        {
+          "ruleId": "CWE-89",
+          "level": "error",
+          "message": {
+            "text": "Potential SQL query - ensure parameterized queries are used"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/resources/db/postgres/data.sql",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 38,
+                  "snippet": {
+                    "text": "INSERT INTO pets (name, birth_date, type_id, owner_id) SELECT 'Rosy', '2001-04-17', 2, 3 WHERE NOT EXISTS (SELECT * FROM pets WHERE id=3);"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "9bb8e853984e2affc228a1ddf0d8f1eaaaa6028134befd83f8d499cde3243d52",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 65
+          }
+        },
+        {
+          "ruleId": "CWE-89",
+          "level": "error",
+          "message": {
+            "text": "Potential SQL query - ensure parameterized queries are used"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/resources/db/postgres/data.sql",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 39,
+                  "snippet": {
+                    "text": "INSERT INTO pets (name, birth_date, type_id, owner_id) SELECT 'Jewel', '2000-03-07', 2, 3 WHERE NOT EXISTS (SELECT * FROM pets WHERE id=4);"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "c2dc6354b6a79ed990e3ff9af52dbfd40cfacfdd07c4e48f2cbd9f4858baba9f",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 65
+          }
+        },
+        {
+          "ruleId": "CWE-89",
+          "level": "error",
+          "message": {
+            "text": "Potential SQL query - ensure parameterized queries are used"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/resources/db/postgres/data.sql",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 40,
+                  "snippet": {
+                    "text": "INSERT INTO pets (name, birth_date, type_id, owner_id) SELECT 'Iggy', '2000-11-30', 3, 4 WHERE NOT EXISTS (SELECT * FROM pets WHERE id=5);"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "be7c9d28548d3a6cb30d2e5b9b3eebf60c78619dce1c6e3f0151794ff46a49d7",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 65
+          }
+        },
+        {
+          "ruleId": "CWE-89",
+          "level": "error",
+          "message": {
+            "text": "Potential SQL query - ensure parameterized queries are used"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/resources/db/postgres/data.sql",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 41,
+                  "snippet": {
+                    "text": "INSERT INTO pets (name, birth_date, type_id, owner_id) SELECT 'George', '2000-01-20', 4, 5 WHERE NOT EXISTS (SELECT * FROM pets WHERE id=6);"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "0327d3683d1df36f02c01ea4f9bcb860e76bbfafa75f226f6b4e39b7791835f9",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 65
+          }
+        },
+        {
+          "ruleId": "CWE-89",
+          "level": "error",
+          "message": {
+            "text": "Potential SQL query - ensure parameterized queries are used"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/resources/db/postgres/data.sql",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 42,
+                  "snippet": {
+                    "text": "INSERT INTO pets (name, birth_date, type_id, owner_id) SELECT 'Samantha', '1995-09-04', 1, 6 WHERE NOT EXISTS (SELECT * FROM pets WHERE id=7);"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "b0545ae7a6d6e39b510c1fb846b41de1dea7837e400f07a23817a3ad928ae404",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 65
+          }
+        },
+        {
+          "ruleId": "CWE-89",
+          "level": "error",
+          "message": {
+            "text": "Potential SQL query - ensure parameterized queries are used"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/resources/db/postgres/data.sql",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 43,
+                  "snippet": {
+                    "text": "INSERT INTO pets (name, birth_date, type_id, owner_id) SELECT 'Max', '1995-09-04', 1, 6 WHERE NOT EXISTS (SELECT * FROM pets WHERE id=8);"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "14d6b6bcbf2cb3eb48f81c9946e8627fa0ccf29654b5b19c599e070cb7feecfd",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 65
+          }
+        },
+        {
+          "ruleId": "CWE-89",
+          "level": "error",
+          "message": {
+            "text": "Potential SQL query - ensure parameterized queries are used"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/resources/db/postgres/data.sql",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 44,
+                  "snippet": {
+                    "text": "INSERT INTO pets (name, birth_date, type_id, owner_id) SELECT 'Lucky', '1999-08-06', 5, 7 WHERE NOT EXISTS (SELECT * FROM pets WHERE id=9);"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "7dd256bb703c030e101485091cc31e95396a33c0950cda0f209219b4216248d3",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 65
+          }
+        },
+        {
+          "ruleId": "CWE-89",
+          "level": "error",
+          "message": {
+            "text": "Potential SQL query - ensure parameterized queries are used"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/resources/db/postgres/data.sql",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 45,
+                  "snippet": {
+                    "text": "INSERT INTO pets (name, birth_date, type_id, owner_id) SELECT 'Mulligan', '1997-02-24', 2, 8 WHERE NOT EXISTS (SELECT * FROM pets WHERE id=10);"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "f39749890ac4cbb9cd2d68b746f6b190a0d31c3feca0f4872e6c7247a3f78e34",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 65
+          }
+        },
+        {
+          "ruleId": "CWE-89",
+          "level": "error",
+          "message": {
+            "text": "Potential SQL query - ensure parameterized queries are used"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/resources/db/postgres/data.sql",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 46,
+                  "snippet": {
+                    "text": "INSERT INTO pets (name, birth_date, type_id, owner_id) SELECT 'Freddy', '2000-03-09', 5, 9 WHERE NOT EXISTS (SELECT * FROM pets WHERE id=11);"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "380dff2e95d394b6e4e6946551818d5c7fcf1246c518bad0f82342e9f3709df8",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 65
+          }
+        },
+        {
+          "ruleId": "CWE-89",
+          "level": "error",
+          "message": {
+            "text": "Potential SQL query - ensure parameterized queries are used"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/resources/db/postgres/data.sql",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 47,
+                  "snippet": {
+                    "text": "INSERT INTO pets (name, birth_date, type_id, owner_id) SELECT 'Lucky', '2000-06-24', 2, 10 WHERE NOT EXISTS (SELECT * FROM pets WHERE id=12);"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "4d326c5cb95788f88e9bc6b224be222dfbe7376efc2c33a2ed67c0f798889dca",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 65
+          }
+        },
+        {
+          "ruleId": "CWE-89",
+          "level": "error",
+          "message": {
+            "text": "Potential SQL query - ensure parameterized queries are used"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/resources/db/postgres/data.sql",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 48,
+                  "snippet": {
+                    "text": "INSERT INTO pets (name, birth_date, type_id, owner_id) SELECT 'Sly', '2002-06-08', 1, 10 WHERE NOT EXISTS (SELECT * FROM pets WHERE id=13);"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "c5dc28ea72cc8e7667e56475faaae29de82cf6c1b51d85f6320ddf1e17cf2a19",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 65
+          }
+        },
+        {
+          "ruleId": "CWE-89",
+          "level": "error",
+          "message": {
+            "text": "Potential SQL query - ensure parameterized queries are used"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/resources/db/postgres/data.sql",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 50,
+                  "snippet": {
+                    "text": "INSERT INTO visits (pet_id, visit_date, description) SELECT 7, '2010-03-04', 'rabies shot' WHERE NOT EXISTS (SELECT * FROM visits WHERE id=1);"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "54007a161239cbbff5e968b4236edf8a6845ce978e857d23bd549f3b65fb0057",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 65
+          }
+        },
+        {
+          "ruleId": "CWE-89",
+          "level": "error",
+          "message": {
+            "text": "Potential SQL query - ensure parameterized queries are used"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/resources/db/postgres/data.sql",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 51,
+                  "snippet": {
+                    "text": "INSERT INTO visits (pet_id, visit_date, description) SELECT 8, '2011-03-04', 'rabies shot' WHERE NOT EXISTS (SELECT * FROM visits WHERE id=2);"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "bfa93e91a860bda937cd2088b48ae42471153b13f321e8f1ee9591fee2326cde",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 65
+          }
+        },
+        {
+          "ruleId": "CWE-89",
+          "level": "error",
+          "message": {
+            "text": "Potential SQL query - ensure parameterized queries are used"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/resources/db/postgres/data.sql",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 52,
+                  "snippet": {
+                    "text": "INSERT INTO visits (pet_id, visit_date, description) SELECT 8, '2009-06-04', 'neutered' WHERE NOT EXISTS (SELECT * FROM visits WHERE id=3);"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "e490ef264ad3eb47797b85321ad098fa4a339078e557847a059c17158bef3093",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 65
+          }
+        },
+        {
+          "ruleId": "CWE-89",
+          "level": "error",
+          "message": {
+            "text": "Potential SQL query - ensure parameterized queries are used"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/resources/db/postgres/data.sql",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 53,
+                  "snippet": {
+                    "text": "INSERT INTO visits (pet_id, visit_date, description) SELECT 7, '2008-09-04', 'spayed' WHERE NOT EXISTS (SELECT * FROM visits WHERE id=4);"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "e152b13dfa5a7f20c97674acda760e41e80268009b2f2b45e5d3834d708f810c",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 65
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/resources/static/resources/css/petclinic.css",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 9404,
+                  "snippet": {
+                    "text": "src: url(\"../fonts/varela_round-webfont.eot\");"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "24f18994916ab788f6a9a42586c23da741e905b713c1688c47bb49f811b5e269",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/resources/static/resources/css/petclinic.css",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 9405,
+                  "snippet": {
+                    "text": "src: url(\"../fonts/varela_round-webfont.eot?#iefix\") format(\"embedded-opentype\"), url(\"../fonts/varela_round-webfont.woff\") format(\"woff\"), url(\"../fonts/varela_round-webfont.ttf\") format(\"truetype\"), url(\"../fonts/varela_round-webfont.svg#varela_roundregular\") format(\"svg\");"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "b3ed7a88401f6cc5a01a2b16a0212ec86cbdc009e2a8fba79d3e1aa9aa62a460",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/resources/static/resources/css/petclinic.css",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 9411,
+                  "snippet": {
+                    "text": "src: url(\"../fonts/montserrat-webfont.eot\");"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "4d5a87be5cf1be9eccf7c7febc650d756be07c07aabe225d63ff9126b1f6f1ba",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/resources/static/resources/css/petclinic.css",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 9412,
+                  "snippet": {
+                    "text": "src: url(\"../fonts/montserrat-webfont.eot?#iefix\") format(\"embedded-opentype\"), url(\"../fonts/montserrat-webfont.woff\") format(\"woff\"), url(\"../fonts/montserrat-webfont.ttf\") format(\"truetype\"), url(\"../fonts/montserrat-webfont.svg#montserratregular\") format(\"svg\");"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "40ee7ee028b336c9dc1fd65224d5fa27a020851eaeff0fcb7f040d5a997dde28",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/resources/static/resources/css/petclinic.css",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 9453,
+                  "snippet": {
+                    "text": "background: url(\"../images/spring-logo-dataflow.png\") -1px -1px no-repeat;"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "f16ac4762a3f09de44ae8387dc90c029248dd074a69df7dd0d5b2dba6774a0d0",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/resources/static/resources/css/petclinic.css",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 9465,
+                  "snippet": {
+                    "text": "background: url(\"../images/spring-logo-dataflow.png\") -1px -48px no-repeat;"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "b6f18ba0afc3629ed24815efd54b1cb4c81455656789d6f8196b87f566bc822f",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/resources/static/resources/css/petclinic.css",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 9517,
+                  "snippet": {
+                    "text": "background: url(\"../images/spring-logo-dataflow-mobile.png\") 0 center no-repeat; }"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "b778ac56053721ee9b8c4d7a800dd50adef167031e7f8c127ec108d55e2070e3",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/resources/static/resources/css/petclinic.css",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 9532,
+                  "snippet": {
+                    "text": "/*# sourceMappingURL=../../../../../../target/petclinic.css.map */"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "4f0de2932a26ce5e4fe27f19fbf4d4ed0572e2c9bff6923204f8f6f33553e9da",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/resources/templates/error.html",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 6,
+                  "snippet": {
+                    "text": "<img src=\"../static/resources/images/pets.png\" th:src=\"@{/resources/images/pets.png}\" />"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "4f75f1262c3fee5eae6b2d4796808eef800287c86e86077a3b792ff1f91d8632",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/resources/templates/fragments/layout.html",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 76,
+                  "snippet": {
+                    "text": "<img src=\"../static/images/spring-logo.svg\" th:src=\"@{/resources/images/spring-logo.svg}\""
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "340efe46e9ab1abfd8707c1c1dbd737e545044336aab3eb58902cd6b91e7f0d4",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/resources/templates/welcome.html",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 10,
+                  "snippet": {
+                    "text": "<img class=\"img-responsive\" src=\"../static/resources/images/pets.png\" th:src=\"@{/resources/images/pets.png}\" />"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "86177f7a63c529ffc1f4ff49390d1358a4f6a493ecdc2ce82d34e8d5bd6cf81d",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/scss/header.scss",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 11,
+                  "snippet": {
+                    "text": "background: url(\"../images/spring-logo-dataflow.png\") -1px -1px no-repeat;"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "e0010b34a3e8b126196dc20530326b9542becaa567da6a7211a597ec1127ddf9",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/scss/header.scss",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 24,
+                  "snippet": {
+                    "text": "background: url(\"../images/spring-logo-dataflow.png\") -1px -48px no-repeat;"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "dd134faf4b56b9b6a869182de4a339aa08c7c37661ce4d154a687645ac6da4da",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/scss/petclinic.scss",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 16,
+                  "snippet": {
+                    "text": "$icon-font-path:    \"../../webjars/bootstrap/fonts/\";"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "5c349905fd9ae77e400ba1266bd47e4c09dafbec92c90466234090b6124c0685",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/scss/responsive.scss",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 15,
+                  "snippet": {
+                    "text": "background: url(\"../images/spring-logo-dataflow-mobile.png\") 0 center no-repeat;"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "022aaea02fa46e122f2f1ee026ecd6a450d7b54f2db1ea1e031b329192c76cf5",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/scss/typography.scss",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 4,
+                  "snippet": {
+                    "text": "src: url('../fonts/varela_round-webfont.eot');"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "5efc16cdbe692dd51ce66c3f73f0dea253d0ad063994232aeca2303789cacc36",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/scss/typography.scss",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 5,
+                  "snippet": {
+                    "text": "src: url('../fonts/varela_round-webfont.eot?#iefix') format('embedded-opentype'),"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "e6fbcd3be8a428d3b0b557cadbb793ce675391ca01cf8a617005b1fff7a8fc6f",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/scss/typography.scss",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 6,
+                  "snippet": {
+                    "text": "url('../fonts/varela_round-webfont.woff') format('woff'),"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "ad5e836abf74ff3fe7f5a916bfc29c71cb47aa3e4aec1f1e90fd26cfb151038d",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/scss/typography.scss",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 7,
+                  "snippet": {
+                    "text": "url('../fonts/varela_round-webfont.ttf') format('truetype'),"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "d53faf81a1ee393b5674e449f00b5029f1ea84e859eb93927ad875a3937040f9",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/scss/typography.scss",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 8,
+                  "snippet": {
+                    "text": "url('../fonts/varela_round-webfont.svg#varela_roundregular') format('svg');"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "6e3986a35f1373134a7acc34dcde223e9a7bdb6299e8533920612309a4f0025a",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/scss/typography.scss",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 15,
+                  "snippet": {
+                    "text": "src: url('../fonts/montserrat-webfont.eot');"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "7dea79e8647ae66d110544bf1ea552d2c559f0fa561c4de90fbb36a526df142c",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/scss/typography.scss",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 16,
+                  "snippet": {
+                    "text": "src: url('../fonts/montserrat-webfont.eot?#iefix') format('embedded-opentype'),"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "19252868aa0a00b8488dabc1b9ab4cefe874d88c0f290c3f43fb68fa7578793f",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/scss/typography.scss",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 17,
+                  "snippet": {
+                    "text": "url('../fonts/montserrat-webfont.woff') format('woff'),"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "f6d8e2195b4ee85e81550e8ed63331e6214580248d1048f11a9b0aedaca851e5",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/scss/typography.scss",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 18,
+                  "snippet": {
+                    "text": "url('../fonts/montserrat-webfont.ttf') format('truetype'),"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "7c392ff64a00a670288260b273961df786d1d369743355147518137d02e68c80",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "warning",
+          "message": {
+            "text": "Potential path traversal pattern"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/scss/typography.scss",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 19,
+                  "snippet": {
+                    "text": "url('../fonts/montserrat-webfont.svg#montserratregular') format('svg');"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "ba4fd28248dcce9bff73c402bafe7326737e1d2437c1690176091adf13345706",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 55
+          }
+        }
+      ],
+      "invocations": [
+        {
+          "executionSuccessful": true,
+          "properties": {
+            "jokalalaProvenance": {
+              "analyzerPackage": "jokalala-cli@0.2.21",
+              "argv": [
+                "C:\\Users\\joaqu\\jokalala\\sprint-p2-wt\\cli-rust\\target\\release\\jokalala.exe",
+                "scan",
+                ".",
+                "--backend",
+                "offline",
+                "--precision",
+                "high",
+                "--no-llm",
+                "--output",
+                "sarif",
+                "--output-file",
+                "C:\\Users\\joaqu\\jokalala\\sprint-p2-wt\\benchmarks\\engine-comparison\\results\\r41-p3-2026-11-26\\petclinic-jokalala-warm\\jokalala-pr.sarif"
+              ],
+              "backend": "offline",
+              "backendFallback": false,
+              "backendLabel": "offline (forced)",
+              "cliBinarySha256": "e99e9d89553503a6c217a3ad1e0d484c83a9405e69ab282f5cafc26aab01a674",
+              "cliVersion": "0.2.21",
+              "gitCommit": "500158f732419217507c7656904b8e6aa1bcc0d6",
+              "gitDirty": false,
+              "host": {
+                "arch": "x86_64",
+                "os": "windows"
+              },
+              "policyPacks": [],
+              "profile": "pr",
+              "schemaVersion": "jokalala-provenance-1"
+            }
+          },
+          "commandLine": "C:\\Users\\joaqu\\jokalala\\sprint-p2-wt\\cli-rust\\target\\release\\jokalala.exe scan . --backend offline --precision high --no-llm --output sarif --output-file C:\\Users\\joaqu\\jokalala\\sprint-p2-wt\\benchmarks\\engine-comparison\\results\\r41-p3-2026-11-26\\petclinic-jokalala-warm\\jokalala-pr.sarif",
+          "arguments": [
+            "C:\\Users\\joaqu\\jokalala\\sprint-p2-wt\\cli-rust\\target\\release\\jokalala.exe",
+            "scan",
+            ".",
+            "--backend",
+            "offline",
+            "--precision",
+            "high",
+            "--no-llm",
+            "--output",
+            "sarif",
+            "--output-file",
+            "C:\\Users\\joaqu\\jokalala\\sprint-p2-wt\\benchmarks\\engine-comparison\\results\\r41-p3-2026-11-26\\petclinic-jokalala-warm\\jokalala-pr.sarif"
+          ]
+        }
+      ],
+      "originalUriBaseIds": {
+        "%SRCROOT%": {
+          "description": {
+            "text": "Repository root"
+          },
+          "uri": "file:///C:/Users/joaqu/jokalala/sprint-p2-wt/benchmarks/engine-comparison/checkouts/petclinic/"
+        }
+      },
+      "properties": {
+        "jokalalaProvenance": {
+          "analyzerPackage": "jokalala-cli@0.2.21",
+          "argv": [
+            "C:\\Users\\joaqu\\jokalala\\sprint-p2-wt\\cli-rust\\target\\release\\jokalala.exe",
+            "scan",
+            ".",
+            "--backend",
+            "offline",
+            "--precision",
+            "high",
+            "--no-llm",
+            "--output",
+            "sarif",
+            "--output-file",
+            "C:\\Users\\joaqu\\jokalala\\sprint-p2-wt\\benchmarks\\engine-comparison\\results\\r41-p3-2026-11-26\\petclinic-jokalala-warm\\jokalala-pr.sarif"
+          ],
+          "backend": "offline",
+          "backendFallback": false,
+          "backendLabel": "offline (forced)",
+          "cliBinarySha256": "e99e9d89553503a6c217a3ad1e0d484c83a9405e69ab282f5cafc26aab01a674",
+          "cliVersion": "0.2.21",
+          "gitCommit": "500158f732419217507c7656904b8e6aa1bcc0d6",
+          "gitDirty": false,
+          "host": {
+            "arch": "x86_64",
+            "os": "windows"
+          },
+          "policyPacks": [],
+          "profile": "pr",
+          "schemaVersion": "jokalala-provenance-1"
+        }
+      }
+    }
+  ]
+}

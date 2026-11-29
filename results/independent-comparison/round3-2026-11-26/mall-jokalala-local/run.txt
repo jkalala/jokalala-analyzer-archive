@@ -1,0 +1,10 @@
+﻿ended_utc=2026-11-26T17:24:41.4785136Z
+binary=c:\Users\joaqu\jokalala\sprint-p2-wt\cli-rust\target\release\jokalala.exe
+argv=scan . --precision high --no-llm --output sarif --output-file run.sarif
+env=JOKALALA_API_KEY removed from this process only; user environment was not changed
+commit=dcaa93b3150352e5044708d7211b5bed0af4509f
+exit=0
+wall_s=66.529
+peak_working_set_mb=22.52
+note=Same clone as mall-jokalala. Not labeled. Not a Round 3 verdict. The 519-file count matches the Round 2 description and the Round 2 commit is unknown.
+backend=offline fallback. stderr says the monorepo analyzer-service was started on 127.0.0.1:3847, then "local analyzer did not start", then "using offline patterns". A later manual start of cli-rust/analyzer-service failed with MODULE_NOT_FOUND for express. SARIF has 1657 results, all ruleId CWE-89, executionSuccessful true. These counts are the offline pattern engine, not the local analyzer.

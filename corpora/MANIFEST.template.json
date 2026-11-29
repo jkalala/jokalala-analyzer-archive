@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "jokalala-run-manifest-1",
+  "freezeTag": "research/r41-phase1-freeze",
+  "freezeCommit": "24ca0803c3683416c0b1d9da47d6a0d54eda478d",
+  "track": null,
+  "engine": null,
+  "profile": null,
+  "cacheState": null,
+  "backend": null,
+  "backendFallback": false,
+  "argv": [],
+  "exitCode": null,
+  "seconds": null,
+  "cliVersion": null,
+  "cliBinarySha256": null,
+  "codeqlVersion": null,
+  "codeqlPack": null,
+  "corpusCommitOrListSha256": null,
+  "sarifPath": null,
+  "csvPath": null,
+  "host": {
+    "os": null,
+    "cpu": null,
+    "ramGb": null
+  },
+  "notes": []
+}

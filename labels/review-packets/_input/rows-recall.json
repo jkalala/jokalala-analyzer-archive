@@ -1,0 +1,802 @@
+[
+  {
+    "id": "juice-shop-001",
+    "target": "juice-shop",
+    "file": ".github/workflows/ci.yml",
+    "line": 353,
+    "cwe": "CWE-78",
+    "ruleId": "yaml.github-actions.security.gha-curl-pipe-shell.gha-curl-pipe-shell"
+  },
+  {
+    "id": "juice-shop-002",
+    "target": "juice-shop",
+    "file": "infrastructure/terraform/networking.tf",
+    "line": 160,
+    "cwe": "CWE-326",
+    "ruleId": "terraform.aws.security.insecure-load-balancer-tls-version.insecure-load-balancer-tls-version"
+  },
+  {
+    "id": "juice-shop-003",
+    "target": "juice-shop",
+    "file": "routes/userProfile.ts",
+    "line": 65,
+    "cwe": "CWE-95",
+    "ruleId": "javascript.browser.security.eval-detected.eval-detected"
+  },
+  {
+    "id": "juice-shop-004",
+    "target": "juice-shop",
+    "file": "data/static/users.yml",
+    "line": 151,
+    "cwe": "CWE-798",
+    "ruleId": "generic.secrets.security.detected-generic-secret.detected-generic-secret"
+  },
+  {
+    "id": "juice-shop-005",
+    "target": "juice-shop",
+    "file": ".github/workflows/codeql-analysis.yml",
+    "line": 36,
+    "cwe": "CWE-1357",
+    "ruleId": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+  },
+  {
+    "id": "juice-shop-006",
+    "target": "juice-shop",
+    "file": "routes/fileServer.ts",
+    "line": 32,
+    "cwe": "CWE-73",
+    "ruleId": "javascript.express.security.audit.express-res-sendfile.express-res-sendfile"
+  },
+  {
+    "id": "juice-shop-007",
+    "target": "juice-shop",
+    "file": "data/static/codefixes/iacLeakedKeyChallenge_2.tf",
+    "line": 159,
+    "cwe": "CWE-326",
+    "ruleId": "terraform.aws.security.insecure-load-balancer-tls-version.insecure-load-balancer-tls-version"
+  },
+  {
+    "id": "juice-shop-008",
+    "target": "juice-shop",
+    "file": "server.ts",
+    "line": 273,
+    "cwe": "CWE-548",
+    "ruleId": "javascript.express.security.audit.express-check-directory-listing.express-check-directory-listing"
+  },
+  {
+    "id": "juice-shop-009",
+    "target": "juice-shop",
+    "file": "routes/captcha.ts",
+    "line": 22,
+    "cwe": "CWE-95",
+    "ruleId": "javascript.browser.security.eval-detected.eval-detected"
+  },
+  {
+    "id": "juice-shop-010",
+    "target": "juice-shop",
+    "file": ".github/workflows/image_actions.yml",
+    "line": 42,
+    "cwe": "CWE-1357",
+    "ruleId": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+  },
+  {
+    "id": "juice-shop-011",
+    "target": "juice-shop",
+    "file": "data/static/codefixes/iacLeakedKeyChallenge_1.tf",
+    "line": 121,
+    "cwe": "CWE-326",
+    "ruleId": "terraform.aws.security.aws-elb-access-logs-not-enabled.aws-elb-access-logs-not-enabled"
+  },
+  {
+    "id": "juice-shop-012",
+    "target": "juice-shop",
+    "file": "infrastructure/terraform/networking.tf",
+    "line": 122,
+    "cwe": "CWE-326",
+    "ruleId": "terraform.aws.security.aws-elb-access-logs-not-enabled.aws-elb-access-logs-not-enabled"
+  },
+  {
+    "id": "juice-shop-013",
+    "target": "juice-shop",
+    "file": "data/static/codefixes/restfulXssChallenge_2.ts",
+    "line": 48,
+    "cwe": "CWE-79",
+    "ruleId": "javascript.audit.detect-replaceall-sanitization.detect-replaceall-sanitization"
+  },
+  {
+    "id": "juice-shop-014",
+    "target": "juice-shop",
+    "file": "routes/login.ts",
+    "line": 34,
+    "cwe": "CWE-89",
+    "ruleId": "javascript.sequelize.security.audit.sequelize-injection-express.express-sequelize-injection"
+  },
+  {
+    "id": "juice-shop-015",
+    "target": "juice-shop",
+    "file": "server.ts",
+    "line": 294,
+    "cwe": "CWE-548",
+    "ruleId": "javascript.express.security.audit.express-check-directory-listing.express-check-directory-listing"
+  },
+  {
+    "id": "juice-shop-016",
+    "target": "juice-shop",
+    "file": ".github/workflows/codeql-analysis.yml",
+    "line": 34,
+    "cwe": "CWE-1357",
+    "ruleId": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+  },
+  {
+    "id": "juice-shop-017",
+    "target": "juice-shop",
+    "file": "routes/videoHandler.ts",
+    "line": 71,
+    "cwe": "CWE-79",
+    "ruleId": "javascript.lang.security.audit.unknown-value-with-script-tag.unknown-value-with-script-tag"
+  },
+  {
+    "id": "juice-shop-018",
+    "target": "juice-shop",
+    "file": "terraform/networking.tf",
+    "line": 160,
+    "cwe": "CWE-326",
+    "ruleId": "terraform.aws.security.insecure-load-balancer-tls-version.insecure-load-balancer-tls-version"
+  },
+  {
+    "id": "juice-shop-019",
+    "target": "juice-shop",
+    "file": "routes/search.ts",
+    "line": 23,
+    "cwe": "CWE-89",
+    "ruleId": "javascript.sequelize.security.audit.sequelize-injection-express.express-sequelize-injection"
+  },
+  {
+    "id": "juice-shop-020",
+    "target": "juice-shop",
+    "file": "server.ts",
+    "line": 159,
+    "cwe": "CWE-134",
+    "ruleId": "javascript.lang.security.audit.unsafe-formatstring.unsafe-formatstring"
+  },
+  {
+    "id": "juice-shop-021",
+    "target": "juice-shop",
+    "file": "terraform/networking.tf",
+    "line": 122,
+    "cwe": "CWE-326",
+    "ruleId": "terraform.aws.security.aws-elb-access-logs-not-enabled.aws-elb-access-logs-not-enabled"
+  },
+  {
+    "id": "juice-shop-022",
+    "target": "juice-shop",
+    "file": "lib/utils.ts",
+    "line": 142,
+    "cwe": "CWE-1333",
+    "ruleId": "javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp"
+  },
+  {
+    "id": "juice-shop-023",
+    "target": "juice-shop",
+    "file": ".github/workflows/codeql-analysis.yml",
+    "line": 23,
+    "cwe": "CWE-1357",
+    "ruleId": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+  },
+  {
+    "id": "juice-shop-024",
+    "target": "juice-shop",
+    "file": "views/promotionVideo.pug",
+    "line": 75,
+    "cwe": "CWE-79",
+    "ruleId": "javascript.express.security.audit.xss.pug.explicit-unescape.template-explicit-unescape"
+  },
+  {
+    "id": "juice-shop-025",
+    "target": "juice-shop",
+    "file": "routes/quarantineServer.ts",
+    "line": 14,
+    "cwe": "CWE-73",
+    "ruleId": "javascript.express.security.audit.express-res-sendfile.express-res-sendfile"
+  },
+  {
+    "id": "juice-shop-026",
+    "target": "juice-shop",
+    "file": "data/static/codefixes/iacLeakedKeyChallenge_1.tf",
+    "line": 17,
+    "cwe": "CWE-1220",
+    "ruleId": "terraform.aws.security.aws-subnet-has-public-ip-address.aws-subnet-has-public-ip-address"
+  },
+  {
+    "id": "juice-shop-027",
+    "target": "juice-shop",
+    "file": "lib/antiCheat.ts",
+    "line": 202,
+    "cwe": "CWE-22",
+    "ruleId": "javascript.lang.security.audit.path-traversal.path-join-resolve-traversal.path-join-resolve-traversal"
+  },
+  {
+    "id": "juice-shop-028",
+    "target": "juice-shop",
+    "file": "frontend/src/hacking-instructor/helpers/helpers.ts",
+    "line": 49,
+    "cwe": "CWE-915",
+    "ruleId": "javascript.lang.security.audit.prototype-pollution.prototype-pollution-loop.prototype-pollution-loop"
+  },
+  {
+    "id": "juice-shop-029",
+    "target": "juice-shop",
+    "file": ".github/workflows/update-challenges-www-legacy.yml",
+    "line": 36,
+    "cwe": "CWE-78",
+    "ruleId": "yaml.github-actions.security.run-shell-injection.run-shell-injection"
+  },
+  {
+    "id": "juice-shop-030",
+    "target": "juice-shop",
+    "file": "lib/insecurity.ts",
+    "line": 150,
+    "cwe": "CWE-798",
+    "ruleId": "javascript.lang.security.audit.hardcoded-hmac-key.hardcoded-hmac-key"
+  },
+  {
+    "id": "juice-shop-031",
+    "target": "juice-shop",
+    "file": ".github/workflows/image_actions.yml",
+    "line": 30,
+    "cwe": "CWE-1357",
+    "ruleId": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+  },
+  {
+    "id": "juice-shop-032",
+    "target": "juice-shop",
+    "file": ".npmrc",
+    "line": 1,
+    "cwe": "CWE-829",
+    "ruleId": "package_managers.npm.npm-missing-minimum-release-age.npm-missing-minimum-release-age"
+  },
+  {
+    "id": "juice-shop-033",
+    "target": "juice-shop",
+    "file": "data/static/codefixes/dbSchemaChallenge_3.ts",
+    "line": 11,
+    "cwe": "CWE-89",
+    "ruleId": "javascript.sequelize.security.audit.sequelize-injection-express.express-sequelize-injection"
+  },
+  {
+    "id": "juice-shop-034",
+    "target": "juice-shop",
+    "file": "data/static/codefixes/restfulXssChallenge_2.ts",
+    "line": 48,
+    "cwe": "CWE-79",
+    "ruleId": "javascript.audit.detect-replaceall-sanitization.detect-replaceall-sanitization"
+  },
+  {
+    "id": "juice-shop-035",
+    "target": "juice-shop",
+    "file": "data/static/codefixes/iacLeakedKeyChallenge_1.tf",
+    "line": 159,
+    "cwe": "CWE-326",
+    "ruleId": "terraform.aws.security.insecure-load-balancer-tls-version.insecure-load-balancer-tls-version"
+  },
+  {
+    "id": "juice-shop-036",
+    "target": "juice-shop",
+    "file": "lib/insecurity.ts",
+    "line": 42,
+    "cwe": "CWE-798",
+    "ruleId": "javascript.lang.security.audit.hardcoded-hmac-key.hardcoded-hmac-key"
+  },
+  {
+    "id": "juice-shop-037",
+    "target": "juice-shop",
+    "file": "server.ts",
+    "line": 302,
+    "cwe": "CWE-548",
+    "ruleId": "javascript.express.security.audit.express-check-directory-listing.express-check-directory-listing"
+  },
+  {
+    "id": "juice-shop-038",
+    "target": "juice-shop",
+    "file": "frontend/src/app/last-login-ip/last-login-ip.component.spec.ts",
+    "line": 72,
+    "cwe": "CWE-321",
+    "ruleId": "generic.secrets.security.detected-jwt-token.detected-jwt-token"
+  },
+  {
+    "id": "juice-shop-039",
+    "target": "juice-shop",
+    "file": "infrastructure/terraform/networking.tf",
+    "line": 18,
+    "cwe": "CWE-1220",
+    "ruleId": "terraform.aws.security.aws-subnet-has-public-ip-address.aws-subnet-has-public-ip-address"
+  },
+  {
+    "id": "juice-shop-040",
+    "target": "juice-shop",
+    "file": "lib/codingChallenges.ts",
+    "line": 79,
+    "cwe": "CWE-1333",
+    "ruleId": "javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp"
+  },
+  {
+    "id": "juice-shop-041",
+    "target": "juice-shop",
+    "file": ".github/workflows/ci.yml",
+    "line": 198,
+    "cwe": "CWE-1357",
+    "ruleId": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+  },
+  {
+    "id": "juice-shop-042",
+    "target": "juice-shop",
+    "file": "data/static/codefixes/iacLeakedKeyChallenge_3_correct.tf",
+    "line": 121,
+    "cwe": "CWE-326",
+    "ruleId": "terraform.aws.security.aws-elb-access-logs-not-enabled.aws-elb-access-logs-not-enabled"
+  },
+  {
+    "id": "juice-shop-043",
+    "target": "juice-shop",
+    "file": "data/static/codefixes/iacLeakedKeyChallenge_3_correct.tf",
+    "line": 17,
+    "cwe": "CWE-1220",
+    "ruleId": "terraform.aws.security.aws-subnet-has-public-ip-address.aws-subnet-has-public-ip-address"
+  },
+  {
+    "id": "juice-shop-044",
+    "target": "juice-shop",
+    "file": "routes/userProfile.ts",
+    "line": 65,
+    "cwe": "CWE-95",
+    "ruleId": "javascript.lang.security.audit.code-string-concat.code-string-concat"
+  },
+  {
+    "id": "juice-shop-045",
+    "target": "juice-shop",
+    "file": ".github/workflows/update-challenges-www-legacy.yml",
+    "line": 27,
+    "cwe": "CWE-78",
+    "ruleId": "yaml.github-actions.security.run-shell-injection.run-shell-injection"
+  },
+  {
+    "id": "juice-shop-046",
+    "target": "juice-shop",
+    "file": "terraform/networking.tf",
+    "line": 18,
+    "cwe": "CWE-1220",
+    "ruleId": "terraform.aws.security.aws-subnet-has-public-ip-address.aws-subnet-has-public-ip-address"
+  },
+  {
+    "id": "juice-shop-047",
+    "target": "juice-shop",
+    "file": "routes/keyServer.ts",
+    "line": 14,
+    "cwe": "CWE-73",
+    "ruleId": "javascript.express.security.audit.express-res-sendfile.express-res-sendfile"
+  },
+  {
+    "id": "juice-shop-048",
+    "target": "juice-shop",
+    "file": "frontend/src/app/app.guard.spec.ts",
+    "line": 46,
+    "cwe": "CWE-321",
+    "ruleId": "generic.secrets.security.detected-jwt-token.detected-jwt-token"
+  },
+  {
+    "id": "juice-shop-049",
+    "target": "juice-shop",
+    "file": ".github/workflows/update-challenges-www.yml",
+    "line": 46,
+    "cwe": "CWE-78",
+    "ruleId": "yaml.github-actions.security.run-shell-injection.run-shell-injection"
+  },
+  {
+    "id": "juice-shop-050",
+    "target": "juice-shop",
+    "file": ".github/workflows/update-challenges-www.yml",
+    "line": 28,
+    "cwe": "CWE-78",
+    "ruleId": "yaml.github-actions.security.run-shell-injection.run-shell-injection"
+  },
+  {
+    "id": "webgoat-001",
+    "target": "webgoat",
+    "file": ".github/dependabot.yml",
+    "line": 7,
+    "cwe": "CWE-829",
+    "ruleId": "package_managers.dependabot.dependabot-missing-cooldown.dependabot-missing-cooldown"
+  },
+  {
+    "id": "webgoat-002",
+    "target": "webgoat",
+    "file": "src/main/resources/lessons/authbypass/html/AuthBypass.html",
+    "line": 23,
+    "cwe": "CWE-352",
+    "ruleId": "python.django.security.django-no-csrf-token.django-no-csrf-token"
+  },
+  {
+    "id": "webgoat-003",
+    "target": "webgoat",
+    "file": "src/main/resources/lessons/hijacksession/html/HijackSession.html",
+    "line": 5,
+    "cwe": "CWE-353",
+    "ruleId": "html.security.audit.missing-integrity.missing-integrity"
+  },
+  {
+    "id": "webgoat-004",
+    "target": "webgoat",
+    "file": "src/main/resources/lessons/lessontemplate/html/LessonTemplate.html",
+    "line": 48,
+    "cwe": "CWE-352",
+    "ruleId": "python.django.security.django-no-csrf-token.django-no-csrf-token"
+  },
+  {
+    "id": "webgoat-005",
+    "target": "webgoat",
+    "file": "src/main/java/org/owasp/webgoat/lessons/sqlinjection/advanced/SqlInjectionChallenge.java",
+    "line": 61,
+    "cwe": "CWE-89",
+    "ruleId": "java.lang.security.audit.formatted-sql-string.formatted-sql-string"
+  },
+  {
+    "id": "webgoat-006",
+    "target": "webgoat",
+    "file": ".github/workflows/lesson-vulnerability-triage.yml",
+    "line": 17,
+    "cwe": "CWE-1357",
+    "ruleId": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+  },
+  {
+    "id": "webgoat-007",
+    "target": "webgoat",
+    "file": "src/main/resources/lessons/jwt/documentation/JWT_libraries_assignment2.adoc",
+    "line": 7,
+    "cwe": "CWE-321",
+    "ruleId": "generic.secrets.security.detected-jwt-token.detected-jwt-token"
+  },
+  {
+    "id": "webgoat-008",
+    "target": "webgoat",
+    "file": "src/main/resources/lessons/cryptography/html/Cryptography.html",
+    "line": 48,
+    "cwe": "CWE-352",
+    "ruleId": "python.django.security.django-no-csrf-token.django-no-csrf-token"
+  },
+  {
+    "id": "webgoat-009",
+    "target": "webgoat",
+    "file": "src/main/java/org/owasp/webgoat/lessons/jwt/JWTSecretKeyEndpoint.java",
+    "line": 38,
+    "cwe": "CWE-330",
+    "ruleId": "java.lang.security.audit.crypto.weak-random.weak-random"
+  },
+  {
+    "id": "webgoat-010",
+    "target": "webgoat",
+    "file": "src/main/resources/lessons/sqlinjection/html/SqlInjection.html",
+    "line": 189,
+    "cwe": "CWE-352",
+    "ruleId": "python.django.security.django-no-csrf-token.django-no-csrf-token"
+  },
+  {
+    "id": "webgoat-011",
+    "target": "webgoat",
+    "file": "src/main/resources/lessons/httpproxies/html/HttpProxies.html",
+    "line": 42,
+    "cwe": "CWE-352",
+    "ruleId": "python.django.security.django-no-csrf-token.django-no-csrf-token"
+  },
+  {
+    "id": "webgoat-012",
+    "target": "webgoat",
+    "file": "src/main/resources/lessons/xss/html/CrossSiteScripting.html",
+    "line": 134,
+    "cwe": "CWE-352",
+    "ruleId": "python.django.security.django-no-csrf-token.django-no-csrf-token"
+  },
+  {
+    "id": "webgoat-013",
+    "target": "webgoat",
+    "file": "src/main/java/org/owasp/webgoat/lessons/challenges/challenge5/Assignment5.java",
+    "line": 45,
+    "cwe": "CWE-89",
+    "ruleId": "java.spring.security.injection.tainted-sql-string.tainted-sql-string"
+  },
+  {
+    "id": "webgoat-014",
+    "target": "webgoat",
+    "file": "src/main/java/org/owasp/webgoat/lessons/sqlinjection/mitigation/Servers.java",
+    "line": 51,
+    "cwe": "CWE-89",
+    "ruleId": "java.spring.security.injection.tainted-sql-string.tainted-sql-string"
+  },
+  {
+    "id": "webgoat-015",
+    "target": "webgoat",
+    "file": "src/main/resources/lessons/passwordstorage/html/PasswordStorage.html",
+    "line": 104,
+    "cwe": "CWE-352",
+    "ruleId": "python.django.security.django-no-csrf-token.django-no-csrf-token"
+  },
+  {
+    "id": "webgoat-016",
+    "target": "webgoat",
+    "file": "src/main/resources/webgoat/static/js/libs/underscore-min.js",
+    "line": 6,
+    "cwe": "CWE-915",
+    "ruleId": "javascript.lang.security.audit.prototype-pollution.prototype-pollution-loop.prototype-pollution-loop"
+  },
+  {
+    "id": "webgoat-017",
+    "target": "webgoat",
+    "file": "src/main/resources/lessons/webgoatintroduction/html/WebGoatIntroduction.html",
+    "line": 35,
+    "cwe": "CWE-352",
+    "ruleId": "python.django.security.django-no-csrf-token.django-no-csrf-token"
+  },
+  {
+    "id": "webgoat-018",
+    "target": "webgoat",
+    "file": ".github/workflows/release.yml",
+    "line": 47,
+    "cwe": "CWE-1357",
+    "ruleId": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+  },
+  {
+    "id": "webgoat-019",
+    "target": "webgoat",
+    "file": "src/main/resources/lessons/passwordreset/templates/password_reset.html",
+    "line": 12,
+    "cwe": "CWE-352",
+    "ruleId": "python.django.security.django-no-csrf-token.django-no-csrf-token"
+  },
+  {
+    "id": "webgoat-020",
+    "target": "webgoat",
+    "file": "src/main/resources/lessons/securepasswords/html/SecurePasswords.html",
+    "line": 21,
+    "cwe": "CWE-352",
+    "ruleId": "python.django.security.django-no-csrf-token.django-no-csrf-token"
+  },
+  {
+    "id": "webgoat-021",
+    "target": "webgoat",
+    "file": "src/main/java/org/owasp/webgoat/webwolf/FileServer.java",
+    "line": 95,
+    "cwe": "CWE-23",
+    "ruleId": "java.spring.security.injection.tainted-file-path.tainted-file-path"
+  },
+  {
+    "id": "webgoat-022",
+    "target": "webgoat",
+    "file": "src/main/resources/lessons/securitymisconfiguration/html/SecurityMisconfiguration.html",
+    "line": 18,
+    "cwe": "CWE-352",
+    "ruleId": "python.django.security.django-no-csrf-token.django-no-csrf-token"
+  },
+  {
+    "id": "webgoat-023",
+    "target": "webgoat",
+    "file": ".github/workflows/release.yml",
+    "line": 24,
+    "cwe": "CWE-78",
+    "ruleId": "yaml.github-actions.security.run-shell-injection.run-shell-injection"
+  },
+  {
+    "id": "webgoat-024",
+    "target": "webgoat",
+    "file": ".github/workflows/build.yml",
+    "line": 29,
+    "cwe": "CWE-1357",
+    "ruleId": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+  },
+  {
+    "id": "webgoat-025",
+    "target": "webgoat",
+    "file": "src/main/resources/lessons/passwordstorage/html/PasswordStorage.html",
+    "line": 42,
+    "cwe": "CWE-352",
+    "ruleId": "python.django.security.django-no-csrf-token.django-no-csrf-token"
+  },
+  {
+    "id": "webgoat-026",
+    "target": "webgoat",
+    "file": "src/main/java/org/owasp/webgoat/lessons/sqlinjection/introduction/SqlInjectionLesson8.java",
+    "line": 142,
+    "cwe": "CWE-89",
+    "ruleId": "java.lang.security.audit.sqli.jdbc-sqli.jdbc-sqli"
+  },
+  {
+    "id": "webgoat-027",
+    "target": "webgoat",
+    "file": "src/main/resources/lessons/sqlinjection/html/SqlInjection.html",
+    "line": 16,
+    "cwe": "CWE-352",
+    "ruleId": "python.django.security.django-no-csrf-token.django-no-csrf-token"
+  },
+  {
+    "id": "webgoat-028",
+    "target": "webgoat",
+    "file": "src/main/resources/lessons/logging/html/LogSpoofing.html",
+    "line": 17,
+    "cwe": "CWE-352",
+    "ruleId": "python.django.security.django-no-csrf-token.django-no-csrf-token"
+  },
+  {
+    "id": "webgoat-029",
+    "target": "webgoat",
+    "file": "src/main/java/org/owasp/webgoat/lessons/hijacksession/cas/HijackSessionAuthenticationProvider.java",
+    "line": 25,
+    "cwe": "CWE-330",
+    "ruleId": "java.lang.security.audit.crypto.weak-random.weak-random"
+  },
+  {
+    "id": "webgoat-030",
+    "target": "webgoat",
+    "file": "src/main/resources/lessons/ssrf/html/SSRF.html",
+    "line": 35,
+    "cwe": "CWE-352",
+    "ruleId": "python.django.security.django-no-csrf-token.django-no-csrf-token"
+  },
+  {
+    "id": "webgoat-031",
+    "target": "webgoat",
+    "file": ".github/workflows/welcome.yml",
+    "line": 13,
+    "cwe": "CWE-1357",
+    "ruleId": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+  },
+  {
+    "id": "webgoat-032",
+    "target": "webgoat",
+    "file": "src/main/java/org/owasp/webgoat/lessons/sqlinjection/advanced/SqlInjectionChallenge.java",
+    "line": 59,
+    "cwe": "CWE-89",
+    "ruleId": "java.spring.security.injection.tainted-sql-string.tainted-sql-string"
+  },
+  {
+    "id": "webgoat-033",
+    "target": "webgoat",
+    "file": "src/main/java/org/owasp/webgoat/lessons/sqlinjection/introduction/SqlInjectionLesson8.java",
+    "line": 62,
+    "cwe": "CWE-89",
+    "ruleId": "java.lang.security.audit.sqli.jdbc-sqli.jdbc-sqli"
+  },
+  {
+    "id": "webgoat-034",
+    "target": "webgoat",
+    "file": "src/main/resources/lessons/csrf/html/CSRF.html",
+    "line": 93,
+    "cwe": "CWE-352",
+    "ruleId": "python.django.security.django-no-csrf-token.django-no-csrf-token"
+  },
+  {
+    "id": "webgoat-035",
+    "target": "webgoat",
+    "file": "src/main/resources/lessons/sqlinjection/html/SqlInjection.html",
+    "line": 88,
+    "cwe": "CWE-352",
+    "ruleId": "python.django.security.django-no-csrf-token.django-no-csrf-token"
+  },
+  {
+    "id": "webgoat-036",
+    "target": "webgoat",
+    "file": "src/main/resources/lessons/challenges/html/Challenge1.html",
+    "line": 38,
+    "cwe": "CWE-352",
+    "ruleId": "python.django.security.django-no-csrf-token.django-no-csrf-token"
+  },
+  {
+    "id": "webgoat-037",
+    "target": "webgoat",
+    "file": "src/main/resources/lessons/sqlinjection/html/SqlInjectionAdvanced.html",
+    "line": 169,
+    "cwe": "CWE-352",
+    "ruleId": "python.django.security.django-no-csrf-token.django-no-csrf-token"
+  },
+  {
+    "id": "webgoat-038",
+    "target": "webgoat",
+    "file": "src/main/resources/lessons/commandinjection/html/CommandInjection.html",
+    "line": 97,
+    "cwe": "CWE-352",
+    "ruleId": "python.django.security.django-no-csrf-token.django-no-csrf-token"
+  },
+  {
+    "id": "webgoat-039",
+    "target": "webgoat",
+    "file": "src/main/resources/lessons/commandinjection/html/CommandInjection.html",
+    "line": 119,
+    "cwe": "CWE-352",
+    "ruleId": "python.django.security.django-no-csrf-token.django-no-csrf-token"
+  },
+  {
+    "id": "webgoat-040",
+    "target": "webgoat",
+    "file": "src/main/java/org/owasp/webgoat/lessons/sqlinjection/introduction/SqlInjectionLesson5b.java",
+    "line": 69,
+    "cwe": "CWE-89",
+    "ruleId": "java.lang.security.audit.formatted-sql-string.formatted-sql-string"
+  },
+  {
+    "id": "webgoat-041",
+    "target": "webgoat",
+    "file": "src/main/resources/lessons/openredirect/html/OpenRedirect.html",
+    "line": 48,
+    "cwe": "CWE-352",
+    "ruleId": "python.django.security.django-no-csrf-token.django-no-csrf-token"
+  },
+  {
+    "id": "webgoat-042",
+    "target": "webgoat",
+    "file": "src/main/resources/lessons/sqlinjection/html/SqlInjection.html",
+    "line": 245,
+    "cwe": "CWE-352",
+    "ruleId": "python.django.security.django-no-csrf-token.django-no-csrf-token"
+  },
+  {
+    "id": "webgoat-043",
+    "target": "webgoat",
+    "file": ".github/workflows/build.yml",
+    "line": 19,
+    "cwe": "CWE-1357",
+    "ruleId": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+  },
+  {
+    "id": "webgoat-044",
+    "target": "webgoat",
+    "file": "src/main/resources/lessons/sqlinjection/html/SqlInjectionMitigations.html",
+    "line": 176,
+    "cwe": "CWE-352",
+    "ruleId": "python.django.security.django-no-csrf-token.django-no-csrf-token"
+  },
+  {
+    "id": "webgoat-045",
+    "target": "webgoat",
+    "file": "src/main/resources/lessons/webauthn/html/WebAuthn.html",
+    "line": 31,
+    "cwe": "CWE-352",
+    "ruleId": "python.django.security.django-no-csrf-token.django-no-csrf-token"
+  },
+  {
+    "id": "webgoat-046",
+    "target": "webgoat",
+    "file": "src/main/resources/lessons/passwordstorage/html/PasswordStorage.html",
+    "line": 21,
+    "cwe": "CWE-352",
+    "ruleId": "python.django.security.django-no-csrf-token.django-no-csrf-token"
+  },
+  {
+    "id": "webgoat-047",
+    "target": "webgoat",
+    "file": "src/main/resources/lessons/csrf/html/CSRF.html",
+    "line": 213,
+    "cwe": "CWE-352",
+    "ruleId": "python.django.security.django-no-csrf-token.django-no-csrf-token"
+  },
+  {
+    "id": "webgoat-048",
+    "target": "webgoat",
+    "file": "src/main/resources/lessons/cryptography/html/Cryptography.html",
+    "line": 31,
+    "cwe": "CWE-352",
+    "ruleId": "python.django.security.django-no-csrf-token.django-no-csrf-token"
+  },
+  {
+    "id": "webgoat-049",
+    "target": "webgoat",
+    "file": "src/main/resources/lessons/httpbasics/html/HttpBasics.html",
+    "line": 45,
+    "cwe": "CWE-352",
+    "ruleId": "python.django.security.django-no-csrf-token.django-no-csrf-token"
+  },
+  {
+    "id": "webgoat-050",
+    "target": "webgoat",
+    "file": "src/main/java/org/owasp/webgoat/lessons/challenges/challenge2/ChainedXmlService.java",
+    "line": 65,
+    "cwe": "CWE-611",
+    "ruleId": "java.lang.security.audit.xxe.documentbuilderfactory-disallow-doctype-decl-missing.documentbuilderfactory-disallow-doctype-decl-missing"
+  }
+]

@@ -1,0 +1,111 @@
+{
+  "$schema": "https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "Jokalala Security Analyzer",
+          "version": "0.2.21",
+          "informationUri": "https://jokalala.com",
+          "rules": []
+        }
+      },
+      "results": [],
+      "invocations": [
+        {
+          "executionSuccessful": true,
+          "properties": {
+            "jokalalaProvenance": {
+              "analyzerPackage": "jokalala-cli@0.2.21",
+              "argv": [
+                "C:\\Users\\joaqu\\jokalala\\sprint-p2-wt\\cli-rust\\target\\release\\jokalala.exe",
+                "scan",
+                ".",
+                "--backend",
+                "local",
+                "--precision",
+                "high",
+                "--no-llm",
+                "--output",
+                "sarif",
+                "--output-file",
+                "benchmarks\\independent-comparison\\round3-freeze\\runs\\2026-11-27\\vul4j-jokalala\\VUL4J-18\\parent\\jokalala-pr.sarif"
+              ],
+              "backend": "local",
+              "backendFallback": false,
+              "backendLabel": "local analyzer service",
+              "cliBinarySha256": "e99e9d89553503a6c217a3ad1e0d484c83a9405e69ab282f5cafc26aab01a674",
+              "cliVersion": "0.2.21",
+              "gitCommit": "a8d8ae87257a579b4a3c62b293db8b2ce3cf7171",
+              "gitDirty": true,
+              "host": {
+                "arch": "x86_64",
+                "os": "windows"
+              },
+              "policyPacks": [],
+              "profile": "pr",
+              "schemaVersion": "jokalala-provenance-1"
+            }
+          },
+          "commandLine": "C:\\Users\\joaqu\\jokalala\\sprint-p2-wt\\cli-rust\\target\\release\\jokalala.exe scan . --backend local --precision high --no-llm --output sarif --output-file benchmarks\\independent-comparison\\round3-freeze\\runs\\2026-11-27\\vul4j-jokalala\\VUL4J-18\\parent\\jokalala-pr.sarif",
+          "arguments": [
+            "C:\\Users\\joaqu\\jokalala\\sprint-p2-wt\\cli-rust\\target\\release\\jokalala.exe",
+            "scan",
+            ".",
+            "--backend",
+            "local",
+            "--precision",
+            "high",
+            "--no-llm",
+            "--output",
+            "sarif",
+            "--output-file",
+            "benchmarks\\independent-comparison\\round3-freeze\\runs\\2026-11-27\\vul4j-jokalala\\VUL4J-18\\parent\\jokalala-pr.sarif"
+          ]
+        }
+      ],
+      "originalUriBaseIds": {
+        "%SRCROOT%": {
+          "description": {
+            "text": "Repository root"
+          },
+          "uri": "file:///C:/Users/joaqu/jokalala/sprint-p2-wt/benchmarks/independent-comparison/round3-freeze/vul4j-filesets/VUL4J-18/parent/"
+        }
+      },
+      "properties": {
+        "jokalalaProvenance": {
+          "analyzerPackage": "jokalala-cli@0.2.21",
+          "argv": [
+            "C:\\Users\\joaqu\\jokalala\\sprint-p2-wt\\cli-rust\\target\\release\\jokalala.exe",
+            "scan",
+            ".",
+            "--backend",
+            "local",
+            "--precision",
+            "high",
+            "--no-llm",
+            "--output",
+            "sarif",
+            "--output-file",
+            "benchmarks\\independent-comparison\\round3-freeze\\runs\\2026-11-27\\vul4j-jokalala\\VUL4J-18\\parent\\jokalala-pr.sarif"
+          ],
+          "backend": "local",
+          "backendFallback": false,
+          "backendLabel": "local analyzer service",
+          "cliBinarySha256": "e99e9d89553503a6c217a3ad1e0d484c83a9405e69ab282f5cafc26aab01a674",
+          "cliVersion": "0.2.21",
+          "gitCommit": "a8d8ae87257a579b4a3c62b293db8b2ce3cf7171",
+          "gitDirty": true,
+          "host": {
+            "arch": "x86_64",
+            "os": "windows"
+          },
+          "policyPacks": [],
+          "profile": "pr",
+          "schemaVersion": "jokalala-provenance-1"
+        }
+      }
+    }
+  ]
+}

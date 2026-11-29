@@ -1,0 +1,354 @@
+{
+  "findings": [
+    {
+      "file": ".github/dependabot.yml",
+      "line": 7,
+      "ruleId": "package_managers.dependabot.dependabot-missing-cooldown.dependabot-missing-cooldown",
+      "cwe": "CWE-829",
+      "label": ""
+    },
+    {
+      "file": "src/main/resources/lessons/authbypass/html/AuthBypass.html",
+      "line": 23,
+      "ruleId": "python.django.security.django-no-csrf-token.django-no-csrf-token",
+      "cwe": "CWE-352",
+      "label": ""
+    },
+    {
+      "file": "src/main/resources/lessons/hijacksession/html/HijackSession.html",
+      "line": 5,
+      "ruleId": "html.security.audit.missing-integrity.missing-integrity",
+      "cwe": "CWE-353",
+      "label": ""
+    },
+    {
+      "file": "src/main/resources/lessons/lessontemplate/html/LessonTemplate.html",
+      "line": 48,
+      "ruleId": "python.django.security.django-no-csrf-token.django-no-csrf-token",
+      "cwe": "CWE-352",
+      "label": ""
+    },
+    {
+      "file": "src/main/java/org/owasp/webgoat/lessons/sqlinjection/advanced/SqlInjectionChallenge.java",
+      "line": 61,
+      "ruleId": "java.lang.security.audit.formatted-sql-string.formatted-sql-string",
+      "cwe": "CWE-89",
+      "label": ""
+    },
+    {
+      "file": ".github/workflows/lesson-vulnerability-triage.yml",
+      "line": 17,
+      "ruleId": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+      "cwe": "CWE-1357",
+      "label": ""
+    },
+    {
+      "file": "src/main/resources/lessons/jwt/documentation/JWT_libraries_assignment2.adoc",
+      "line": 7,
+      "ruleId": "generic.secrets.security.detected-jwt-token.detected-jwt-token",
+      "cwe": "CWE-321",
+      "label": ""
+    },
+    {
+      "file": "src/main/resources/lessons/cryptography/html/Cryptography.html",
+      "line": 48,
+      "ruleId": "python.django.security.django-no-csrf-token.django-no-csrf-token",
+      "cwe": "CWE-352",
+      "label": ""
+    },
+    {
+      "file": "src/main/java/org/owasp/webgoat/lessons/jwt/JWTSecretKeyEndpoint.java",
+      "line": 38,
+      "ruleId": "java.lang.security.audit.crypto.weak-random.weak-random",
+      "cwe": "CWE-330",
+      "label": ""
+    },
+    {
+      "file": "src/main/resources/lessons/sqlinjection/html/SqlInjection.html",
+      "line": 189,
+      "ruleId": "python.django.security.django-no-csrf-token.django-no-csrf-token",
+      "cwe": "CWE-352",
+      "label": ""
+    },
+    {
+      "file": "src/main/resources/lessons/httpproxies/html/HttpProxies.html",
+      "line": 42,
+      "ruleId": "python.django.security.django-no-csrf-token.django-no-csrf-token",
+      "cwe": "CWE-352",
+      "label": ""
+    },
+    {
+      "file": "src/main/resources/lessons/xss/html/CrossSiteScripting.html",
+      "line": 134,
+      "ruleId": "python.django.security.django-no-csrf-token.django-no-csrf-token",
+      "cwe": "CWE-352",
+      "label": ""
+    },
+    {
+      "file": "src/main/java/org/owasp/webgoat/lessons/challenges/challenge5/Assignment5.java",
+      "line": 45,
+      "ruleId": "java.spring.security.injection.tainted-sql-string.tainted-sql-string",
+      "cwe": "CWE-89",
+      "label": ""
+    },
+    {
+      "file": "src/main/java/org/owasp/webgoat/lessons/sqlinjection/mitigation/Servers.java",
+      "line": 51,
+      "ruleId": "java.spring.security.injection.tainted-sql-string.tainted-sql-string",
+      "cwe": "CWE-89",
+      "label": ""
+    },
+    {
+      "file": "src/main/resources/lessons/passwordstorage/html/PasswordStorage.html",
+      "line": 104,
+      "ruleId": "python.django.security.django-no-csrf-token.django-no-csrf-token",
+      "cwe": "CWE-352",
+      "label": ""
+    },
+    {
+      "file": "src/main/resources/webgoat/static/js/libs/underscore-min.js",
+      "line": 6,
+      "ruleId": "javascript.lang.security.audit.prototype-pollution.prototype-pollution-loop.prototype-pollution-loop",
+      "cwe": "CWE-915",
+      "label": ""
+    },
+    {
+      "file": "src/main/resources/lessons/webgoatintroduction/html/WebGoatIntroduction.html",
+      "line": 35,
+      "ruleId": "python.django.security.django-no-csrf-token.django-no-csrf-token",
+      "cwe": "CWE-352",
+      "label": ""
+    },
+    {
+      "file": ".github/workflows/release.yml",
+      "line": 47,
+      "ruleId": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+      "cwe": "CWE-1357",
+      "label": ""
+    },
+    {
+      "file": "src/main/resources/lessons/passwordreset/templates/password_reset.html",
+      "line": 12,
+      "ruleId": "python.django.security.django-no-csrf-token.django-no-csrf-token",
+      "cwe": "CWE-352",
+      "label": ""
+    },
+    {
+      "file": "src/main/resources/lessons/securepasswords/html/SecurePasswords.html",
+      "line": 21,
+      "ruleId": "python.django.security.django-no-csrf-token.django-no-csrf-token",
+      "cwe": "CWE-352",
+      "label": ""
+    },
+    {
+      "file": "src/main/java/org/owasp/webgoat/webwolf/FileServer.java",
+      "line": 95,
+      "ruleId": "java.spring.security.injection.tainted-file-path.tainted-file-path",
+      "cwe": "CWE-23",
+      "label": ""
+    },
+    {
+      "file": "src/main/resources/lessons/securitymisconfiguration/html/SecurityMisconfiguration.html",
+      "line": 18,
+      "ruleId": "python.django.security.django-no-csrf-token.django-no-csrf-token",
+      "cwe": "CWE-352",
+      "label": ""
+    },
+    {
+      "file": ".github/workflows/release.yml",
+      "line": 24,
+      "ruleId": "yaml.github-actions.security.run-shell-injection.run-shell-injection",
+      "cwe": "CWE-78",
+      "label": ""
+    },
+    {
+      "file": ".github/workflows/build.yml",
+      "line": 29,
+      "ruleId": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+      "cwe": "CWE-1357",
+      "label": ""
+    },
+    {
+      "file": "src/main/resources/lessons/passwordstorage/html/PasswordStorage.html",
+      "line": 42,
+      "ruleId": "python.django.security.django-no-csrf-token.django-no-csrf-token",
+      "cwe": "CWE-352",
+      "label": ""
+    },
+    {
+      "file": "src/main/java/org/owasp/webgoat/lessons/sqlinjection/introduction/SqlInjectionLesson8.java",
+      "line": 142,
+      "ruleId": "java.lang.security.audit.sqli.jdbc-sqli.jdbc-sqli",
+      "cwe": "CWE-89",
+      "label": ""
+    },
+    {
+      "file": "src/main/resources/lessons/sqlinjection/html/SqlInjection.html",
+      "line": 16,
+      "ruleId": "python.django.security.django-no-csrf-token.django-no-csrf-token",
+      "cwe": "CWE-352",
+      "label": ""
+    },
+    {
+      "file": "src/main/resources/lessons/logging/html/LogSpoofing.html",
+      "line": 17,
+      "ruleId": "python.django.security.django-no-csrf-token.django-no-csrf-token",
+      "cwe": "CWE-352",
+      "label": ""
+    },
+    {
+      "file": "src/main/java/org/owasp/webgoat/lessons/hijacksession/cas/HijackSessionAuthenticationProvider.java",
+      "line": 25,
+      "ruleId": "java.lang.security.audit.crypto.weak-random.weak-random",
+      "cwe": "CWE-330",
+      "label": ""
+    },
+    {
+      "file": "src/main/resources/lessons/ssrf/html/SSRF.html",
+      "line": 35,
+      "ruleId": "python.django.security.django-no-csrf-token.django-no-csrf-token",
+      "cwe": "CWE-352",
+      "label": ""
+    },
+    {
+      "file": ".github/workflows/welcome.yml",
+      "line": 13,
+      "ruleId": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+      "cwe": "CWE-1357",
+      "label": ""
+    },
+    {
+      "file": "src/main/java/org/owasp/webgoat/lessons/sqlinjection/advanced/SqlInjectionChallenge.java",
+      "line": 59,
+      "ruleId": "java.spring.security.injection.tainted-sql-string.tainted-sql-string",
+      "cwe": "CWE-89",
+      "label": ""
+    },
+    {
+      "file": "src/main/java/org/owasp/webgoat/lessons/sqlinjection/introduction/SqlInjectionLesson8.java",
+      "line": 62,
+      "ruleId": "java.lang.security.audit.sqli.jdbc-sqli.jdbc-sqli",
+      "cwe": "CWE-89",
+      "label": ""
+    },
+    {
+      "file": "src/main/resources/lessons/csrf/html/CSRF.html",
+      "line": 93,
+      "ruleId": "python.django.security.django-no-csrf-token.django-no-csrf-token",
+      "cwe": "CWE-352",
+      "label": ""
+    },
+    {
+      "file": "src/main/resources/lessons/sqlinjection/html/SqlInjection.html",
+      "line": 88,
+      "ruleId": "python.django.security.django-no-csrf-token.django-no-csrf-token",
+      "cwe": "CWE-352",
+      "label": ""
+    },
+    {
+      "file": "src/main/resources/lessons/challenges/html/Challenge1.html",
+      "line": 38,
+      "ruleId": "python.django.security.django-no-csrf-token.django-no-csrf-token",
+      "cwe": "CWE-352",
+      "label": ""
+    },
+    {
+      "file": "src/main/resources/lessons/sqlinjection/html/SqlInjectionAdvanced.html",
+      "line": 169,
+      "ruleId": "python.django.security.django-no-csrf-token.django-no-csrf-token",
+      "cwe": "CWE-352",
+      "label": ""
+    },
+    {
+      "file": "src/main/resources/lessons/commandinjection/html/CommandInjection.html",
+      "line": 97,
+      "ruleId": "python.django.security.django-no-csrf-token.django-no-csrf-token",
+      "cwe": "CWE-352",
+      "label": ""
+    },
+    {
+      "file": "src/main/resources/lessons/commandinjection/html/CommandInjection.html",
+      "line": 119,
+      "ruleId": "python.django.security.django-no-csrf-token.django-no-csrf-token",
+      "cwe": "CWE-352",
+      "label": ""
+    },
+    {
+      "file": "src/main/java/org/owasp/webgoat/lessons/sqlinjection/introduction/SqlInjectionLesson5b.java",
+      "line": 69,
+      "ruleId": "java.lang.security.audit.formatted-sql-string.formatted-sql-string",
+      "cwe": "CWE-89",
+      "label": ""
+    },
+    {
+      "file": "src/main/resources/lessons/openredirect/html/OpenRedirect.html",
+      "line": 48,
+      "ruleId": "python.django.security.django-no-csrf-token.django-no-csrf-token",
+      "cwe": "CWE-352",
+      "label": ""
+    },
+    {
+      "file": "src/main/resources/lessons/sqlinjection/html/SqlInjection.html",
+      "line": 245,
+      "ruleId": "python.django.security.django-no-csrf-token.django-no-csrf-token",
+      "cwe": "CWE-352",
+      "label": ""
+    },
+    {
+      "file": ".github/workflows/build.yml",
+      "line": 19,
+      "ruleId": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+      "cwe": "CWE-1357",
+      "label": ""
+    },
+    {
+      "file": "src/main/resources/lessons/sqlinjection/html/SqlInjectionMitigations.html",
+      "line": 176,
+      "ruleId": "python.django.security.django-no-csrf-token.django-no-csrf-token",
+      "cwe": "CWE-352",
+      "label": ""
+    },
+    {
+      "file": "src/main/resources/lessons/webauthn/html/WebAuthn.html",
+      "line": 31,
+      "ruleId": "python.django.security.django-no-csrf-token.django-no-csrf-token",
+      "cwe": "CWE-352",
+      "label": ""
+    },
+    {
+      "file": "src/main/resources/lessons/passwordstorage/html/PasswordStorage.html",
+      "line": 21,
+      "ruleId": "python.django.security.django-no-csrf-token.django-no-csrf-token",
+      "cwe": "CWE-352",
+      "label": ""
+    },
+    {
+      "file": "src/main/resources/lessons/csrf/html/CSRF.html",
+      "line": 213,
+      "ruleId": "python.django.security.django-no-csrf-token.django-no-csrf-token",
+      "cwe": "CWE-352",
+      "label": ""
+    },
+    {
+      "file": "src/main/resources/lessons/cryptography/html/Cryptography.html",
+      "line": 31,
+      "ruleId": "python.django.security.django-no-csrf-token.django-no-csrf-token",
+      "cwe": "CWE-352",
+      "label": ""
+    },
+    {
+      "file": "src/main/resources/lessons/httpbasics/html/HttpBasics.html",
+      "line": 45,
+      "ruleId": "python.django.security.django-no-csrf-token.django-no-csrf-token",
+      "cwe": "CWE-352",
+      "label": ""
+    },
+    {
+      "file": "src/main/java/org/owasp/webgoat/lessons/challenges/challenge2/ChainedXmlService.java",
+      "line": 65,
+      "ruleId": "java.lang.security.audit.xxe.documentbuilderfactory-disallow-doctype-decl-missing.documentbuilderfactory-disallow-doctype-decl-missing",
+      "cwe": "CWE-611",
+      "label": ""
+    }
+  ]
+}

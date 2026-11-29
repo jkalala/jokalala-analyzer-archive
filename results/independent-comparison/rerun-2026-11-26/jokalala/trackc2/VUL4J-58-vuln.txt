@@ -1,0 +1,7 @@
+critical src/main/java/hudson/scm/DirAwareSVNXMLLogHandler.java:124 CWE-22 finding
+critical src/main/java/hudson/scm/SubversionSCM.java:1095 CWE-22 finding
+critical src/main/java/hudson/scm/SubversionSCM.java:1328 CWE-22 finding
+critical src/main/java/hudson/scm/SubversionSCM.java:1348 CWE-22 finding
+critical src/main/java/hudson/scm/SubversionSCM.java:1925 CWE-22 finding
+critical src/main/java/hudson/scm/SubversionSCM.java:1898 CWE-338 finding
+high src/main/java/hudson/scm/SvnExternalsFileManager.java:83 CWE-22 File path built from a Spring-bound request parameter without canonicalization

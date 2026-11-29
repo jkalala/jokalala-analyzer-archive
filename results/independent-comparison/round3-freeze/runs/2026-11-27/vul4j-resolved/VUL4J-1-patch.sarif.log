@@ -1,0 +1,38 @@
+﻿
+╭────────────────────────────────────────────────────────╮
+│ 🔍 Jokalala Security Scan • Standard                   │
+│ v0.2.21 • Local Analysis                               │
+╰────────────────────────────────────────────────────────╯
+
+  ⚙️  Configuration
+  ├─ Backend        Local (local analyzer service)
+  ├─ Language       Auto-detected (Java)
+  ├─ Concurrency    2 workers
+  ├─ Features       LLM ✗ • CVE ✓ • DFG ✓ • Quality ✗
+  ├─ Files          2
+  └─ Min severity   low
+
+  ⚡ Scanning 2 files...
+  ⚙ CVE ✓ · LLM ✗ · Cross-file ✓
+  ├─ Analyzing           ████████████████ 2/2 (0.5s)
+  ├─ CVE lookup          requested
+  ├─ LLM enhancement     skipped
+  └─ Cross-file          requested
+
+╭─ 📊 Summary ───────────────────────────────────────────╮
+│ Files scanned:     2 (0 with issues)                   │
+│ Findings:          0 total                             │
+│   ├─ Critical:     0  🔴                               │
+│   ├─ High:         0  🟠                               │
+│   ├─ Medium:       0  🟡                               │
+│   └─ Low:          0  🔵                               │
+│ Analysis time:     0.90s                               │
+│ Backend:           local analyzer service              │
+│ Status:            LLM · disabled                      │
+╰────────────────────────────────────────────────────────╯
+
+✓ no security issues found — clean scan
+
+---stderr---
+STAGE_MS startup=403 discovery=2 analyze_wall=486 parse=16 dfg=6 taint=18 pattern=262 gate=5 diff=0 sarif=1
+

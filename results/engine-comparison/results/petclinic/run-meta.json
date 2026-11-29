@@ -1,0 +1,26 @@
+{
+  "target": "petclinic",
+  "role": "precision",
+  "language": "java",
+  "commit": "500158f732419217507c7656904b8e6aa1bcc0d6",
+  "diffBase": null,
+  "notes": [],
+  "runs": [
+    {
+      "engine": "semgrep-pr",
+      "seconds": 70.86,
+      "exitCode": 0,
+      "argv": [
+        "semgrep",
+        "scan",
+        "--config",
+        "p/default",
+        "--metrics=off",
+        "--sarif",
+        "--output",
+        "C:\\Users\\joaqu\\jokalala\\sprint-p2-wt\\benchmarks\\engine-comparison\\results\\petclinic\\semgrep-pr.sarif",
+        "."
+      ]
+    }
+  ]
+}

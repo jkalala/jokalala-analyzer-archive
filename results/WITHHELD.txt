@@ -1,0 +1,9 @@
+These files exist on the measurement machine and were not copied.
+
+private-key text benchmarks\engine-comparison\results\immich\semgrep-pr.sarif
+private-key text benchmarks\engine-comparison\results\juice-shop-jokalala\jokalala-pr.sarif
+private-key text benchmarks\engine-comparison\results\r41-p3-2026-11-26\immich\semgrep-pr.sarif
+private-key text benchmarks\engine-comparison\results\webgoat-jokalala\jokalala-pr.sarif
+private-key text benchmarks\engine-comparison\review-packets\_drafts\a.json
+private-key text benchmarks\engine-comparison\review-packets\_drafts\b.json
+private-key text benchmarks\engine-comparison\review-packets\immich-evidence-packet.json

@@ -1,0 +1,50 @@
+{
+  "target": "petclinic",
+  "role": "precision",
+  "language": "java",
+  "commit": "500158f732419217507c7656904b8e6aa1bcc0d6",
+  "diffBase": null,
+  "notes": [],
+  "runs": [
+    {
+      "engine": "jokalala-pr",
+      "seconds": 95.81,
+      "exitCode": 0,
+      "argv": [
+        "cli-rust/target/release/jokalala.exe",
+        "scan",
+        ".",
+        "--backend",
+        "local",
+        "--precision",
+        "high",
+        "--no-llm",
+        "--output",
+        "sarif",
+        "--output-file",
+        "C:\\Users\\joaqu\\jokalala\\sprint-p2-wt\\benchmarks\\independent-comparison\\round3-freeze\\runs\\2026-11-27\\petclinic-pr\\jokalala-pr.sarif"
+      ]
+    }
+  ],
+  "provenance": {
+    "schemaVersion": "jokalala-provenance-1",
+    "harnessCommit": "a8d8ae87257a579b4a3c62b293db8b2ce3cf7171",
+    "harnessDirty": true,
+    "corpusCommit": "500158f732419217507c7656904b8e6aa1bcc0d6",
+    "jokalalaBinary": "cli-rust/target/release/jokalala.exe",
+    "jokalalaBinarySha256": "e99e9d89553503a6c217a3ad1e0d484c83a9405e69ab282f5cafc26aab01a674",
+    "jokalalaBackend": "local",
+    "backendFallback": false,
+    "codeqlBinary": null,
+    "codeqlJavaMode": "none",
+    "cacheState": "cold",
+    "host": {
+      "os": "win32",
+      "python": "3.13.13",
+      "machine": "AMD64",
+      "processor": "Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",
+      "cpuCount": 12,
+      "ramGb": null
+    }
+  }
+}

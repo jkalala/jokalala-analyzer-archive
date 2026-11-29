@@ -1,0 +1,12 @@
+{
+  "kind": "same-corpus-rescore",
+  "note": "juliet2 was already scored by the P2 proxy. This file is not a fresh Round 3.",
+  "started": "2026-11-25T23:34:37.098Z",
+  "finished": "2026-11-25T23:34:54.017Z",
+  "juliet": {
+    "csvPath": "C:\\Users\\joaqu\\jokalala\\sprint-p2-wt\\benchmarks\\independent-comparison\\rerun-2026-11-26\\jokalala\\jok-juliet2.csv",
+    "findings": 212,
+    "files": 188,
+    "elapsedMs": 16672
+  }
+}

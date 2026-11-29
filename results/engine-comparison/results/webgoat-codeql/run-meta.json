@@ -1,0 +1,27 @@
+{
+  "target": "webgoat",
+  "role": "recall",
+  "language": "java",
+  "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+  "diffBase": null,
+  "notes": [],
+  "runs": [
+    {
+      "engine": "codeql-db-pr",
+      "seconds": 185.25,
+      "exitCode": 2,
+      "argv": [
+        "codeql",
+        "database",
+        "create",
+        "C:\\Users\\joaqu\\jokalala\\sprint-p2-wt\\benchmarks\\engine-comparison\\results\\webgoat-codeql\\codeql-db-pr",
+        "--language=java",
+        "--overwrite",
+        "--source-root",
+        ".",
+        "--command",
+        "mvnw.cmd -DskipTests -q package"
+      ]
+    }
+  ]
+}

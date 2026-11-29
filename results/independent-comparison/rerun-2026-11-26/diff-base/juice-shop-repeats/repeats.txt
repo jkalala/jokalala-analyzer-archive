@@ -1,0 +1,19 @@
+﻿started_utc=2026-11-26T14:50:36.0151736Z
+binary=c:\Users\joaqu\jokalala\sprint-p2-wt\cli-rust\target\release\jokalala.exe
+sha256=A44C310636CF8923E250F3924AA93A47B423F1EAA3B2A36A3E4E4B90331FD350
+bytes=5559296
+written=2026-11-26 00:26:52
+repo=c:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\juice-shop
+commit=c9f99228d9d56afb5f5ca7925376292f7fa44b13
+diffBase=266448aba68cd8ba5915f526a128da4fa7bc3f9f
+argv=scan . --precision high --no-llm --diff-base 266448aba68cd8ba5915f526a128da4fa7bc3f9f --output sarif --output-file <run-N.sarif>
+cache=file cache not flushed; cold and warm are not separated
+memory=peak WorkingSet64 of the jokalala process, sampled every 250 ms
+run=1 exit=0 wall_s=39.523 peak_working_set_mb=20.43
+run=2 exit=0 wall_s=7.355 peak_working_set_mb=18.38
+run=3 exit=0 wall_s=6.859 peak_working_set_mb=19.99
+run=4 exit=0 wall_s=5.685 peak_working_set_mb=16.52
+run=5 exit=0 wall_s=6.179 peak_working_set_mb=17.88
+run=6 exit=0 wall_s=5.769 peak_working_set_mb=18.04
+run=7 exit=0 wall_s=6.154 peak_working_set_mb=23.4
+head_after=c9f99228d9d56afb5f5ca7925376292f7fa44b13

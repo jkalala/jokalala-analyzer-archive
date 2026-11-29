@@ -1,0 +1,139 @@
+{
+  "$schema": "https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "Jokalala Security Analyzer",
+          "version": "0.2.21",
+          "informationUri": "https://jokalala.com",
+          "rules": []
+        }
+      },
+      "results": [],
+      "invocations": [
+        {
+          "executionSuccessful": true,
+          "properties": {
+            "jokalalaProvenance": {
+              "analyzerPackage": "jokalala-cli@0.2.21",
+              "argv": [
+                "c:\\Users\\joaqu\\jokalala\\sprint-p2-wt\\cli-rust\\target\\release\\jokalala.exe",
+                "scan",
+                ".",
+                "--backend",
+                "local",
+                "--precision",
+                "high",
+                "--no-llm",
+                "--output",
+                "sarif",
+                "--output-file",
+                "c:\\Users\\joaqu\\jokalala\\sprint-p2-wt\\benchmarks\\independent-comparison\\round3-freeze\\runs\\2026-11-27\\gate-fixtures\\logs\\worktree-baseline.sarif",
+                "--baseline",
+                "accepted.json"
+              ],
+              "backend": "local",
+              "backendFallback": false,
+              "backendLabel": "local analyzer service",
+              "cliBinarySha256": "aa6db2c9d6178980568897146f872535bc186c8fcc96a0e36a372075d186d220",
+              "cliVersion": "0.2.21",
+              "gitCommit": "05a14d30dcc7023b0d91ea9491c41533ed634cd6",
+              "gitDirty": true,
+              "host": {
+                "arch": "x86_64",
+                "os": "windows"
+              },
+              "policyPacks": [],
+              "profile": "pr",
+              "schemaVersion": "jokalala-provenance-1",
+              "stageMs": {
+                "analyzeWall": 987,
+                "dfg": 2,
+                "diffFilter": 0,
+                "discovery": 4,
+                "gate": 8,
+                "parse": 0,
+                "pattern": 38,
+                "startup": 228,
+                "taint": 0
+              }
+            }
+          },
+          "commandLine": "c:\\Users\\joaqu\\jokalala\\sprint-p2-wt\\cli-rust\\target\\release\\jokalala.exe scan . --backend local --precision high --no-llm --output sarif --output-file c:\\Users\\joaqu\\jokalala\\sprint-p2-wt\\benchmarks\\independent-comparison\\round3-freeze\\runs\\2026-11-27\\gate-fixtures\\logs\\worktree-baseline.sarif --baseline accepted.json",
+          "arguments": [
+            "c:\\Users\\joaqu\\jokalala\\sprint-p2-wt\\cli-rust\\target\\release\\jokalala.exe",
+            "scan",
+            ".",
+            "--backend",
+            "local",
+            "--precision",
+            "high",
+            "--no-llm",
+            "--output",
+            "sarif",
+            "--output-file",
+            "c:\\Users\\joaqu\\jokalala\\sprint-p2-wt\\benchmarks\\independent-comparison\\round3-freeze\\runs\\2026-11-27\\gate-fixtures\\logs\\worktree-baseline.sarif",
+            "--baseline",
+            "accepted.json"
+          ]
+        }
+      ],
+      "originalUriBaseIds": {
+        "%SRCROOT%": {
+          "description": {
+            "text": "Repository root"
+          },
+          "uri": "file:///c:/Users/joaqu/jokalala/sprint-p2-wt/benchmarks/independent-comparison/round3-freeze/runs/2026-11-27/gate-fixtures/repo/"
+        }
+      },
+      "properties": {
+        "jokalalaProvenance": {
+          "analyzerPackage": "jokalala-cli@0.2.21",
+          "argv": [
+            "c:\\Users\\joaqu\\jokalala\\sprint-p2-wt\\cli-rust\\target\\release\\jokalala.exe",
+            "scan",
+            ".",
+            "--backend",
+            "local",
+            "--precision",
+            "high",
+            "--no-llm",
+            "--output",
+            "sarif",
+            "--output-file",
+            "c:\\Users\\joaqu\\jokalala\\sprint-p2-wt\\benchmarks\\independent-comparison\\round3-freeze\\runs\\2026-11-27\\gate-fixtures\\logs\\worktree-baseline.sarif",
+            "--baseline",
+            "accepted.json"
+          ],
+          "backend": "local",
+          "backendFallback": false,
+          "backendLabel": "local analyzer service",
+          "cliBinarySha256": "aa6db2c9d6178980568897146f872535bc186c8fcc96a0e36a372075d186d220",
+          "cliVersion": "0.2.21",
+          "gitCommit": "05a14d30dcc7023b0d91ea9491c41533ed634cd6",
+          "gitDirty": true,
+          "host": {
+            "arch": "x86_64",
+            "os": "windows"
+          },
+          "policyPacks": [],
+          "profile": "pr",
+          "schemaVersion": "jokalala-provenance-1",
+          "stageMs": {
+            "analyzeWall": 987,
+            "dfg": 2,
+            "diffFilter": 0,
+            "discovery": 4,
+            "gate": 8,
+            "parse": 0,
+            "pattern": 38,
+            "startup": 228,
+            "taint": 0
+          }
+        }
+      }
+    }
+  ]
+}

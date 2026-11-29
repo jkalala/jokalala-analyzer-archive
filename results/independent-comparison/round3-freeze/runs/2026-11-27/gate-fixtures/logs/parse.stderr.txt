@@ -1,0 +1,6 @@
+Scanning 1 files…
+STAGE_MS startup=499 discovery=1 analyze_wall=91 parse=0 dfg=0 taint=1 pattern=7 gate=6 diff=0 sarif=2
+✗ error: Parse coverage: 1 file(s) produced no data-flow graph: Broken.java
+✗ error: failing because --fail-on-parse is set and 1 file(s) did not parse
+  └─ hint: fix blockers: jokalala fix --auto --min-confidence 80
+  └─ hint: or lower the gate: --fail-on high

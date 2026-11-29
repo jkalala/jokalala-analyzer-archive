@@ -1,0 +1,9 @@
+﻿✓ SARIF report saved to benchmarks\independent-comparison\round3-freeze\runs\2026-11-27\vul4j-jokalala\VUL4J-5\parent\jokalala-pr.sarif
+
+── Summary ───────────────────────────────────────
+
+  ✗ 0 critical   ✗ 0 high   ⚠ 0 medium   ● 0 low
+  3 files scanned, 0 with issues, in 2.40s
+
+✓ no security issues found — clean scan
+

@@ -1,0 +1,354 @@
+{
+  "findings": [
+    {
+      "file": ".github/workflows/ci.yml",
+      "line": 353,
+      "ruleId": "yaml.github-actions.security.gha-curl-pipe-shell.gha-curl-pipe-shell",
+      "cwe": "CWE-78",
+      "label": ""
+    },
+    {
+      "file": "infrastructure/terraform/networking.tf",
+      "line": 160,
+      "ruleId": "terraform.aws.security.insecure-load-balancer-tls-version.insecure-load-balancer-tls-version",
+      "cwe": "CWE-326",
+      "label": ""
+    },
+    {
+      "file": "routes/userProfile.ts",
+      "line": 65,
+      "ruleId": "javascript.browser.security.eval-detected.eval-detected",
+      "cwe": "CWE-95",
+      "label": ""
+    },
+    {
+      "file": "data/static/users.yml",
+      "line": 151,
+      "ruleId": "generic.secrets.security.detected-generic-secret.detected-generic-secret",
+      "cwe": "CWE-798",
+      "label": ""
+    },
+    {
+      "file": ".github/workflows/codeql-analysis.yml",
+      "line": 36,
+      "ruleId": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+      "cwe": "CWE-1357",
+      "label": ""
+    },
+    {
+      "file": "routes/fileServer.ts",
+      "line": 32,
+      "ruleId": "javascript.express.security.audit.express-res-sendfile.express-res-sendfile",
+      "cwe": "CWE-73",
+      "label": ""
+    },
+    {
+      "file": "data/static/codefixes/iacLeakedKeyChallenge_2.tf",
+      "line": 159,
+      "ruleId": "terraform.aws.security.insecure-load-balancer-tls-version.insecure-load-balancer-tls-version",
+      "cwe": "CWE-326",
+      "label": ""
+    },
+    {
+      "file": "server.ts",
+      "line": 273,
+      "ruleId": "javascript.express.security.audit.express-check-directory-listing.express-check-directory-listing",
+      "cwe": "CWE-548",
+      "label": ""
+    },
+    {
+      "file": "routes/captcha.ts",
+      "line": 22,
+      "ruleId": "javascript.browser.security.eval-detected.eval-detected",
+      "cwe": "CWE-95",
+      "label": ""
+    },
+    {
+      "file": ".github/workflows/image_actions.yml",
+      "line": 42,
+      "ruleId": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+      "cwe": "CWE-1357",
+      "label": ""
+    },
+    {
+      "file": "data/static/codefixes/iacLeakedKeyChallenge_1.tf",
+      "line": 121,
+      "ruleId": "terraform.aws.security.aws-elb-access-logs-not-enabled.aws-elb-access-logs-not-enabled",
+      "cwe": "CWE-326",
+      "label": ""
+    },
+    {
+      "file": "infrastructure/terraform/networking.tf",
+      "line": 122,
+      "ruleId": "terraform.aws.security.aws-elb-access-logs-not-enabled.aws-elb-access-logs-not-enabled",
+      "cwe": "CWE-326",
+      "label": ""
+    },
+    {
+      "file": "data/static/codefixes/restfulXssChallenge_2.ts",
+      "line": 48,
+      "ruleId": "javascript.audit.detect-replaceall-sanitization.detect-replaceall-sanitization",
+      "cwe": "CWE-79",
+      "label": ""
+    },
+    {
+      "file": "routes/login.ts",
+      "line": 34,
+      "ruleId": "javascript.sequelize.security.audit.sequelize-injection-express.express-sequelize-injection",
+      "cwe": "CWE-89",
+      "label": ""
+    },
+    {
+      "file": "server.ts",
+      "line": 294,
+      "ruleId": "javascript.express.security.audit.express-check-directory-listing.express-check-directory-listing",
+      "cwe": "CWE-548",
+      "label": ""
+    },
+    {
+      "file": ".github/workflows/codeql-analysis.yml",
+      "line": 34,
+      "ruleId": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+      "cwe": "CWE-1357",
+      "label": ""
+    },
+    {
+      "file": "routes/videoHandler.ts",
+      "line": 71,
+      "ruleId": "javascript.lang.security.audit.unknown-value-with-script-tag.unknown-value-with-script-tag",
+      "cwe": "CWE-79",
+      "label": ""
+    },
+    {
+      "file": "terraform/networking.tf",
+      "line": 160,
+      "ruleId": "terraform.aws.security.insecure-load-balancer-tls-version.insecure-load-balancer-tls-version",
+      "cwe": "CWE-326",
+      "label": ""
+    },
+    {
+      "file": "routes/search.ts",
+      "line": 23,
+      "ruleId": "javascript.sequelize.security.audit.sequelize-injection-express.express-sequelize-injection",
+      "cwe": "CWE-89",
+      "label": ""
+    },
+    {
+      "file": "server.ts",
+      "line": 159,
+      "ruleId": "javascript.lang.security.audit.unsafe-formatstring.unsafe-formatstring",
+      "cwe": "CWE-134",
+      "label": ""
+    },
+    {
+      "file": "terraform/networking.tf",
+      "line": 122,
+      "ruleId": "terraform.aws.security.aws-elb-access-logs-not-enabled.aws-elb-access-logs-not-enabled",
+      "cwe": "CWE-326",
+      "label": ""
+    },
+    {
+      "file": "lib/utils.ts",
+      "line": 142,
+      "ruleId": "javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp",
+      "cwe": "CWE-1333",
+      "label": ""
+    },
+    {
+      "file": ".github/workflows/codeql-analysis.yml",
+      "line": 23,
+      "ruleId": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+      "cwe": "CWE-1357",
+      "label": ""
+    },
+    {
+      "file": "views/promotionVideo.pug",
+      "line": 75,
+      "ruleId": "javascript.express.security.audit.xss.pug.explicit-unescape.template-explicit-unescape",
+      "cwe": "CWE-79",
+      "label": ""
+    },
+    {
+      "file": "routes/quarantineServer.ts",
+      "line": 14,
+      "ruleId": "javascript.express.security.audit.express-res-sendfile.express-res-sendfile",
+      "cwe": "CWE-73",
+      "label": ""
+    },
+    {
+      "file": "data/static/codefixes/iacLeakedKeyChallenge_1.tf",
+      "line": 17,
+      "ruleId": "terraform.aws.security.aws-subnet-has-public-ip-address.aws-subnet-has-public-ip-address",
+      "cwe": "CWE-1220",
+      "label": ""
+    },
+    {
+      "file": "lib/antiCheat.ts",
+      "line": 202,
+      "ruleId": "javascript.lang.security.audit.path-traversal.path-join-resolve-traversal.path-join-resolve-traversal",
+      "cwe": "CWE-22",
+      "label": ""
+    },
+    {
+      "file": "frontend/src/hacking-instructor/helpers/helpers.ts",
+      "line": 49,
+      "ruleId": "javascript.lang.security.audit.prototype-pollution.prototype-pollution-loop.prototype-pollution-loop",
+      "cwe": "CWE-915",
+      "label": ""
+    },
+    {
+      "file": ".github/workflows/update-challenges-www-legacy.yml",
+      "line": 36,
+      "ruleId": "yaml.github-actions.security.run-shell-injection.run-shell-injection",
+      "cwe": "CWE-78",
+      "label": ""
+    },
+    {
+      "file": "lib/insecurity.ts",
+      "line": 150,
+      "ruleId": "javascript.lang.security.audit.hardcoded-hmac-key.hardcoded-hmac-key",
+      "cwe": "CWE-798",
+      "label": ""
+    },
+    {
+      "file": ".github/workflows/image_actions.yml",
+      "line": 30,
+      "ruleId": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+      "cwe": "CWE-1357",
+      "label": ""
+    },
+    {
+      "file": ".npmrc",
+      "line": 1,
+      "ruleId": "package_managers.npm.npm-missing-minimum-release-age.npm-missing-minimum-release-age",
+      "cwe": "CWE-829",
+      "label": ""
+    },
+    {
+      "file": "data/static/codefixes/dbSchemaChallenge_3.ts",
+      "line": 11,
+      "ruleId": "javascript.sequelize.security.audit.sequelize-injection-express.express-sequelize-injection",
+      "cwe": "CWE-89",
+      "label": ""
+    },
+    {
+      "file": "data/static/codefixes/restfulXssChallenge_2.ts",
+      "line": 48,
+      "ruleId": "javascript.audit.detect-replaceall-sanitization.detect-replaceall-sanitization",
+      "cwe": "CWE-79",
+      "label": ""
+    },
+    {
+      "file": "data/static/codefixes/iacLeakedKeyChallenge_1.tf",
+      "line": 159,
+      "ruleId": "terraform.aws.security.insecure-load-balancer-tls-version.insecure-load-balancer-tls-version",
+      "cwe": "CWE-326",
+      "label": ""
+    },
+    {
+      "file": "lib/insecurity.ts",
+      "line": 42,
+      "ruleId": "javascript.lang.security.audit.hardcoded-hmac-key.hardcoded-hmac-key",
+      "cwe": "CWE-798",
+      "label": ""
+    },
+    {
+      "file": "server.ts",
+      "line": 302,
+      "ruleId": "javascript.express.security.audit.express-check-directory-listing.express-check-directory-listing",
+      "cwe": "CWE-548",
+      "label": ""
+    },
+    {
+      "file": "frontend/src/app/last-login-ip/last-login-ip.component.spec.ts",
+      "line": 72,
+      "ruleId": "generic.secrets.security.detected-jwt-token.detected-jwt-token",
+      "cwe": "CWE-321",
+      "label": ""
+    },
+    {
+      "file": "infrastructure/terraform/networking.tf",
+      "line": 18,
+      "ruleId": "terraform.aws.security.aws-subnet-has-public-ip-address.aws-subnet-has-public-ip-address",
+      "cwe": "CWE-1220",
+      "label": ""
+    },
+    {
+      "file": "lib/codingChallenges.ts",
+      "line": 79,
+      "ruleId": "javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp",
+      "cwe": "CWE-1333",
+      "label": ""
+    },
+    {
+      "file": ".github/workflows/ci.yml",
+      "line": 198,
+      "ruleId": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+      "cwe": "CWE-1357",
+      "label": ""
+    },
+    {
+      "file": "data/static/codefixes/iacLeakedKeyChallenge_3_correct.tf",
+      "line": 121,
+      "ruleId": "terraform.aws.security.aws-elb-access-logs-not-enabled.aws-elb-access-logs-not-enabled",
+      "cwe": "CWE-326",
+      "label": ""
+    },
+    {
+      "file": "data/static/codefixes/iacLeakedKeyChallenge_3_correct.tf",
+      "line": 17,
+      "ruleId": "terraform.aws.security.aws-subnet-has-public-ip-address.aws-subnet-has-public-ip-address",
+      "cwe": "CWE-1220",
+      "label": ""
+    },
+    {
+      "file": "routes/userProfile.ts",
+      "line": 65,
+      "ruleId": "javascript.lang.security.audit.code-string-concat.code-string-concat",
+      "cwe": "CWE-95",
+      "label": ""
+    },
+    {
+      "file": ".github/workflows/update-challenges-www-legacy.yml",
+      "line": 27,
+      "ruleId": "yaml.github-actions.security.run-shell-injection.run-shell-injection",
+      "cwe": "CWE-78",
+      "label": ""
+    },
+    {
+      "file": "terraform/networking.tf",
+      "line": 18,
+      "ruleId": "terraform.aws.security.aws-subnet-has-public-ip-address.aws-subnet-has-public-ip-address",
+      "cwe": "CWE-1220",
+      "label": ""
+    },
+    {
+      "file": "routes/keyServer.ts",
+      "line": 14,
+      "ruleId": "javascript.express.security.audit.express-res-sendfile.express-res-sendfile",
+      "cwe": "CWE-73",
+      "label": ""
+    },
+    {
+      "file": "frontend/src/app/app.guard.spec.ts",
+      "line": 46,
+      "ruleId": "generic.secrets.security.detected-jwt-token.detected-jwt-token",
+      "cwe": "CWE-321",
+      "label": ""
+    },
+    {
+      "file": ".github/workflows/update-challenges-www.yml",
+      "line": 46,
+      "ruleId": "yaml.github-actions.security.run-shell-injection.run-shell-injection",
+      "cwe": "CWE-78",
+      "label": ""
+    },
+    {
+      "file": ".github/workflows/update-challenges-www.yml",
+      "line": 28,
+      "ruleId": "yaml.github-actions.security.run-shell-injection.run-shell-injection",
+      "cwe": "CWE-78",
+      "label": ""
+    }
+  ]
+}

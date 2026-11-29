@@ -1,0 +1,375 @@
+{
+  "target": "petclinic",
+  "commit": "500158f732419217507c7656904b8e6aa1bcc0d6",
+  "status": "Draft notes only. matthew_label and frederico_label are for human sign-off and are empty.",
+  "rows": [
+    {
+      "id": "petclinic-001",
+      "file": ".devcontainer/Dockerfile",
+      "line": 10,
+      "cwe": "CWE-250",
+      "ruleId": "dockerfile.security.no-sudo-in-dockerfile.no-sudo-in-dockerfile",
+      "code_snippet": "# Not actually used by the devcontainer, but it is used by gitpod\nARG VARIANT=17-bullseye\nFROM mcr.microsoft.com/vscode/devcontainers/java:0-${VARIANT}\nARG NODE_VERSION=\"none\"\nRUN if [ \"${NODE_VERSION}\" != \"none\" ]; then su vscode -c \"umask 0002 && . /usr/local/share/nvm/nvm.sh && nvm install ${NODE_VERSION} 2>&1\"; fi\nARG USER=vscode\nVOLUME /home/$USER/.m2\nVOLUME /home/$USER/.gradle\nARG JAVA_VERSION=17.0.7-ms\nRUN sudo mkdir /home/$USER/.m2 /home/$USER/.gradle && sudo chown $USER:$USER /home/$USER/.m2 /home/$USER/.gradle\nRUN bash -lc '. /usr/local/sdkman/bin/sdkman-init.sh && sdk install java $JAVA_VERSION && sdk use java $JAVA_VERSION'",
+      "subagent_a": {
+        "draft_label": "Noise",
+        "confidence": "high",
+        "source_to_sink_summary": "The devcontainer Dockerfile line 10 runs sudo mkdir and sudo chown for the vscode user's Maven and Gradle cache directories during image build. The header says the file is for gitpod rather than the application runtime image. This is non-production developer boilerplate.",
+        "code_snippet": "# Not actually used by the devcontainer, but it is used by gitpod\nARG VARIANT=17-bullseye\nFROM mcr.microsoft.com/vscode/devcontainers/java:0-${VARIANT}\nARG NODE_VERSION=\"none\"\nRUN if [ \"${NODE_VERSION}\" != \"none\" ]; then su vscode -c \"umask 0002 && . /usr/local/share/nvm/nvm.sh && nvm install ${NODE_VERSION} 2>&1\"; fi\nARG USER=vscode\nVOLUME /home/$USER/.m2\nVOLUME /home/$USER/.gradle\nARG JAVA_VERSION=17.0.7-ms\nRUN sudo mkdir /home/$USER/.m2 /home/$USER/.gradle && sudo chown $USER:$USER /home/$USER/.m2 /home/$USER/.gradle\nRUN bash -lc '. /usr/local/sdkman/bin/sdkman-init.sh && sdk install java $JAVA_VERSION && sdk use java $JAVA_VERSION'"
+      },
+      "subagent_b": {
+        "draft_label": "Noise",
+        "confidence": "high",
+        "source_to_sink_summary": "The Dockerfile header says the image is for Gitpod rather than the devcontainer runtime, and line 10 uses sudo only to mkdir the Maven and Gradle cache directories and chown them to the vscode user. The command runs at image build. This is non-production development boilerplate, not the Petclinic application image.",
+        "code_snippet": "# Not actually used by the devcontainer, but it is used by gitpod\nARG VARIANT=17-bullseye\nFROM mcr.microsoft.com/vscode/devcontainers/java:0-${VARIANT}\nARG NODE_VERSION=\"none\"\nRUN if [ \"${NODE_VERSION}\" != \"none\" ]; then su vscode -c \"umask 0002 && . /usr/local/share/nvm/nvm.sh && nvm install ${NODE_VERSION} 2>&1\"; fi\nARG USER=vscode\nVOLUME /home/$USER/.m2\nVOLUME /home/$USER/.gradle\nARG JAVA_VERSION=17.0.7-ms\nRUN sudo mkdir /home/$USER/.m2 /home/$USER/.gradle && sudo chown $USER:$USER /home/$USER/.m2 /home/$USER/.gradle\nRUN bash -lc '. /usr/local/sdkman/bin/sdkman-init.sh && sdk install java $JAVA_VERSION && sdk use java $JAVA_VERSION'"
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "petclinic-002",
+      "file": ".github/workflows/deploy-and-test-cluster.yml",
+      "line": 18,
+      "cwe": "CWE-1357",
+      "ruleId": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+      "code_snippet": "      - 'k8s/**'\n\njobs:\n  deploy-and-test-cluster:\n    runs-on: ubuntu-latest\n    steps:\n      - name: Check out the repository\n        uses: actions/checkout@v2\n\n      - name: Create k8s Kind Cluster\n        uses: helm/kind-action@v1\n\n      - name: Deploy application\n        run: |\n          kubectl apply -f k8s/",
+      "subagent_a": {
+        "draft_label": "Info",
+        "confidence": "high",
+        "source_to_sink_summary": "deploy-and-test-cluster.yml line 18 uses actions/checkout@v2, a mutable major tag rather than a commit SHA, before the job applies the k8s manifests. A moved tag would execute in this workflow without a commit change in the repository. That is a supply-chain hardening note, not a demonstrated compromise.",
+        "code_snippet": "      - 'k8s/**'\n\njobs:\n  deploy-and-test-cluster:\n    runs-on: ubuntu-latest\n    steps:\n      - name: Check out the repository\n        uses: actions/checkout@v2\n\n      - name: Create k8s Kind Cluster\n        uses: helm/kind-action@v1\n\n      - name: Deploy application\n        run: |\n          kubectl apply -f k8s/"
+      },
+      "subagent_b": {
+        "draft_label": "Info",
+        "confidence": "high",
+        "source_to_sink_summary": "deploy-and-test-cluster.yml line 18 uses actions/checkout@v2, a floating major tag, for pushes and pull requests that change k8s/**. A retargeted v2 tag would run in this job with the workflow token. The file does not pin a commit SHA, which is supply-chain hygiene rather than a bug with a current exploit in the workflow.",
+        "code_snippet": "\njobs:\n  deploy-and-test-cluster:\n    runs-on: ubuntu-latest\n    steps:\n      - name: Check out the repository\n        uses: actions/checkout@v2\n\n      - name: Create k8s Kind Cluster\n        uses: helm/kind-action@v1\n\n      - name: Deploy application\n        run: |"
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "petclinic-003",
+      "file": ".github/workflows/deploy-and-test-cluster.yml",
+      "line": 21,
+      "cwe": "CWE-1357",
+      "ruleId": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+      "code_snippet": "  deploy-and-test-cluster:\n    runs-on: ubuntu-latest\n    steps:\n      - name: Check out the repository\n        uses: actions/checkout@v2\n\n      - name: Create k8s Kind Cluster\n        uses: helm/kind-action@v1\n\n      - name: Deploy application\n        run: |\n          kubectl apply -f k8s/\n\n      - name: Wait for Pods to be ready\n        run: |",
+      "subagent_a": {
+        "draft_label": "Info",
+        "confidence": "high",
+        "source_to_sink_summary": "Line 21 uses helm/kind-action@v1, also a mutable major tag, to create the Kind cluster before kubectl apply. The tag can move without a change to this file. This is an unpinned third-party action, not an application taint path.",
+        "code_snippet": "  deploy-and-test-cluster:\n    runs-on: ubuntu-latest\n    steps:\n      - name: Check out the repository\n        uses: actions/checkout@v2\n\n      - name: Create k8s Kind Cluster\n        uses: helm/kind-action@v1\n\n      - name: Deploy application\n        run: |\n          kubectl apply -f k8s/\n\n      - name: Wait for Pods to be ready\n        run: |"
+      },
+      "subagent_b": {
+        "draft_label": "Info",
+        "confidence": "high",
+        "source_to_sink_summary": "The same workflow at line 21 uses helm/kind-action@v1, a third-party action on a floating major tag, to create the Kind cluster. The ref is not a commit SHA. A moved tag would execute in CI, but this file does not show a malicious revision of that action.",
+        "code_snippet": "    runs-on: ubuntu-latest\n    steps:\n      - name: Check out the repository\n        uses: actions/checkout@v2\n\n      - name: Create k8s Kind Cluster\n        uses: helm/kind-action@v1\n\n      - name: Deploy application\n        run: |\n          kubectl apply -f k8s/\n\n      - name: Wait for Pods to be ready"
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "petclinic-004",
+      "file": ".github/workflows/gradle-build.yml",
+      "line": 21,
+      "cwe": "CWE-1357",
+      "ruleId": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+      "code_snippet": "\n    runs-on: ubuntu-latest\n    strategy:\n      matrix:\n        java: [ '17' ]\n\n    steps:\n      - uses: actions/checkout@v4\n      - name: Set up JDK ${{matrix.java}}\n        uses: actions/setup-java@v4\n        with:\n          java-version: ${{matrix.java}}\n          distribution: 'adopt'\n          cache: maven\n      - name: Setup Gradle",
+      "subagent_a": {
+        "draft_label": "Info",
+        "confidence": "high",
+        "source_to_sink_summary": "gradle-build.yml line 21 uses actions/checkout@v4. The major tag is mutable even though v4 is a current major, and the job then runs ./gradlew build on that checkout. Pinning to a SHA is best practice; the line is not itself an exploit.",
+        "code_snippet": "\n    runs-on: ubuntu-latest\n    strategy:\n      matrix:\n        java: [ '17' ]\n\n    steps:\n      - uses: actions/checkout@v4\n      - name: Set up JDK ${{matrix.java}}\n        uses: actions/setup-java@v4\n        with:\n          java-version: ${{matrix.java}}\n          distribution: 'adopt'\n          cache: maven\n      - name: Setup Gradle"
+      },
+      "subagent_b": {
+        "draft_label": "Info",
+        "confidence": "high",
+        "source_to_sink_summary": "gradle-build.yml line 21 uses actions/checkout@v4, a floating major tag, on pushes and pull requests to main. The step is not pinned to a commit SHA. Retagging v4 would change what CI runs, and nothing in this workflow demonstrates that the current tag is malicious.",
+        "code_snippet": "    runs-on: ubuntu-latest\n    strategy:\n      matrix:\n        java: [ '17' ]\n\n    steps:\n      - uses: actions/checkout@v4\n      - name: Set up JDK ${{matrix.java}}\n        uses: actions/setup-java@v4\n        with:\n          java-version: ${{matrix.java}}\n          distribution: 'adopt'\n          cache: maven"
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "petclinic-005",
+      "file": ".github/workflows/gradle-build.yml",
+      "line": 23,
+      "cwe": "CWE-1357",
+      "ruleId": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+      "code_snippet": "    strategy:\n      matrix:\n        java: [ '17' ]\n\n    steps:\n      - uses: actions/checkout@v4\n      - name: Set up JDK ${{matrix.java}}\n        uses: actions/setup-java@v4\n        with:\n          java-version: ${{matrix.java}}\n          distribution: 'adopt'\n          cache: maven\n      - name: Setup Gradle\n        uses: gradle/actions/setup-gradle@v4\n      - name: Build with Gradle",
+      "subagent_a": {
+        "draft_label": "Info",
+        "confidence": "high",
+        "source_to_sink_summary": "gradle-build.yml line 23 uses actions/setup-java@v4 and passes the matrix Java version into it. The action ref is a mutable major tag, with no commit SHA. This is the same unpinned-action note as the checkout step in this workflow.",
+        "code_snippet": "    strategy:\n      matrix:\n        java: [ '17' ]\n\n    steps:\n      - uses: actions/checkout@v4\n      - name: Set up JDK ${{matrix.java}}\n        uses: actions/setup-java@v4\n        with:\n          java-version: ${{matrix.java}}\n          distribution: 'adopt'\n          cache: maven\n      - name: Setup Gradle\n        uses: gradle/actions/setup-gradle@v4\n      - name: Build with Gradle"
+      },
+      "subagent_b": {
+        "draft_label": "Info",
+        "confidence": "high",
+        "source_to_sink_summary": "gradle-build.yml line 23 uses actions/setup-java@v4 with the matrix Java version and Maven cache settings. The action ref is a mutable major tag rather than a commit SHA. That is a pinning best practice; the step only sets up a JDK and does not pass untrusted input into the action.",
+        "code_snippet": "      matrix:\n        java: [ '17' ]\n\n    steps:\n      - uses: actions/checkout@v4\n      - name: Set up JDK ${{matrix.java}}\n        uses: actions/setup-java@v4\n        with:\n          java-version: ${{matrix.java}}\n          distribution: 'adopt'\n          cache: maven\n      - name: Setup Gradle\n        uses: gradle/actions/setup-gradle@v4"
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "petclinic-006",
+      "file": ".github/workflows/gradle-build.yml",
+      "line": 29,
+      "cwe": "CWE-1357",
+      "ruleId": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+      "code_snippet": "      matrix:\n        java: [ '17' ]\n\n    steps:\n      - uses: actions/checkout@v4\n      - name: Set up JDK ${{matrix.java}}\n        uses: actions/setup-java@v4\n        with:\n          java-version: ${{matrix.java}}\n          distribution: 'adopt'\n          cache: maven\n      - name: Setup Gradle\n        uses: gradle/actions/setup-gradle@v4\n      - name: Build with Gradle\n        run: ./gradlew build",
+      "subagent_a": {
+        "draft_label": "Info",
+        "confidence": "high",
+        "source_to_sink_summary": "gradle-build.yml line 29 uses gradle/actions/setup-gradle@v4 immediately before ./gradlew build. The @v4 ref is mutable, so a moved tag would run in CI under this workflow. There is no separate application vulnerability at this line.",
+        "code_snippet": "      matrix:\n        java: [ '17' ]\n\n    steps:\n      - uses: actions/checkout@v4\n      - name: Set up JDK ${{matrix.java}}\n        uses: actions/setup-java@v4\n        with:\n          java-version: ${{matrix.java}}\n          distribution: 'adopt'\n          cache: maven\n      - name: Setup Gradle\n        uses: gradle/actions/setup-gradle@v4\n      - name: Build with Gradle\n        run: ./gradlew build"
+      },
+      "subagent_b": {
+        "draft_label": "Info",
+        "confidence": "high",
+        "source_to_sink_summary": "gradle-build.yml line 29 uses gradle/actions/setup-gradle@v4, again on a floating major tag. The following step runs ./gradlew build with no extra arguments from the event payload. The unpinned tag is supply-chain hygiene, not an exploit present in this file.",
+        "code_snippet": "\n    steps:\n      - uses: actions/checkout@v4\n      - name: Set up JDK ${{matrix.java}}\n        uses: actions/setup-java@v4\n        with:\n          java-version: ${{matrix.java}}\n          distribution: 'adopt'\n          cache: maven\n      - name: Setup Gradle\n        uses: gradle/actions/setup-gradle@v4\n      - name: Build with Gradle\n        run: ./gradlew build"
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "petclinic-007",
+      "file": ".github/workflows/maven-build.yml",
+      "line": 21,
+      "cwe": "CWE-1357",
+      "ruleId": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+      "code_snippet": "\n    runs-on: ubuntu-latest\n    strategy:\n      matrix:\n        java: [ '17' ]\n\n    steps:\n      - uses: actions/checkout@v4\n      - name: Set up JDK ${{matrix.java}}\n        uses: actions/setup-java@v4\n        with:\n          java-version: ${{matrix.java}}\n          distribution: 'adopt'\n          cache: maven\n      - name: Build with Maven Wrapper",
+      "subagent_a": {
+        "draft_label": "Info",
+        "confidence": "high",
+        "source_to_sink_summary": "maven-build.yml line 21 uses actions/checkout@v4 for the Maven CI job. The ref is a floating major tag, and the next steps run ./mvnw -B verify on the checkout. This is an unpinned action, not a flaw in the Maven command.",
+        "code_snippet": "\n    runs-on: ubuntu-latest\n    strategy:\n      matrix:\n        java: [ '17' ]\n\n    steps:\n      - uses: actions/checkout@v4\n      - name: Set up JDK ${{matrix.java}}\n        uses: actions/setup-java@v4\n        with:\n          java-version: ${{matrix.java}}\n          distribution: 'adopt'\n          cache: maven\n      - name: Build with Maven Wrapper"
+      },
+      "subagent_b": {
+        "draft_label": "Info",
+        "confidence": "high",
+        "source_to_sink_summary": "maven-build.yml line 21 uses actions/checkout@v4 on a floating major tag for the Maven CI job. The workflow does not pin the action to a commit. A moved tag would change the checkout implementation, and this file shows no compromised revision.",
+        "code_snippet": "    runs-on: ubuntu-latest\n    strategy:\n      matrix:\n        java: [ '17' ]\n\n    steps:\n      - uses: actions/checkout@v4\n      - name: Set up JDK ${{matrix.java}}\n        uses: actions/setup-java@v4\n        with:\n          java-version: ${{matrix.java}}\n          distribution: 'adopt'\n          cache: maven"
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "petclinic-008",
+      "file": ".github/workflows/maven-build.yml",
+      "line": 23,
+      "cwe": "CWE-1357",
+      "ruleId": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+      "code_snippet": "    runs-on: ubuntu-latest\n    strategy:\n      matrix:\n        java: [ '17' ]\n\n    steps:\n      - uses: actions/checkout@v4\n      - name: Set up JDK ${{matrix.java}}\n        uses: actions/setup-java@v4\n        with:\n          java-version: ${{matrix.java}}\n          distribution: 'adopt'\n          cache: maven\n      - name: Build with Maven Wrapper\n        run: ./mvnw -B verify",
+      "subagent_a": {
+        "draft_label": "Info",
+        "confidence": "high",
+        "source_to_sink_summary": "maven-build.yml line 23 uses actions/setup-java@v4 with the adopt distribution and Maven cache. The action is not pinned to a commit SHA. The risk is a mutable CI dependency, not injection in the workflow script.",
+        "code_snippet": "    runs-on: ubuntu-latest\n    strategy:\n      matrix:\n        java: [ '17' ]\n\n    steps:\n      - uses: actions/checkout@v4\n      - name: Set up JDK ${{matrix.java}}\n        uses: actions/setup-java@v4\n        with:\n          java-version: ${{matrix.java}}\n          distribution: 'adopt'\n          cache: maven\n      - name: Build with Maven Wrapper\n        run: ./mvnw -B verify"
+      },
+      "subagent_b": {
+        "draft_label": "Info",
+        "confidence": "high",
+        "source_to_sink_summary": "maven-build.yml line 23 uses actions/setup-java@v4 with distribution adopt and cache maven. The ref is a mutable major tag. The step configures the JDK for ./mvnw -B verify and does not introduce an application vulnerability by itself.",
+        "code_snippet": "      matrix:\n        java: [ '17' ]\n\n    steps:\n      - uses: actions/checkout@v4\n      - name: Set up JDK ${{matrix.java}}\n        uses: actions/setup-java@v4\n        with:\n          java-version: ${{matrix.java}}\n          distribution: 'adopt'\n          cache: maven\n      - name: Build with Maven Wrapper\n        run: ./mvnw -B verify"
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "petclinic-009",
+      "file": "k8s/db.yml",
+      "line": 42,
+      "cwe": "CWE-250",
+      "ruleId": "yaml.kubernetes.security.run-as-non-root.run-as-non-root",
+      "code_snippet": "  selector:\n    matchLabels:\n      app: demo-db\n  template:\n    metadata:\n      labels:\n        app: demo-db\n    spec:\n      containers:\n        - image: postgres:18.4\n          name: postgresql\n          env:\n            - name: POSTGRES_USER\n              valueFrom:\n                secretKeyRef:",
+      "subagent_a": {
+        "draft_label": "Info",
+        "confidence": "high",
+        "source_to_sink_summary": "k8s/db.yml line 42 is the pod spec for the demo-db Postgres deployment, and the container at line 44 uses postgres:18.4 with no securityContext. runAsNonRoot is not set, so the manifest does not force a non-root uid. That is pod hardening for a demo database, not an input-to-sink bug.",
+        "code_snippet": "  selector:\n    matchLabels:\n      app: demo-db\n  template:\n    metadata:\n      labels:\n        app: demo-db\n    spec:\n      containers:\n        - image: postgres:18.4\n          name: postgresql\n          env:\n            - name: POSTGRES_USER\n              valueFrom:\n                secretKeyRef:"
+      },
+      "subagent_b": {
+        "draft_label": "Info",
+        "confidence": "high",
+        "source_to_sink_summary": "The demo-db pod template at k8s/db.yml line 42 does not set spec.securityContext.runAsNonRoot, and the postgresql container below it has no securityContext either. The manifest therefore does not force a non-root uid. That is workload hardening, not an application input reaching a dangerous API.",
+        "code_snippet": "    matchLabels:\n      app: demo-db\n  template:\n    metadata:\n      labels:\n        app: demo-db\n    spec:\n      containers:\n        - image: postgres:18.4\n          name: postgresql\n          env:\n            - name: POSTGRES_USER\n              valueFrom:"
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "petclinic-010",
+      "file": "k8s/db.yml",
+      "line": 45,
+      "cwe": "CWE-732",
+      "ruleId": "yaml.kubernetes.security.allow-privilege-escalation-no-securitycontext.allow-privilege-escalation-no-securitycontext",
+      "code_snippet": "  template:\n    metadata:\n      labels:\n        app: demo-db\n    spec:\n      containers:\n        - image: postgres:18.4\n          name: postgresql\n          env:\n            - name: POSTGRES_USER\n              valueFrom:\n                secretKeyRef:\n                  name: demo-db\n                  key: username\n            - name: POSTGRES_PASSWORD",
+      "subagent_a": {
+        "draft_label": "Info",
+        "confidence": "high",
+        "source_to_sink_summary": "The postgresql container that starts at db.yml line 45 has no container securityContext, so allowPrivilegeEscalation is left at the Kubernetes default. The manifest also does not drop capabilities. This is a missing hardening control on the demo database pod.",
+        "code_snippet": "  template:\n    metadata:\n      labels:\n        app: demo-db\n    spec:\n      containers:\n        - image: postgres:18.4\n          name: postgresql\n          env:\n            - name: POSTGRES_USER\n              valueFrom:\n                secretKeyRef:\n                  name: demo-db\n                  key: username\n            - name: POSTGRES_PASSWORD"
+      },
+      "subagent_b": {
+        "draft_label": "Info",
+        "confidence": "high",
+        "source_to_sink_summary": "The postgresql container at k8s/db.yml line 45 names the container and image and sets no securityContext, so allowPrivilegeEscalation stays at the runtime default. The container spec that follows only adds env, a port, and TCP probes. Omitting the flag is a Pod Security best practice, not a demonstrated escalation bug.",
+        "code_snippet": "    metadata:\n      labels:\n        app: demo-db\n    spec:\n      containers:\n        - image: postgres:18.4\n          name: postgresql\n          env:\n            - name: POSTGRES_USER\n              valueFrom:\n                secretKeyRef:\n                  name: demo-db\n                  key: username"
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "petclinic-011",
+      "file": "k8s/petclinic.yml",
+      "line": 30,
+      "cwe": "CWE-250",
+      "ruleId": "yaml.kubernetes.security.run-as-non-root.run-as-non-root",
+      "code_snippet": "  selector:\n    matchLabels:\n      app: petclinic\n  template:\n    metadata:\n      labels:\n        app: petclinic\n    spec:\n      containers:\n        - name: workload\n          image: dsyer/petclinic\n          env:\n            - name: SPRING_PROFILES_ACTIVE\n              value: postgres\n            - name: SERVICE_BINDING_ROOT",
+      "subagent_a": {
+        "draft_label": "Info",
+        "confidence": "high",
+        "source_to_sink_summary": "k8s/petclinic.yml line 30 is the pod spec for the petclinic Deployment. The workload container uses image dsyer/petclinic and sets no securityContext.runAsNonRoot. The manifest therefore does not require a non-root user, which is configuration hardening for a demo deployment.",
+        "code_snippet": "  selector:\n    matchLabels:\n      app: petclinic\n  template:\n    metadata:\n      labels:\n        app: petclinic\n    spec:\n      containers:\n        - name: workload\n          image: dsyer/petclinic\n          env:\n            - name: SPRING_PROFILES_ACTIVE\n              value: postgres\n            - name: SERVICE_BINDING_ROOT"
+      },
+      "subagent_b": {
+        "draft_label": "Info",
+        "confidence": "high",
+        "source_to_sink_summary": "The petclinic Deployment pod spec at k8s/petclinic.yml line 30 does not set runAsNonRoot, and the workload container using image dsyer/petclinic also has no securityContext. The cluster will not reject the pod for running as root. This is hardening guidance without a source-to-sink exploit in the application.",
+        "code_snippet": "    matchLabels:\n      app: petclinic\n  template:\n    metadata:\n      labels:\n        app: petclinic\n    spec:\n      containers:\n        - name: workload\n          image: dsyer/petclinic\n          env:\n            - name: SPRING_PROFILES_ACTIVE\n              value: postgres"
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "petclinic-012",
+      "file": "k8s/petclinic.yml",
+      "line": 32,
+      "cwe": "CWE-732",
+      "ruleId": "yaml.kubernetes.security.allow-privilege-escalation-no-securitycontext.allow-privilege-escalation-no-securitycontext",
+      "code_snippet": "      app: petclinic\n  template:\n    metadata:\n      labels:\n        app: petclinic\n    spec:\n      containers:\n        - name: workload\n          image: dsyer/petclinic\n          env:\n            - name: SPRING_PROFILES_ACTIVE\n              value: postgres\n            - name: SERVICE_BINDING_ROOT\n              value: /bindings\n            - name: SPRING_APPLICATION_JSON",
+      "subagent_a": {
+        "draft_label": "Info",
+        "confidence": "high",
+        "source_to_sink_summary": "The workload container at petclinic.yml line 32 has no securityContext and does not set allowPrivilegeEscalation to false. Privilege escalation stays at the platform default for that container. The gap is defensive configuration, not a reachable application sink.",
+        "code_snippet": "      app: petclinic\n  template:\n    metadata:\n      labels:\n        app: petclinic\n    spec:\n      containers:\n        - name: workload\n          image: dsyer/petclinic\n          env:\n            - name: SPRING_PROFILES_ACTIVE\n              value: postgres\n            - name: SERVICE_BINDING_ROOT\n              value: /bindings\n            - name: SPRING_APPLICATION_JSON"
+      },
+      "subagent_b": {
+        "draft_label": "Info",
+        "confidence": "high",
+        "source_to_sink_summary": "The workload container at k8s/petclinic.yml line 32 has no securityContext and therefore does not set allowPrivilegeEscalation: false. It declares an HTTP port, probes, environment, and a read-only secret volume mount. The missing flag is configuration hygiene, not an open privilege boundary on its own.",
+        "code_snippet": "  template:\n    metadata:\n      labels:\n        app: petclinic\n    spec:\n      containers:\n        - name: workload\n          image: dsyer/petclinic\n          env:\n            - name: SPRING_PROFILES_ACTIVE\n              value: postgres\n            - name: SERVICE_BINDING_ROOT\n              value: /bindings"
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "petclinic-013",
+      "file": "src/main/resources/application.properties",
+      "line": 21,
+      "cwe": "CWE-200",
+      "ruleId": "java.spring.security.audit.spring-actuator-fully-enabled.spring-actuator-fully-enabled",
+      "code_snippet": "\n# Internationalization\nspring.messages.basename=messages/messages\n\n# Actuator\n# Expose all actuator endpoints for monitoring and management purposes\n# Don't do this in production, only for development and testing\nmanagement.endpoints.web.exposure.include=*\n\n# Logging\nlogging.level.org.springframework=INFO\n# logging.level.org.springframework.web=DEBUG\n# logging.level.org.springframework.context.annotation=TRACE\n\n# Maximum time static resources should be cached",
+      "subagent_a": {
+        "draft_label": "TP",
+        "confidence": "high",
+        "source_to_sink_summary": "application.properties line 21 sets management.endpoints.web.exposure.include=*, and pom.xml depends on spring-boot-starter-actuator and spring-boot-starter-webmvc without spring-boot-starter-security or a SecurityFilterChain. An unauthenticated client can request the exposed actuator HTTP endpoints, including environment and configuration data. The comment says not to use this in production, but the property is the active configuration.",
+        "code_snippet": "\n# Internationalization\nspring.messages.basename=messages/messages\n\n# Actuator\n# Expose all actuator endpoints for monitoring and management purposes\n# Don't do this in production, only for development and testing\nmanagement.endpoints.web.exposure.include=*\n\n# Logging\nlogging.level.org.springframework=INFO\n# logging.level.org.springframework.web=DEBUG\n# logging.level.org.springframework.context.annotation=TRACE\n\n# Maximum time static resources should be cached"
+      },
+      "subagent_b": {
+        "draft_label": "TP",
+        "confidence": "high",
+        "source_to_sink_summary": "application.properties line 21 sets management.endpoints.web.exposure.include=*, and pom.xml depends on spring-boot-starter-actuator. The tree has no Spring Security dependency or security filter chain, so every actuator endpoint, including env and heapdump, is reachable on the application port without authentication. The comment above the line says not to do this in production, but this is the main properties file used by the deployed sample, including the NodePort Service in k8s/petclinic.yml.",
+        "code_snippet": "# Internationalization\nspring.messages.basename=messages/messages\n\n# Actuator\n# Expose all actuator endpoints for monitoring and management purposes\n# Don't do this in production, only for development and testing\nmanagement.endpoints.web.exposure.include=*\n\n# Logging\nlogging.level.org.springframework=INFO\n# logging.level.org.springframework.web=DEBUG\n# logging.level.org.springframework.context.annotation=TRACE\n"
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "petclinic-014",
+      "file": "src/main/resources/templates/owners/createOrUpdateOwnerForm.html",
+      "line": 8,
+      "cwe": "CWE-352",
+      "ruleId": "python.django.security.django-no-csrf-token.django-no-csrf-token",
+      "code_snippet": "<!DOCTYPE html>\n\n<html xmlns:th=\"https://www.thymeleaf.org\" th:replace=\"~{fragments/layout :: layout (~{::body},'owners')}\">\n\n<body>\n\n  <h2 th:text=\"#{owner}\">Owner</h2>\n  <form th:object=\"${owner}\" class=\"form-horizontal\" id=\"add-owner-form\" method=\"post\">\n    <div class=\"form-group has-feedback\">\n      <input th:replace=\"~{fragments/inputField :: input (#{firstName}, 'firstName', 'text')}\" />\n      <input th:replace=\"~{fragments/inputField :: input (#{lastName}, 'lastName', 'text')}\" />\n      <input th:replace=\"~{fragments/inputField :: input (#{address}, 'address', 'text')}\" />\n      <input th:replace=\"~{fragments/inputField :: input (#{city}, 'city', 'text')}\" />\n      <input th:replace=\"~{fragments/inputField :: input (#{telephone}, 'telephone', 'text')}\" />\n    </div>",
+      "subagent_a": {
+        "draft_label": "FP",
+        "confidence": "high",
+        "source_to_sink_summary": "createOrUpdateOwnerForm.html line 8 is a Thymeleaf form with th:object and method=post, not a Django template, so a search for csrf_token does not apply. The project has no spring-boot-starter-security and no CSRF filter, and the sample has no login session a cross-site request could ride. The missing Django tag is a syntactic false alarm.",
+        "code_snippet": "<!DOCTYPE html>\n\n<html xmlns:th=\"https://www.thymeleaf.org\" th:replace=\"~{fragments/layout :: layout (~{::body},'owners')}\">\n\n<body>\n\n  <h2 th:text=\"#{owner}\">Owner</h2>\n  <form th:object=\"${owner}\" class=\"form-horizontal\" id=\"add-owner-form\" method=\"post\">\n    <div class=\"form-group has-feedback\">\n      <input th:replace=\"~{fragments/inputField :: input (#{firstName}, 'firstName', 'text')}\" />\n      <input th:replace=\"~{fragments/inputField :: input (#{lastName}, 'lastName', 'text')}\" />\n      <input th:replace=\"~{fragments/inputField :: input (#{address}, 'address', 'text')}\" />\n      <input th:replace=\"~{fragments/inputField :: input (#{city}, 'city', 'text')}\" />\n      <input th:replace=\"~{fragments/inputField :: input (#{telephone}, 'telephone', 'text')}\" />\n    </div>"
+      },
+      "subagent_b": {
+        "draft_label": "FP",
+        "confidence": "high",
+        "source_to_sink_summary": "createOrUpdateOwnerForm.html line 8 is a Thymeleaf form with method=post and th:object, not a Django template, so a missing csrf_token tag is the wrong framework pattern. The project has no Spring Security dependency and no login session. A cross-site POST cannot ride a credential the attacker lacks, because creating an owner requires no authentication.",
+        "code_snippet": "\n<html xmlns:th=\"https://www.thymeleaf.org\" th:replace=\"~{fragments/layout :: layout (~{::body},'owners')}\">\n\n<body>\n\n  <h2 th:text=\"#{owner}\">Owner</h2>\n  <form th:object=\"${owner}\" class=\"form-horizontal\" id=\"add-owner-form\" method=\"post\">\n    <div class=\"form-group has-feedback\">\n      <input th:replace=\"~{fragments/inputField :: input (#{firstName}, 'firstName', 'text')}\" />\n      <input th:replace=\"~{fragments/inputField :: input (#{lastName}, 'lastName', 'text')}\" />\n      <input th:replace=\"~{fragments/inputField :: input (#{address}, 'address', 'text')}\" />\n      <input th:replace=\"~{fragments/inputField :: input (#{city}, 'city', 'text')}\" />\n      <input th:replace=\"~{fragments/inputField :: input (#{telephone}, 'telephone', 'text')}\" />"
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "petclinic-015",
+      "file": "src/main/resources/templates/pets/createOrUpdatePetForm.html",
+      "line": 11,
+      "cwe": "CWE-352",
+      "ruleId": "python.django.security.django-no-csrf-token.django-no-csrf-token",
+      "code_snippet": "\n<body>\n\n  <h2>\n    <th:block th:if=\"${pet['new']}\" th:text=\"#{new}\">New </th:block>\n    <span th:text=\"#{pet}\">Pet</span>\n  </h2>\n  <form th:object=\"${pet}\" class=\"form-horizontal\" method=\"post\">\n    <input type=\"hidden\" name=\"id\" th:value=\"*{id}\" />\n    <div class=\"form-group has-feedback\">\n      <div class=\"form-group\">\n        <label class=\"col-sm-2 control-label\" th:text=\"#{owner}\">Owner</label>\n        <div class=\"col-sm-10\">\n          <span th:text=\"${owner?.firstName + ' ' + owner?.lastName}\" />\n        </div>",
+      "subagent_a": {
+        "draft_label": "FP",
+        "confidence": "high",
+        "source_to_sink_summary": "createOrUpdatePetForm.html line 11 is a Thymeleaf post form for a pet and does not contain a Django csrf_token. Spring Security is not on the classpath, so there is no authenticated session cookie. The form is open because the demo has no authentication boundary, not because a CSRF token was removed from a protected session.",
+        "code_snippet": "\n<body>\n\n  <h2>\n    <th:block th:if=\"${pet['new']}\" th:text=\"#{new}\">New </th:block>\n    <span th:text=\"#{pet}\">Pet</span>\n  </h2>\n  <form th:object=\"${pet}\" class=\"form-horizontal\" method=\"post\">\n    <input type=\"hidden\" name=\"id\" th:value=\"*{id}\" />\n    <div class=\"form-group has-feedback\">\n      <div class=\"form-group\">\n        <label class=\"col-sm-2 control-label\" th:text=\"#{owner}\">Owner</label>\n        <div class=\"col-sm-10\">\n          <span th:text=\"${owner?.firstName + ' ' + owner?.lastName}\" />\n        </div>"
+      },
+      "subagent_b": {
+        "draft_label": "FP",
+        "confidence": "high",
+        "source_to_sink_summary": "createOrUpdatePetForm.html line 11 is a Thymeleaf post form bound to the pet object, and the Django csrf_token check does not apply to it. PetController accepts the post with no security filter in this repository. There is no authenticated session for a cross-site request to forge.",
+        "code_snippet": "<body>\n\n  <h2>\n    <th:block th:if=\"${pet['new']}\" th:text=\"#{new}\">New </th:block>\n    <span th:text=\"#{pet}\">Pet</span>\n  </h2>\n  <form th:object=\"${pet}\" class=\"form-horizontal\" method=\"post\">\n    <input type=\"hidden\" name=\"id\" th:value=\"*{id}\" />\n    <div class=\"form-group has-feedback\">\n      <div class=\"form-group\">\n        <label class=\"col-sm-2 control-label\" th:text=\"#{owner}\">Owner</label>\n        <div class=\"col-sm-10\">\n          <span th:text=\"${owner?.firstName + ' ' + owner?.lastName}\" />"
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "petclinic-016",
+      "file": "src/main/resources/templates/pets/createOrUpdateVisitForm.html",
+      "line": 30,
+      "cwe": "CWE-352",
+      "ruleId": "python.django.security.django-no-csrf-token.django-no-csrf-token",
+      "code_snippet": "      <td th:text=\"${pet.name}\"></td>\n      <td th:text=\"${#temporals.format(pet.birthDate, 'yyyy-MM-dd')}\"></td>\n      <td th:text=\"${pet.type}\"></td>\n      <td th:text=\"${owner?.firstName + ' ' + owner?.lastName}\"></td>\n    </tr>\n  </table>\n\n  <form th:object=\"${visit}\" class=\"form-horizontal\" method=\"post\">\n    <div class=\"form-group has-feedback\">\n      <input th:replace=\"~{fragments/inputField :: input ('Date', 'date', 'date')}\" />\n      <input th:replace=\"~{fragments/inputField :: input ('Description', 'description', 'text')}\" />\n    </div>\n\n    <div class=\"form-group\">\n      <div class=\"col-sm-offset-2 col-sm-10\">",
+      "subagent_a": {
+        "draft_label": "FP",
+        "confidence": "high",
+        "source_to_sink_summary": "createOrUpdateVisitForm.html line 30 posts the visit form through Thymeleaf field fragments and has no Django csrf_token. There is no Spring Security filter chain in this repository to enforce or insert a token. Without an authenticated browser session, the missing Django tag is not an exploitable CSRF path.",
+        "code_snippet": "      <td th:text=\"${pet.name}\"></td>\n      <td th:text=\"${#temporals.format(pet.birthDate, 'yyyy-MM-dd')}\"></td>\n      <td th:text=\"${pet.type}\"></td>\n      <td th:text=\"${owner?.firstName + ' ' + owner?.lastName}\"></td>\n    </tr>\n  </table>\n\n  <form th:object=\"${visit}\" class=\"form-horizontal\" method=\"post\">\n    <div class=\"form-group has-feedback\">\n      <input th:replace=\"~{fragments/inputField :: input ('Date', 'date', 'date')}\" />\n      <input th:replace=\"~{fragments/inputField :: input ('Description', 'description', 'text')}\" />\n    </div>\n\n    <div class=\"form-group\">\n      <div class=\"col-sm-offset-2 col-sm-10\">"
+      },
+      "subagent_b": {
+        "draft_label": "FP",
+        "confidence": "high",
+        "source_to_sink_summary": "createOrUpdateVisitForm.html line 30 posts the visit form with Thymeleaf, again without a Django csrf_token because this is not Django. Visit creation in this sample is unauthenticated, and no CSRF filter is configured. The missing token is a syntactic match of the wrong framework rule, not a session-riding bug.",
+        "code_snippet": "      <td th:text=\"${#temporals.format(pet.birthDate, 'yyyy-MM-dd')}\"></td>\n      <td th:text=\"${pet.type}\"></td>\n      <td th:text=\"${owner?.firstName + ' ' + owner?.lastName}\"></td>\n    </tr>\n  </table>\n\n  <form th:object=\"${visit}\" class=\"form-horizontal\" method=\"post\">\n    <div class=\"form-group has-feedback\">\n      <input th:replace=\"~{fragments/inputField :: input ('Date', 'date', 'date')}\" />\n      <input th:replace=\"~{fragments/inputField :: input ('Description', 'description', 'text')}\" />\n    </div>\n\n    <div class=\"form-group\">"
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    }
+  ]
+}

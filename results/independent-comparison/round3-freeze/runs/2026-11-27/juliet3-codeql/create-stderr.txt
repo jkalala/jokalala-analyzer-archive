@@ -1,0 +1,14 @@
+Initializing database at C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\independent-comparison\round3-freeze\runs\2026-11-27\juliet3-codeql\db.
+Running build command: []
+Running command in C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\independent-comparison\round3-freeze\runs\2026-11-27\juliet3-src: [C:\Users\joaqu\AppData\Local\codeql-2.27.5\codeql\java\tools\autobuild.cmd]
+Finalizing database at C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\independent-comparison\round3-freeze\runs\2026-11-27\juliet3-codeql\db.
+Running pre-finalize script C:\Users\joaqu\AppData\Local\codeql-2.27.5\codeql\java\tools\pre-finalize.cmd in C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\independent-comparison\round3-freeze\runs\2026-11-27\juliet3-src.
+Running command in C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\independent-comparison\round3-freeze\runs\2026-11-27\juliet3-src: [C:\Users\joaqu\AppData\Local\codeql-2.27.5\codeql\java\tools\pre-finalize.cmd]
+Pre-finalize script C:\Users\joaqu\AppData\Local\codeql-2.27.5\codeql\java\tools\pre-finalize.cmd completed in 11350 ms.
+Running TRAP import for CodeQL database at C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\independent-comparison\round3-freeze\runs\2026-11-27\juliet3-codeql\db...
+Importing TRAP files
+Merging relations
+Finished writing database (relations: 1.42 MiB; string pool: 2.78 MiB).
+TRAP import complete (51.1s).
+Finished zipping source archive (316.11 KiB).
+Successfully created database at C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\independent-comparison\round3-freeze\runs\2026-11-27\juliet3-codeql\db.

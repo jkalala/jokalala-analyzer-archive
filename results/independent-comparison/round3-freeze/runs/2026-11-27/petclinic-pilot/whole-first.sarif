@@ -1,0 +1,315 @@
+{
+  "$schema": "https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "Jokalala Security Analyzer",
+          "version": "0.2.21",
+          "informationUri": "https://jokalala.com",
+          "rules": [
+            {
+              "id": "CWE-22",
+              "name": "Path Traversal",
+              "shortDescription": {
+                "text": "Path Traversal"
+              },
+              "fullDescription": {
+                "text": "Untrusted data used in file path"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "helpUri": "https://cwe.mitre.org/data/definitions/22.html",
+              "help": {
+                "text": "Resolve the user-supplied name against a fixed base directory, normalize it, and require the result to stay inside that directory before opening it. Reject \"..\" segments and absolute paths.\n\nRecommended libraries: java.nio.file.Path.normalize(), File.getCanonicalPath(), Spring StringUtils.cleanPath\n\nExample:\n// Java\nPath base = Paths.get(\"/safe/directory\").toRealPath();\nPath target = base.resolve(userInput).normalize();\nif (!target.startsWith(base)) {\n  throw new SecurityException(\"Invalid path\");\n}",
+                "markdown": "**Path Traversal**\n\nUntrusted data used in file path\n\nResolve the user-supplied name against a fixed base directory, normalize it, and require the result to stay inside that directory before opening it. Reject \"..\" segments and absolute paths.\n\nRecommended libraries: java.nio.file.Path.normalize(), File.getCanonicalPath(), Spring StringUtils.cleanPath\n\nExample:\n// Java\nPath base = Paths.get(\"/safe/directory\").toRealPath();\nPath target = base.resolve(userInput).normalize();\nif (!target.startsWith(base)) {\n  throw new SecurityException(\"Invalid path\");\n}"
+              },
+              "properties": {
+                "security-severity": "7.0",
+                "tags": [
+                  "security",
+                  "CWE-22"
+                ]
+              }
+            },
+            {
+              "id": "CWE-798",
+              "name": "Docker Compose Hardcoded Secrets in Environment",
+              "shortDescription": {
+                "text": "Docker Compose Hardcoded Secrets in Environment"
+              },
+              "fullDescription": {
+                "text": "Service \"postgres\": Sensitive credentials hardcoded in environment variables"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "helpUri": "https://cwe.mitre.org/data/definitions/798.html",
+              "help": {
+                "text": "Use Docker secrets or external secret management. Reference with ${VAR}",
+                "markdown": "**Docker Compose Hardcoded Secrets in Environment**\n\nService \"postgres\": Sensitive credentials hardcoded in environment variables\n\nUse Docker secrets or external secret management. Reference with ${VAR}"
+              },
+              "properties": {
+                "security-severity": "9.0",
+                "tags": [
+                  "security",
+                  "CWE-798"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "CWE-798",
+          "level": "error",
+          "message": {
+            "text": "Service \"postgres\": Sensitive credentials hardcoded in environment variables"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "docker-compose.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 14,
+                  "startColumn": 0,
+                  "snippet": {
+                    "text": "hardcodedSecretsEnv"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "b7f7c55f6d7ddfb26799448530c2da4352b9142ebad46b0835da90f760cd1f30",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 85
+          }
+        },
+        {
+          "ruleId": "CWE-798",
+          "level": "error",
+          "message": {
+            "text": "Service \"mysql\": Sensitive credentials hardcoded in environment variables"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "docker-compose.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 2,
+                  "startColumn": 0,
+                  "snippet": {
+                    "text": "hardcodedSecretsEnv"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "1134ec45214addf8d8605c1169696ea9649312573d6be7fbbdf7ef06a1da8e22",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 85
+          }
+        },
+        {
+          "ruleId": "CWE-798",
+          "level": "error",
+          "message": {
+            "text": "Secret \"demo-db\" contains inline data - consider using external secret management"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "k8s/db.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 3,
+                  "startColumn": 0,
+                  "snippet": {
+                    "text": "hardcodedSecret"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "133566390861923b1aa2972d5dfdc3c925a4e523cc46231589d3b4a44cd25484",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 85
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "error",
+          "message": {
+            "text": "Untrusted data used in file path"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/test/java/org/springframework/samples/petclinic/system/I18nPropertiesSyncTest.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 54,
+                  "startColumn": 25,
+                  "snippet": {
+                    "text": "Files.readAllLines(file)"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "1d94f4ddfdd3426caae132189d69fcb2e31ea76f0afc7f9f13c1069e493d2f5b",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 73,
+            "detectionSources": [
+              "pattern"
+            ]
+          }
+        }
+      ],
+      "invocations": [
+        {
+          "executionSuccessful": true,
+          "properties": {
+            "jokalalaProvenance": {
+              "analyzerPackage": "jokalala-cli@0.2.21",
+              "argv": [
+                "c:\\Users\\joaqu\\jokalala\\sprint-p2-wt\\cli-rust\\target\\release\\jokalala.exe",
+                "scan",
+                ".",
+                "--backend",
+                "local",
+                "--precision",
+                "high",
+                "--no-llm",
+                "--output",
+                "sarif",
+                "--output-file",
+                "c:\\Users\\joaqu\\jokalala\\sprint-p2-wt\\benchmarks\\independent-comparison\\round3-freeze\\runs\\2026-11-27\\petclinic-pilot\\whole-first.sarif",
+                "--skip-cache"
+              ],
+              "backend": "local",
+              "backendFallback": false,
+              "backendLabel": "local analyzer service",
+              "cliBinarySha256": "aa6db2c9d6178980568897146f872535bc186c8fcc96a0e36a372075d186d220",
+              "cliVersion": "0.2.21",
+              "gitCommit": "500158f732419217507c7656904b8e6aa1bcc0d6",
+              "gitDirty": false,
+              "host": {
+                "arch": "x86_64",
+                "os": "windows"
+              },
+              "policyPacks": [],
+              "profile": "pr",
+              "schemaVersion": "jokalala-provenance-1",
+              "stageMs": {
+                "analyzeWall": 73713,
+                "dfg": 276,
+                "diffFilter": 0,
+                "discovery": 63,
+                "gate": 766,
+                "parse": 360,
+                "pattern": 31616,
+                "startup": 277,
+                "taint": 787
+              }
+            }
+          },
+          "commandLine": "c:\\Users\\joaqu\\jokalala\\sprint-p2-wt\\cli-rust\\target\\release\\jokalala.exe scan . --backend local --precision high --no-llm --output sarif --output-file c:\\Users\\joaqu\\jokalala\\sprint-p2-wt\\benchmarks\\independent-comparison\\round3-freeze\\runs\\2026-11-27\\petclinic-pilot\\whole-first.sarif --skip-cache",
+          "arguments": [
+            "c:\\Users\\joaqu\\jokalala\\sprint-p2-wt\\cli-rust\\target\\release\\jokalala.exe",
+            "scan",
+            ".",
+            "--backend",
+            "local",
+            "--precision",
+            "high",
+            "--no-llm",
+            "--output",
+            "sarif",
+            "--output-file",
+            "c:\\Users\\joaqu\\jokalala\\sprint-p2-wt\\benchmarks\\independent-comparison\\round3-freeze\\runs\\2026-11-27\\petclinic-pilot\\whole-first.sarif",
+            "--skip-cache"
+          ]
+        }
+      ],
+      "originalUriBaseIds": {
+        "%SRCROOT%": {
+          "description": {
+            "text": "Repository root"
+          },
+          "uri": "file:///c:/Users/joaqu/jokalala/sprint-p2-wt/benchmarks/engine-comparison/checkouts/petclinic/"
+        }
+      },
+      "properties": {
+        "jokalalaProvenance": {
+          "analyzerPackage": "jokalala-cli@0.2.21",
+          "argv": [
+            "c:\\Users\\joaqu\\jokalala\\sprint-p2-wt\\cli-rust\\target\\release\\jokalala.exe",
+            "scan",
+            ".",
+            "--backend",
+            "local",
+            "--precision",
+            "high",
+            "--no-llm",
+            "--output",
+            "sarif",
+            "--output-file",
+            "c:\\Users\\joaqu\\jokalala\\sprint-p2-wt\\benchmarks\\independent-comparison\\round3-freeze\\runs\\2026-11-27\\petclinic-pilot\\whole-first.sarif",
+            "--skip-cache"
+          ],
+          "backend": "local",
+          "backendFallback": false,
+          "backendLabel": "local analyzer service",
+          "cliBinarySha256": "aa6db2c9d6178980568897146f872535bc186c8fcc96a0e36a372075d186d220",
+          "cliVersion": "0.2.21",
+          "gitCommit": "500158f732419217507c7656904b8e6aa1bcc0d6",
+          "gitDirty": false,
+          "host": {
+            "arch": "x86_64",
+            "os": "windows"
+          },
+          "policyPacks": [],
+          "profile": "pr",
+          "schemaVersion": "jokalala-provenance-1",
+          "stageMs": {
+            "analyzeWall": 73713,
+            "dfg": 276,
+            "diffFilter": 0,
+            "discovery": 63,
+            "gate": 766,
+            "parse": 360,
+            "pattern": 31616,
+            "startup": 277,
+            "taint": 787
+          }
+        }
+      }
+    }
+  ]
+}

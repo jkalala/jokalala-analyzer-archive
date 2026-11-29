@@ -1,0 +1,9 @@
+Diff-scope: 0 finding(s) on changed lines (dropped 0 off-diff; 4 files / 36 lines in diff)
+✓ SARIF report saved to c:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\independent-comparison\rerun-2026-11-26\diff-base\petclinic-repeats\run-6.sarif
+
+── Summary ───────────────────────────────────────
+
+  ✗ 0 critical   ✗ 0 high   ⚠ 0 medium   ● 0 low
+  4 files scanned, 0 with issues, in 6.61s
+
+✓ no security issues found — clean scan

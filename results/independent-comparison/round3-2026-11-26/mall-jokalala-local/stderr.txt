@@ -1,0 +1,42 @@
+Started local analyzer-service (monorepo) on 127.0.0.1:3847
+Warning: local analyzer did not start
+Warning: using offline patterns (reduced coverage; not a full security audit)
+Scanning 717 files…
+⚠ analyzer unavailable — using OFFLINE pattern engine (not full SAST)
+  └─ set JOKALALA_API_KEY for cloud analysis, or start the local analyzer service
+Warning: Failed to read c:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\independent-comparison\round3-2026-11-26\mall\document\axure\mall-app.rp: stream did not contain valid UTF-8
+Warning: Failed to read c:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\independent-comparison\round3-2026-11-26\mall\document\axure\mall-flow.rp: stream did not contain valid UTF-8
+Warning: Failed to read c:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\independent-comparison\round3-2026-11-26\mall\document\mind\app.emmx: stream did not contain valid UTF-8
+Warning: Failed to read c:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\independent-comparison\round3-2026-11-26\mall\document\mind\cms.emmx: stream did not contain valid UTF-8
+Warning: Failed to read c:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\independent-comparison\round3-2026-11-26\mall\document\mind\home.emmx: stream did not contain valid UTF-8
+Warning: Failed to read c:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\independent-comparison\round3-2026-11-26\mall\document\mind\oms.emmx: stream did not contain valid UTF-8
+Warning: Failed to read c:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\independent-comparison\round3-2026-11-26\mall\document\mind\pms.emmx: stream did not contain valid UTF-8
+Warning: Failed to read c:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\independent-comparison\round3-2026-11-26\mall\document\mind\sms.emmx: stream did not contain valid UTF-8
+Warning: Failed to read c:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\independent-comparison\round3-2026-11-26\mall\document\mind\ums.emmx: stream did not contain valid UTF-8
+Warning: Failed to read c:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\independent-comparison\round3-2026-11-26\mall\document\resource\eclipse_import_1.png: stream did not contain valid UTF-8
+Warning: Failed to read c:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\independent-comparison\round3-2026-11-26\mall\document\resource\eclipse_import_2.png: stream did not contain valid UTF-8
+Warning: Failed to read c:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\independent-comparison\round3-2026-11-26\mall\document\resource\mall-admin.gif: stream did not contain valid UTF-8
+Warning: Failed to read c:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\independent-comparison\round3-2026-11-26\mall\document\resource\mall-app.gif: stream did not contain valid UTF-8
+Warning: Failed to read c:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\independent-comparison\round3-2026-11-26\mall\document\resource\mall_admin_show.png: stream did not contain valid UTF-8
+Warning: Failed to read c:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\independent-comparison\round3-2026-11-26\mall\document\resource\mall_business_arch.png: stream did not contain valid UTF-8
+Warning: Failed to read c:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\independent-comparison\round3-2026-11-26\mall\document\resource\mall_dev_flow.png: stream did not contain valid UTF-8
+Warning: Failed to read c:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\independent-comparison\round3-2026-11-26\mall\document\resource\mall_dev_flow_note.png: stream did not contain valid UTF-8
+Warning: Failed to read c:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\independent-comparison\round3-2026-11-26\mall\document\resource\mall_micro_service_arch.jpg: stream did not contain valid UTF-8
+Warning: Failed to read c:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\independent-comparison\round3-2026-11-26\mall\document\resource\mall_system_arch.png: stream did not contain valid UTF-8
+Warning: Failed to read c:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\independent-comparison\round3-2026-11-26\mall\document\resource\mind_content.jpg: stream did not contain valid UTF-8
+Warning: Failed to read c:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\independent-comparison\round3-2026-11-26\mall\document\resource\mind_member.jpg: stream did not contain valid UTF-8
+Warning: Failed to read c:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\independent-comparison\round3-2026-11-26\mall\document\resource\mind_order.jpg: stream did not contain valid UTF-8
+Warning: Failed to read c:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\independent-comparison\round3-2026-11-26\mall\document\resource\mind_portal.jpg: stream did not contain valid UTF-8
+Warning: Failed to read c:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\independent-comparison\round3-2026-11-26\mall\document\resource\mind_product.jpg: stream did not contain valid UTF-8
+Warning: Failed to read c:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\independent-comparison\round3-2026-11-26\mall\document\resource\mind_sale.jpg: stream did not contain valid UTF-8
+Warning: Failed to read c:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\independent-comparison\round3-2026-11-26\mall\document\resource\qrcode_for_macrozheng_258.jpg: stream did not contain valid UTF-8
+Warning: Failed to read c:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\independent-comparison\round3-2026-11-26\mall\document\resource\rabbitmq_install_1.png: stream did not contain valid UTF-8
+Warning: Failed to read c:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\independent-comparison\round3-2026-11-26\mall\document\resource\rabbitmq_install_2.png: stream did not contain valid UTF-8
+Warning: Failed to read c:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\independent-comparison\round3-2026-11-26\mall\document\resource\rabbitmq_install_3.png: stream did not contain valid UTF-8
+Warning: Failed to read c:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\independent-comparison\round3-2026-11-26\mall\document\resource\rabbitmq_install_4.png: stream did not contain valid UTF-8
+Warning: Failed to read c:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\independent-comparison\round3-2026-11-26\mall\document\resource\re_mall_app_show.jpg: stream did not contain valid UTF-8
+Warning: Failed to read c:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\independent-comparison\round3-2026-11-26\mall\document\resource\re_mall_business_arch.jpg: stream did not contain valid UTF-8
+Warning: Failed to read c:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\independent-comparison\round3-2026-11-26\mall\document\resource\re_mall_dev_flow.jpg: stream did not contain valid UTF-8
+Warning: Failed to read c:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\independent-comparison\round3-2026-11-26\mall\document\resource\re_mall_system_arch.jpg: stream did not contain valid UTF-8
+✗ error: 1657 blocking issue(s) — 0 critical, 1657 high
+  └─ hint: run `jokalala fix` to apply fixes interactively

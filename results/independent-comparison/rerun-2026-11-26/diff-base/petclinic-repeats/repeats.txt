@@ -1,0 +1,19 @@
+﻿started_utc=2026-11-26T12:35:05.4342968Z
+binary=c:\Users\joaqu\jokalala\sprint-p2-wt\cli-rust\target\release\jokalala.exe
+sha256=A44C310636CF8923E250F3924AA93A47B423F1EAA3B2A36A3E4E4B90331FD350
+bytes=5559296
+written=2026-11-26 00:26:52
+repo=c:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\petclinic
+commit=500158f732419217507c7656904b8e6aa1bcc0d6
+diffBase=0d064b04958da7715a9138459bafbde3bd10949d
+argv=scan . --precision high --no-llm --diff-base 0d064b04958da7715a9138459bafbde3bd10949d --output sarif --output-file <run-N.sarif>
+cache=file cache not flushed; cold and warm are not separated
+memory=peak WorkingSet64 of the jokalala process, sampled every 250 ms
+run=1 exit=0 wall_s=16.676 peak_working_set_mb=14.42
+run=2 exit=0 wall_s=8.062 peak_working_set_mb=14.44
+run=3 exit=0 wall_s=8.737 peak_working_set_mb=15.25
+run=4 exit=0 wall_s=12.145 peak_working_set_mb=14.49
+run=5 exit=0 wall_s=7.859 peak_working_set_mb=14.48
+run=6 exit=0 wall_s=6.734 peak_working_set_mb=14.39
+run=7 exit=0 wall_s=6.689 peak_working_set_mb=14.35
+head_after=500158f732419217507c7656904b8e6aa1bcc0d6

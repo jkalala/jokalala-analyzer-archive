@@ -1,0 +1,10 @@
+﻿started_utc=2026-11-26T17:23:04.5361089Z
+binary=c:\Users\joaqu\jokalala\sprint-p2-wt\cli-rust\target\release\jokalala.exe
+argv=scan . --precision high --no-llm --output sarif --output-file run.sarif
+commit=dcaa93b3150352e5044708d7211b5bed0af4509f
+exit=-1
+wall_s=525.057
+peak_working_set_mb=17.43
+note=macrozheng/mall depth-1 clone. 519 java files outside paths containing \test\ or \target\. Round 2 commit was not recorded, so this is not established as a different tree. Not labeled. Not a Round 3 verdict.
+stopped_by_operator=true
+stop_reason=Still running at 525.057 s, peak working set 17.43 MB, stderr only "Scanning 717 files…", no SARIF. During the wait the process held an established TCP connection to 76.76.21.164:443. JOKALALA_API_KEY was set in the process environment (length 79; value not recorded). cli-rust/src/analyzer/backend.rs selects the cloud API when that key is present and does not fall through to the local engine. Exit -1 is the killed process, not a scanner status.

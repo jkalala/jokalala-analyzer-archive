@@ -1,0 +1,124 @@
+[
+  {
+    "vul_id": "VUL4J-1",
+    "status": "checked_out",
+    "files": 2,
+    "name_status_lines": 2,
+    "parent_files": 2,
+    "patch_files": 2,
+    "reason": "The CSV patch is a merge. GitHub compare against the first parent changes ObjectArrayCodec.java and Issue1005.java, the test named in the CSV. Compare against the second parent changes README.md, pom.xml, and JSON.java. The vulnerable revision is the first parent. This is not an arbitrary parent choice."
+  },
+  {
+    "vul_id": "VUL4J-2",
+    "status": "checked_out",
+    "files": 1,
+    "name_status_lines": 1,
+    "parent_files": 1,
+    "patch_files": 1
+  },
+  {
+    "vul_id": "VUL4J-3",
+    "status": "checked_out",
+    "files": 2,
+    "name_status_lines": 2,
+    "parent_files": 2,
+    "patch_files": 2
+  },
+  {
+    "vul_id": "VUL4J-4",
+    "status": "checked_out",
+    "files": 4,
+    "name_status_lines": 4,
+    "parent_files": 4,
+    "patch_files": 4
+  },
+  {
+    "vul_id": "VUL4J-5",
+    "status": "checked_out",
+    "files": 3,
+    "name_status_lines": 3,
+    "parent_files": 3,
+    "patch_files": 3
+  },
+  {
+    "vul_id": "VUL4J-6",
+    "status": "checked_out",
+    "files": 1,
+    "name_status_lines": 1,
+    "parent_files": 1,
+    "patch_files": 1
+  },
+  {
+    "vul_id": "VUL4J-8",
+    "status": "checked_out",
+    "files": 1,
+    "name_status_lines": 2,
+    "parent_files": 1,
+    "patch_files": 2
+  },
+  {
+    "vul_id": "VUL4J-9",
+    "status": "checked_out",
+    "files": 2,
+    "name_status_lines": 2,
+    "parent_files": 2,
+    "patch_files": 2
+  },
+  {
+    "vul_id": "VUL4J-11",
+    "status": "checked_out",
+    "files": 4,
+    "name_status_lines": 4,
+    "parent_files": 4,
+    "patch_files": 4
+  },
+  {
+    "vul_id": "VUL4J-12",
+    "status": "checked_out",
+    "files": 1,
+    "name_status_lines": 3,
+    "parent_files": 1,
+    "patch_files": 3
+  },
+  {
+    "vul_id": "VUL4J-14",
+    "status": "checked_out",
+    "files": 2,
+    "name_status_lines": 2,
+    "parent_files": 2,
+    "patch_files": 2
+  },
+  {
+    "vul_id": "VUL4J-16",
+    "status": "checked_out",
+    "files": 2,
+    "name_status_lines": 3,
+    "parent_files": 2,
+    "patch_files": 3
+  },
+  {
+    "vul_id": "VUL4J-17",
+    "status": "checked_out",
+    "files": 2,
+    "name_status_lines": 2,
+    "parent_files": 2,
+    "patch_files": 2,
+    "reason": "The CSV hash is 39 hex characters. The GitHub commit API returns one object, 0554271750599756d4946c0d7ba43d04b1a7b220, whose prefix is that string. The changed files are URIBuilder.java and TestURIBuilder.java. The extra digit was not chosen locally."
+  },
+  {
+    "vul_id": "VUL4J-18",
+    "status": "checked_out",
+    "files": 1,
+    "name_status_lines": 2,
+    "parent_files": 1,
+    "patch_files": 2
+  },
+  {
+    "vul_id": "VUL4J-19",
+    "status": "checked_out",
+    "files": 1,
+    "name_status_lines": 1,
+    "parent_files": 1,
+    "patch_files": 1
+  }
+]

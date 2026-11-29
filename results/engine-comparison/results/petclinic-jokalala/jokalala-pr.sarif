@@ -1,0 +1,264 @@
+{
+  "$schema": "https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "Jokalala Security Analyzer",
+          "version": "0.2.21",
+          "informationUri": "https://jokalala.com",
+          "rules": [
+            {
+              "id": "CWE-798",
+              "name": "Docker Compose Hardcoded Secrets in Environment",
+              "shortDescription": {
+                "text": "Docker Compose Hardcoded Secrets in Environment"
+              },
+              "fullDescription": {
+                "text": "Service \"postgres\": Sensitive credentials hardcoded in environment variables"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "helpUri": "https://cwe.mitre.org/data/definitions/798.html",
+              "help": {
+                "text": "Use Docker secrets or external secret management. Reference with ${VAR}",
+                "markdown": "**Docker Compose Hardcoded Secrets in Environment**\n\nService \"postgres\": Sensitive credentials hardcoded in environment variables\n\nUse Docker secrets or external secret management. Reference with ${VAR}"
+              },
+              "properties": {
+                "security-severity": "9.0",
+                "tags": [
+                  "security",
+                  "CWE-798"
+                ]
+              }
+            },
+            {
+              "id": "js-sql-string-concat",
+              "name": "SQL-like string concatenation",
+              "shortDescription": {
+                "text": "SQL-like string concatenation"
+              },
+              "fullDescription": {
+                "text": "SQL query built with string concatenation"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "helpUri": "https://cwe.mitre.org/data/definitions/89.html",
+              "help": {
+                "text": "Use parameterized queries or an ORM",
+                "markdown": "**SQL-like string concatenation**\n\nSQL query built with string concatenation\n\nUse parameterized queries or an ORM"
+              },
+              "properties": {
+                "security-severity": "7.0",
+                "tags": [
+                  "security",
+                  "CWE-89"
+                ]
+              }
+            },
+            {
+              "id": "CWE-22",
+              "name": "Path Traversal",
+              "shortDescription": {
+                "text": "Path Traversal"
+              },
+              "fullDescription": {
+                "text": "Untrusted data used in file path"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "helpUri": "https://cwe.mitre.org/data/definitions/22.html",
+              "help": {
+                "text": "Resolve the user-supplied name against a fixed base directory, normalize it, and require the result to stay inside that directory before opening it. Reject \"..\" segments and absolute paths.\n\nRecommended libraries: java.nio.file.Path.normalize(), File.getCanonicalPath(), Spring StringUtils.cleanPath\n\nExample:\n// Java\nPath base = Paths.get(\"/safe/directory\").toRealPath();\nPath target = base.resolve(userInput).normalize();\nif (!target.startsWith(base)) {\n  throw new SecurityException(\"Invalid path\");\n}",
+                "markdown": "**Path Traversal**\n\nUntrusted data used in file path\n\nResolve the user-supplied name against a fixed base directory, normalize it, and require the result to stay inside that directory before opening it. Reject \"..\" segments and absolute paths.\n\nRecommended libraries: java.nio.file.Path.normalize(), File.getCanonicalPath(), Spring StringUtils.cleanPath\n\nExample:\n// Java\nPath base = Paths.get(\"/safe/directory\").toRealPath();\nPath target = base.resolve(userInput).normalize();\nif (!target.startsWith(base)) {\n  throw new SecurityException(\"Invalid path\");\n}"
+              },
+              "properties": {
+                "security-severity": "7.0",
+                "tags": [
+                  "security",
+                  "CWE-22"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "CWE-798",
+          "level": "error",
+          "message": {
+            "text": "Service \"postgres\": Sensitive credentials hardcoded in environment variables"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "docker-compose.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 14,
+                  "startColumn": 0,
+                  "snippet": {
+                    "text": "12 │     volumes:\n13 │       - \"./conf.d:/etc/mysql/conf.d:ro\"\n14 │   postgres:\n15 │     image: postgres:18.4\n16 │     ports:"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "f9fc1c45fe615828"
+          },
+          "properties": {
+            "confidence": 85
+          }
+        },
+        {
+          "ruleId": "CWE-798",
+          "level": "error",
+          "message": {
+            "text": "Service \"mysql\": Sensitive credentials hardcoded in environment variables"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "docker-compose.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 2,
+                  "startColumn": 0,
+                  "snippet": {
+                    "text": "1 │ services:\n2 │   mysql:\n3 │     image: mysql:9.7\n4 │     ports:"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "1578359202858715"
+          },
+          "properties": {
+            "confidence": 85
+          }
+        },
+        {
+          "ruleId": "CWE-798",
+          "level": "error",
+          "message": {
+            "text": "Secret \"demo-db\" contains inline data - consider using external secret management"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "k8s/db.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 3,
+                  "startColumn": 0,
+                  "snippet": {
+                    "text": "1 │ ---\n2 │ apiVersion: v1\n3 │ kind: Secret\n4 │ metadata:\n5 │   name: demo-db"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "c8bfcdda9b34e446"
+          },
+          "properties": {
+            "confidence": 85
+          }
+        },
+        {
+          "ruleId": "js-sql-string-concat",
+          "level": "error",
+          "message": {
+            "text": "SQL query built with string concatenation"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/resources/templates/fragments/selectField.html",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 7,
+                  "startColumn": 28,
+                  "endLine": 8,
+                  "snippet": {
+                    "text": "select (label, name, items)\">\r\n      <div th:with=\"valid=${!#fields.hasErrors(name)}\" th:class=\"${'form-group' +"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "2a1f8f0505260988"
+          },
+          "properties": {
+            "confidence": 80,
+            "detectionSources": [
+              "pack-ast"
+            ]
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "error",
+          "message": {
+            "text": "Untrusted data used in file path"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/test/java/org/springframework/samples/petclinic/system/I18nPropertiesSyncTest.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 54,
+                  "startColumn": 25,
+                  "snippet": {
+                    "text": "Files.readAllLines(file)"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "c0b4af3c51b26db0"
+          },
+          "properties": {
+            "confidence": 73,
+            "detectionSources": [
+              "pattern"
+            ]
+          }
+        }
+      ],
+      "invocations": [
+        {
+          "executionSuccessful": true
+        }
+      ],
+      "originalUriBaseIds": {
+        "%SRCROOT%": {
+          "description": {
+            "text": "Repository root"
+          },
+          "uri": "file:///C:/Users/joaqu/jokalala/sprint-p2-wt/benchmarks/engine-comparison/checkouts/petclinic/"
+        }
+      }
+    }
+  ]
+}

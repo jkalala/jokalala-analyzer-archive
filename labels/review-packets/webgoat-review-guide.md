@@ -1,0 +1,160 @@
+# webgoat review guide
+
+Checkout 4e98f1cbbf896fdd06edcc9930515ebe0ade7c69. These notes are not labels. matthew_label and frederico_label are empty.
+The study protocol records the first reviewer as Mathhew Collins.
+
+## Priority: 3 disagreements
+
+- [ ] webgoat-016 src/main/resources/webgoat/static/js/libs/underscore-min.js:6 CWE-915
+  - A: FP (medium). underscore-min.js 1.10.2 implements _.extend with a loop that assigns n[a] = e[a] for keys of the source object. Application callers pass fixed objects, such as {dataType: 'html'} in LessonContentModel and HTMLContentModel, or Backbone.Events in the controllers. No request body is merged into that loop.
+  - B: Info (medium). underscore-min.js 1.10.2 is one minified library line whose extend helper assigns n[a] = e[a] for keys taken from the source object, with no __proto__ rejection. Backbone views load this file. This row does not show a request object reaching that assignment, so the hit is the library merge primitive.
+- [ ] webgoat-023 .github/workflows/release.yml:24 CWE-78
+  - A: TP (medium). The release job runs on tags matching v*, and the run script at lines 25-27 expands ${{ github.ref_name }} into both a shell assignment and a GITHUB_ENV write. A tag such as v1;id still matches v* and is expanded before bash parses the script. The ref name is not passed through an environment variable.
+  - B: Info (medium). The label step writes ${{ github.ref_name }} into the shell and into GITHUB_ENV. The workflow runs only on tag pushes matching v*, and GitHub loads the workflow from the tagged commit. A principal who can push that tag can already replace the workflow, so the interpolation is unsafe style without an external injection path.
+- [ ] webgoat-047 src/main/resources/lessons/csrf/html/CSRF.html:213 CWE-352
+  - A: TP (medium). The confirm-flag-feedback form posts confirmFlagVal to /csrf/feedback with no CSRF token. WebSecurityConfig.csrf is disabled, so the framework does not require a token on that POST. The form is part of the CSRF lesson and accepts the confirmation value from the request body.
+  - B: FP (medium). The confirm form posts confirmFlagVal to /csrf/feedback. CSRFFeedback accepts that flag only when it matches the value already stored in the user session from the earlier forged request. The Django token check is the wrong template rule, and forging this form still requires the per-session flag.
+
+## Agreement: 47 rows
+
+- [ ] webgoat-001 .github/dependabot.yml:7 CWE-829
+  - A: Info (high). dependabot.yml schedules weekly updates for github-actions, maven, and docker, and none of the entries set a cooldown. A newly published compromised release can be opened as an update immediately. The file does not pin a malicious package or embed a credential.
+  - B: Info (high). dependabot.yml schedules weekly github-actions, maven, and docker updates and does not set a cooldown. A newly published malicious release can be opened as an update immediately. That is a supply-chain timing control, not a vulnerable application sink.
+- [ ] webgoat-002 src/main/resources/lessons/authbypass/html/AuthBypass.html:23 CWE-352
+  - A: FP (high). AuthBypass.html line 23 is a Thymeleaf attack-form that posts to /auth-bypass/verify-account. The django-no-csrf-token rule looks for a Django {% csrf_token %} tag, and this file is not a Django template. The match is a cross-framework syntactic alarm on a lesson form.
+  - B: FP (high). The form at line 23 is a Thymeleaf lesson form posting to /auth-bypass/verify-account. The check looks for Django's {% csrf_token %}, which this template engine never emits. WebGoat turns Spring CSRF off globally in WebSecurityConfig, and this page is the exercise UI rather than a Django view missing its token.
+- [ ] webgoat-003 src/main/resources/lessons/hijacksession/html/HijackSession.html:5 CWE-353
+  - A: Info (medium). HijackSession.html loads http://code.jquery.com/ui/1.9.1/themes/base/jquery-ui.css with no integrity or crossorigin attribute. The resource is a third-party stylesheet over cleartext HTTP, so a network attacker can replace the CSS. The tag is not a script sink.
+  - B: Info (high). Line 5 loads jquery-ui.css over http://code.jquery.com without a subresource integrity attribute. An on-path attacker could replace the stylesheet. The tag is CSS, so this is a third-party integrity gap rather than a script sink fed by application input.
+- [ ] webgoat-004 src/main/resources/lessons/lessontemplate/html/LessonTemplate.html:48 CWE-352
+  - A: FP (high). LessonTemplate.html line 48 is a Thymeleaf form posting to /lesson-template/sample-attack, which SampleAttack handles. The cited rule requires a Django csrf_token tag that Thymeleaf files never contain. The finding is a framework mismatch on this sample lesson form.
+  - B: FP (high). LessonTemplate.html line 48 is a sample Thymeleaf attack-form posting to /lesson-template/sample-attack. It is not a Django template, so the absence of {% csrf_token %} is a syntactic mismatch. The form is the lesson-authoring stub.
+- [ ] webgoat-005 src/main/java/org/owasp/webgoat/lessons/sqlinjection/advanced/SqlInjectionChallenge.java:61 CWE-89
+  - A: TP (high). registerNewUser builds checkUserQuery by concatenating the username_reg request parameter inside a quoted SQL literal, then statement.executeQuery runs it at line 61. checkArguments only rejects an empty value and a length above 250. The later INSERT uses a PreparedStatement, and this SELECT does not.
+  - B: TP (high). registerNewUser takes username_reg from the request and concatenates it into checkUserQuery at line 59. Line 61 runs that string with Statement.executeQuery. The later INSERT uses a PreparedStatement, which does not protect this SELECT. checkArguments only rejects empty values and lengths over 250.
+- [ ] webgoat-006 .github/workflows/lesson-vulnerability-triage.yml:17 CWE-1357
+  - A: Info (high). The triage job uses actions/github-script@v9, a floating major tag, on issues and pull_request_target. A moved v9 tag would change the script host that labels issues. The script body itself reads issue text in JavaScript and does not pass it to a shell.
+  - B: Info (high). The triage job uses actions/github-script@v9, a movable major tag, on issues and pull_request_target. The cited line is the action reference. Pinning that action to a commit is a supply-chain control.
+- [ ] webgoat-007 src/main/resources/lessons/jwt/documentation/JWT_libraries_assignment2.adoc:7 CWE-321
+  - A: FP (high). JWT_libraries_assignment2.adoc shows a sample JWT whose payload is the documentation example admin=true, user John Doe, and whose signature section is empty. The string is lesson prose in an AsciiDoc file. The application does not load this token as a signing key or a session credential.
+  - B: FP (high). Line 7 is a lesson AsciiDoc example of a JWT whose signature segment was removed to show an unsigned parse. The payload is the public sample with admin true and user John Doe. It is documentation of the exercise, not a credential the server loads as a secret.
+- [ ] webgoat-008 src/main/resources/lessons/cryptography/html/Cryptography.html:48 CWE-352
+  - A: FP (high). Cryptography.html line 48 is a Thymeleaf attack-form posting the XOR exercise answer to /crypto/encoding/xor. The rule expects a Django csrf_token tag, and this template is Thymeleaf. The match does not identify a Django sink.
+  - B: FP (high). Line 48 is a Thymeleaf form posting the XOR-decoding answer to /crypto/encoding/xor. The Django csrf_token marker is not part of this template language. The form submits a lesson answer.
+- [ ] webgoat-009 src/main/java/org/owasp/webgoat/lessons/jwt/JWTSecretKeyEndpoint.java:38 CWE-330
+  - A: TP (high). JWT_SECRET is SECRETS[new Random().nextInt(SECRETS.length)] encoded in Base64, and SECRETS is the five-word array victory, business, available, shipping, washington. getSecretToken signs with that key and login parses attacker-supplied tokens with the same key. Trying the five words forges a token whose username claim is WebGoat.
+  - B: TP (high). JWT_SECRET is SECRETS[new Random().nextInt(SECRETS.length)], and SECRETS is the five public words victory, business, available, shipping, and washington. getSecretToken signs with that value using HS256, and login verifies the caller-supplied token with the same key. The key space is the word list, so the token can be forged.
+- [ ] webgoat-010 src/main/resources/lessons/sqlinjection/html/SqlInjection.html:189 CWE-352
+  - A: FP (high). SqlInjection.html line 189 is a Thymeleaf form posting to /SqlInjection/assignment5b. The rule looks for a missing Django csrf_token, and the file is a Thymeleaf lesson page. The SQL injection for this assignment is in SqlInjectionLesson5b.java, not in this form tag.
+  - B: FP (high). The form at line 189 posts login_count and userid to /SqlInjection/assignment5b from a Thymeleaf lesson page. A Django {% csrf_token %} tag would not be rendered here. The SQL injection itself is in SqlInjectionLesson5b, not in the missing Django tag.
+- [ ] webgoat-011 src/main/resources/lessons/httpproxies/html/HttpProxies.html:42 CWE-352
+  - A: FP (high). HttpProxies.html line 42 is a Thymeleaf form posting to /HttpProxies/intercept-request. It is not a Django template, so the absence of {% csrf_token %} is a syntactic mismatch for this rule. The form is the lesson widget for the proxy exercise.
+  - B: FP (high). The intercept-request form is Thymeleaf and posts to /HttpProxies/intercept-request. The finding expects a Django CSRF template tag in a Java lesson page. That tag is not the control this stack uses, and the form is the proxy exercise.
+- [ ] webgoat-012 src/main/resources/lessons/xss/html/CrossSiteScripting.html:134 CWE-352
+  - A: FP (high). CrossSiteScripting.html line 134 is a Thymeleaf form posting DOMTestRoute to /CrossSiteScripting/attack6a. The django-no-csrf-token rule does not apply to Thymeleaf. The XSS exercise is a different sink from this form tag.
+  - B: FP (high). The DOMTestRoute form posts to /CrossSiteScripting/attack6a using th:action. It is a Thymeleaf lesson form, so a missing Django csrf_token tag is a framework mismatch. The page is the XSS exercise UI.
+- [ ] webgoat-013 src/main/java/org/owasp/webgoat/lessons/challenges/challenge5/Assignment5.java:45 CWE-89
+  - A: TP (high). Assignment5.login requires username_login to equal Larry and then concatenates password_login into the SQL string passed to prepareStatement. There are no placeholders. A password value that closes the quote changes the WHERE clause, and executeQuery runs that string.
+  - B: TP (high). login requires username_login to equal Larry and then builds a PreparedStatement whose SQL still concatenates username_login and password_login. Placeholders are not used, so the password parameter can close the quote. Because AND binds tighter than OR, a password value of ' OR '1'='1 makes the WHERE clause true.
+- [ ] webgoat-014 src/main/java/org/owasp/webgoat/lessons/sqlinjection/mitigation/Servers.java:51 CWE-89
+  - A: TP (high). Servers.sort appends the column request parameter after ORDER BY inside the SQL string given to prepareStatement. There is no column allowlist and no placeholder for the sort field. executeQuery runs the resulting statement, so the query string is attacker-controlled.
+  - B: TP (high). sort takes the column request parameter and appends it after ORDER BY inside prepareStatement. The statement has no placeholder for column, and there is no column allowlist. The attacker controls the sort expression that executeQuery runs.
+- [ ] webgoat-015 src/main/resources/lessons/passwordstorage/html/PasswordStorage.html:104 CWE-352
+  - A: FP (high). PasswordStorage.html line 104 is a Thymeleaf form posting a stage-4 answer to /PasswordStorage/stage4. The cited rule searches for a Django csrf_token tag in a non-Django template. The form is an in-lesson answer widget.
+  - B: FP (high). The stage-4 form posts a multiple-choice answer to /PasswordStorage/stage4 through Thymeleaf. The Django CSRF tag the rule wants is not valid in this file. The form is the lesson answer control.
+- [ ] webgoat-017 src/main/resources/lessons/webgoatintroduction/html/WebGoatIntroduction.html:35 CWE-352
+  - A: FP (high). WebGoatIntroduction.html line 35 opens a Thymeleaf form that posts to /WebGoat/mail/send. The file is not a Django template, so a missing {% csrf_token %} is the rule's syntactic pattern rather than a traced Django sink. The mail fields are the lesson widget.
+  - B: FP (high). Line 35 starts a Thymeleaf form that posts to /WebGoat/mail/send. The rule is looking for a Django CSRF token in a Java template. The page is the introduction mail exercise.
+- [ ] webgoat-018 .github/workflows/release.yml:47 CWE-1357
+  - A: Info (high). Set up QEMU uses docker/setup-qemu-action@v4.2.0. The version tag is not a commit SHA and can be moved. The step's only input is platforms: all, and the tag reference is a supply-chain note.
+  - B: Info (high). docker/setup-qemu-action is referenced as @v4.2.0, a tag rather than a commit SHA, so the publisher can move it. The step's platforms input is the literal all. This is an unpinned action in the release workflow.
+- [ ] webgoat-019 src/main/resources/lessons/passwordreset/templates/password_reset.html:12 CWE-352
+  - A: FP (high). password_reset.html posts password and a hidden resetLink to /PasswordReset/reset/change-password. ResetLinkAssignment.changePassword returns the not-found view unless resetLinks.contains(form.getResetLink()), and those links are random UUIDs. A cross-site page that does not know the link cannot set the password, and the template is Thymeleaf rather than Django.
+  - B: FP (high). The reset form posts password and a hidden resetLink to /PasswordReset/reset/change-password. ResetLinkAssignment.changePassword rejects the request unless resetLink is in the server-side UUID list. A cross-site page must supply that unguessable link itself, and the template is Thymeleaf, so the Django token check does not describe this control.
+- [ ] webgoat-020 src/main/resources/lessons/securepasswords/html/SecurePasswords.html:21 CWE-352
+  - A: FP (high). SecurePasswords.html line 21 is a Thymeleaf attack-form posting to /SecurePasswords/assignment. The django-no-csrf-token rule looks for Django template syntax that this file does not use. The form submits the lesson answer.
+  - B: FP (high). The assignment form posts to /SecurePasswords/assignment with th:action. It is not a Django template, so {% csrf_token %} is the wrong marker. The form collects the lesson answer.
+- [ ] webgoat-021 src/main/java/org/owasp/webgoat/webwolf/FileServer.java:95 CWE-23
+  - A: TP (high). importFile resolves destinationDir.toPath().resolve(multipartFile.getOriginalFilename()) and Files.copy writes the upload there. Line 95 builds the same user-controlled name with new File(destinationDir, originalFilename) for the log. There is no normalization, no rejection of absolute paths or .., and Path.resolve will leave the user directory when the filename is absolute or contains parent segments.
+  - B: TP (high). importFile resolves multipartFile.getOriginalFilename() against destinationDir and passes the result to Files.copy. Java Path.resolve keeps a .. segment and replaces the base when the filename is absolute, and nothing calls normalize or checks the result stays under the user directory. The authenticated upload therefore writes outside ftp-style user storage.
+- [ ] webgoat-022 src/main/resources/lessons/securitymisconfiguration/html/SecurityMisconfiguration.html:18 CWE-352
+  - A: FP (high). SecurityMisconfiguration.html line 18 is a Thymeleaf form posting username and password to /SecurityMisconfiguration/task1. The rule expects a Django csrf_token tag. This is a Thymeleaf lesson form, so the match is a framework mismatch.
+  - B: FP (high). The task-1 form posts username and password to /SecurityMisconfiguration/task1 from Thymeleaf. The Django CSRF snippet is not applicable to this template. The page is the misconfiguration lesson form.
+- [ ] webgoat-024 .github/workflows/build.yml:29 CWE-1357
+  - A: Info (high). Pre-commit checks uses pre-commit/action@v3.0.1, a movable version tag rather than a commit SHA. The step has no with: inputs from the pull request body. The unpinned action is a supply-chain note.
+  - B: Info (high). Pre-commit uses pre-commit/action@v3.0.1, a version tag rather than a commit SHA. The step has no untrusted with: payload. Retargeting the tag would change the CI check.
+- [ ] webgoat-025 src/main/resources/lessons/passwordstorage/html/PasswordStorage.html:42 CWE-352
+  - A: FP (high). PasswordStorage.html line 42 is a Thymeleaf form posting the stage-2 answer to /PasswordStorage/stage2. The cited rule is a Django csrf_token check against a Thymeleaf template. The form is the lesson answer widget.
+  - B: FP (high). The stage-2 form posts an inference answer to /PasswordStorage/stage2. It is Thymeleaf, and the rule is a Django template check. The form does not implement a Django view.
+- [ ] webgoat-026 src/main/java/org/owasp/webgoat/lessons/sqlinjection/introduction/SqlInjectionLesson8.java:142 CWE-89
+  - A: FP (high). log() receives the query string, replaces every single quote with a double quote, and only then concatenates it into the access_log INSERT. time comes from SimpleDateFormat of the server clock. The quote replacement keeps the logged action inside the SQL string, so this executeUpdate is not an open injection; the unsanitized query is executeQuery at line 62.
+  - B: FP (high). log() copies the query into action, replaces every single quote with a double quote, and inserts that string plus a server-generated timestamp. The SQL delimiters are single quotes, and time does not come from the request. The quote replacement closes the injection into this INSERT; the exploitable query is executeQuery at line 62.
+- [ ] webgoat-027 src/main/resources/lessons/sqlinjection/html/SqlInjection.html:16 CWE-352
+  - A: FP (high). SqlInjection.html line 16 is a Thymeleaf form posting to /SqlInjection/attack2. The django-no-csrf-token pattern does not apply to Thymeleaf lesson markup. The SQL sink for the lesson is in the Java assignment endpoints.
+  - B: FP (high). Line 16 is the Thymeleaf form for /SqlInjection/attack2. The Django CSRF token syntax does not apply to this file. The SQL lesson implementation is in the Java endpoints.
+- [ ] webgoat-028 src/main/resources/lessons/logging/html/LogSpoofing.html:17 CWE-352
+  - A: FP (high). LogSpoofing.html line 17 is a Thymeleaf form posting username and password to /LogSpoofing/log-spoofing. It is not a Django template, so the missing {% csrf_token %} match is syntactic. The log-spoofing behavior is implemented in the lesson endpoint, not by this rule.
+  - B: FP (high). The log-spoofing form posts to /LogSpoofing/log-spoofing from a Thymeleaf lesson page. A missing Django {% csrf_token %} is a syntactic hit on the wrong template language. The exercise is log injection, implemented in the Java lesson.
+- [ ] webgoat-029 src/main/java/org/owasp/webgoat/lessons/hijacksession/cas/HijackSessionAuthenticationProvider.java:25 CWE-330
+  - A: TP (high). HijackSessionAuthenticationProvider seeds id with new Random().nextLong() and GENERATE_SESSION_ID returns ++id plus the current epoch millis. authenticate accepts any id that is already in the sessions queue and otherwise issues the next incremented id. Observing one session identifier reveals the subsequent identifiers.
+  - B: TP (high). The session counter starts at new Random().nextLong() and GENERATE_SESSION_ID returns ++id plus the current epoch millis. authenticate treats any id already in the in-memory queue as authenticated. Seeing one id reveals the next counter value, which is the session-hijack exercise.
+- [ ] webgoat-030 src/main/resources/lessons/ssrf/html/SSRF.html:35 CWE-352
+  - A: FP (high). SSRF.html line 35 is a Thymeleaf form posting to /SSRF/task2. The rule looks for a Django csrf_token in a file that uses Thymeleaf. The SSRF exercise is the url parameter handled by the Java lesson, not this template dialect.
+  - B: FP (high). The task-2 form posts a URL to /SSRF/task2 using Thymeleaf. The Django CSRF rule does not match this renderer. The SSRF behavior lives in the lesson endpoint, not in a missing Django tag.
+- [ ] webgoat-031 .github/workflows/welcome.yml:13 CWE-1357
+  - A: Info (high). The greeting job uses actions/first-interaction@v3.1.0, a floating version tag. The step passes only a repository token and fixed welcome strings. The movable tag is a supply-chain note.
+  - B: Info (high). The greeting job uses actions/first-interaction@v3.1.0, a movable tag, and passes fixed thank-you strings plus GITHUB_TOKEN. There is no shell interpolation of the issue body at this line. The issue is the unpinned action.
+- [ ] webgoat-032 src/main/java/org/owasp/webgoat/lessons/sqlinjection/advanced/SqlInjectionChallenge.java:59 CWE-89
+  - A: TP (high). registerNewUser concatenates username_reg into select userid from sql_challenge_users where userid = '...' at line 59. The value is the request parameter, limited only by a non-empty check and a 250-character cap. statement.executeQuery on the next line runs that string, while the INSERT below uses placeholders.
+  - B: TP (high). username from @RequestParam("username_reg") is concatenated into the userid predicate at line 59 and executed at line 61. Length and emptiness checks do not encode quotes. The registration lookup is SQL injection; only the subsequent insert is parameterized.
+- [ ] webgoat-033 src/main/java/org/owasp/webgoat/lessons/sqlinjection/introduction/SqlInjectionLesson8.java:62 CWE-89
+  - A: TP (high). injectableQueryConfidentiality concatenates the name and auth_tan request parameters into SELECT * FROM employees WHERE last_name = '...' AND auth_tan = '...'. completed() passes those parameters through from the POST /SqlInjection/attack8. statement.executeQuery(query) at line 62 runs the string with no escaping.
+  - B: TP (high). completed passes name and auth_tan from the request into injectableQueryConfidentiality, which concatenates both into a SELECT and runs it with Statement.executeQuery at line 62. There is no placeholder or escaping on those fields. Returning more than one employee row solves the lesson, which is the intended injection.
+- [ ] webgoat-034 src/main/resources/lessons/csrf/html/CSRF.html:93 CWE-352
+  - A: TP (high). The csrf-review form posts reviewText and stars to /csrf/review with no anti-CSRF token. WebSecurityConfig disables CSRF for the application, and ForgedReviews accepts that POST as the lesson's forged-review assignment. A page on another origin can submit the same fields.
+  - B: TP (high). The review form posts reviewText, stars, and a hidden validateReq of 2aa14227b9a13d0bede0388a7fba9aa9 to /csrf/review. ForgedReviews compares that field to the same hardcoded weakAntiCSRF and then succeeds when the referer host differs from the request host. A page on another origin can replay the published token and store a review as the logged-in user.
+- [ ] webgoat-035 src/main/resources/lessons/sqlinjection/html/SqlInjection.html:88 CWE-352
+  - A: FP (high). SqlInjection.html line 88 is a Thymeleaf form posting to /SqlInjection/attack5. The django-no-csrf-token rule is matching the absence of Django syntax in a Thymeleaf lesson page. The form is the assignment widget for that SQL lesson.
+  - B: FP (high). Line 88 is the Thymeleaf form posting to /SqlInjection/attack5. The rule wants a Django CSRF token in a non-Django template. The injection flaw, where present, is in the Java lesson rather than this markup check.
+- [ ] webgoat-036 src/main/resources/lessons/challenges/html/Challenge1.html:38 CWE-352
+  - A: FP (high). Challenge1.html line 38 is a Thymeleaf form posting a flag to /challenge/flag/1. The file is not a Django template, so the missing {% csrf_token %} finding is a syntactic mismatch. The form submits the challenge flag.
+  - B: FP (high). The flag form posts the flag the user typed to /challenge/flag/1. It is Thymeleaf, so the Django csrf_token check is a syntactic mismatch. Submitting the flag still requires the attacker to know the flag value.
+- [ ] webgoat-037 src/main/resources/lessons/sqlinjection/html/SqlInjectionAdvanced.html:169 CWE-352
+  - A: FP (high). SqlInjectionAdvanced.html line 169 is a Thymeleaf quiz form posting to /SqlInjectionAdvanced/quiz. The cited rule expects a Django csrf_token tag. This is Thymeleaf lesson markup.
+  - B: FP (high). The quiz form posts to /SqlInjectionAdvanced/quiz from Thymeleaf. The Django token pattern does not belong in this file. The form submits quiz answers.
+- [ ] webgoat-038 src/main/resources/lessons/commandinjection/html/CommandInjection.html:97 CWE-352
+  - A: FP (high). CommandInjection.html line 97 is a Thymeleaf form posting an acknowledgement to /CommandInjection/safety. The django-no-csrf-token check does not apply to Thymeleaf. The form is the lesson's safety acknowledgement widget.
+  - B: FP (high). The safety acknowledgement form posts to /CommandInjection/safety using th:action. It is not a Django template. The command-injection sink is the task endpoint, not this Django-token check.
+- [ ] webgoat-039 src/main/resources/lessons/commandinjection/html/CommandInjection.html:119 CWE-352
+  - A: FP (high). CommandInjection.html line 119 is a Thymeleaf form posting the selected host to /CommandInjection/task1/run. The rule is a Django template check on a Thymeleaf file. The command-injection sink is the Java task handler, not this form tag.
+  - B: FP (high). The task-1 form posts host and custom to /CommandInjection/task1/run. The markup is Thymeleaf, and the rule looks for a Django CSRF tag. Command injection, if present, is in the Java handler of those parameters, not in this token check.
+- [ ] webgoat-040 src/main/java/org/owasp/webgoat/lessons/sqlinjection/introduction/SqlInjectionLesson5b.java:69 CWE-89
+  - A: TP (high). injectableQuery builds SELECT * From user_data WHERE Login_Count = ? and userid= plus accountName, which is the userid request parameter. login_count is parsed as an integer and bound with setInt, and userid is concatenated with no quotes and no placeholder. query.executeQuery at line 69 runs that statement.
+  - B: TP (high). completed passes the userid request parameter into injectableQuery as accountName, and line 45 concatenates it after userid= with no quotes or placeholder. login_count is parsed as an integer and bound with setInt, which does not cover accountName. executeQuery at line 69 runs that string, and returning at least six rows solves the lesson.
+- [ ] webgoat-041 src/main/resources/lessons/openredirect/html/OpenRedirect.html:48 CWE-352
+  - A: FP (high). OpenRedirect.html line 48 is a Thymeleaf form posting target and token to /OpenRedirect/task3. The file uses Thymeleaf, and the rule looks for a Django csrf_token tag. The redirect behavior is in the Java task, not in Django template syntax.
+  - B: FP (high). The task-3 form posts target and token to /OpenRedirect/task3 from Thymeleaf. The Django CSRF rule does not apply to this template. Open redirect behavior is in the lesson endpoint that reads target.
+- [ ] webgoat-042 src/main/resources/lessons/sqlinjection/html/SqlInjection.html:245 CWE-352
+  - A: FP (high). SqlInjection.html line 245 is a Thymeleaf form posting to /SqlInjection/attack9. The django-no-csrf-token rule does not match a real Django sink here. The form is the employee-name assignment widget.
+  - B: FP (high). Line 245 is the Thymeleaf form for /SqlInjection/attack9. The missing Django csrf_token tag is a false match on this template type. The form is another SQL lesson page.
+- [ ] webgoat-043 .github/workflows/build.yml:19 CWE-1357
+  - A: Info (high). The build workflow checks out the repository with actions/checkout@v7, a floating major tag. The tag can be moved by the action publisher. The step has no attacker-controlled shell input.
+  - B: Info (high). The build checks out the repository with actions/checkout@v7, a floating major tag. The step has no extra attacker-controlled input. The finding is the unpinned action.
+- [ ] webgoat-044 src/main/resources/lessons/sqlinjection/html/SqlInjectionMitigations.html:176 CWE-352
+  - A: FP (high). SqlInjectionMitigations.html line 176 is a Thymeleaf form posting an IP address to /SqlInjectionMitigations/attack12a. The cited rule searches Django templates for csrf_token. This page is Thymeleaf.
+  - B: FP (high). The mitigation form posts an IP answer to /SqlInjectionMitigations/attack12a. The page is Thymeleaf, so the Django CSRF token check is a syntactic false alarm. ORDER BY injection for this lesson is in Servers.java.
+- [ ] webgoat-045 src/main/resources/lessons/webauthn/html/WebAuthn.html:31 CWE-352
+  - A: FP (high). WebAuthn.html line 31 is a Thymeleaf form posting the registration body to /WebAuthn/registration/finish. It is not a Django template, so the missing {% csrf_token %} match is syntactic. The form carries the WebAuthn finish payload for the lesson.
+  - B: FP (high). The registration form posts a WebAuthn body to /WebAuthn/registration/finish via Thymeleaf. The Django csrf_token marker is not how this page is rendered. The form carries the ceremony payload the user generated in the page.
+- [ ] webgoat-046 src/main/resources/lessons/passwordstorage/html/PasswordStorage.html:21 CWE-352
+  - A: FP (high). PasswordStorage.html line 21 is a Thymeleaf form posting Maria's password to /PasswordStorage/stage1. The django-no-csrf-token rule targets Django templates. This is a Thymeleaf lesson form.
+  - B: FP (high). The stage-1 form posts a cracked password to /PasswordStorage/stage1. It is a Thymeleaf lesson form, and the rule looks for Django syntax. The form submits the lesson answer.
+- [ ] webgoat-048 src/main/resources/lessons/cryptography/html/Cryptography.html:31 CWE-352
+  - A: FP (high). Cryptography.html line 31 is a Thymeleaf form posting answer_user and answer_pwd to /crypto/encoding/basic-auth. The rule expects Django csrf_token syntax, which this Thymeleaf file does not use. The form submits the encoding exercise.
+  - B: FP (high). Line 31 is the Thymeleaf form posting basic-auth quiz answers to /crypto/encoding/basic-auth. The Django CSRF tag is not part of this page. The form collects the decoded username and password for the lesson.
+- [ ] webgoat-049 src/main/resources/lessons/httpbasics/html/HttpBasics.html:45 CWE-352
+  - A: FP (high). HttpBasics.html line 45 is a Thymeleaf form posting code to /HttpBasics/externalcheck. The django-no-csrf-token pattern is a Django-template check on a Thymeleaf lesson page. The form is the HTTP-basics answer widget.
+  - B: FP (high). The external-check form posts a code to /HttpBasics/externalcheck from Thymeleaf. The rule expects a Django CSRF token that this file will never contain. The form is the HTTP-basics exercise.
+- [ ] webgoat-050 src/main/java/org/owasp/webgoat/lessons/challenges/challenge2/ChainedXmlService.java:65 CWE-611
+  - A: TP (high). newDocumentBuilder never sets http://apache.org/xml/features/disallow-doctype-decl, and it sets external-general-entities to true. The entity resolver calls fetchService.fetch on the system id, and parse() feeds the request XML to that builder. DOCTYPE entities are therefore resolved through the lesson HTTP client, which is the challenge's internal-reach chain, while external-parameter-entities and external DTD loading are turned off.
+  - B: TP (high). FeedImportEndpoint.parse is reached from POST /northstar/import with the xml request parameter. newDocumentBuilder never sets disallow-doctype-decl, and line 59 turns external-general-entities on. The custom EntityResolver then calls fetchService.fetch on the entity system id, which is the lesson's external-entity chain.

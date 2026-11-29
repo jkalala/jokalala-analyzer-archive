@@ -1,0 +1,2980 @@
+{
+  "juice-shop": {
+    "checkout_head": "c9f99228d9d56afb5f5ca7925376292f7fa44b13",
+    "input_sha256": "ed1d472db67d3145be74a9248a4a40aa6cca6b0e210ddff76ac5715aa51952c1",
+    "archive_sha256": "af40510993e7e88099704b8a75bbe42d9e62de4db41d613b05d261694e62f110",
+    "labeled_sha256": "d0754f33d713d0f5d44a9b8f1fce4ef0ccc06ddbb33114ad9b33b57c59ea91e2",
+    "review": "AI-assisted static source review; no runtime tests or independent human verification; HEAD metadata not proof of clean worktree",
+    "counts": {
+      "Info": 6,
+      "FP": 13,
+      "TP": 20,
+      "Noise": 11
+    },
+    "findings": [
+      {
+        "row": 1,
+        "file": ".github/workflows/ci.yml",
+        "line": 353,
+        "ruleId": "yaml.github-actions.security.gha-curl-pipe-shell.gha-curl-pipe-shell",
+        "cwe": "CWE-78",
+        "label": "Info",
+        "justification": "Remote installer piped to shell without integrity pin; supply-chain hardening, not demonstrated command injection.",
+        "confidence": "high"
+      },
+      {
+        "row": 2,
+        "file": "infrastructure/terraform/networking.tf",
+        "line": 160,
+        "ruleId": "terraform.aws.security.insecure-load-balancer-tls-version.insecure-load-balancer-tls-version",
+        "cwe": "CWE-326",
+        "label": "FP",
+        "justification": "HTTP listener has no TLS version; HTTPS listener at 183–193 uses TLS 1.2/1.3. Cleartext HTTP is a separate weakness.",
+        "confidence": "high"
+      },
+      {
+        "row": 3,
+        "file": "routes/userProfile.ts",
+        "line": 65,
+        "ruleId": "javascript.browser.security.eval-detected.eval-detected",
+        "cwe": "CWE-95",
+        "label": "TP",
+        "justification": "Stored username is evaluated at 65 when challenge enabled; updateUserProfile.ts:38 persists request username.",
+        "confidence": "high"
+      },
+      {
+        "row": 4,
+        "file": "data/static/users.yml",
+        "line": 151,
+        "ruleId": "generic.secrets.security.detected-generic-secret.detected-generic-secret",
+        "cwe": "CWE-798",
+        "label": "TP",
+        "justification": "Static admin TOTP seed is imported into live user records (data/datacreator.ts:185–201) and used by routes/2fa.ts:31.",
+        "confidence": "high"
+      },
+      {
+        "row": 5,
+        "file": ".github/workflows/codeql-analysis.yml",
+        "line": 36,
+        "ruleId": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+        "cwe": "CWE-1357",
+        "label": "TP",
+        "justification": "CodeQL analyze action uses mutable v3 tag rather than immutable commit; supply-chain rule matches.",
+        "confidence": "high"
+      },
+      {
+        "row": 6,
+        "file": "routes/fileServer.ts",
+        "line": 32,
+        "ruleId": "javascript.express.security.audit.express-res-sendfile.express-res-sendfile",
+        "cwe": "CWE-73",
+        "label": "TP",
+        "justification": "Request filename reaches sendFile; extension check precedes poison-null-byte truncation (25–32), allowing restricted file selection.",
+        "confidence": "high"
+      },
+      {
+        "row": 7,
+        "file": "data/static/codefixes/iacLeakedKeyChallenge_2.tf",
+        "line": 159,
+        "ruleId": "terraform.aws.security.insecure-load-balancer-tls-version.insecure-load-balancer-tls-version",
+        "cwe": "CWE-326",
+        "label": "Noise",
+        "justification": "Educational codefix fixture, not deployed listener; HTTP is not a TLS version.",
+        "confidence": "high"
+      },
+      {
+        "row": 8,
+        "file": "server.ts",
+        "line": 273,
+        "ruleId": "javascript.express.security.audit.express-check-directory-listing.express-check-directory-listing",
+        "cwe": "CWE-548",
+        "label": "TP",
+        "justification": "Public infrastructure directory index exposes deployment files; server.ts:273–290.",
+        "confidence": "medium"
+      },
+      {
+        "row": 9,
+        "file": "routes/captcha.ts",
+        "line": 22,
+        "ruleId": "javascript.browser.security.eval-detected.eval-detected",
+        "cwe": "CWE-95",
+        "label": "FP",
+        "justification": "Expression built exclusively from generated numbers and fixed arithmetic operators; no external code input.",
+        "confidence": "high"
+      },
+      {
+        "row": 10,
+        "file": ".github/workflows/image_actions.yml",
+        "line": 42,
+        "ruleId": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+        "cwe": "CWE-1357",
+        "label": "TP",
+        "justification": "Third-party create-pull-request action uses mutable v8 tag.",
+        "confidence": "high"
+      },
+      {
+        "row": 11,
+        "file": "data/static/codefixes/iacLeakedKeyChallenge_1.tf",
+        "line": 121,
+        "ruleId": "terraform.aws.security.aws-elb-access-logs-not-enabled.aws-elb-access-logs-not-enabled",
+        "cwe": "CWE-326",
+        "label": "Noise",
+        "justification": "Educational Terraform fixture; missing access logs is also not CWE-326.",
+        "confidence": "high"
+      },
+      {
+        "row": 12,
+        "file": "infrastructure/terraform/networking.tf",
+        "line": 122,
+        "ruleId": "terraform.aws.security.aws-elb-access-logs-not-enabled.aws-elb-access-logs-not-enabled",
+        "cwe": "CWE-326",
+        "label": "Info",
+        "justification": "ALB resource 122–133 lacks access_logs; valid audit hardening issue but not insufficient encryption strength.",
+        "confidence": "high"
+      },
+      {
+        "row": 13,
+        "file": "data/static/codefixes/restfulXssChallenge_2.ts",
+        "line": 48,
+        "ruleId": "javascript.audit.detect-replaceall-sanitization.detect-replaceall-sanitization",
+        "cwe": "CWE-79",
+        "label": "Noise",
+        "justification": "Educational alternative snippet; angle-bracket encoding is not evidence of exploitable XSS in a live sink.",
+        "confidence": "high"
+      },
+      {
+        "row": 14,
+        "file": "routes/login.ts",
+        "line": 34,
+        "ruleId": "javascript.sequelize.security.audit.sequelize-injection-express.express-sequelize-injection",
+        "cwe": "CWE-89",
+        "label": "TP",
+        "justification": "Request email interpolated directly into SQL query without parameterization.",
+        "confidence": "high"
+      },
+      {
+        "row": 15,
+        "file": "server.ts",
+        "line": 294,
+        "ruleId": "javascript.express.security.audit.express-check-directory-listing.express-check-directory-listing",
+        "cwe": "CWE-548",
+        "label": "TP",
+        "justification": "Public FTP index exposes filenames including confidential acquisitions document; explicit challenge annotation.",
+        "confidence": "high"
+      },
+      {
+        "row": 16,
+        "file": ".github/workflows/codeql-analysis.yml",
+        "line": 34,
+        "ruleId": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+        "cwe": "CWE-1357",
+        "label": "TP",
+        "justification": "CodeQL autobuild uses mutable v3 tag.",
+        "confidence": "high"
+      },
+      {
+        "row": 17,
+        "file": "routes/videoHandler.ts",
+        "line": 71,
+        "ruleId": "javascript.lang.security.audit.unknown-value-with-script-tag.unknown-value-with-script-tag",
+        "cwe": "CWE-79",
+        "label": "TP",
+        "justification": "Subtitle file content inserted unescaped into script element and sent as HTML; fileUpload.ts:27–46 provides challenge-gated file-write path.",
+        "confidence": "medium"
+      },
+      {
+        "row": 18,
+        "file": "terraform/networking.tf",
+        "line": 160,
+        "ruleId": "terraform.aws.security.insecure-load-balancer-tls-version.insecure-load-balancer-tls-version",
+        "cwe": "CWE-326",
+        "label": "FP",
+        "justification": "HTTP listener has no TLS version; HTTPS listener uses TLS 1.2/1.3. Separate cleartext issue.",
+        "confidence": "high"
+      },
+      {
+        "row": 19,
+        "file": "routes/search.ts",
+        "line": 23,
+        "ruleId": "javascript.sequelize.security.audit.sequelize-injection-express.express-sequelize-injection",
+        "cwe": "CWE-89",
+        "label": "TP",
+        "justification": "Request query q is length-limited but interpolated into SQL without parameterization.",
+        "confidence": "high"
+      },
+      {
+        "row": 20,
+        "file": "server.ts",
+        "line": 159,
+        "ruleId": "javascript.lang.security.audit.unsafe-formatstring.unsafe-formatstring",
+        "cwe": "CWE-134",
+        "label": "FP",
+        "justification": "Format string derives from fixed startup task names at server.ts:168–170,801–802, not external input.",
+        "confidence": "high"
+      },
+      {
+        "row": 21,
+        "file": "terraform/networking.tf",
+        "line": 122,
+        "ruleId": "terraform.aws.security.aws-elb-access-logs-not-enabled.aws-elb-access-logs-not-enabled",
+        "cwe": "CWE-326",
+        "label": "Info",
+        "justification": "ALB lacks access_logs; logging hardening rather than CWE-326.",
+        "confidence": "high"
+      },
+      {
+        "row": 22,
+        "file": "lib/utils.ts",
+        "line": 142,
+        "ruleId": "javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp",
+        "cwe": "CWE-1333",
+        "label": "FP",
+        "justification": "replaceInFile regex callers use fixed strings or literals (datacreator.ts:812; startup/customizeApplication.ts; startup/customizeEasterEgg.ts).",
+        "confidence": "high"
+      },
+      {
+        "row": 23,
+        "file": ".github/workflows/codeql-analysis.yml",
+        "line": 23,
+        "ruleId": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+        "cwe": "CWE-1357",
+        "label": "TP",
+        "justification": "CodeQL init action uses mutable v3 tag.",
+        "confidence": "high"
+      },
+      {
+        "row": 24,
+        "file": "views/promotionVideo.pug",
+        "line": 75,
+        "ruleId": "javascript.express.security.audit.xss.pug.explicit-unescape.template-explicit-unescape",
+        "cwe": "CWE-79",
+        "label": "FP",
+        "justification": "Reported line is a fixed JavaScript length comparison in Pug script block, not explicit template unescape; actual subtitle injection is elsewhere.",
+        "confidence": "high"
+      },
+      {
+        "row": 25,
+        "file": "routes/quarantineServer.ts",
+        "line": 14,
+        "ruleId": "javascript.express.security.audit.express-res-sendfile.express-res-sendfile",
+        "cwe": "CWE-73",
+        "label": "TP",
+        "justification": "Request filename only rejects forward slash before path.resolve; Windows backslash paths are not contained. Platform-dependent; arbitrary selection within quarantine also possible.",
+        "confidence": "medium"
+      },
+      {
+        "row": 26,
+        "file": "data/static/codefixes/iacLeakedKeyChallenge_1.tf",
+        "line": 17,
+        "ruleId": "terraform.aws.security.aws-subnet-has-public-ip-address.aws-subnet-has-public-ip-address",
+        "cwe": "CWE-1220",
+        "label": "Noise",
+        "justification": "Educational Terraform fixture, not live subnet.",
+        "confidence": "high"
+      },
+      {
+        "row": 27,
+        "file": "lib/antiCheat.ts",
+        "line": 202,
+        "ruleId": "javascript.lang.security.audit.path-traversal.path-join-resolve-traversal.path-join-resolve-traversal",
+        "cwe": "CWE-22",
+        "label": "FP",
+        "justification": "Path comes from fixed challengeSourceFiles mapping (53 onward,210–217), not directly from submitted text.",
+        "confidence": "high"
+      },
+      {
+        "row": 28,
+        "file": "frontend/src/hacking-instructor/helpers/helpers.ts",
+        "line": 49,
+        "ruleId": "javascript.lang.security.audit.prototype-pollution.prototype-pollution-loop.prototype-pollution-loop",
+        "cwe": "CWE-915",
+        "label": "FP",
+        "justification": "Loop reads nested properties and assigns local variable; no write to object/prototype.",
+        "confidence": "high"
+      },
+      {
+        "row": 29,
+        "file": ".github/workflows/update-challenges-www-legacy.yml",
+        "line": 36,
+        "ruleId": "yaml.github-actions.security.run-shell-injection.run-shell-injection",
+        "cwe": "CWE-78",
+        "label": "FP",
+        "justification": "Workflow restricted to master/develop pushes or authorized manual dispatch in canonical repository; no demonstrated untrusted ref reaching shell. Manual dispatch trust assumption.",
+        "confidence": "medium"
+      },
+      {
+        "row": 30,
+        "file": "lib/insecurity.ts",
+        "line": 150,
+        "ruleId": "javascript.lang.security.audit.hardcoded-hmac-key.hardcoded-hmac-key",
+        "cwe": "CWE-798",
+        "label": "TP",
+        "justification": "HMAC uses source-embedded privateKey (lib/insecurity.ts:21); deluxe token generated and checked in same module.",
+        "confidence": "high"
+      },
+      {
+        "row": 31,
+        "file": ".github/workflows/image_actions.yml",
+        "line": 30,
+        "ruleId": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+        "cwe": "CWE-1357",
+        "label": "TP",
+        "justification": "Checkout action uses mutable v6 tag.",
+        "confidence": "high"
+      },
+      {
+        "row": 32,
+        "file": ".npmrc",
+        "line": 1,
+        "ruleId": "package_managers.npm.npm-missing-minimum-release-age.npm-missing-minimum-release-age",
+        "cwe": "CWE-829",
+        "label": "Info",
+        "justification": "No minimum release age configured; dependency hardening recommendation, not proof of untrusted package inclusion.",
+        "confidence": "high"
+      },
+      {
+        "row": 33,
+        "file": "data/static/codefixes/dbSchemaChallenge_3.ts",
+        "line": 11,
+        "ruleId": "javascript.sequelize.security.audit.sequelize-injection-express.express-sequelize-injection",
+        "cwe": "CWE-89",
+        "label": "Noise",
+        "justification": "Educational SQL codefix alternative, not executed route; no claim that blacklist is sufficient.",
+        "confidence": "high"
+      },
+      {
+        "row": 34,
+        "file": "data/static/codefixes/restfulXssChallenge_2.ts",
+        "line": 48,
+        "ruleId": "javascript.audit.detect-replaceall-sanitization.detect-replaceall-sanitization",
+        "cwe": "CWE-79",
+        "label": "Noise",
+        "justification": "Exact duplicate of row 13, same educational fixture; retained for schema fidelity.",
+        "confidence": "high"
+      },
+      {
+        "row": 35,
+        "file": "data/static/codefixes/iacLeakedKeyChallenge_1.tf",
+        "line": 159,
+        "ruleId": "terraform.aws.security.insecure-load-balancer-tls-version.insecure-load-balancer-tls-version",
+        "cwe": "CWE-326",
+        "label": "Noise",
+        "justification": "Educational Terraform fixture; HTTP listener is not a TLS version.",
+        "confidence": "high"
+      },
+      {
+        "row": 36,
+        "file": "lib/insecurity.ts",
+        "line": 42,
+        "ruleId": "javascript.lang.security.audit.hardcoded-hmac-key.hardcoded-hmac-key",
+        "cwe": "CWE-798",
+        "label": "TP",
+        "justification": "Literal HMAC key used for security-answer storage and reset verification (models/securityAnswer.ts:45; routes/resetPassword.ts:41).",
+        "confidence": "high"
+      },
+      {
+        "row": 37,
+        "file": "server.ts",
+        "line": 302,
+        "ruleId": "javascript.express.security.audit.express-check-directory-listing.express-check-directory-listing",
+        "cwe": "CWE-548",
+        "label": "TP",
+        "justification": "Public encryptionkeys directory index exposes key filenames; paired file serving at 303.",
+        "confidence": "medium"
+      },
+      {
+        "row": 38,
+        "file": "frontend/src/app/last-login-ip/last-login-ip.component.spec.ts",
+        "line": 72,
+        "ruleId": "generic.secrets.security.detected-jwt-token.detected-jwt-token",
+        "cwe": "CWE-321",
+        "label": "Noise",
+        "justification": "Unit-test JWT fixture, not a live credential or cryptographic key.",
+        "confidence": "high"
+      },
+      {
+        "row": 39,
+        "file": "infrastructure/terraform/networking.tf",
+        "line": 18,
+        "ruleId": "terraform.aws.security.aws-subnet-has-public-ip-address.aws-subnet-has-public-ip-address",
+        "cwe": "CWE-1220",
+        "label": "Info",
+        "justification": "Public subnet explicitly assigns public IPs; intended network tier, no demonstrated unintended exposure at this declaration.",
+        "confidence": "medium"
+      },
+      {
+        "row": 40,
+        "file": "lib/codingChallenges.ts",
+        "line": 79,
+        "ruleId": "javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp",
+        "cwe": "CWE-1333",
+        "label": "FP",
+        "justification": "Regex challenge key extracted from repository source annotations (codingChallenges.ts:51–56); no external regex input shown.",
+        "confidence": "high"
+      },
+      {
+        "row": 41,
+        "file": ".github/workflows/ci.yml",
+        "line": 198,
+        "ruleId": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+        "cwe": "CWE-1357",
+        "label": "TP",
+        "justification": "Coveralls action uses mutable v2 tag with GitHub token.",
+        "confidence": "high"
+      },
+      {
+        "row": 42,
+        "file": "data/static/codefixes/iacLeakedKeyChallenge_3_correct.tf",
+        "line": 121,
+        "ruleId": "terraform.aws.security.aws-elb-access-logs-not-enabled.aws-elb-access-logs-not-enabled",
+        "cwe": "CWE-326",
+        "label": "Noise",
+        "justification": "Educational Terraform codefix fixture; no deployed logging resource.",
+        "confidence": "high"
+      },
+      {
+        "row": 43,
+        "file": "data/static/codefixes/iacLeakedKeyChallenge_3_correct.tf",
+        "line": 17,
+        "ruleId": "terraform.aws.security.aws-subnet-has-public-ip-address.aws-subnet-has-public-ip-address",
+        "cwe": "CWE-1220",
+        "label": "Noise",
+        "justification": "Educational Terraform codefix fixture; no deployed subnet.",
+        "confidence": "high"
+      },
+      {
+        "row": 44,
+        "file": "routes/userProfile.ts",
+        "line": 65,
+        "ruleId": "javascript.lang.security.audit.code-string-concat.code-string-concat",
+        "cwe": "CWE-95",
+        "label": "TP",
+        "justification": "Same vulnerable eval sink as row 3 under distinct rule; preserve identical label for same join key.",
+        "confidence": "high"
+      },
+      {
+        "row": 45,
+        "file": ".github/workflows/update-challenges-www-legacy.yml",
+        "line": 27,
+        "ruleId": "yaml.github-actions.security.run-shell-injection.run-shell-injection",
+        "cwe": "CWE-78",
+        "label": "FP",
+        "justification": "Canonical repository workflow restricted to master/develop pushes or authorized manual dispatch; no demonstrated untrusted ref.",
+        "confidence": "medium"
+      },
+      {
+        "row": 46,
+        "file": "terraform/networking.tf",
+        "line": 18,
+        "ruleId": "terraform.aws.security.aws-subnet-has-public-ip-address.aws-subnet-has-public-ip-address",
+        "cwe": "CWE-1220",
+        "label": "Info",
+        "justification": "Public subnet explicitly assigns public IPs; intended tier, no demonstrated unintended exposure.",
+        "confidence": "medium"
+      },
+      {
+        "row": 47,
+        "file": "routes/keyServer.ts",
+        "line": 14,
+        "ruleId": "javascript.express.security.audit.express-res-sendfile.express-res-sendfile",
+        "cwe": "CWE-73",
+        "label": "TP",
+        "justification": "Request filename only rejects forward slash before path.resolve; Windows backslash paths not contained. Platform-dependent; arbitrary selection within key directory also possible.",
+        "confidence": "medium"
+      },
+      {
+        "row": 48,
+        "file": "frontend/src/app/app.guard.spec.ts",
+        "line": 46,
+        "ruleId": "generic.secrets.security.detected-jwt-token.detected-jwt-token",
+        "cwe": "CWE-321",
+        "label": "Noise",
+        "justification": "Unit-test JWT fixture, not a live credential or cryptographic key.",
+        "confidence": "high"
+      },
+      {
+        "row": 49,
+        "file": ".github/workflows/update-challenges-www.yml",
+        "line": 46,
+        "ruleId": "yaml.github-actions.security.run-shell-injection.run-shell-injection",
+        "cwe": "CWE-78",
+        "label": "FP",
+        "justification": "Canonical repository workflow restricted to master/develop pushes or authorized manual dispatch; no demonstrated untrusted ref.",
+        "confidence": "medium"
+      },
+      {
+        "row": 50,
+        "file": ".github/workflows/update-challenges-www.yml",
+        "line": 28,
+        "ruleId": "yaml.github-actions.security.run-shell-injection.run-shell-injection",
+        "cwe": "CWE-78",
+        "label": "FP",
+        "justification": "Canonical repository workflow restricted to master/develop pushes or authorized manual dispatch; no demonstrated untrusted ref.",
+        "confidence": "medium"
+      }
+    ]
+  },
+  "immich": {
+    "commit": "eb97880e569b7f614261efa62e2512a0bac50d71",
+    "input_sha256": "173724ab09c135f738bfb09defe686e43ce0473e4fe49a2dce52d2007b36e025",
+    "archive_sha256": "f6c7d5858c5f8c7e50fec34cf41a8e25394e094b31b8c756e1e824184aab2d51",
+    "output_sha256": "c57fcf8494e040e85ae037a3eabb6795be07b87196716b11f39a8fa48f6010f8",
+    "findings": [
+      {
+        "index": 1,
+        "file": ".github/workflows/org-zizmor.yml",
+        "line": 16,
+        "ruleId": "yaml.github-actions.security.secrets-inherit.secrets-inherit",
+        "cwe": "CWE-250",
+        "label": "Info",
+        "confidence": "medium",
+        "rationale": "Reusable workflow inherits all available secrets rather than an explicit subset; actual secret exposure depends on caller secrets and external workflow, not supplied.",
+        "source_line": "    secrets: inherit"
+      },
+      {
+        "index": 2,
+        "file": "e2e/src/utils.ts",
+        "line": 105,
+        "ruleId": "javascript.lang.security.detect-child-process.detect-child-process",
+        "cwe": "CWE-78",
+        "label": "Noise",
+        "confidence": "high",
+        "rationale": "E2E-only command helper; spawn uses argument array, and docker shell wrapper is invoked by test harness. No production input path established.",
+        "source_line": "  const child = spawn(command, args, { stdio: 'pipe', cwd: options?.cwd });"
+      },
+      {
+        "index": 3,
+        "file": "e2e/vitest.config.ts",
+        "line": 9,
+        "ruleId": "typescript.react.security.react-insecure-request.react-insecure-request",
+        "cwe": "CWE-319",
+        "label": "Noise",
+        "confidence": "high",
+        "rationale": "Loopback ping in E2E setup, no sensitive payload.",
+        "source_line": "    await fetch('http://127.0.0.1:2285/api/server/ping');"
+      },
+      {
+        "index": 4,
+        "file": "e2e/vitest.maintenance.config.ts",
+        "line": 9,
+        "ruleId": "typescript.react.security.react-insecure-request.react-insecure-request",
+        "cwe": "CWE-319",
+        "label": "Noise",
+        "confidence": "high",
+        "rationale": "Loopback ping in maintenance E2E setup, no sensitive payload.",
+        "source_line": "    await fetch('http://127.0.0.1:2285/api/server/ping');"
+      },
+      {
+        "index": 5,
+        "file": "i18n/ar.json",
+        "line": 1316,
+        "ruleId": "generic.unicode.security.bidi.contains-bidirectional-characters",
+        "cwe": "CWE-94",
+        "label": "FP",
+        "confidence": "high",
+        "rationale": "Bidirectional formatting character occurs inside a JSON localization string, not executable source; no code injection mechanism established.",
+        "source_line": "  \"login_form_endpoint_hint\": \"http://المنفذ:عنوان‫-ip-الخادم\","
+      },
+      {
+        "index": 6,
+        "file": "i18n/ar.json",
+        "line": 1714,
+        "ruleId": "generic.unicode.security.bidi.contains-bidirectional-characters",
+        "cwe": "CWE-94",
+        "label": "FP",
+        "confidence": "high",
+        "rationale": "Bidirectional formatting character occurs inside a JSON localization string, not executable source; no code injection mechanism established.",
+        "source_line": "  \"rating_description\": \"‫‌اعرض تقييم EXIF في لوحة المعلومات\","
+      },
+      {
+        "index": 7,
+        "file": "i18n/ar.json",
+        "line": 1762,
+        "ruleId": "generic.unicode.security.bidi.contains-bidirectional-characters",
+        "cwe": "CWE-94",
+        "label": "FP",
+        "confidence": "high",
+        "rationale": "Bidirectional formatting character occurs inside a JSON localization string, not executable source; no code injection mechanism established.",
+        "source_line": "  \"removed_api_key\": \"تم إزاة مفتاح API: ‪‫{name}\","
+      },
+      {
+        "index": 8,
+        "file": "i18n/ar.json",
+        "line": 1762,
+        "ruleId": "generic.unicode.security.bidi.contains-bidirectional-characters",
+        "cwe": "CWE-94",
+        "label": "FP",
+        "confidence": "high",
+        "rationale": "Bidirectional formatting character occurs inside a JSON localization string, not executable source; no code injection mechanism established.",
+        "source_line": "  \"removed_api_key\": \"تم إزاة مفتاح API: ‪‫{name}\","
+      },
+      {
+        "index": 9,
+        "file": "i18n/ar.json",
+        "line": 1845,
+        "ruleId": "generic.unicode.security.bidi.contains-bidirectional-characters",
+        "cwe": "CWE-94",
+        "label": "FP",
+        "confidence": "high",
+        "rationale": "Bidirectional formatting character occurs inside a JSON localization string, not executable source; no code injection mechanism established.",
+        "source_line": "  \"search_filter_tags_title\": \"‪تحديد العلامات\","
+      },
+      {
+        "index": 10,
+        "file": "i18n/he.json",
+        "line": 441,
+        "ruleId": "generic.unicode.security.bidi.contains-bidirectional-characters",
+        "cwe": "CWE-94",
+        "label": "FP",
+        "confidence": "high",
+        "rationale": "Bidirectional formatting character occurs inside a JSON localization string, not executable source; no code injection mechanism established.",
+        "source_line": "    \"transcoding_realtime_description\": \"אפשר קידוד בזמן אמת בזמן שהסרטון משודר‮. מאפשר החלפת איכות, אך עלול לגרום להשהיות וגמגומים בהתאם ליכולות השרת.\","
+      },
+      {
+        "index": 11,
+        "file": "i18n/he.json",
+        "line": 1280,
+        "ruleId": "generic.unicode.security.bidi.contains-bidirectional-characters",
+        "cwe": "CWE-94",
+        "label": "FP",
+        "confidence": "high",
+        "rationale": "Bidirectional formatting character occurs inside a JSON localization string, not executable source; no code injection mechanism established.",
+        "source_line": "  \"language_no_results_subtitle\": \"נסה לשנות את ‪מונח החיפוש שלך\","
+      },
+      {
+        "index": 12,
+        "file": "machine-learning/immich_ml/sessions/ort.py",
+        "line": 271,
+        "ruleId": "python.lang.security.deserialization.pickle.avoid-pickle",
+        "cwe": "CWE-502",
+        "label": "FP",
+        "confidence": "high",
+        "rationale": "Serializes internally constructed GraphSpec and sends bytes to child stdin; serialization itself is not unsafe deserialization.",
+        "source_line": "        child = subprocess.run([sys.executable, \"-m\", \"immich_ml.sessions.prepare\"], input=pickle.dumps(spec))"
+      },
+      {
+        "index": 13,
+        "file": "machine-learning/immich_ml/sessions/prepare.py",
+        "line": 19,
+        "ruleId": "python.lang.security.deserialization.pickle.avoid-pickle",
+        "cwe": "CWE-502",
+        "label": "FP",
+        "confidence": "medium",
+        "rationale": "Child reads pickle from stdin supplied by parent subprocess in ort.py:271; no external serialized-byte input path established in inspected invocation.",
+        "source_line": "    spec: GraphSpec = pickle.loads(sys.stdin.buffer.read())"
+      },
+      {
+        "index": 14,
+        "file": "machine-learning/pyproject.toml",
+        "line": 72,
+        "ruleId": "package_managers.uv.uv-missing-dependency-cooldown.uv-missing-dependency-cooldown",
+        "cwe": "CWE-829",
+        "label": "Info",
+        "confidence": "high",
+        "rationale": "No explicit uv dependency cooldown in tool.uv; preventive supply-chain hardening, not evidence of compromised dependency.",
+        "source_line": "[tool.uv]"
+      },
+      {
+        "index": 15,
+        "file": "machine-learning/scripts/healthcheck.py",
+        "line": 22,
+        "ruleId": "python.lang.security.audit.insecure-transport.requests.request-with-http.request-with-http",
+        "cwe": "CWE-319",
+        "label": "FP",
+        "confidence": "medium",
+        "rationale": "Healthcheck sends unauthenticated ping to deployment-configured host; default wildcard maps to localhost. No confidential payload identified.",
+        "source_line": "    response = requests.get(f\"http://{host}:{port}/ping\", timeout=2)"
+      },
+      {
+        "index": 16,
+        "file": "machine-learning/test_main.py",
+        "line": 741,
+        "ruleId": "python.lang.security.deserialization.pickle.avoid-pickle",
+        "cwe": "CWE-502",
+        "label": "Noise",
+        "confidence": "high",
+        "rationale": "Mock subprocess deserializes test-generated input in unit test.",
+        "source_line": "            prepare_module.prepare(pickle.loads(kwargs[\"input\"]))"
+      },
+      {
+        "index": 17,
+        "file": "machine-learning/test_main.py",
+        "line": 793,
+        "ruleId": "python.lang.security.deserialization.pickle.avoid-pickle",
+        "cwe": "CWE-502",
+        "label": "Noise",
+        "confidence": "high",
+        "rationale": "Test serializes locally constructed GraphSpec and mocks stdin.",
+        "source_line": "        request = pickle.dumps(graph_spec(tmp_path / \"model.onnx\"))"
+      },
+      {
+        "index": 18,
+        "file": "mobile/android/app/src/main/AndroidManifest.xml",
+        "line": 141,
+        "ruleId": "java.android.security.exported_activity.exported_activity",
+        "cwe": "CWE-926",
+        "label": "Info",
+        "confidence": "medium",
+        "rationale": "Exported OAuth callback is intended for external browser return; third-party callback implementation and end-to-end state validation not verified.",
+        "source_line": "    <activity"
+      },
+      {
+        "index": 19,
+        "file": "mobile/android/app/src/main/AndroidManifest.xml",
+        "line": 181,
+        "ruleId": "java.android.security.exported_activity.exported_activity",
+        "cwe": "CWE-926",
+        "label": "Info",
+        "confidence": "medium",
+        "rationale": "Exported widget configuration activity intentionally accepts widget ID; UI requires interaction and uses existing app configuration. Unauthorized effect not established; widget ownership validation merits review.",
+        "source_line": "    <activity android:name=\".widget.configure.RandomConfigure\""
+      },
+      {
+        "index": 20,
+        "file": "mobile/android/app/src/main/kotlin/app/alextran/immich/sync/MessagesImplBase.kt",
+        "line": 449,
+        "ruleId": "kotlin.lang.security.use-of-sha1.use-of-sha1",
+        "cwe": "CWE-327",
+        "label": "Info",
+        "confidence": "medium",
+        "rationale": "SHA-1 computes asset checksum; collision resistance is weak, but no security authentication or signature use established at this sink.",
+        "source_line": "      val digest = MessageDigest.getInstance(\"SHA-1\")"
+      },
+      {
+        "index": 21,
+        "file": "packages/e2e-auth-server/test-keys.ts",
+        "line": 1,
+        "ruleId": "generic.secrets.security.detected-private-key.detected-private-key",
+        "cwe": "CWE-798",
+        "label": "Noise",
+        "confidence": "high",
+        "rationale": "Private key is explicitly in E2E authentication test fixture; no production trust relationship established.",
+        "source_line": "[test private key declaration; key omitted]"
+      },
+      {
+        "index": 22,
+        "file": "packages/scripts/src/commands/release.ts",
+        "line": 55,
+        "ruleId": "javascript.lang.security.detect-child-process.detect-child-process",
+        "cwe": "CWE-78",
+        "label": "FP",
+        "confidence": "high",
+        "rationale": "Release version is generated by semver.inc or numeric version components and validated; release type allowlisted. No shell metacharacter input path established.",
+        "source_line": "  execSync(`mise exec -- uv version ${newVersionRaw}`, {"
+      },
+      {
+        "index": 23,
+        "file": "pnpm-workspace.yaml",
+        "line": 1,
+        "ruleId": "package_managers.pnpm.pnpm-block-exotic-sub-dependencies.pnpm-block-exotic-sub-dependencies",
+        "cwe": "CWE-829",
+        "label": "Info",
+        "confidence": "medium",
+        "rationale": "Workspace lacks explicit exotic-subdependency blocking setting; effective package-manager defaults not verified.",
+        "source_line": "packages:"
+      },
+      {
+        "index": 24,
+        "file": "pnpm-workspace.yaml",
+        "line": 1,
+        "ruleId": "package_managers.pnpm.pnpm-missing-minimum-release-age.pnpm-minimum-release-age",
+        "cwe": "CWE-829",
+        "label": "Info",
+        "confidence": "medium",
+        "rationale": "Workspace lists minimumReleaseAgeExclude but no explicit minimumReleaseAge; effective default not verified.",
+        "source_line": "packages:"
+      },
+      {
+        "index": 25,
+        "file": "pnpm-workspace.yaml",
+        "line": 1,
+        "ruleId": "package_managers.pnpm.pnpm-trust-policy.pnpm-trust-policy",
+        "cwe": "CWE-829",
+        "label": "Info",
+        "confidence": "medium",
+        "rationale": "Workspace lacks explicit trust policy; effective package-manager defaults not verified.",
+        "source_line": "packages:"
+      },
+      {
+        "index": 26,
+        "file": "renovate.json",
+        "line": 12,
+        "ruleId": "package_managers.renovate.renovate-missing-minimum-release-age.renovate-missing-minimum-release-age",
+        "cwe": "CWE-829",
+        "label": "",
+        "confidence": "low",
+        "rationale": "Renovate extends external organization preset local>immich-app/.github:renovate-config; effective minimum release age cannot be established from local package rule alone.",
+        "source_line": "    {"
+      },
+      {
+        "index": 27,
+        "file": "renovate.json",
+        "line": 35,
+        "ruleId": "package_managers.renovate.renovate-missing-minimum-release-age.renovate-missing-minimum-release-age",
+        "cwe": "CWE-829",
+        "label": "",
+        "confidence": "low",
+        "rationale": "Renovate extends external organization preset local>immich-app/.github:renovate-config; effective minimum release age cannot be established from local package rule alone.",
+        "source_line": "    {"
+      },
+      {
+        "index": 28,
+        "file": "renovate.json",
+        "line": 40,
+        "ruleId": "package_managers.renovate.renovate-missing-minimum-release-age.renovate-missing-minimum-release-age",
+        "cwe": "CWE-829",
+        "label": "",
+        "confidence": "low",
+        "rationale": "Renovate extends external organization preset local>immich-app/.github:renovate-config; effective minimum release age cannot be established from local package rule alone.",
+        "source_line": "    {"
+      },
+      {
+        "index": 29,
+        "file": "renovate.json",
+        "line": 44,
+        "ruleId": "package_managers.renovate.renovate-missing-minimum-release-age.renovate-missing-minimum-release-age",
+        "cwe": "CWE-829",
+        "label": "",
+        "confidence": "low",
+        "rationale": "Renovate extends external organization preset local>immich-app/.github:renovate-config; effective minimum release age cannot be established from local package rule alone.",
+        "source_line": "    {"
+      },
+      {
+        "index": 30,
+        "file": "server/src/app.common.ts",
+        "line": 60,
+        "ruleId": "typescript.nestjs.security.audit.nestjs-header-cors-any.nestjs-header-cors-any",
+        "cwe": "CWE-183",
+        "label": "FP",
+        "confidence": "high",
+        "rationale": "CORS enabled only under configRepository.isDev(); no production permissive CORS established.",
+        "source_line": "    app.enableCors();"
+      },
+      {
+        "index": 31,
+        "file": "server/src/constants.ts",
+        "line": 61,
+        "ruleId": "generic.secrets.security.detected-bcrypt-hash.detected-bcrypt-hash",
+        "cwe": "CWE-798",
+        "label": "FP",
+        "confidence": "high",
+        "rationale": "LOGIN_DUMMY_HASH is a dummy timing equalization value, not an account credential; auth.service.ts:75 uses it when user absent.",
+        "source_line": "export const LOGIN_DUMMY_HASH = '$2b$10$abcdefghijklmnopqrstuuABCDEFGHIJKLMNOPQRSTUVWXYZabcde';"
+      },
+      {
+        "index": 32,
+        "file": "server/src/controllers/oauth.controller.ts",
+        "line": 34,
+        "ruleId": "typescript.nestjs.security.audit.nestjs-open-redirect.nestjs-open-redirect",
+        "cwe": "CWE-601",
+        "label": "FP",
+        "confidence": "high",
+        "rationale": "auth.service.ts:325-327 fixes redirect prefix to MOBILE_REDIRECT (constants.ts:74); only query portion forwarded, not destination.",
+        "source_line": "    return {"
+      },
+      {
+        "index": 33,
+        "file": "server/src/emails/album-invite.email.tsx",
+        "line": 45,
+        "ruleId": "typescript.react.security.audit.react-dangerouslysetinnerhtml.react-dangerouslysetinnerhtml",
+        "cwe": "CWE-79",
+        "label": "FP",
+        "confidence": "medium",
+        "rationale": "Raw HTML is intentional administrator-configured email template; replace-template-tags.ts:3-14 escapes substituted variables by default. No untrusted HTML path established; email client and URL-context behavior not tested.",
+        "source_line": "          <div dangerouslySetInnerHTML={{ __html: emailContent }}></div>"
+      },
+      {
+        "index": 34,
+        "file": "server/src/emails/album-update.email.tsx",
+        "line": 48,
+        "ruleId": "typescript.react.security.audit.react-dangerouslysetinnerhtml.react-dangerouslysetinnerhtml",
+        "cwe": "CWE-79",
+        "label": "FP",
+        "confidence": "medium",
+        "rationale": "Raw HTML is intentional administrator-configured email template; replace-template-tags.ts:3-14 escapes substituted variables by default. No untrusted HTML path established; email client and URL-context behavior not tested.",
+        "source_line": "          <div dangerouslySetInnerHTML={{ __html: emailContent }}></div>"
+      },
+      {
+        "index": 35,
+        "file": "server/src/emails/welcome.email.tsx",
+        "line": 48,
+        "ruleId": "typescript.react.security.audit.react-dangerouslysetinnerhtml.react-dangerouslysetinnerhtml",
+        "cwe": "CWE-79",
+        "label": "FP",
+        "confidence": "medium",
+        "rationale": "Raw HTML is intentional administrator-configured email template; replace-template-tags.ts:3-14 escapes substituted variables by default. No untrusted HTML path established; email client and URL-context behavior not tested.",
+        "source_line": "          <div dangerouslySetInnerHTML={{ __html: emailContent }}></div>"
+      },
+      {
+        "index": 36,
+        "file": "server/src/maintenance/maintenance-health.repository.ts",
+        "line": 48,
+        "ruleId": "typescript.react.security.react-insecure-request.react-insecure-request",
+        "cwe": "CWE-319",
+        "label": "FP",
+        "confidence": "high",
+        "rationale": "Fixed loopback 127.0.0.1:33001 health ping, no sensitive payload.",
+        "source_line": "        const response = await fetch(`http://${HEALTH_CHECK_HOST}:${HEALTH_CHECK_PORT}/api/server/ping`, {"
+      },
+      {
+        "index": 37,
+        "file": "server/src/utils/workflow.ts",
+        "line": 82,
+        "ruleId": "javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp",
+        "cwe": "CWE-1333",
+        "label": "",
+        "confidence": "low",
+        "rationale": "Glob compiler escapes regex metacharacters but expands each wildcard to .*; repeated wildcard segments may cause excessive backtracking. Need pattern provenance, bounds and timing validation before classification.",
+        "source_line": "    return new RegExp(`^${source}$`).test(target);"
+      },
+      {
+        "index": 38,
+        "file": "web/.npmrc",
+        "line": 1,
+        "ruleId": "package_managers.npm.npm-missing-minimum-release-age.npm-missing-minimum-release-age",
+        "cwe": "CWE-829",
+        "label": "Info",
+        "confidence": "medium",
+        "rationale": "web/.npmrc only sets engine-strict; dependency cooldown is hardening, effective workspace settings not verified.",
+        "source_line": "engine-strict=true"
+      },
+      {
+        "index": 39,
+        "file": "web/src/hooks.client.ts",
+        "line": 40,
+        "ruleId": "javascript.lang.security.audit.unsafe-formatstring.unsafe-formatstring",
+        "cwe": "CWE-134",
+        "label": "FP",
+        "confidence": "high",
+        "rationale": "Browser console.error formatting does not interpret attacker-controlled text as executable code or native memory format directives; possible log presentation effects are not established CWE-134 security impact.",
+        "source_line": "  console.error(`[hooks.client.ts]:handleError ${result?.message}`, error);"
+      },
+      {
+        "index": 40,
+        "file": "web/src/lib/utils.ts",
+        "line": 363,
+        "ruleId": "javascript.lang.security.audit.unsafe-formatstring.unsafe-formatstring",
+        "cwe": "CWE-134",
+        "label": "FP",
+        "confidence": "high",
+        "rationale": "Browser console.error formatting does not interpret attacker-controlled text as executable code or native memory format directives; possible log presentation effects are not established CWE-134 security impact.",
+        "source_line": "  promise.catch((error) => console.error(`[utils.ts]:handlePromiseError ${error}`, error));"
+      },
+      {
+        "index": 41,
+        "file": "web/src/lib/utils/file-uploader.ts",
+        "line": 182,
+        "ruleId": "javascript.lang.security.audit.unsafe-formatstring.unsafe-formatstring",
+        "cwe": "CWE-134",
+        "label": "FP",
+        "confidence": "high",
+        "rationale": "Browser console.error formatting does not interpret attacker-controlled text as executable code or native memory format directives; possible log presentation effects are not established CWE-134 security impact.",
+        "source_line": "      const onError = (error: unknown) => console.error(`Error calculating sha1 file=${assetFile.name})`, error);"
+      },
+      {
+        "index": 42,
+        "file": "web/src/lib/utils/handle-error.ts",
+        "line": 45,
+        "ruleId": "javascript.lang.security.audit.unsafe-formatstring.unsafe-formatstring",
+        "cwe": "CWE-134",
+        "label": "FP",
+        "confidence": "high",
+        "rationale": "Browser console.error formatting does not interpret attacker-controlled text as executable code or native memory format directives; possible log presentation effects are not established CWE-134 security impact.",
+        "source_line": "  console.error(`[handleError]: ${standardizedError}`, error, standardizedError.stack);"
+      }
+    ]
+  },
+  "webgoat": {
+    "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+    "input_sha256": "6c0ce1b6ef93c375bef48313e6045232828eed0be0cfa51d4a84a7e5aee94d29",
+    "archive_sha256": "1bb19dbfbe21e065b2f2b95a28442519dfcbfb41ff5dca6155e9a77280f68dff",
+    "output_sha256": "631644f02df5073655378ff93442428eb04678d66a756d88626d6d7f82cfb69c",
+    "findings": [
+      {
+        "row": 1,
+        "file": ".github/dependabot.yml",
+        "line": 7,
+        "ruleId": "package_managers.dependabot.dependabot-missing-cooldown.dependabot-missing-cooldown",
+        "cwe": "CWE-829",
+        "label": "Info",
+        "reason": "Missing dependency update cooldown is preventive hardening, not evidence of a compromised dependency.",
+        "confidence": "high",
+        "source_context": [
+          {
+            "line": 5,
+            "text": "        schedule:"
+          },
+          {
+            "line": 6,
+            "text": "            interval: \"weekly\""
+          },
+          {
+            "line": 7,
+            "text": "    -   package-ecosystem: \"maven\""
+          },
+          {
+            "line": 8,
+            "text": "        directory: \"/\""
+          },
+          {
+            "line": 9,
+            "text": "        schedule:"
+          }
+        ]
+      },
+      {
+        "row": 2,
+        "file": "src/main/resources/lessons/authbypass/html/AuthBypass.html",
+        "line": 23,
+        "ruleId": "python.django.security.django-no-csrf-token.django-no-csrf-token",
+        "cwe": "CWE-352",
+        "label": "",
+        "reason": "Thymeleaf POST form, not Django; global Spring CSRF protection is disabled. Endpoint-specific cross-site credential delivery, independent controls and meaningful state change not verified; do not infer FP from framework mismatch.",
+        "confidence": "unresolved",
+        "source_context": [
+          {
+            "line": 21,
+            "text": "            <!-- modify the action to point to the intended endpoint and set other attributes as desired -->"
+          },
+          {
+            "line": 22,
+            "text": "            <script th:src=\"@{/lesson_js/bypass.js}\" />"
+          },
+          {
+            "line": 23,
+            "text": "            <form class=\"attack-form\" accept-charset=\"UNKNOWN\" id=\"verify-account-form\""
+          },
+          {
+            "line": 24,
+            "text": "                  method=\"POST\" name=\"form\""
+          },
+          {
+            "line": 25,
+            "text": "                  successCallback=\"onBypassResponse\""
+          }
+        ]
+      },
+      {
+        "row": 3,
+        "file": "src/main/resources/lessons/hijacksession/html/HijackSession.html",
+        "line": 5,
+        "ruleId": "html.security.audit.missing-integrity.missing-integrity",
+        "cwe": "CWE-353",
+        "label": "TP",
+        "reason": "External stylesheet uses HTTP and lacks integrity metadata; resource integrity is not enforced if loaded. Browser mixed-content behavior is deployment dependent.",
+        "confidence": "medium",
+        "source_context": [
+          {
+            "line": 3,
+            "text": "<html xmlns:th=\"http://www.thymeleaf.org\">"
+          },
+          {
+            "line": 4,
+            "text": ""
+          },
+          {
+            "line": 5,
+            "text": "<link rel=\"stylesheet\" type=\"text/css\""
+          },
+          {
+            "line": 6,
+            "text": "\thref=\"http://code.jquery.com/ui/1.9.1/themes/base/jquery-ui.css\" />"
+          },
+          {
+            "line": 7,
+            "text": ""
+          }
+        ]
+      },
+      {
+        "row": 4,
+        "file": "src/main/resources/lessons/lessontemplate/html/LessonTemplate.html",
+        "line": 48,
+        "ruleId": "python.django.security.django-no-csrf-token.django-no-csrf-token",
+        "cwe": "CWE-352",
+        "label": "",
+        "reason": "Thymeleaf POST form, not Django; global Spring CSRF protection is disabled. Endpoint-specific cross-site credential delivery, independent controls and meaningful state change not verified; do not infer FP from framework mismatch.",
+        "confidence": "unresolved",
+        "source_context": [
+          {
+            "line": 46,
+            "text": ""
+          },
+          {
+            "line": 47,
+            "text": "            <!-- modify the action to point to the intended endpoint and set other attributes as desired -->"
+          },
+          {
+            "line": 48,
+            "text": "            <form class=\"attack-form\" accept-charset=\"UNKNOWN\""
+          },
+          {
+            "line": 49,
+            "text": "                  method=\"POST\" name=\"form\""
+          },
+          {
+            "line": 50,
+            "text": "                  th:action=\"@{/lesson-template/sample-attack}\">"
+          }
+        ]
+      },
+      {
+        "row": 5,
+        "file": "src/main/java/org/owasp/webgoat/lessons/sqlinjection/advanced/SqlInjectionChallenge.java",
+        "line": 61,
+        "ruleId": "java.lang.security.audit.formatted-sql-string.formatted-sql-string",
+        "cwe": "CWE-89",
+        "label": "TP",
+        "reason": "Request username reaches concatenated SQL at lines 59–61; validation only checks emptiness and length.",
+        "confidence": "high",
+        "source_context": [
+          {
+            "line": 59,
+            "text": "            \"select userid from sql_challenge_users where userid = '\" + username + \"'\";"
+          },
+          {
+            "line": 60,
+            "text": "        Statement statement = connection.createStatement();"
+          },
+          {
+            "line": 61,
+            "text": "        ResultSet resultSet = statement.executeQuery(checkUserQuery);"
+          },
+          {
+            "line": 62,
+            "text": ""
+          },
+          {
+            "line": 63,
+            "text": "        if (resultSet.next()) {"
+          }
+        ]
+      },
+      {
+        "row": 6,
+        "file": ".github/workflows/lesson-vulnerability-triage.yml",
+        "line": 17,
+        "ruleId": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+        "cwe": "CWE-1357",
+        "label": "TP",
+        "reason": "Workflow uses a mutable action version tag rather than immutable commit SHA; supply-chain integrity weakness, not evidence of actual compromise.",
+        "confidence": "medium",
+        "source_context": [
+          {
+            "line": 15,
+            "text": "      pull-requests: write"
+          },
+          {
+            "line": 16,
+            "text": "    steps:"
+          },
+          {
+            "line": 17,
+            "text": "      - uses: actions/github-script@v9"
+          },
+          {
+            "line": 18,
+            "text": "        with:"
+          },
+          {
+            "line": 19,
+            "text": "          script: |"
+          }
+        ]
+      },
+      {
+        "row": 7,
+        "file": "src/main/resources/lessons/jwt/documentation/JWT_libraries_assignment2.adoc",
+        "line": 7,
+        "ruleId": "generic.secrets.security.detected-jwt-token.detected-jwt-token",
+        "cwe": "CWE-321",
+        "label": "Noise",
+        "reason": "Documentation explicitly illustrates an unsigned example JWT, not an operational key.",
+        "confidence": "high",
+        "source_context": [
+          {
+            "line": 5,
+            "text": "[source]"
+          },
+          {
+            "line": 6,
+            "text": "----"
+          },
+          {
+            "line": 7,
+            "text": "eyJhbGciOiJIUzI1NiJ9.ew0KICAiYWRtaW4iIDogdHJ1ZSwNCiAgImlhdCIgOiAxNTE2MjM5MDIyLA0KICAic3ViIiA6ICIxMjM0NTY3ODkwIiwNCiAgInVzZXIiIDogIkpvaG4gRG9lIg0KfQ."
+          },
+          {
+            "line": 8,
+            "text": ""
+          },
+          {
+            "line": 9,
+            "text": "{"
+          }
+        ]
+      },
+      {
+        "row": 8,
+        "file": "src/main/resources/lessons/cryptography/html/Cryptography.html",
+        "line": 48,
+        "ruleId": "python.django.security.django-no-csrf-token.django-no-csrf-token",
+        "cwe": "CWE-352",
+        "label": "",
+        "reason": "Thymeleaf POST form, not Django; global Spring CSRF protection is disabled. Endpoint-specific cross-site credential delivery, independent controls and meaningful state change not verified; do not infer FP from framework mismatch.",
+        "confidence": "unresolved",
+        "source_context": [
+          {
+            "line": 46,
+            "text": "\t\t<div class=\"attack-container\">"
+          },
+          {
+            "line": 47,
+            "text": "\t\t\t<div class=\"assignment-success\"><i class=\"fa fa-2 fa-check hidden\" aria-hidden=\"true\"></i></div>"
+          },
+          {
+            "line": 48,
+            "text": "\t\t\t<form class=\"attack-form\" method=\"POST\" name=\"form\"\tth:action=\"@{/crypto/encoding/xor}\">"
+          },
+          {
+            "line": 49,
+            "text": "\t\t\tSuppose you found the database password encoded as {xor}Oz4rPj0+LDovPiwsKDAtOw==<br/>"
+          },
+          {
+            "line": 50,
+            "text": "\t\t\tWhat would be the actual password"
+          }
+        ]
+      },
+      {
+        "row": 9,
+        "file": "src/main/java/org/owasp/webgoat/lessons/jwt/JWTSecretKeyEndpoint.java",
+        "line": 38,
+        "ruleId": "java.lang.security.audit.crypto.weak-random.weak-random",
+        "cwe": "CWE-330",
+        "label": "TP",
+        "reason": "Noncryptographic Random selects a JWT signing secret from a tiny fixed dictionary.",
+        "confidence": "high",
+        "source_context": [
+          {
+            "line": 36,
+            "text": "  };"
+          },
+          {
+            "line": 37,
+            "text": "  public static final String JWT_SECRET ="
+          },
+          {
+            "line": 38,
+            "text": "      TextCodec.BASE64.encode(SECRETS[new Random().nextInt(SECRETS.length)]);"
+          },
+          {
+            "line": 39,
+            "text": "  private static final String WEBGOAT_USER = \"WebGoat\";"
+          },
+          {
+            "line": 40,
+            "text": "  private static final List<String> expectedClaims ="
+          }
+        ]
+      },
+      {
+        "row": 10,
+        "file": "src/main/resources/lessons/sqlinjection/html/SqlInjection.html",
+        "line": 189,
+        "ruleId": "python.django.security.django-no-csrf-token.django-no-csrf-token",
+        "cwe": "CWE-352",
+        "label": "",
+        "reason": "Thymeleaf POST form, not Django; global Spring CSRF protection is disabled. Endpoint-specific cross-site credential delivery, independent controls and meaningful state change not verified; do not infer FP from framework mismatch.",
+        "confidence": "unresolved",
+        "source_context": [
+          {
+            "line": 187,
+            "text": "    <div class=\"attack-container\">"
+          },
+          {
+            "line": 188,
+            "text": "        <div class=\"assignment-success\"><i class=\"fa fa-2 fa-check hidden\" aria-hidden=\"true\"></i></div>"
+          },
+          {
+            "line": 189,
+            "text": "        <form class=\"attack-form\" accept-charset=\"UNKNOWN\""
+          },
+          {
+            "line": 190,
+            "text": "              method=\"POST\" name=\"form\""
+          },
+          {
+            "line": 191,
+            "text": "              th:action=\"@{/SqlInjection/assignment5b}\">"
+          }
+        ]
+      },
+      {
+        "row": 11,
+        "file": "src/main/resources/lessons/httpproxies/html/HttpProxies.html",
+        "line": 42,
+        "ruleId": "python.django.security.django-no-csrf-token.django-no-csrf-token",
+        "cwe": "CWE-352",
+        "label": "",
+        "reason": "Thymeleaf POST form, not Django; global Spring CSRF protection is disabled. Endpoint-specific cross-site credential delivery, independent controls and meaningful state change not verified; do not infer FP from framework mismatch.",
+        "confidence": "unresolved",
+        "source_context": [
+          {
+            "line": 40,
+            "text": "        <div class=\"attack-container\">"
+          },
+          {
+            "line": 41,
+            "text": "            <div class=\"assignment-success\"><i class=\"fa fa-2 fa-check hidden\" aria-hidden=\"true\"></i></div>"
+          },
+          {
+            "line": 42,
+            "text": "            <form class=\"attack-form\" accept-charset=\"UNKNOWN\" name=\"intercept-request\""
+          },
+          {
+            "line": 43,
+            "text": "                  method=\"POST\""
+          },
+          {
+            "line": 44,
+            "text": "                  th:action=\"@{/HttpProxies/intercept-request}\">"
+          }
+        ]
+      },
+      {
+        "row": 12,
+        "file": "src/main/resources/lessons/xss/html/CrossSiteScripting.html",
+        "line": 134,
+        "ruleId": "python.django.security.django-no-csrf-token.django-no-csrf-token",
+        "cwe": "CWE-352",
+        "label": "",
+        "reason": "Thymeleaf POST form, not Django; global Spring CSRF protection is disabled. Endpoint-specific cross-site credential delivery, independent controls and meaningful state change not verified; do not infer FP from framework mismatch.",
+        "confidence": "unresolved",
+        "source_context": [
+          {
+            "line": 132,
+            "text": "\t<div class=\"attack-container\">"
+          },
+          {
+            "line": 133,
+            "text": "\t\t<div class=\"assignment-success\"><i class=\"fa fa-2 fa-check hidden\" aria-hidden=\"true\"></i></div>"
+          },
+          {
+            "line": 134,
+            "text": "\t\t<form class=\"attack-form\" accept-charset=\"UNKNOWN\""
+          },
+          {
+            "line": 135,
+            "text": "\t\t\t  method=\"POST\" name=\"DOMTestRoute\""
+          },
+          {
+            "line": 136,
+            "text": "\t\t\t  th:action=\"@{/CrossSiteScripting/attack6a}\">"
+          }
+        ]
+      },
+      {
+        "row": 13,
+        "file": "src/main/java/org/owasp/webgoat/lessons/challenges/challenge5/Assignment5.java",
+        "line": 45,
+        "ruleId": "java.spring.security.injection.tainted-sql-string.tainted-sql-string",
+        "cwe": "CWE-89",
+        "label": "TP",
+        "reason": "Password request parameter is concatenated into SQL before prepareStatement; username restriction does not protect password.",
+        "confidence": "high",
+        "source_context": [
+          {
+            "line": 43,
+            "text": "      PreparedStatement statement ="
+          },
+          {
+            "line": 44,
+            "text": "          connection.prepareStatement("
+          },
+          {
+            "line": 45,
+            "text": "              \"select password from challenge_users where userid = '\""
+          },
+          {
+            "line": 46,
+            "text": "                  + username_login"
+          },
+          {
+            "line": 47,
+            "text": "                  + \"' and password = '\""
+          }
+        ]
+      },
+      {
+        "row": 14,
+        "file": "src/main/java/org/owasp/webgoat/lessons/sqlinjection/mitigation/Servers.java",
+        "line": 51,
+        "ruleId": "java.spring.security.injection.tainted-sql-string.tainted-sql-string",
+        "cwe": "CWE-89",
+        "label": "TP",
+        "reason": "Request column is concatenated into ORDER BY without allowlist or binding.",
+        "confidence": "high",
+        "source_context": [
+          {
+            "line": 49,
+            "text": "      try (var statement ="
+          },
+          {
+            "line": 50,
+            "text": "          connection.prepareStatement("
+          },
+          {
+            "line": 51,
+            "text": "              \"select id, hostname, ip, mac, status, description from SERVERS where status <> 'out\""
+          },
+          {
+            "line": 52,
+            "text": "                  + \" of order' order by \""
+          },
+          {
+            "line": 53,
+            "text": "                  + column)) {"
+          }
+        ]
+      },
+      {
+        "row": 15,
+        "file": "src/main/resources/lessons/passwordstorage/html/PasswordStorage.html",
+        "line": 104,
+        "ruleId": "python.django.security.django-no-csrf-token.django-no-csrf-token",
+        "cwe": "CWE-352",
+        "label": "",
+        "reason": "Thymeleaf POST form, not Django; global Spring CSRF protection is disabled. Endpoint-specific cross-site credential delivery, independent controls and meaningful state change not verified; do not infer FP from framework mismatch.",
+        "confidence": "unresolved",
+        "source_context": [
+          {
+            "line": 102,
+            "text": "    <div class=\"attack-container\">"
+          },
+          {
+            "line": 103,
+            "text": "        <div class=\"assignment-success\"><i class=\"fa fa-2 fa-check hidden\" aria-hidden=\"true\"></i></div>"
+          },
+          {
+            "line": 104,
+            "text": "        <form class=\"attack-form\" method=\"POST\" th:action=\"@{/PasswordStorage/stage4}\">"
+          },
+          {
+            "line": 105,
+            "text": "            <label for=\"password-storage-database-sufficient\">Can the database dump verify offline guesses by itself?</label>"
+          },
+          {
+            "line": 106,
+            "text": "            <select class=\"form-control\" id=\"password-storage-database-sufficient\" name=\"databaseSufficient\">"
+          }
+        ]
+      },
+      {
+        "row": 16,
+        "file": "src/main/resources/webgoat/static/js/libs/underscore-min.js",
+        "line": 6,
+        "ruleId": "javascript.lang.security.audit.prototype-pollution.prototype-pollution-loop.prototype-pollution-loop",
+        "cwe": "CWE-915",
+        "label": "",
+        "reason": "Vendored Underscore 1.10.2 minified line contains many operations; exact flagged expression and reachable attacker-controlled property assignment not established.",
+        "confidence": "unresolved",
+        "source_context": [
+          {
+            "line": 4,
+            "text": "//     (c) 2009-2020 Jeremy Ashkenas, DocumentCloud and Investigative Reporters & Editors"
+          },
+          {
+            "line": 5,
+            "text": "//     Underscore may be freely distributed under the MIT license."
+          },
+          {
+            "line": 6,
+            "text": "var n=\"object\"==typeof self&&self.self===self&&self||\"object\"==typeof global&&global.global===global&&global||Function(\"return this\")()||{},e=Array.prototype,i=Object.prototype,p=\"undefined\"!=typeof Symbol?Symbol.prototype:null,u=e.push,f=e.slice,s=i.toString,o=i.hasOwnProperty,r=Array.isArray,a=Object.keys,t=Object.create,c=n.isNaN,l=n.isFinite,v=function(){};function h(n){return n instanceof h?n:this instanceof h?void(this._wrapped=n):new h(n)}var g=h.VERSION=\"1.10.2\";function y(u,o,n){if(void"
+          }
+        ]
+      },
+      {
+        "row": 17,
+        "file": "src/main/resources/lessons/webgoatintroduction/html/WebGoatIntroduction.html",
+        "line": 35,
+        "ruleId": "python.django.security.django-no-csrf-token.django-no-csrf-token",
+        "cwe": "CWE-352",
+        "label": "",
+        "reason": "Thymeleaf POST form, not Django; global Spring CSRF protection is disabled. Endpoint-specific cross-site credential delivery, independent controls and meaningful state change not verified; do not infer FP from framework mismatch.",
+        "confidence": "unresolved",
+        "source_context": [
+          {
+            "line": 33,
+            "text": "        <br/>"
+          },
+          {
+            "line": 34,
+            "text": "        <!-- <div class=\"assignment-success\"><i class=\"fa fa-2 fa-check hidden\" aria-hidden=\"true\"></i></div>-->"
+          },
+          {
+            "line": 35,
+            "text": "        <form class=\"attack-form\" accept-charset=\"UNKNOWN\"  style=\"position:relative;top:-50px\""
+          },
+          {
+            "line": 36,
+            "text": "              method=\"POST\" name=\"secondform\""
+          },
+          {
+            "line": 37,
+            "text": "              th:action=\"@{/WebGoat/mail/send}\">"
+          }
+        ]
+      },
+      {
+        "row": 18,
+        "file": ".github/workflows/release.yml",
+        "line": 47,
+        "ruleId": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+        "cwe": "CWE-1357",
+        "label": "TP",
+        "reason": "Workflow uses a mutable action version tag rather than immutable commit SHA; supply-chain integrity weakness, not evidence of actual compromise.",
+        "confidence": "medium",
+        "source_context": [
+          {
+            "line": 45,
+            "text": ""
+          },
+          {
+            "line": 46,
+            "text": "      - name: \"Set up QEMU\""
+          },
+          {
+            "line": 47,
+            "text": "        uses: docker/setup-qemu-action@v4.2.0"
+          },
+          {
+            "line": 48,
+            "text": "        with:"
+          },
+          {
+            "line": 49,
+            "text": "          platforms: all"
+          }
+        ]
+      },
+      {
+        "row": 19,
+        "file": "src/main/resources/lessons/passwordreset/templates/password_reset.html",
+        "line": 12,
+        "ruleId": "python.django.security.django-no-csrf-token.django-no-csrf-token",
+        "cwe": "CWE-352",
+        "label": "",
+        "reason": "Password reset form carries resetLink; token binding and cross-site impact need separate endpoint review.",
+        "confidence": "unresolved",
+        "source_context": [
+          {
+            "line": 10,
+            "text": "    <div class=\"row\">"
+          },
+          {
+            "line": 11,
+            "text": "        <div class=\"col-xs-12 col-sm-8 col-md-6 col-sm-offset-2 col-md-offset-3\">"
+          },
+          {
+            "line": 12,
+            "text": "            <form role=\"form\" method=\"POST\" th:action=\"@{/PasswordReset/reset/change-password}\" th:object=\"${form}\" novalidate=\"novalidate\">"
+          },
+          {
+            "line": 13,
+            "text": "                <h2 class=\"sign_up_title\">Reset your password</h2>"
+          },
+          {
+            "line": 14,
+            "text": "                    <div class=\"form-group\" th:classappend=\"${#fields.hasErrors('password')}? 'has-error'\">"
+          }
+        ]
+      },
+      {
+        "row": 20,
+        "file": "src/main/resources/lessons/securepasswords/html/SecurePasswords.html",
+        "line": 21,
+        "ruleId": "python.django.security.django-no-csrf-token.django-no-csrf-token",
+        "cwe": "CWE-352",
+        "label": "",
+        "reason": "Thymeleaf POST form, not Django; global Spring CSRF protection is disabled. Endpoint-specific cross-site credential delivery, independent controls and meaningful state change not verified; do not infer FP from framework mismatch.",
+        "confidence": "unresolved",
+        "source_context": [
+          {
+            "line": 19,
+            "text": "    <div class=\"attack-container\">"
+          },
+          {
+            "line": 20,
+            "text": "        <div class=\"assignment-success\"><i class=\"fa fa-2 fa-check hidden\" aria-hidden=\"true\"></i></div>"
+          },
+          {
+            "line": 21,
+            "text": "        <form class=\"attack-form\" accept-charset=\"UNKNOWN\""
+          },
+          {
+            "line": 22,
+            "text": "              method=\"POST\" name=\"form\""
+          },
+          {
+            "line": 23,
+            "text": "              th:action=\"@{/SecurePasswords/assignment}\""
+          }
+        ]
+      },
+      {
+        "row": 21,
+        "file": "src/main/java/org/owasp/webgoat/webwolf/FileServer.java",
+        "line": 95,
+        "ruleId": "java.spring.security.injection.tainted-file-path.tainted-file-path",
+        "cwe": "CWE-23",
+        "label": "TP",
+        "reason": "Original upload filename reaches resolve, delete and copy at lines 91–93 without containment check; reported line 95 is adjacent logging, not the write sink.",
+        "confidence": "medium",
+        "source_context": [
+          {
+            "line": 93,
+            "text": "      Files.copy(is, destinationFile);"
+          },
+          {
+            "line": 94,
+            "text": "    }"
+          },
+          {
+            "line": 95,
+            "text": "    log.debug(\"File saved to {}\", new File(destinationDir, multipartFile.getOriginalFilename()));"
+          },
+          {
+            "line": 96,
+            "text": ""
+          },
+          {
+            "line": 97,
+            "text": "    return new ModelAndView("
+          }
+        ]
+      },
+      {
+        "row": 22,
+        "file": "src/main/resources/lessons/securitymisconfiguration/html/SecurityMisconfiguration.html",
+        "line": 18,
+        "ruleId": "python.django.security.django-no-csrf-token.django-no-csrf-token",
+        "cwe": "CWE-352",
+        "label": "",
+        "reason": "Thymeleaf POST form, not Django; global Spring CSRF protection is disabled. Endpoint-specific cross-site credential delivery, independent controls and meaningful state change not verified; do not infer FP from framework mismatch.",
+        "confidence": "unresolved",
+        "source_context": [
+          {
+            "line": 16,
+            "text": "            <i class=\"fa fa-2 fa-check hidden\" aria-hidden=\"true\"></i>"
+          },
+          {
+            "line": 17,
+            "text": "        </div>"
+          },
+          {
+            "line": 18,
+            "text": "        <form class=\"attack-form\" method=\"POST\" th:action=\"@{/SecurityMisconfiguration/task1}\">"
+          },
+          {
+            "line": 19,
+            "text": "          <div class=\"form-group\">"
+          },
+          {
+            "line": 20,
+            "text": "            <label for=\"username\">Username</label>"
+          }
+        ]
+      },
+      {
+        "row": 23,
+        "file": ".github/workflows/release.yml",
+        "line": 24,
+        "ruleId": "yaml.github-actions.security.run-shell-injection.run-shell-injection",
+        "cwe": "CWE-78",
+        "label": "",
+        "reason": "Tag name is interpolated into shell, but workflow is restricted to tag pushes in upstream repository; untrusted tag creation authority not established.",
+        "confidence": "unresolved",
+        "source_context": [
+          {
+            "line": 22,
+            "text": ""
+          },
+          {
+            "line": 23,
+            "text": "      - name: \"Set labels for ${{ github.ref }}\""
+          },
+          {
+            "line": 24,
+            "text": "        run: |"
+          },
+          {
+            "line": 25,
+            "text": "          echo \"WEBGOAT_TAG_VERSION=${{ github.ref_name }}\" >> $GITHUB_ENV"
+          },
+          {
+            "line": 26,
+            "text": "          WEBGOAT_MAVEN_VERSION=${{ github.ref_name }}"
+          }
+        ]
+      },
+      {
+        "row": 24,
+        "file": ".github/workflows/build.yml",
+        "line": 29,
+        "ruleId": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+        "cwe": "CWE-1357",
+        "label": "TP",
+        "reason": "Workflow uses a mutable action version tag rather than immutable commit SHA; supply-chain integrity weakness, not evidence of actual compromise.",
+        "confidence": "medium",
+        "source_context": [
+          {
+            "line": 27,
+            "text": "                    cache: \"\""
+          },
+          {
+            "line": 28,
+            "text": "            -   name: Pre-commit checks"
+          },
+          {
+            "line": 29,
+            "text": "                uses: pre-commit/action@v3.0.1"
+          },
+          {
+            "line": 30,
+            "text": "            -   name: pre-commit-c-lite"
+          },
+          {
+            "line": 31,
+            "text": "                uses: pre-commit-ci/lite-action@v1.2.0"
+          }
+        ]
+      },
+      {
+        "row": 25,
+        "file": "src/main/resources/lessons/passwordstorage/html/PasswordStorage.html",
+        "line": 42,
+        "ruleId": "python.django.security.django-no-csrf-token.django-no-csrf-token",
+        "cwe": "CWE-352",
+        "label": "",
+        "reason": "Thymeleaf POST form, not Django; global Spring CSRF protection is disabled. Endpoint-specific cross-site credential delivery, independent controls and meaningful state change not verified; do not infer FP from framework mismatch.",
+        "confidence": "unresolved",
+        "source_context": [
+          {
+            "line": 40,
+            "text": "    <div class=\"attack-container\">"
+          },
+          {
+            "line": 41,
+            "text": "        <div class=\"assignment-success\"><i class=\"fa fa-2 fa-check hidden\" aria-hidden=\"true\"></i></div>"
+          },
+          {
+            "line": 42,
+            "text": "        <form class=\"attack-form\" method=\"POST\" th:action=\"@{/PasswordStorage/stage2}\">"
+          },
+          {
+            "line": 43,
+            "text": "            <label for=\"password-storage-stage2-inference\">What can Alice and Bob's different hashes tell you?</label>"
+          },
+          {
+            "line": 44,
+            "text": "            <select class=\"form-control\" id=\"password-storage-stage2-inference\" name=\"inference\">"
+          }
+        ]
+      },
+      {
+        "row": 26,
+        "file": "src/main/java/org/owasp/webgoat/lessons/sqlinjection/introduction/SqlInjectionLesson8.java",
+        "line": 142,
+        "ruleId": "java.lang.security.audit.sqli.jdbc-sqli.jdbc-sqli",
+        "cwe": "CWE-89",
+        "label": "",
+        "reason": "Single quotes replaced before SQL construction; exact HSQLDB literal parsing and alternative injection paths not tested. Separate line 62 is vulnerable.",
+        "confidence": "unresolved",
+        "source_context": [
+          {
+            "line": 140,
+            "text": "    try {"
+          },
+          {
+            "line": 141,
+            "text": "      Statement statement = connection.createStatement(TYPE_SCROLL_SENSITIVE, CONCUR_UPDATABLE);"
+          },
+          {
+            "line": 142,
+            "text": "      statement.executeUpdate(logQuery);"
+          },
+          {
+            "line": 143,
+            "text": "    } catch (SQLException e) {"
+          },
+          {
+            "line": 144,
+            "text": "      System.err.println(e.getMessage());"
+          }
+        ]
+      },
+      {
+        "row": 27,
+        "file": "src/main/resources/lessons/sqlinjection/html/SqlInjection.html",
+        "line": 16,
+        "ruleId": "python.django.security.django-no-csrf-token.django-no-csrf-token",
+        "cwe": "CWE-352",
+        "label": "",
+        "reason": "Thymeleaf POST form, not Django; global Spring CSRF protection is disabled. Endpoint-specific cross-site credential delivery, independent controls and meaningful state change not verified; do not infer FP from framework mismatch.",
+        "confidence": "unresolved",
+        "source_context": [
+          {
+            "line": 14,
+            "text": "    <div class=\"attack-container\">"
+          },
+          {
+            "line": 15,
+            "text": "        <div class=\"assignment-success\"><i class=\"fa fa-2 fa-check hidden\" aria-hidden=\"true\"></i></div>"
+          },
+          {
+            "line": 16,
+            "text": "        <form class=\"attack-form\" accept-charset=\"UNKNOWN\""
+          },
+          {
+            "line": 17,
+            "text": "              method=\"POST\" name=\"form\""
+          },
+          {
+            "line": 18,
+            "text": "              th:action=\"@{/SqlInjection/attack2}\""
+          }
+        ]
+      },
+      {
+        "row": 28,
+        "file": "src/main/resources/lessons/logging/html/LogSpoofing.html",
+        "line": 17,
+        "ruleId": "python.django.security.django-no-csrf-token.django-no-csrf-token",
+        "cwe": "CWE-352",
+        "label": "",
+        "reason": "Thymeleaf POST form, not Django; global Spring CSRF protection is disabled. Endpoint-specific cross-site credential delivery, independent controls and meaningful state change not verified; do not infer FP from framework mismatch.",
+        "confidence": "unresolved",
+        "source_context": [
+          {
+            "line": 15,
+            "text": "    <div class=\"attack-container\">"
+          },
+          {
+            "line": 16,
+            "text": "        <div class=\"assignment-success\"><i class=\"fa fa-2 fa-check hidden\" aria-hidden=\"true\"></i></div>"
+          },
+          {
+            "line": 17,
+            "text": "        <form class=\"attack-form\" accept-charset=\"UNKNOWN\" name=\"task\""
+          },
+          {
+            "line": 18,
+            "text": "              method=\"POST\""
+          },
+          {
+            "line": 19,
+            "text": "              th:action=\"@{/LogSpoofing/log-spoofing}\">"
+          }
+        ]
+      },
+      {
+        "row": 29,
+        "file": "src/main/java/org/owasp/webgoat/lessons/hijacksession/cas/HijackSessionAuthenticationProvider.java",
+        "line": 25,
+        "ruleId": "java.lang.security.audit.crypto.weak-random.weak-random",
+        "cwe": "CWE-330",
+        "label": "TP",
+        "reason": "Noncryptographic random seed initializes sequential session identifiers combined with time.",
+        "confidence": "high",
+        "source_context": [
+          {
+            "line": 23,
+            "text": ""
+          },
+          {
+            "line": 24,
+            "text": "  private Queue<String> sessions = new LinkedList<>();"
+          },
+          {
+            "line": 25,
+            "text": "  private static long id = new Random().nextLong() & Long.MAX_VALUE;"
+          },
+          {
+            "line": 26,
+            "text": "  protected static final int MAX_SESSIONS = 50;"
+          },
+          {
+            "line": 27,
+            "text": ""
+          }
+        ]
+      },
+      {
+        "row": 30,
+        "file": "src/main/resources/lessons/ssrf/html/SSRF.html",
+        "line": 35,
+        "ruleId": "python.django.security.django-no-csrf-token.django-no-csrf-token",
+        "cwe": "CWE-352",
+        "label": "",
+        "reason": "Thymeleaf POST form, not Django; global Spring CSRF protection is disabled. Endpoint-specific cross-site credential delivery, independent controls and meaningful state change not verified; do not infer FP from framework mismatch.",
+        "confidence": "unresolved",
+        "source_context": [
+          {
+            "line": 33,
+            "text": "        <div class=\"attack-container\">"
+          },
+          {
+            "line": 34,
+            "text": "            <div class=\"assignment-success\"><i class=\"fa fa-2 fa-check hidden\" aria-hidden=\"true\"></i></div>"
+          },
+          {
+            "line": 35,
+            "text": "            <form class=\"attack-form\" accept-charset=\"UNKNOWN\""
+          },
+          {
+            "line": 36,
+            "text": "                  method=\"POST\" name=\"form\""
+          },
+          {
+            "line": 37,
+            "text": "                  th:action=\"@{/SSRF/task2}\">"
+          }
+        ]
+      },
+      {
+        "row": 31,
+        "file": ".github/workflows/welcome.yml",
+        "line": 13,
+        "ruleId": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+        "cwe": "CWE-1357",
+        "label": "TP",
+        "reason": "Workflow uses a mutable action version tag rather than immutable commit SHA; supply-chain integrity weakness, not evidence of actual compromise.",
+        "confidence": "medium",
+        "source_context": [
+          {
+            "line": 11,
+            "text": "    runs-on: ubuntu-latest"
+          },
+          {
+            "line": 12,
+            "text": "    steps:"
+          },
+          {
+            "line": 13,
+            "text": "      - uses: actions/first-interaction@v3.1.0"
+          },
+          {
+            "line": 14,
+            "text": "        with:"
+          },
+          {
+            "line": 15,
+            "text": "          repo_token: ${{ secrets.GITHUB_TOKEN }}"
+          }
+        ]
+      },
+      {
+        "row": 32,
+        "file": "src/main/java/org/owasp/webgoat/lessons/sqlinjection/advanced/SqlInjectionChallenge.java",
+        "line": 59,
+        "ruleId": "java.spring.security.injection.tainted-sql-string.tainted-sql-string",
+        "cwe": "CWE-89",
+        "label": "TP",
+        "reason": "Same username-to-SQL flow as row 5, reported at construction rather than execution.",
+        "confidence": "high",
+        "source_context": [
+          {
+            "line": 57,
+            "text": "      try (Connection connection = dataSource.getConnection()) {"
+          },
+          {
+            "line": 58,
+            "text": "        String checkUserQuery ="
+          },
+          {
+            "line": 59,
+            "text": "            \"select userid from sql_challenge_users where userid = '\" + username + \"'\";"
+          },
+          {
+            "line": 60,
+            "text": "        Statement statement = connection.createStatement();"
+          },
+          {
+            "line": 61,
+            "text": "        ResultSet resultSet = statement.executeQuery(checkUserQuery);"
+          }
+        ]
+      },
+      {
+        "row": 33,
+        "file": "src/main/java/org/owasp/webgoat/lessons/sqlinjection/introduction/SqlInjectionLesson8.java",
+        "line": 62,
+        "ruleId": "java.lang.security.audit.sqli.jdbc-sqli.jdbc-sqli",
+        "cwe": "CWE-89",
+        "label": "TP",
+        "reason": "Request name and auth_tan are concatenated into SQL executed at line 62.",
+        "confidence": "high",
+        "source_context": [
+          {
+            "line": 60,
+            "text": "                ResultSet.TYPE_SCROLL_INSENSITIVE, ResultSet.CONCUR_UPDATABLE);"
+          },
+          {
+            "line": 61,
+            "text": "        log(connection, query);"
+          },
+          {
+            "line": 62,
+            "text": "        ResultSet results = statement.executeQuery(query);"
+          },
+          {
+            "line": 63,
+            "text": ""
+          },
+          {
+            "line": 64,
+            "text": "        if (results.getStatement() != null) {"
+          }
+        ]
+      },
+      {
+        "row": 34,
+        "file": "src/main/resources/lessons/csrf/html/CSRF.html",
+        "line": 93,
+        "ruleId": "python.django.security.django-no-csrf-token.django-no-csrf-token",
+        "cwe": "CWE-352",
+        "label": "TP",
+        "reason": "ForgedReviews POST stores review under current username before checking fixed weak token or referer; global CSRF disabled.",
+        "confidence": "high",
+        "source_context": [
+          {
+            "line": 91,
+            "text": "                    <div class=\"post-footer\">"
+          },
+          {
+            "line": 92,
+            "text": "                        <div class=\"input-group\">"
+          },
+          {
+            "line": 93,
+            "text": "                            <form class=\"attack-form\" accept-charset=\"UNKNOWN\" id=\"csrf-review\""
+          },
+          {
+            "line": 94,
+            "text": "                                  method=\"POST\" name=\"review-form\""
+          },
+          {
+            "line": 95,
+            "text": "                                  successCallback=\"\""
+          }
+        ]
+      },
+      {
+        "row": 35,
+        "file": "src/main/resources/lessons/sqlinjection/html/SqlInjection.html",
+        "line": 88,
+        "ruleId": "python.django.security.django-no-csrf-token.django-no-csrf-token",
+        "cwe": "CWE-352",
+        "label": "",
+        "reason": "Thymeleaf POST form, not Django; global Spring CSRF protection is disabled. Endpoint-specific cross-site credential delivery, independent controls and meaningful state change not verified; do not infer FP from framework mismatch.",
+        "confidence": "unresolved",
+        "source_context": [
+          {
+            "line": 86,
+            "text": "    <div class=\"attack-container\">"
+          },
+          {
+            "line": 87,
+            "text": "        <div class=\"assignment-success\"><i class=\"fa fa-2 fa-check hidden\" aria-hidden=\"true\"></i></div>"
+          },
+          {
+            "line": 88,
+            "text": "        <form class=\"attack-form\" accept-charset=\"UNKNOWN\""
+          },
+          {
+            "line": 89,
+            "text": "              method=\"POST\" name=\"form\""
+          },
+          {
+            "line": 90,
+            "text": "              th:action=\"@{/SqlInjection/attack5}\""
+          }
+        ]
+      },
+      {
+        "row": 36,
+        "file": "src/main/resources/lessons/challenges/html/Challenge1.html",
+        "line": 38,
+        "ruleId": "python.django.security.django-no-csrf-token.django-no-csrf-token",
+        "cwe": "CWE-352",
+        "label": "",
+        "reason": "Thymeleaf POST form, not Django; global Spring CSRF protection is disabled. Endpoint-specific cross-site credential delivery, independent controls and meaningful state change not verified; do not infer FP from framework mismatch.",
+        "confidence": "unresolved",
+        "source_context": [
+          {
+            "line": 36,
+            "text": "        </div>"
+          },
+          {
+            "line": 37,
+            "text": ""
+          },
+          {
+            "line": 38,
+            "text": "        <form class=\"attack-form challenge-flag-form\" method=\"POST\" name=\"form\" th:action=\"@{/challenge/flag/1}\">"
+          },
+          {
+            "line": 39,
+            "text": "            <div class=\"form-group\">"
+          },
+          {
+            "line": 40,
+            "text": "                <div class=\"input-group\">"
+          }
+        ]
+      },
+      {
+        "row": 37,
+        "file": "src/main/resources/lessons/sqlinjection/html/SqlInjectionAdvanced.html",
+        "line": 169,
+        "ruleId": "python.django.security.django-no-csrf-token.django-no-csrf-token",
+        "cwe": "CWE-352",
+        "label": "",
+        "reason": "Thymeleaf POST form, not Django; global Spring CSRF protection is disabled. Endpoint-specific cross-site credential delivery, independent controls and meaningful state change not verified; do not infer FP from framework mismatch.",
+        "confidence": "unresolved",
+        "source_context": [
+          {
+            "line": 167,
+            "text": "            <div class=\"assignment-success\"><i class=\"fa fa-2 fa-check hidden\" aria-hidden=\"true\"></i></div>"
+          },
+          {
+            "line": 168,
+            "text": "            <div class=\"container-fluid\">"
+          },
+          {
+            "line": 169,
+            "text": "                <form id=\"quiz-form\" class=\"attack-form\" accept-charset=\"UNKNOWN\""
+          },
+          {
+            "line": 170,
+            "text": "                      method=\"POST\" name=\"form\""
+          },
+          {
+            "line": 171,
+            "text": "                      th:action=\"@{/SqlInjectionAdvanced/quiz}\""
+          }
+        ]
+      },
+      {
+        "row": 38,
+        "file": "src/main/resources/lessons/commandinjection/html/CommandInjection.html",
+        "line": 97,
+        "ruleId": "python.django.security.django-no-csrf-token.django-no-csrf-token",
+        "cwe": "CWE-352",
+        "label": "",
+        "reason": "Thymeleaf POST form, not Django; global Spring CSRF protection is disabled. Endpoint-specific cross-site credential delivery, independent controls and meaningful state change not verified; do not infer FP from framework mismatch.",
+        "confidence": "unresolved",
+        "source_context": [
+          {
+            "line": 95,
+            "text": "        </div>"
+          },
+          {
+            "line": 96,
+            "text": "        <div class=\"assignment-success\"><i class=\"fa fa-2 fa-check hidden\" aria-hidden=\"true\"></i></div>"
+          },
+          {
+            "line": 97,
+            "text": "        <form id=\"safety-form\""
+          },
+          {
+            "line": 98,
+            "text": "              class=\"attack-form\""
+          },
+          {
+            "line": 99,
+            "text": "              method=\"POST\""
+          }
+        ]
+      },
+      {
+        "row": 39,
+        "file": "src/main/resources/lessons/commandinjection/html/CommandInjection.html",
+        "line": 119,
+        "ruleId": "python.django.security.django-no-csrf-token.django-no-csrf-token",
+        "cwe": "CWE-352",
+        "label": "",
+        "reason": "Thymeleaf POST form, not Django; global Spring CSRF protection is disabled. Endpoint-specific cross-site credential delivery, independent controls and meaningful state change not verified; do not infer FP from framework mismatch.",
+        "confidence": "unresolved",
+        "source_context": [
+          {
+            "line": 117,
+            "text": "    <div class=\"attack-container\">"
+          },
+          {
+            "line": 118,
+            "text": "        <div class=\"assignment-success\"><i class=\"fa fa-2 fa-check hidden\" aria-hidden=\"true\"></i></div>"
+          },
+          {
+            "line": 119,
+            "text": "        <form id=\"task1-form\" class=\"attack-form\" method=\"POST\" th:action=\"@{/CommandInjection/task1/run}\">"
+          },
+          {
+            "line": 120,
+            "text": "            <div class=\"form-group\">"
+          },
+          {
+            "line": 121,
+            "text": "                <label for=\"host\">Select host</label>"
+          }
+        ]
+      },
+      {
+        "row": 40,
+        "file": "src/main/java/org/owasp/webgoat/lessons/sqlinjection/introduction/SqlInjectionLesson5b.java",
+        "line": 69,
+        "ruleId": "java.lang.security.audit.formatted-sql-string.formatted-sql-string",
+        "cwe": "CWE-89",
+        "label": "TP",
+        "reason": "accountName is concatenated into SQL at line 45; only login count is bound.",
+        "confidence": "high",
+        "source_context": [
+          {
+            "line": 67,
+            "text": "      // = \" + accountName, ;"
+          },
+          {
+            "line": 68,
+            "text": "      try {"
+          },
+          {
+            "line": 69,
+            "text": "        ResultSet results = query.executeQuery();"
+          },
+          {
+            "line": 70,
+            "text": ""
+          },
+          {
+            "line": 71,
+            "text": "        if ((results != null) && (results.first() == true)) {"
+          }
+        ]
+      },
+      {
+        "row": 41,
+        "file": "src/main/resources/lessons/openredirect/html/OpenRedirect.html",
+        "line": 48,
+        "ruleId": "python.django.security.django-no-csrf-token.django-no-csrf-token",
+        "cwe": "CWE-352",
+        "label": "",
+        "reason": "Thymeleaf POST form, not Django; global Spring CSRF protection is disabled. Endpoint-specific cross-site credential delivery, independent controls and meaningful state change not verified; do not infer FP from framework mismatch.",
+        "confidence": "unresolved",
+        "source_context": [
+          {
+            "line": 46,
+            "text": "    <div class=\"attack-container\">"
+          },
+          {
+            "line": 47,
+            "text": "      <div class=\"assignment-success\"><i class=\"fa fa-2 fa-check hidden\" aria-hidden=\"true\"></i></div>"
+          },
+          {
+            "line": 48,
+            "text": "      <form class=\"attack-form\" method=\"POST\" th:action=\"@{/OpenRedirect/task3}\">"
+          },
+          {
+            "line": 49,
+            "text": "        <label for=\"t3target\">Target URL</label>"
+          },
+          {
+            "line": 50,
+            "text": "        <input id=\"t3target\" name=\"target\" placeholder=\"https://webgoat.local@evil.com\" size=\"55\" />"
+          }
+        ]
+      },
+      {
+        "row": 42,
+        "file": "src/main/resources/lessons/sqlinjection/html/SqlInjection.html",
+        "line": 245,
+        "ruleId": "python.django.security.django-no-csrf-token.django-no-csrf-token",
+        "cwe": "CWE-352",
+        "label": "",
+        "reason": "Thymeleaf POST form, not Django; global Spring CSRF protection is disabled. Endpoint-specific cross-site credential delivery, independent controls and meaningful state change not verified; do not infer FP from framework mismatch.",
+        "confidence": "unresolved",
+        "source_context": [
+          {
+            "line": 243,
+            "text": "    <div class=\"attack-container\">"
+          },
+          {
+            "line": 244,
+            "text": "        <div class=\"assignment-success\"><i class=\"fa fa-2 fa-check hidden\" aria-hidden=\"true\"></i></div>"
+          },
+          {
+            "line": 245,
+            "text": "        <form class=\"attack-form\" accept-charset=\"UNKNOWN\""
+          },
+          {
+            "line": 246,
+            "text": "              method=\"POST\" name=\"form\""
+          },
+          {
+            "line": 247,
+            "text": "              th:action=\"@{/SqlInjection/attack9}\""
+          }
+        ]
+      },
+      {
+        "row": 43,
+        "file": ".github/workflows/build.yml",
+        "line": 19,
+        "ruleId": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+        "cwe": "CWE-1357",
+        "label": "TP",
+        "reason": "Workflow uses a mutable action version tag rather than immutable commit SHA; supply-chain integrity weakness, not evidence of actual compromise.",
+        "confidence": "medium",
+        "source_context": [
+          {
+            "line": 17,
+            "text": "        steps:"
+          },
+          {
+            "line": 18,
+            "text": "            -   name: Checkout git repository"
+          },
+          {
+            "line": 19,
+            "text": "                uses: actions/checkout@v7"
+          },
+          {
+            "line": 20,
+            "text": "            -   name: Setup python"
+          },
+          {
+            "line": 21,
+            "text": "                uses: actions/setup-python@v7"
+          }
+        ]
+      },
+      {
+        "row": 44,
+        "file": "src/main/resources/lessons/sqlinjection/html/SqlInjectionMitigations.html",
+        "line": 176,
+        "ruleId": "python.django.security.django-no-csrf-token.django-no-csrf-token",
+        "cwe": "CWE-352",
+        "label": "",
+        "reason": "Thymeleaf POST form, not Django; global Spring CSRF protection is disabled. Endpoint-specific cross-site credential delivery, independent controls and meaningful state change not verified; do not infer FP from framework mismatch.",
+        "confidence": "unresolved",
+        "source_context": [
+          {
+            "line": 174,
+            "text": "            </div>"
+          },
+          {
+            "line": 175,
+            "text": "        </form>"
+          },
+          {
+            "line": 176,
+            "text": "        <form class=\"attack-form\" method=\"POST\" name=\"form\" th:action=\"@{/SqlInjectionMitigations/attack12a}\">"
+          },
+          {
+            "line": 177,
+            "text": "            <div class=\"form-group\">"
+          },
+          {
+            "line": 178,
+            "text": "                <div class=\"input-group\">"
+          }
+        ]
+      },
+      {
+        "row": 45,
+        "file": "src/main/resources/lessons/webauthn/html/WebAuthn.html",
+        "line": 31,
+        "ruleId": "python.django.security.django-no-csrf-token.django-no-csrf-token",
+        "cwe": "CWE-352",
+        "label": "",
+        "reason": "Thymeleaf POST form, not Django; global Spring CSRF protection is disabled. Endpoint-specific cross-site credential delivery, independent controls and meaningful state change not verified; do not infer FP from framework mismatch.",
+        "confidence": "unresolved",
+        "source_context": [
+          {
+            "line": 29,
+            "text": "            <label for=\"webauthn-reg-options\">Options returned by <code>/WebAuthn/registration/options</code></label>"
+          },
+          {
+            "line": 30,
+            "text": "            <pre id=\"webauthn-reg-options\" class=\"webauthn-json\"></pre>"
+          },
+          {
+            "line": 31,
+            "text": "            <form class=\"attack-form\" method=\"POST\" name=\"form\" accept-charset=\"UNKNOWN\""
+          },
+          {
+            "line": 32,
+            "text": "                  th:action=\"@{/WebAuthn/registration/finish}\""
+          },
+          {
+            "line": 33,
+            "text": "                  contentType=\"application/json\""
+          }
+        ]
+      },
+      {
+        "row": 46,
+        "file": "src/main/resources/lessons/passwordstorage/html/PasswordStorage.html",
+        "line": 21,
+        "ruleId": "python.django.security.django-no-csrf-token.django-no-csrf-token",
+        "cwe": "CWE-352",
+        "label": "",
+        "reason": "Thymeleaf POST form, not Django; global Spring CSRF protection is disabled. Endpoint-specific cross-site credential delivery, independent controls and meaningful state change not verified; do not infer FP from framework mismatch.",
+        "confidence": "unresolved",
+        "source_context": [
+          {
+            "line": 19,
+            "text": "    <div class=\"attack-container\">"
+          },
+          {
+            "line": 20,
+            "text": "        <div class=\"assignment-success\"><i class=\"fa fa-2 fa-check hidden\" aria-hidden=\"true\"></i></div>"
+          },
+          {
+            "line": 21,
+            "text": "        <form class=\"attack-form\" method=\"POST\" th:action=\"@{/PasswordStorage/stage1}\">"
+          },
+          {
+            "line": 22,
+            "text": "            <label for=\"password-storage-stage1-password\">Maria's password</label>"
+          },
+          {
+            "line": 23,
+            "text": "            <input class=\"form-control\" id=\"password-storage-stage1-password\" name=\"password\" autocomplete=\"off\" />"
+          }
+        ]
+      },
+      {
+        "row": 47,
+        "file": "src/main/resources/lessons/csrf/html/CSRF.html",
+        "line": 213,
+        "ruleId": "python.django.security.django-no-csrf-token.django-no-csrf-token",
+        "cwe": "CWE-352",
+        "label": "",
+        "reason": "Feedback confirmation checks session-stored flag; cross-site ability to supply flag and meaningful impact not established.",
+        "confidence": "unresolved",
+        "source_context": [
+          {
+            "line": 211,
+            "text": "            </i>"
+          },
+          {
+            "line": 212,
+            "text": "        </div>"
+          },
+          {
+            "line": 213,
+            "text": "        <form class=\"attack-form\" accept-charset=\"UNKNOWN\" id=\"confirm-flag-feedback\""
+          },
+          {
+            "line": 214,
+            "text": "              method=\"POST\" name=\"form2\""
+          },
+          {
+            "line": 215,
+            "text": "              th:action=\"@{/csrf/feedback}\">"
+          }
+        ]
+      },
+      {
+        "row": 48,
+        "file": "src/main/resources/lessons/cryptography/html/Cryptography.html",
+        "line": 31,
+        "ruleId": "python.django.security.django-no-csrf-token.django-no-csrf-token",
+        "cwe": "CWE-352",
+        "label": "",
+        "reason": "Thymeleaf POST form, not Django; global Spring CSRF protection is disabled. Endpoint-specific cross-site credential delivery, independent controls and meaningful state change not verified; do not infer FP from framework mismatch.",
+        "confidence": "unresolved",
+        "source_context": [
+          {
+            "line": 29,
+            "text": "\t\t\tNow suppose you have intercepted the following header:<br/>"
+          },
+          {
+            "line": 30,
+            "text": "\t\t\t<div id=\"basicauthtoken\" ></div><br/>"
+          },
+          {
+            "line": 31,
+            "text": "\t\t\t<form class=\"attack-form\" method=\"POST\" name=\"form\"\tth:action=\"@{/crypto/encoding/basic-auth}\">"
+          },
+          {
+            "line": 32,
+            "text": "\t\t\tThen what was the username"
+          },
+          {
+            "line": 33,
+            "text": "\t\t\t<input name=\"answer_user\" value=\"\" type=\"TEXT\"/>"
+          }
+        ]
+      },
+      {
+        "row": 49,
+        "file": "src/main/resources/lessons/httpbasics/html/HttpBasics.html",
+        "line": 45,
+        "ruleId": "python.django.security.django-no-csrf-token.django-no-csrf-token",
+        "cwe": "CWE-352",
+        "label": "",
+        "reason": "Thymeleaf POST form, not Django; global Spring CSRF protection is disabled. Endpoint-specific cross-site credential delivery, independent controls and meaningful state change not verified; do not infer FP from framework mismatch.",
+        "confidence": "unresolved",
+        "source_context": [
+          {
+            "line": 43,
+            "text": "        <div class=\"attack-container\">"
+          },
+          {
+            "line": 44,
+            "text": "            <div class=\"assignment-success\"><i class=\"fa fa-2 fa-check hidden\" aria-hidden=\"true\"></i></div>"
+          },
+          {
+            "line": 45,
+            "text": "            <form class=\"attack-form\" accept-charset=\"UNKNOWN\" name=\"intercept-request\""
+          },
+          {
+            "line": 46,
+            "text": "                  method=\"POST\""
+          },
+          {
+            "line": 47,
+            "text": "                  th:action=\"@{/HttpBasics/externalcheck}\">"
+          }
+        ]
+      },
+      {
+        "row": 50,
+        "file": "src/main/java/org/owasp/webgoat/lessons/challenges/challenge2/ChainedXmlService.java",
+        "line": 65,
+        "ruleId": "java.lang.security.audit.xxe.documentbuilderfactory-disallow-doctype-decl-missing.documentbuilderfactory-disallow-doctype-decl-missing",
+        "cwe": "CWE-611",
+        "label": "TP",
+        "reason": "External general entities enabled and custom resolver fetches lesson resources; ChainedFetchService checks initial path but not redirected path, allowing access to simulated internal diagnostics. Not arbitrary filesystem XXE.",
+        "confidence": "medium",
+        "source_context": [
+          {
+            "line": 63,
+            "text": "    factory.setAttribute(XMLConstants.ACCESS_EXTERNAL_SCHEMA, \"\");"
+          },
+          {
+            "line": 64,
+            "text": ""
+          },
+          {
+            "line": 65,
+            "text": "    DocumentBuilder builder = factory.newDocumentBuilder();"
+          },
+          {
+            "line": 66,
+            "text": "    AtomicInteger entityCount = new AtomicInteger();"
+          },
+          {
+            "line": 67,
+            "text": "    builder.setEntityResolver("
+          }
+        ]
+      }
+    ]
+  },
+  "petclinic": {
+    "git_head": "500158f732419217507c7656904b8e6aa1bcc0d6",
+    "input_sha256": {
+      "petclinic.zip": "6a26ba53c265bc22cebec5c8f353d686525320c30c1b20173ff26f8c3546f354",
+      "adjudication-sample(3).json": "0f5983c143dc63cebc11b4857edfd42e71709ada0095fc03fa3f2ad956f2f132"
+    },
+    "findings": [
+      {
+        "index": 1,
+        "file": ".devcontainer/Dockerfile",
+        "line": 10,
+        "ruleId": "dockerfile.security.no-sudo-in-dockerfile.no-sudo-in-dockerfile",
+        "cwe": "CWE-250",
+        "label": "Info",
+        "reason": "Build-time sudo creates and changes ownership of development cache directories; no runtime privilege escalation established.",
+        "confidence": "high",
+        "source_excerpt": [
+          {
+            "line": 9,
+            "text": "ARG JAVA_VERSION=17.0.7-ms"
+          },
+          {
+            "line": 10,
+            "text": "RUN sudo mkdir /home/$USER/.m2 /home/$USER/.gradle && sudo chown $USER:$USER /home/$USER/.m2 /home/$USER/.gradle"
+          },
+          {
+            "line": 11,
+            "text": "RUN bash -lc '. /usr/local/sdkman/bin/sdkman-init.sh && sdk install java $JAVA_VERSION && sdk use java $JAVA_VERSION'"
+          }
+        ]
+      },
+      {
+        "index": 2,
+        "file": ".github/workflows/deploy-and-test-cluster.yml",
+        "line": 18,
+        "ruleId": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+        "cwe": "CWE-1357",
+        "label": "TP",
+        "reason": "Workflow uses a mutable version tag rather than an immutable commit SHA; confirmed supply-chain configuration weakness under prior benchmark rubric.",
+        "confidence": "high",
+        "source_excerpt": [
+          {
+            "line": 17,
+            "text": "      - name: Check out the repository"
+          },
+          {
+            "line": 18,
+            "text": "        uses: actions/checkout@v2"
+          },
+          {
+            "line": 19,
+            "text": ""
+          }
+        ]
+      },
+      {
+        "index": 3,
+        "file": ".github/workflows/deploy-and-test-cluster.yml",
+        "line": 21,
+        "ruleId": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+        "cwe": "CWE-1357",
+        "label": "TP",
+        "reason": "Workflow uses a mutable version tag rather than an immutable commit SHA; confirmed supply-chain configuration weakness under prior benchmark rubric.",
+        "confidence": "high",
+        "source_excerpt": [
+          {
+            "line": 20,
+            "text": "      - name: Create k8s Kind Cluster"
+          },
+          {
+            "line": 21,
+            "text": "        uses: helm/kind-action@v1"
+          },
+          {
+            "line": 22,
+            "text": ""
+          }
+        ]
+      },
+      {
+        "index": 4,
+        "file": ".github/workflows/gradle-build.yml",
+        "line": 21,
+        "ruleId": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+        "cwe": "CWE-1357",
+        "label": "TP",
+        "reason": "Workflow uses a mutable version tag rather than an immutable commit SHA; confirmed supply-chain configuration weakness under prior benchmark rubric.",
+        "confidence": "high",
+        "source_excerpt": [
+          {
+            "line": 20,
+            "text": "    steps:"
+          },
+          {
+            "line": 21,
+            "text": "      - uses: actions/checkout@v4"
+          },
+          {
+            "line": 22,
+            "text": "      - name: Set up JDK ${{matrix.java}}"
+          }
+        ]
+      },
+      {
+        "index": 5,
+        "file": ".github/workflows/gradle-build.yml",
+        "line": 23,
+        "ruleId": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+        "cwe": "CWE-1357",
+        "label": "TP",
+        "reason": "Workflow uses a mutable version tag rather than an immutable commit SHA; confirmed supply-chain configuration weakness under prior benchmark rubric.",
+        "confidence": "high",
+        "source_excerpt": [
+          {
+            "line": 22,
+            "text": "      - name: Set up JDK ${{matrix.java}}"
+          },
+          {
+            "line": 23,
+            "text": "        uses: actions/setup-java@v4"
+          },
+          {
+            "line": 24,
+            "text": "        with:"
+          }
+        ]
+      },
+      {
+        "index": 6,
+        "file": ".github/workflows/gradle-build.yml",
+        "line": 29,
+        "ruleId": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+        "cwe": "CWE-1357",
+        "label": "TP",
+        "reason": "Workflow uses a mutable version tag rather than an immutable commit SHA; confirmed supply-chain configuration weakness under prior benchmark rubric.",
+        "confidence": "high",
+        "source_excerpt": [
+          {
+            "line": 28,
+            "text": "      - name: Setup Gradle"
+          },
+          {
+            "line": 29,
+            "text": "        uses: gradle/actions/setup-gradle@v4"
+          },
+          {
+            "line": 30,
+            "text": "      - name: Build with Gradle"
+          }
+        ]
+      },
+      {
+        "index": 7,
+        "file": ".github/workflows/maven-build.yml",
+        "line": 21,
+        "ruleId": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+        "cwe": "CWE-1357",
+        "label": "TP",
+        "reason": "Workflow uses a mutable version tag rather than an immutable commit SHA; confirmed supply-chain configuration weakness under prior benchmark rubric.",
+        "confidence": "high",
+        "source_excerpt": [
+          {
+            "line": 20,
+            "text": "    steps:"
+          },
+          {
+            "line": 21,
+            "text": "      - uses: actions/checkout@v4"
+          },
+          {
+            "line": 22,
+            "text": "      - name: Set up JDK ${{matrix.java}}"
+          }
+        ]
+      },
+      {
+        "index": 8,
+        "file": ".github/workflows/maven-build.yml",
+        "line": 23,
+        "ruleId": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+        "cwe": "CWE-1357",
+        "label": "TP",
+        "reason": "Workflow uses a mutable version tag rather than an immutable commit SHA; confirmed supply-chain configuration weakness under prior benchmark rubric.",
+        "confidence": "high",
+        "source_excerpt": [
+          {
+            "line": 22,
+            "text": "      - name: Set up JDK ${{matrix.java}}"
+          },
+          {
+            "line": 23,
+            "text": "        uses: actions/setup-java@v4"
+          },
+          {
+            "line": 24,
+            "text": "        with:"
+          }
+        ]
+      },
+      {
+        "index": 9,
+        "file": "k8s/db.yml",
+        "line": 42,
+        "ruleId": "yaml.kubernetes.security.run-as-non-root.run-as-non-root",
+        "cwe": "CWE-250",
+        "label": "Info",
+        "reason": "No explicit runAsNonRoot constraint at pod or container level; actual runtime UID depends on image and admission policy. Hardening finding.",
+        "confidence": "high",
+        "source_excerpt": [
+          {
+            "line": 41,
+            "text": "        app: demo-db"
+          },
+          {
+            "line": 42,
+            "text": "    spec:"
+          },
+          {
+            "line": 43,
+            "text": "      containers:"
+          }
+        ]
+      },
+      {
+        "index": 10,
+        "file": "k8s/db.yml",
+        "line": 45,
+        "ruleId": "yaml.kubernetes.security.allow-privilege-escalation-no-securitycontext.allow-privilege-escalation-no-securitycontext",
+        "cwe": "CWE-732",
+        "label": "Info",
+        "reason": "No explicit allowPrivilegeEscalation: false; actual escalation path not established. Hardening finding.",
+        "confidence": "high",
+        "source_excerpt": [
+          {
+            "line": 44,
+            "text": "        - image: postgres:18.4"
+          },
+          {
+            "line": 45,
+            "text": "          name: postgresql"
+          },
+          {
+            "line": 46,
+            "text": "          env:"
+          }
+        ]
+      },
+      {
+        "index": 11,
+        "file": "k8s/petclinic.yml",
+        "line": 30,
+        "ruleId": "yaml.kubernetes.security.run-as-non-root.run-as-non-root",
+        "cwe": "CWE-250",
+        "label": "Info",
+        "reason": "No explicit runAsNonRoot constraint at pod or container level; actual runtime UID depends on image and admission policy. Hardening finding.",
+        "confidence": "high",
+        "source_excerpt": [
+          {
+            "line": 29,
+            "text": "        app: petclinic"
+          },
+          {
+            "line": 30,
+            "text": "    spec:"
+          },
+          {
+            "line": 31,
+            "text": "      containers:"
+          }
+        ]
+      },
+      {
+        "index": 12,
+        "file": "k8s/petclinic.yml",
+        "line": 32,
+        "ruleId": "yaml.kubernetes.security.allow-privilege-escalation-no-securitycontext.allow-privilege-escalation-no-securitycontext",
+        "cwe": "CWE-732",
+        "label": "Info",
+        "reason": "No explicit allowPrivilegeEscalation: false; actual escalation path not established. Hardening finding.",
+        "confidence": "high",
+        "source_excerpt": [
+          {
+            "line": 31,
+            "text": "      containers:"
+          },
+          {
+            "line": 32,
+            "text": "        - name: workload"
+          },
+          {
+            "line": 33,
+            "text": "          image: dsyer/petclinic"
+          }
+        ]
+      },
+      {
+        "index": 13,
+        "file": "src/main/resources/application.properties",
+        "line": 21,
+        "ruleId": "java.spring.security.audit.spring-actuator-fully-enabled.spring-actuator-fully-enabled",
+        "cwe": "CWE-200",
+        "label": "TP",
+        "reason": "Actuator starter is present and wildcard web exposure is explicitly configured; no Spring Security starter in Maven or Gradle. Confirmed broad management exposure under default configuration; actual sensitive endpoint availability depends on runtime defaults.",
+        "confidence": "medium",
+        "source_excerpt": [
+          {
+            "line": 20,
+            "text": "# Don't do this in production, only for development and testing"
+          },
+          {
+            "line": 21,
+            "text": "management.endpoints.web.exposure.include=*"
+          },
+          {
+            "line": 22,
+            "text": ""
+          }
+        ]
+      },
+      {
+        "index": 14,
+        "file": "src/main/resources/templates/owners/createOrUpdateOwnerForm.html",
+        "line": 8,
+        "ruleId": "python.django.security.django-no-csrf-token.django-no-csrf-token",
+        "cwe": "CWE-352",
+        "label": "",
+        "reason": "Thymeleaf POST form and corresponding state-changing Spring MVC handler exist; no Spring Security starter found. Django-specific rule is mismatched, but absence of token alone does not establish CSRF impact without ambient credentials or a defined trust boundary. Leave unresolved.",
+        "confidence": "unresolved",
+        "source_excerpt": [
+          {
+            "line": 7,
+            "text": "  <h2 th:text=\"#{owner}\">Owner</h2>"
+          },
+          {
+            "line": 8,
+            "text": "  <form th:object=\"${owner}\" class=\"form-horizontal\" id=\"add-owner-form\" method=\"post\">"
+          },
+          {
+            "line": 9,
+            "text": "    <div class=\"form-group has-feedback\">"
+          }
+        ]
+      },
+      {
+        "index": 15,
+        "file": "src/main/resources/templates/pets/createOrUpdatePetForm.html",
+        "line": 11,
+        "ruleId": "python.django.security.django-no-csrf-token.django-no-csrf-token",
+        "cwe": "CWE-352",
+        "label": "",
+        "reason": "Thymeleaf POST form and corresponding state-changing Spring MVC handler exist; no Spring Security starter found. Django-specific rule is mismatched, but absence of token alone does not establish CSRF impact without ambient credentials or a defined trust boundary. Leave unresolved.",
+        "confidence": "unresolved",
+        "source_excerpt": [
+          {
+            "line": 10,
+            "text": "  </h2>"
+          },
+          {
+            "line": 11,
+            "text": "  <form th:object=\"${pet}\" class=\"form-horizontal\" method=\"post\">"
+          },
+          {
+            "line": 12,
+            "text": "    <input type=\"hidden\" name=\"id\" th:value=\"*{id}\" />"
+          }
+        ]
+      },
+      {
+        "index": 16,
+        "file": "src/main/resources/templates/pets/createOrUpdateVisitForm.html",
+        "line": 30,
+        "ruleId": "python.django.security.django-no-csrf-token.django-no-csrf-token",
+        "cwe": "CWE-352",
+        "label": "",
+        "reason": "Thymeleaf POST form and corresponding state-changing Spring MVC handler exist; no Spring Security starter found. Django-specific rule is mismatched, but absence of token alone does not establish CSRF impact without ambient credentials or a defined trust boundary. Leave unresolved.",
+        "confidence": "unresolved",
+        "source_excerpt": [
+          {
+            "line": 29,
+            "text": ""
+          },
+          {
+            "line": 30,
+            "text": "  <form th:object=\"${visit}\" class=\"form-horizontal\" method=\"post\">"
+          },
+          {
+            "line": 31,
+            "text": "    <div class=\"form-group has-feedback\">"
+          }
+        ]
+      }
+    ]
+  }
+}

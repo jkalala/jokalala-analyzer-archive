@@ -1,0 +1,62 @@
+{
+  "target": "webgoat",
+  "role": "recall",
+  "language": "java",
+  "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+  "diffBase": null,
+  "notes": [],
+  "runs": [
+    {
+      "engine": "codeql-db-deep",
+      "seconds": 28543.89,
+      "exitCode": 0,
+      "argv": [
+        "C:\\Users\\joaqu\\codeql-tools\\codeql\\codeql.cmd",
+        "database",
+        "create",
+        "C:\\Users\\joaqu\\jokalala\\sprint-p2-wt\\benchmarks\\engine-comparison\\results\\r41-p3-2026-11-26\\webgoat-codeql-deep\\codeql-db-deep",
+        "--language=java",
+        "--overwrite",
+        "--source-root",
+        ".",
+        "--build-mode",
+        "none"
+      ]
+    },
+    {
+      "engine": "codeql-deep",
+      "seconds": 686.15,
+      "exitCode": 0,
+      "argv": [
+        "C:\\Users\\joaqu\\codeql-tools\\codeql\\codeql.cmd",
+        "database",
+        "analyze",
+        "C:\\Users\\joaqu\\jokalala\\sprint-p2-wt\\benchmarks\\engine-comparison\\results\\r41-p3-2026-11-26\\webgoat-codeql-deep\\codeql-db-deep",
+        "codeql/java-queries:codeql-suites/java-security-and-quality.qls",
+        "--format=sarif-latest",
+        "--output=C:\\Users\\joaqu\\jokalala\\sprint-p2-wt\\benchmarks\\engine-comparison\\results\\r41-p3-2026-11-26\\webgoat-codeql-deep\\codeql-deep.sarif"
+      ]
+    }
+  ],
+  "provenance": {
+    "schemaVersion": "jokalala-provenance-1",
+    "harnessCommit": "bd37e16b6366ce3718ec7c758abccd8f2a13e508",
+    "harnessDirty": true,
+    "corpusCommit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+    "jokalalaBinary": "C:\\Users\\joaqu\\jokalala\\sprint-p2-wt\\cli-rust\\target\\release\\jokalala.exe",
+    "jokalalaBinarySha256": "e99e9d89553503a6c217a3ad1e0d484c83a9405e69ab282f5cafc26aab01a674",
+    "jokalalaBackend": "offline",
+    "backendFallback": false,
+    "codeqlBinary": "C:\\Users\\joaqu\\codeql-tools\\codeql\\codeql.cmd",
+    "codeqlJavaMode": "none",
+    "cacheState": "cold",
+    "host": {
+      "os": "win32",
+      "python": "3.13.13",
+      "machine": "AMD64",
+      "processor": "Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",
+      "cpuCount": 12,
+      "ramGb": null
+    }
+  }
+}

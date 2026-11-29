@@ -1,0 +1,466 @@
+[
+  {
+    "id": "immich-001",
+    "target": "immich",
+    "file": ".github/workflows/org-zizmor.yml",
+    "line": 16,
+    "cwe": "CWE-250",
+    "ruleId": "yaml.github-actions.security.secrets-inherit.secrets-inherit"
+  },
+  {
+    "id": "immich-002",
+    "target": "immich",
+    "file": "e2e/src/utils.ts",
+    "line": 105,
+    "cwe": "CWE-78",
+    "ruleId": "javascript.lang.security.detect-child-process.detect-child-process"
+  },
+  {
+    "id": "immich-003",
+    "target": "immich",
+    "file": "e2e/vitest.config.ts",
+    "line": 9,
+    "cwe": "CWE-319",
+    "ruleId": "typescript.react.security.react-insecure-request.react-insecure-request"
+  },
+  {
+    "id": "immich-004",
+    "target": "immich",
+    "file": "e2e/vitest.maintenance.config.ts",
+    "line": 9,
+    "cwe": "CWE-319",
+    "ruleId": "typescript.react.security.react-insecure-request.react-insecure-request"
+  },
+  {
+    "id": "immich-005",
+    "target": "immich",
+    "file": "i18n/ar.json",
+    "line": 1316,
+    "cwe": "CWE-94",
+    "ruleId": "generic.unicode.security.bidi.contains-bidirectional-characters"
+  },
+  {
+    "id": "immich-006",
+    "target": "immich",
+    "file": "i18n/ar.json",
+    "line": 1714,
+    "cwe": "CWE-94",
+    "ruleId": "generic.unicode.security.bidi.contains-bidirectional-characters"
+  },
+  {
+    "id": "immich-007",
+    "target": "immich",
+    "file": "i18n/ar.json",
+    "line": 1762,
+    "cwe": "CWE-94",
+    "ruleId": "generic.unicode.security.bidi.contains-bidirectional-characters"
+  },
+  {
+    "id": "immich-008",
+    "target": "immich",
+    "file": "i18n/ar.json",
+    "line": 1762,
+    "cwe": "CWE-94",
+    "ruleId": "generic.unicode.security.bidi.contains-bidirectional-characters"
+  },
+  {
+    "id": "immich-009",
+    "target": "immich",
+    "file": "i18n/ar.json",
+    "line": 1845,
+    "cwe": "CWE-94",
+    "ruleId": "generic.unicode.security.bidi.contains-bidirectional-characters"
+  },
+  {
+    "id": "immich-010",
+    "target": "immich",
+    "file": "i18n/he.json",
+    "line": 441,
+    "cwe": "CWE-94",
+    "ruleId": "generic.unicode.security.bidi.contains-bidirectional-characters"
+  },
+  {
+    "id": "immich-011",
+    "target": "immich",
+    "file": "i18n/he.json",
+    "line": 1280,
+    "cwe": "CWE-94",
+    "ruleId": "generic.unicode.security.bidi.contains-bidirectional-characters"
+  },
+  {
+    "id": "immich-012",
+    "target": "immich",
+    "file": "machine-learning/immich_ml/sessions/ort.py",
+    "line": 271,
+    "cwe": "CWE-502",
+    "ruleId": "python.lang.security.deserialization.pickle.avoid-pickle"
+  },
+  {
+    "id": "immich-013",
+    "target": "immich",
+    "file": "machine-learning/immich_ml/sessions/prepare.py",
+    "line": 19,
+    "cwe": "CWE-502",
+    "ruleId": "python.lang.security.deserialization.pickle.avoid-pickle"
+  },
+  {
+    "id": "immich-014",
+    "target": "immich",
+    "file": "machine-learning/pyproject.toml",
+    "line": 72,
+    "cwe": "CWE-829",
+    "ruleId": "package_managers.uv.uv-missing-dependency-cooldown.uv-missing-dependency-cooldown"
+  },
+  {
+    "id": "immich-015",
+    "target": "immich",
+    "file": "machine-learning/scripts/healthcheck.py",
+    "line": 22,
+    "cwe": "CWE-319",
+    "ruleId": "python.lang.security.audit.insecure-transport.requests.request-with-http.request-with-http"
+  },
+  {
+    "id": "immich-016",
+    "target": "immich",
+    "file": "machine-learning/test_main.py",
+    "line": 741,
+    "cwe": "CWE-502",
+    "ruleId": "python.lang.security.deserialization.pickle.avoid-pickle"
+  },
+  {
+    "id": "immich-017",
+    "target": "immich",
+    "file": "machine-learning/test_main.py",
+    "line": 793,
+    "cwe": "CWE-502",
+    "ruleId": "python.lang.security.deserialization.pickle.avoid-pickle"
+  },
+  {
+    "id": "immich-018",
+    "target": "immich",
+    "file": "mobile/android/app/src/main/AndroidManifest.xml",
+    "line": 141,
+    "cwe": "CWE-926",
+    "ruleId": "java.android.security.exported_activity.exported_activity"
+  },
+  {
+    "id": "immich-019",
+    "target": "immich",
+    "file": "mobile/android/app/src/main/AndroidManifest.xml",
+    "line": 181,
+    "cwe": "CWE-926",
+    "ruleId": "java.android.security.exported_activity.exported_activity"
+  },
+  {
+    "id": "immich-020",
+    "target": "immich",
+    "file": "mobile/android/app/src/main/kotlin/app/alextran/immich/sync/MessagesImplBase.kt",
+    "line": 449,
+    "cwe": "CWE-327",
+    "ruleId": "kotlin.lang.security.use-of-sha1.use-of-sha1"
+  },
+  {
+    "id": "immich-021",
+    "target": "immich",
+    "file": "packages/e2e-auth-server/test-keys.ts",
+    "line": 1,
+    "cwe": "CWE-798",
+    "ruleId": "generic.secrets.security.detected-private-key.detected-private-key"
+  },
+  {
+    "id": "immich-022",
+    "target": "immich",
+    "file": "packages/scripts/src/commands/release.ts",
+    "line": 55,
+    "cwe": "CWE-78",
+    "ruleId": "javascript.lang.security.detect-child-process.detect-child-process"
+  },
+  {
+    "id": "immich-023",
+    "target": "immich",
+    "file": "pnpm-workspace.yaml",
+    "line": 1,
+    "cwe": "CWE-829",
+    "ruleId": "package_managers.pnpm.pnpm-block-exotic-sub-dependencies.pnpm-block-exotic-sub-dependencies"
+  },
+  {
+    "id": "immich-024",
+    "target": "immich",
+    "file": "pnpm-workspace.yaml",
+    "line": 1,
+    "cwe": "CWE-829",
+    "ruleId": "package_managers.pnpm.pnpm-missing-minimum-release-age.pnpm-minimum-release-age"
+  },
+  {
+    "id": "immich-025",
+    "target": "immich",
+    "file": "pnpm-workspace.yaml",
+    "line": 1,
+    "cwe": "CWE-829",
+    "ruleId": "package_managers.pnpm.pnpm-trust-policy.pnpm-trust-policy"
+  },
+  {
+    "id": "immich-026",
+    "target": "immich",
+    "file": "renovate.json",
+    "line": 12,
+    "cwe": "CWE-829",
+    "ruleId": "package_managers.renovate.renovate-missing-minimum-release-age.renovate-missing-minimum-release-age"
+  },
+  {
+    "id": "immich-027",
+    "target": "immich",
+    "file": "renovate.json",
+    "line": 35,
+    "cwe": "CWE-829",
+    "ruleId": "package_managers.renovate.renovate-missing-minimum-release-age.renovate-missing-minimum-release-age"
+  },
+  {
+    "id": "immich-028",
+    "target": "immich",
+    "file": "renovate.json",
+    "line": 40,
+    "cwe": "CWE-829",
+    "ruleId": "package_managers.renovate.renovate-missing-minimum-release-age.renovate-missing-minimum-release-age"
+  },
+  {
+    "id": "immich-029",
+    "target": "immich",
+    "file": "renovate.json",
+    "line": 44,
+    "cwe": "CWE-829",
+    "ruleId": "package_managers.renovate.renovate-missing-minimum-release-age.renovate-missing-minimum-release-age"
+  },
+  {
+    "id": "immich-030",
+    "target": "immich",
+    "file": "server/src/app.common.ts",
+    "line": 60,
+    "cwe": "CWE-183",
+    "ruleId": "typescript.nestjs.security.audit.nestjs-header-cors-any.nestjs-header-cors-any"
+  },
+  {
+    "id": "immich-031",
+    "target": "immich",
+    "file": "server/src/constants.ts",
+    "line": 61,
+    "cwe": "CWE-798",
+    "ruleId": "generic.secrets.security.detected-bcrypt-hash.detected-bcrypt-hash"
+  },
+  {
+    "id": "immich-032",
+    "target": "immich",
+    "file": "server/src/controllers/oauth.controller.ts",
+    "line": 34,
+    "cwe": "CWE-601",
+    "ruleId": "typescript.nestjs.security.audit.nestjs-open-redirect.nestjs-open-redirect"
+  },
+  {
+    "id": "immich-033",
+    "target": "immich",
+    "file": "server/src/emails/album-invite.email.tsx",
+    "line": 45,
+    "cwe": "CWE-79",
+    "ruleId": "typescript.react.security.audit.react-dangerouslysetinnerhtml.react-dangerouslysetinnerhtml"
+  },
+  {
+    "id": "immich-034",
+    "target": "immich",
+    "file": "server/src/emails/album-update.email.tsx",
+    "line": 48,
+    "cwe": "CWE-79",
+    "ruleId": "typescript.react.security.audit.react-dangerouslysetinnerhtml.react-dangerouslysetinnerhtml"
+  },
+  {
+    "id": "immich-035",
+    "target": "immich",
+    "file": "server/src/emails/welcome.email.tsx",
+    "line": 48,
+    "cwe": "CWE-79",
+    "ruleId": "typescript.react.security.audit.react-dangerouslysetinnerhtml.react-dangerouslysetinnerhtml"
+  },
+  {
+    "id": "immich-036",
+    "target": "immich",
+    "file": "server/src/maintenance/maintenance-health.repository.ts",
+    "line": 48,
+    "cwe": "CWE-319",
+    "ruleId": "typescript.react.security.react-insecure-request.react-insecure-request"
+  },
+  {
+    "id": "immich-037",
+    "target": "immich",
+    "file": "server/src/utils/workflow.ts",
+    "line": 82,
+    "cwe": "CWE-1333",
+    "ruleId": "javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp"
+  },
+  {
+    "id": "immich-038",
+    "target": "immich",
+    "file": "web/.npmrc",
+    "line": 1,
+    "cwe": "CWE-829",
+    "ruleId": "package_managers.npm.npm-missing-minimum-release-age.npm-missing-minimum-release-age"
+  },
+  {
+    "id": "immich-039",
+    "target": "immich",
+    "file": "web/src/hooks.client.ts",
+    "line": 40,
+    "cwe": "CWE-134",
+    "ruleId": "javascript.lang.security.audit.unsafe-formatstring.unsafe-formatstring"
+  },
+  {
+    "id": "immich-040",
+    "target": "immich",
+    "file": "web/src/lib/utils.ts",
+    "line": 363,
+    "cwe": "CWE-134",
+    "ruleId": "javascript.lang.security.audit.unsafe-formatstring.unsafe-formatstring"
+  },
+  {
+    "id": "immich-041",
+    "target": "immich",
+    "file": "web/src/lib/utils/file-uploader.ts",
+    "line": 182,
+    "cwe": "CWE-134",
+    "ruleId": "javascript.lang.security.audit.unsafe-formatstring.unsafe-formatstring"
+  },
+  {
+    "id": "immich-042",
+    "target": "immich",
+    "file": "web/src/lib/utils/handle-error.ts",
+    "line": 45,
+    "cwe": "CWE-134",
+    "ruleId": "javascript.lang.security.audit.unsafe-formatstring.unsafe-formatstring"
+  },
+  {
+    "id": "petclinic-001",
+    "target": "petclinic",
+    "file": ".devcontainer/Dockerfile",
+    "line": 10,
+    "cwe": "CWE-250",
+    "ruleId": "dockerfile.security.no-sudo-in-dockerfile.no-sudo-in-dockerfile"
+  },
+  {
+    "id": "petclinic-002",
+    "target": "petclinic",
+    "file": ".github/workflows/deploy-and-test-cluster.yml",
+    "line": 18,
+    "cwe": "CWE-1357",
+    "ruleId": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+  },
+  {
+    "id": "petclinic-003",
+    "target": "petclinic",
+    "file": ".github/workflows/deploy-and-test-cluster.yml",
+    "line": 21,
+    "cwe": "CWE-1357",
+    "ruleId": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+  },
+  {
+    "id": "petclinic-004",
+    "target": "petclinic",
+    "file": ".github/workflows/gradle-build.yml",
+    "line": 21,
+    "cwe": "CWE-1357",
+    "ruleId": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+  },
+  {
+    "id": "petclinic-005",
+    "target": "petclinic",
+    "file": ".github/workflows/gradle-build.yml",
+    "line": 23,
+    "cwe": "CWE-1357",
+    "ruleId": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+  },
+  {
+    "id": "petclinic-006",
+    "target": "petclinic",
+    "file": ".github/workflows/gradle-build.yml",
+    "line": 29,
+    "cwe": "CWE-1357",
+    "ruleId": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+  },
+  {
+    "id": "petclinic-007",
+    "target": "petclinic",
+    "file": ".github/workflows/maven-build.yml",
+    "line": 21,
+    "cwe": "CWE-1357",
+    "ruleId": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+  },
+  {
+    "id": "petclinic-008",
+    "target": "petclinic",
+    "file": ".github/workflows/maven-build.yml",
+    "line": 23,
+    "cwe": "CWE-1357",
+    "ruleId": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+  },
+  {
+    "id": "petclinic-009",
+    "target": "petclinic",
+    "file": "k8s/db.yml",
+    "line": 42,
+    "cwe": "CWE-250",
+    "ruleId": "yaml.kubernetes.security.run-as-non-root.run-as-non-root"
+  },
+  {
+    "id": "petclinic-010",
+    "target": "petclinic",
+    "file": "k8s/db.yml",
+    "line": 45,
+    "cwe": "CWE-732",
+    "ruleId": "yaml.kubernetes.security.allow-privilege-escalation-no-securitycontext.allow-privilege-escalation-no-securitycontext"
+  },
+  {
+    "id": "petclinic-011",
+    "target": "petclinic",
+    "file": "k8s/petclinic.yml",
+    "line": 30,
+    "cwe": "CWE-250",
+    "ruleId": "yaml.kubernetes.security.run-as-non-root.run-as-non-root"
+  },
+  {
+    "id": "petclinic-012",
+    "target": "petclinic",
+    "file": "k8s/petclinic.yml",
+    "line": 32,
+    "cwe": "CWE-732",
+    "ruleId": "yaml.kubernetes.security.allow-privilege-escalation-no-securitycontext.allow-privilege-escalation-no-securitycontext"
+  },
+  {
+    "id": "petclinic-013",
+    "target": "petclinic",
+    "file": "src/main/resources/application.properties",
+    "line": 21,
+    "cwe": "CWE-200",
+    "ruleId": "java.spring.security.audit.spring-actuator-fully-enabled.spring-actuator-fully-enabled"
+  },
+  {
+    "id": "petclinic-014",
+    "target": "petclinic",
+    "file": "src/main/resources/templates/owners/createOrUpdateOwnerForm.html",
+    "line": 8,
+    "cwe": "CWE-352",
+    "ruleId": "python.django.security.django-no-csrf-token.django-no-csrf-token"
+  },
+  {
+    "id": "petclinic-015",
+    "target": "petclinic",
+    "file": "src/main/resources/templates/pets/createOrUpdatePetForm.html",
+    "line": 11,
+    "cwe": "CWE-352",
+    "ruleId": "python.django.security.django-no-csrf-token.django-no-csrf-token"
+  },
+  {
+    "id": "petclinic-016",
+    "target": "petclinic",
+    "file": "src/main/resources/templates/pets/createOrUpdateVisitForm.html",
+    "line": 30,
+    "cwe": "CWE-352",
+    "ruleId": "python.django.security.django-no-csrf-token.django-no-csrf-token"
+  }
+]

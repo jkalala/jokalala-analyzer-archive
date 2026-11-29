@@ -1,0 +1,992 @@
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\DisableLigatures{family=tt*}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[Symbolsmallscale]{upgreek}
+\DeclareRobustCommand{\frac}[2]{\genfrac{}{}{1pt}{}{#1}{#2}}
+\let\stdvarphi\varphi
+\let\stdlambda\lambda
+\let\stdkappa\kappa
+\renewcommand{\varphi}{\upvarphi}
+\renewcommand{\lambda}{\uplambda}
+\renewcommand{\kappa}{\upkappa}
+\newcommand{\Land}{\mathrel{\raisebox{0.05ex}{\scalebox{1.2}{$\stdwedge$}}}}
+\let\stdwedge\wedge
+\usepackage{booktabs,tabularx,array}
+\usepackage{xurl}
+\AtBeginDocument{%
+  \def\UrlBreaks{\do\/\do\-\do\:}%
+}
+\usepackage[hidelinks]{hyperref}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+
+\setlength{\emergencystretch}{3em}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.6}
+\setcounter{topnumber}{3}
+\setcounter{totalnumber}{5}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\record}{manuscript \texttt{jokalala-analyzer}, measurement record of 27~November 2026}
+
+\hypersetup{pdftitle={Buildless Static Taint Analysis for Continuous Application Security}}
+
+\title{Buildless Static Taint Analysis for Continuous Application Security\\
+\large Diff-scoped gating, persistent finding identity, and an empirical evaluation protocol}
+\author{Joaquim K.\ Kalala, BSc.\ Eng.\\
+Methodist University of Angola\\
+\texttt{jkalala@jokalala.com}}
+\date{27 November 2026 --- Discussion draft}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Continuous integration security analysis must balance feedback latency, detection effectiveness, and alert friction.
+This paper is preliminary measurements plus a protocol for runs that have not been done.
+It is not a pre-registration of the measurements already reported.
+We describe Jokalala Analyzer, a buildless source-level analyzer with deterministic pull-request gating and persistent acceptance fingerprints.
+We operationalize the trade-off as a multi-objective evaluation rather than a proven impossibility theorem.
+Preliminary release-binary measurements on one PetClinic change set report median whole-tree and sink-only times of 172.720 and 8.062 seconds (seven runs each); a single trace-aware run took 189.691 seconds.
+No relevant vulnerability ground truth is available for that change.
+Twelve synthetic identity fixtures, allocated as five persistence cases, two inheritance cases, and five invalidation cases, report \(5/5\) expected persistences, \(0/2\) false inheritances, and \(4/5\) expected invalidations.
+Historical comparative Java results and unadjudicated repository alerts are retained as exploratory evidence.
+A four-repository comparison reports raw SARIF counts for Semgrep, CodeQL, and offline Jokalala.
+Those counts are not precision or recall.
+A nine-case gate fixture on one synthetic repository gave 0 unauthorized greens in 3 attempts and 0 false blocks in 1 prose scan.
+The Clopper--Pearson 95\% upper bounds are 0.632 one-sided and 0.708 two-sided for \(0/3\), and 0.950 and 0.975 for \(0/1\).
+The finding was a secret pattern, not a taint finding.
+The Juice Shop Markdown false positive was checked on a different binary from the seven-run series.
+Several release files and backends appear below.
+They are not one system under test.
+We specify a prospective pull-request replay, multi-engine adjudication, flow-aware identity, and adversarial gate evaluation.
+The current evidence does not establish comparative superiority, recall preservation, or gate soundness.
+\end{abstract}
+
+\noindent\textbf{Keywords:} static application security testing; buildless analysis; taint analysis; continuous integration; warning identity; empirical software engineering.
+
+\section{Introduction}
+Static analysis adoption depends on useful, timely warnings~\cite{bessey2010,christakis2016,johnson2013,sadowski2018,sadowski2015}.
+A buildless analyzer avoids project compilation but loses semantic information available to richer extractors.
+Restricting analysis to changed files reduces work but can hide vulnerabilities whose sinks remain unchanged.
+Persistent acceptance can reduce repeated triage, yet stale acceptance can hide newly dangerous flows.
+We study these tensions as measurable objectives, not as an assertion that no analyzer can satisfy all three.
+
+The contribution is an explicit integration design, a characterization of observed failure modes, preliminary measurements, and a prospective evaluation protocol.
+The optional language-model stage is treated in a separate companion manuscript.
+This paper makes no claim to invent taint analysis, incremental solving, or cross-version warning matching.
+
+\section{Related work and research gap}
+Abstract interpretation and IFDS provide formal foundations for static analysis~\cite{cousot1977,reps1995}.
+Livshits and Lam and FlowDroid illustrate the importance of context, points-to information, and framework models~\cite{livshits2005,arzt2014flowdroid}.
+Reviser updates an existing data-flow solution~\cite{arzt2014reviser}; Jokalala instead reanalyzes source and filters reports.
+Tricorder motivates review-time actionability~\cite{sadowski2015,sadowski2018}, while warning tracking and alert ranking motivate persistent identity~\cite{spacco2006,heckman2011}.
+Bennett et al.\ motivate comparison on real vulnerability changes~\cite{bennett2024}.
+
+\begin{table}[htbp]
+\centering
+\caption{Closest comparators to include in the literature and experiment audit. Additional references suggested by reviewers require primary-source verification.}
+\label{tab:comparators}
+\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{4.5cm}YY@{}}
+\toprule
+Comparator & Relevant mechanism & Required distinction \\
+\midrule
+Semgrep OSS /\\ cross-file engine & Pattern and taint analysis & Evaluate both available tiers; do not substitute OSS for cross-file. \\
+CodeQL & Database queries; build modes; diff-informed workflow & Separate extraction, query, and report filtering; verify version-specific support. \\
+Joern & Source-based code property graphs~\cite{yamaguchi2014} & Compare buildless graph construction and supported semantics. \\
+Infer & Incremental review-time analysis~\cite{distefano2019} & Distinguish true incremental solving from scope restriction. \\
+Spacco et al.~\cite{spacco2006};\\ Avgustinov et al.~\cite{avgustinov2015} & Cross-version warning matching & Compare contextual matching, moves, and identity churn. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The gap remains a hypothesis: whether the integration offers favorable measured trade-offs against these closest alternatives.
+A systematic literature search and a version-specific capability audit must still precede any priority or novelty claim.
+
+\section{Research questions and operational definitions}
+\begin{table}[htbp]
+\centering
+\caption{Prospective research questions and evidence status.}
+\label{tab:rqs}
+\small
+\begin{tabularx}{\linewidth}{clY}
+\toprule
+RQ & Question & Current evidence \\
+\midrule
+1 & Comparative detection effectiveness? & Raw counts in Table~\ref{tab:prbag}; no primary-corpus labels. \\
+2 & Latency--recall trade-off across scopes? & PetClinic pilot in Section~\ref{sec:pilot}; recall undefined. \\
+3 & Effect of deterministic classifiers? & Ablation specified, not executed. \\
+4 & Acceptance identity across revisions? & 12 synthetic fixtures (\(5+2+5\)); no history rates. \\
+5 & Resistance to unauthorized suppression and evasion? & Nine-case fixture in Section~\ref{sec:gate}; not a corpus attack study. \\
+6 & When does the integration offer favorable trade-offs? & No joint frontier measured. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+For a configuration \(c\), measure the vector below.
+\(L_{95}\) is the 95th percentile of end-to-end feedback time, \(R_{\mathrm{PR}}\) is recall of introduced vulnerabilities, \(A\) is nonactionable alerts per pull request, \(U\) is the spurious resurfacing rate, and \(B\) is the buildless completion rate.
+A configuration dominates another only if no objective worsens and at least one improves.
+Report nondominated configurations, not a universal winner.
+\begin{equation}
+M(c) = (L_{95},\; 1-R_{\mathrm{PR}},\; A,\; U,\; 1-B)
+\end{equation}
+Before unblinding, stakeholders must set acceptable latency, recall, alert burden, and identity thresholds.
+No numerical threshold is asserted as an established industry standard.
+Developer nonaction requires a separate user study; adjudicated false positives are not equivalent to nonaction.
+
+\section{Architecture and analysis semantics}
+\label{sec:arch}
+The Rust CLI discovers files using exclusion rules, invokes analysis, and applies comment suppression, exec disambiguation, diff intersection, severity and data-flow preference, baseline membership, and SARIF export.
+Grammar-backed parsers cover JavaScript, TypeScript, Python, Java, Go, PHP, Ruby, C\#, and Rust.
+The measurements in Section~\ref{sec:record} cover Java and JS/TS.
+The data-flow graph connects assignments, calls, and returns, visits both unknown branches, folds constant branches, and follows relative imports.
+A bounded name-based walk is not a context-sensitive IFDS solver.
+Language-specific passes (\texttt{java-servlet-flow.ts} and \texttt{java-null-flow.ts}) refine finite product states and prune constant or null checks, but inline servlet helpers only below depth 6 and simulate each null-flow loop once before resetting assigned names to unknown.
+The null-flow pass returns unknown past call depth 12 or a 200{,}000-step budget, and a source longer than 400{,}000 characters yields no findings.
+A clean scan is therefore not a proof of bug absence.
+
+This section describes commit \texttt{ecc373aa}, plus uncommitted analyzer edits in the working tree.
+That source is later than every release file in Appendix~\ref{app:record}, and it did not produce the counts below.
+The Python flow pass is a separate abstract interpreter.
+Given a project file map, it resolves imports and summarizes a callee by running it on symbolic parameters: one summary with every parameter clean, and one per parameter with that parameter tainted.
+A scan without the map stays in the analyzed file.
+The pass emits sinks the name-based walk does not model, including an aiohttp request URL, and it drops a pattern finding when every path to that line is clean or cleared for the sink kind.
+A \texttt{?} placeholder in the same statement leaves \texttt{ORDER BY} with an interpolated column flagged.
+\texttt{async with} is not reported as a missing await, and \texttt{cursor.execute} is not the GraphQL depth rule.
+Java structural checks report Jackson default typing with \texttt{LaissezFaireSubTypeValidator} as critical deserialization, keep a separate XXE finding for each XML factory receiver, and emit an IDOR advisory when a mapped controller method is gated only by \texttt{isAuthenticated()} and takes a resource id.
+Next.js checks flag an exported server action that mutates data without a session call, and a component URL used without an http(s) check.
+A \texttt{findMany} or \texttt{readFile} is outside that mutation set.
+On the pattern layer, a sanitizer counts when its call wraps or overlaps the flagged span, or when a variable assigned from a matching sanitizer is later passed to the sink.
+HTML contexts match one another, and SQL contexts match one another.
+The taint walk still clears a flow only when the call wraps a name on that path and the CWE matches the sink.
+The data-flow graph links identifiers nested inside constructor arguments, including the receiver of a dotted call.
+Uncommitted supplemental checks cover an unchecked C index, an unused \texttt{malloc}, \texttt{eval} of an identifier, a predictable \texttt{/tmp} file, PHP query concatenation, and a Go shell command.
+\begin{align}
+\Delta &= \Delta(\mathrm{merge\text{-}base}(b,h), W) \\
+F_{\mathrm{sink}} &= \{ f \in F : (\mathrm{path}(f), \mathrm{line}(f)) \in \Delta \} \\
+F_{\mathrm{trace}} &= \{ f \in F : \mathrm{sites}(f) \cap \Delta \neq \emptyset \}
+\end{align}
+Here \(W\) is the scanned work tree and \(\Delta\) is the set of new-side added lines.
+The current implementation fixes a prior union of incompatible line coordinate systems.
+Trace sites include the flagged span, source, path nodes, and sink.
+Sink-only prefilters files; trace-aware scans without that prefilter.
+Deletion-only security changes are not represented by \(\Delta\).
+A proposed impact mode uses both old and new changed regions and a conservative dependency closure; incomplete closure must be reported rather than treated as clean.
+
+\begin{table}[htbp]
+\centering
+\caption{Current analysis limitations. Status is what this source does, not a claim about every binary below.}
+\label{tab:limits}
+\footnotesize
+\begin{tabularx}{\linewidth}{YYYl}
+\toprule
+Current behavior & Risk & Correction & Status \\
+\midrule
+Each name is visited once. \texttt{scan.rs} sends \texttt{maxTaintDepth} (default 10) on every \texttt{POST /api/analyze}. \texttt{getSharedAnalyzer} includes that depth in its cache key; an omitted field uses 12. The walk reads the per-request depth, and steps past the cap increment \mbox{\texttt{taintDepthTruncations}}, which are also written into \texttt{analysisWarnings}. & A longer path can still stop at the cap & Keep the cache key and the per-request configuration on the same depth. & Implemented \\
+Taint: the call must wrap a name on the path and match the sink CWE. Pattern layer: a wrap, an overlap, or an earlier assignment from a matching sanitizer also counts. HTML contexts match, as do SQL contexts. A parameterized query needs a placeholder and a binding. & A pattern-layer binding can clear a sink the taint walk would keep & Keep the taint barrier value- and CWE-specific. & Implemented \\
+Line-based exec filter & Imported aliases may be missed & Resolve bindings before suppression. & Not implemented \\
+\texttt{withParsedTree} throws \texttt{TreeSitterSyntaxError} on \texttt{hasError} or an \texttt{ERROR}/\texttt{MISSING} node before the walk. The empty graph records \texttt{parseError} and \texttt{unparsedFiles}. Under \texttt{--diff-base} or CI, a parse gap, a file over 512\,KB, or a worker failure exits 1 unless \texttt{--allow-incomplete-\allowbreak coverage} is set. A local scan without those signals still exits 0 unless \texttt{--fail-on-parse}. & Incomplete coverage can look clean only on a local scan that opts out of the gate & Name the incomplete files and fail the diff and CI gates. & Implemented \\
+CWE-1104 for unresolved imports; CWE-400 as a regex bucket & Taxonomy and policy mismatch & Separate heuristic identifiers. & Not implemented \\
+Confidence floor 0.70; mixed scales; high-signal allow-list & Uncalibrated confidence and deliberate recall loss & Calibrate on held-out data. & Not implemented \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The documented high mode keeps high and critical findings in a restricted CWE set after deterministic classifiers.
+The high-signal set excludes several OWASP Benchmark categories.
+The score 93.8 in Table~\ref{tab:java} is the Round~2 record for extension 2.7.2 on the 197-case OWASP holdout.
+It is not a measurement of the CLI \texttt{--precision high} profile, and the measurement record does not attach that score to the high-signal CWE list.
+
+\section{Acceptance identity and security contract}
+Current \texttt{jfp2} hashes a versioned, length-prefixed sequence of canonical rule key, case-folded path, normalized previous, flagged, and next lines, and sorted sanitizer names.
+Each field is UTF-8 preceded by a big-endian 32-bit byte length.
+\begin{equation}
+\varphi_2(f) = \mathrm{SHA256}(\mathrm{LP}(\texttt{jfp2}, \rho(r), \pi(p), \lambda(t_{-}), \lambda(t), \lambda(t_{+}), S))
+\end{equation}
+The current identity is line-number independent but not flow-aware.
+Identical local context can collide; lowercasing conflates distinct case-sensitive paths; whitespace folding can alter literal semantics; adjacent edits resurface findings; a changed source or rule semantics can retain acceptance.
+Three current SARIF emitters use \texttt{jfp2} but may have different neighbor inputs.
+A missing or corrupt baseline is not equivalent to a trusted baseline; valid unauthorized updates can suppress findings.
+
+Proposed \texttt{jfp3} separates matching from authorization.
+A stable structural anchor identifies a candidate across moves; an evidence digest binds acceptance to the rule semantic revision, source and sink roles, normalized flow, and relevant sanitizer evidence.
+A match alone never authorizes suppression.
+\begin{align}
+I(f) &= H(\mathrm{LP}(v, \mathrm{rule}, \mathrm{canonical\ path}, \mathrm{structural\ anchor})) \\
+E(f) &= H(\mathrm{LP}(\mathrm{rule\ revision}, \mathrm{source}, \mathrm{sink}, \mathrm{flow}, \mathrm{barriers})) \\
+\mathrm{Accept}(f) &= \text{trusted approval}\mbox{ }\Land\mbox{ }\text{unique match}\mbox{ }\Land\mbox{ }E(f) = E_{\text{approved}}
+\end{align}
+\(H\) denotes SHA-256 and \(\mathrm{LP}\) denotes unambiguous length-prefix encoding.
+Preserve path case on case-sensitive repositories and tokenize without altering literal content.
+Use reviewed rename mappings for pure moves.
+Ambiguous matches, missing evidence, rule changes, and expired approvals require re-triage.
+Compute identity once and pass it to every emitter.
+The digest is emitted beside \texttt{jfp2}. Suppression still uses \texttt{jfp2}.
+The anchor is the sink line text, not an AST node, and the rule field is the rule id, not a semantic revision hash.
+Emitting \texttt{jfp3} does not change a gate decision.
+The twelve fixtures in Table~\ref{tab:identity} were not rerun under \texttt{jfp3}.
+Path case is preserved in the \texttt{jfp3} identity. It is not validated on a repository history, so RQ4 stays NR.
+
+\begin{table}[htbp]
+\centering
+\caption{Acceptance record schema (proposed).}
+\label{tab:schema}
+\small
+\begin{tabularx}{\linewidth}{YY}
+\toprule
+Field & Purpose \\
+\midrule
+Identity and evidence digest; schema version & Match and security-relevant invalidation. \\
+Rule identifier and revision, path, source and sink region, redacted snippet & Human-readable review and traceability. \\
+Justification, approver, approval commit, expiry & Accountability and time-limited authorization. \\
+Policy version, provenance, signature or protected review record & Trust decision and audit trail. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Threat model and gate assurance}
+Assume an untrusted pull-request author can modify source, comments, configuration, and baseline files in the candidate branch.
+Trusted assets are the CI workflow, base-branch policy, pinned engine and rules, approved baseline, and reviewer credentials.
+The gate must not treat candidate-branch exclusions or suppressions as trusted.
+Model calls are outside this deterministic profile.
+\begin{table}[htbp]
+\centering
+\caption{Threats and what was actually tested.}
+\label{tab:threats}
+\footnotesize
+\begin{tabularx}{\linewidth}{YYYY}
+\toprule
+Threat & Control & Test & Status \\
+\midrule
+Unauthorized ignore, config, or baseline & Read the diff base when one is set & Section~\ref{sec:gate}, three channels & Tested \\
+Flow or sanitizer manipulation & Value-specific barriers & A sanitizer-like call on the same flow & Not tested \\
+Alias and scope changes & Binding-aware analysis & Imported aliases & Not implemented \\
+Parse or worker failure & HTTP 500 if the analyzer module does not load. A worker panic is recorded as \texttt{success:\allowbreak false}. Under \texttt{--diff-base} or CI, a parse gap, a file over 512\,KB, or a worker failure exits 1 unless \texttt{--allow-incomplete-\allowbreak coverage} & Syntax-error and oversized fixtures exit 1. The 27~November PetClinic trace, 73 files with no data-flow graph, exited 0 and has not been rerun & Implemented in this source \\
+Blocking alert with exit 0 & Default threshold is high on the 27~November binary & Fixture and the pilot & Tested there \\
+Deleted security control & Old and new impact analysis & A deletion-only regression & Not implemented \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{equation}
+\mathrm{GatePass} = \text{complete}\mbox{ }\Land\mbox{ }\text{trusted configuration}\mbox{ }\Land\mbox{ }(|F_{\text{blocking}}| = 0)
+\label{eq:gate}
+\end{equation}
+This equation is the contract the discussion proposes.
+The measured default does not implement it.
+A scan passes the process exit when no finding meets the high threshold and, on a \texttt{--diff-base} or CI scan, every target was analyzed.
+Completeness is required for those scans unless \texttt{--allow-incomplete-coverage} is set.
+A local scan without a diff base still treats a parse gap as a warning unless \texttt{--fail-on-parse} is set.
+The analyzer service returns HTTP 500 when its module does not load, and a panicked worker increments the failed-file count instead of disappearing from the result.
+The trace-aware PetClinic run produced no data-flow graph for 73 of 142 files and exited 0.
+By Equation~(\ref{eq:gate}) that run is not a pass.
+The 73 paths are configuration, markup, SQL, styles, scripts, and other non-source files.
+None is a \texttt{.java} file, and the log does not call them parse failures.
+On that run the buildless completion rate, taken as the share of scanned files that produced a data-flow graph, is \(B = 69/142\).
+Other runs do not record this share, so \(B\) is not filled in for them.
+A policy-authorized exception must be explicit, auditable, and distinguishable from a clean scan.
+Test adversarial variants in isolated fixtures, report detection and false-block rates, and never infer resistance solely from unit tests.
+
+\section{Exploratory empirical record}
+\label{sec:record}
+All numbers in this section are transcribed or calculated from \record.
+They were not independently rerun for this discussion draft.
+The pull-request profile in the protocol is one backend and one binary.
+The numbers below come from four release files, named in Appendix~\ref{app:record}, plus one debug build, and from offline, local, and cloud backends.
+There is no single system under test in this draft.
+The \(21.42\times\) ratio uses the 26~November file.
+The pilot in Section~\ref{sec:pilot} uses a later file.
+Those series were not rerun on one clean build.
+The release binary 0.2.21 was measured on Windows 11 Pro, Intel i7-1255U, 15.65\,GB RAM.
+Its compiled commit was not recorded.
+The file digest and the log paths are in Appendix~\ref{app:record}.
+Caches were not flushed.
+
+\begin{table}[htbp]
+\centering
+\caption{Repeated release measurements, in seconds. Separate series, not paired runs.}
+\label{tab:repeats}
+\small
+\begin{tabular}{lrrr}
+\toprule
+Run & PetClinic full & PetClinic sink & Juice Shop sink \\
+\midrule
+1 & 181.11 & 16.676 & 39.523 \\
+2 & 181.039 & 8.062 & 7.355 \\
+3 & 198.373 & 8.737 & 6.859 \\
+4 & 172.72 & 12.145 & 5.685 \\
+5 & 145.169 & 7.859 & 6.179 \\
+6 & 152.401 & 6.734 & 5.769 \\
+7 & 159.912 & 6.689 & 6.154 \\
+\midrule
+Median & 172.72 & 8.062 & 6.179 \\
+Sample max & 198.373 & 16.676 & 39.523 \\
+Files & 132 & 4 & 1 \\
+Findings per run & 5 & 0 & 1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.15cm,y=0.018cm]
+  \draw[->] (0,0) -- (0,220);
+  \draw[->] (0,0) -- (4.2,0);
+  \fill (0.4,0) rectangle (1.1,172.72);
+  \fill (1.6,0) rectangle (2.3,8.062);
+  \fill (2.8,0) rectangle (3.5,189.691);
+  \node[below] at (0.75,0) {\footnotesize whole};
+  \node[below] at (1.95,0) {\footnotesize sink};
+  \node[below] at (3.15,0) {\footnotesize trace};
+  \node[above] at (0.75,172.72) {\scriptsize 172.72};
+  \node[above] at (1.95,8.062) {\scriptsize 8.06};
+  \node[above] at (3.15,189.691) {\scriptsize 189.69};
+  \node[rotate=90,anchor=south] at (0,110) {\scriptsize seconds};
+\end{tikzpicture}
+\caption{PetClinic, one parent. Trace-aware parsed 143 files and returned zero results. Scope differs, and recall is unknown.}
+\label{fig:scopes}
+\end{figure}
+
+The observed median ratio is \(172.720/8.062 = 21.42\).
+The observed reduction is 95.33\%, not a general speedup and not a recall-preserving result.
+The nearest-rank sample 95th percentile equals the maximum for \(n=7\) and is too unstable for tail-latency inference.
+Cold and warm were not separated.
+Juice Shop changed only a Markdown link and emitted one unadjudicated \texttt{CWE-22} alert.
+The stderr called it blocking, but every exit code was 0.
+This is a false-positive candidate and a gate-contract discrepancy, not proof that a pull request was blocked.
+
+\begin{table}[htbp]
+\centering
+\caption{Stage task time, in seconds, for the pilot in Section~\ref{sec:pilot}. The 26~November series has no stage log, so those rows are omitted rather than filled with NR. Parse, DFG, and pattern are sums of per-file task time, not a wall-clock split. Diff of 0 is below the one-millisecond clock. Taint is not a column; its sums are in Section~\ref{sec:pilot}.}
+\label{tab:stages}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcccccccc}
+\toprule
+Series & Startup & Discovery & Parse & DFG & Pattern & Gate & Diff & SARIF \\
+\midrule
+Whole-tree,~first & 0.277 & 0.063 & 0.360 & 0.276 & 31.616 & 0.766 & 0 & 0.010 \\
+Whole-tree, second & 0.398 & 0.075 & 0.239 & 0.131 & 33.273 & 4.969 & 0 & 0.011 \\
+Sink-only, first & 1.164 & 2.920 & 0.039 & 0.030 & 1.372 & 0.929 & 0 & 0.003 \\
+Sink-only, second & 0.765 & 0.351 & 0.027 & 0.019 & 0.967 & 0.640 & 0 & 0.003 \\
+Trace-aware & 1.463 & 0.916 & 0.907 & 0.483 & 50.193 & 58.361 & 0.006 & 0.033 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{PetClinic competitor measurements, distinct workloads.}
+\label{tab:competitors}
+\small
+\begin{tabularx}{\linewidth}{lYY}
+\toprule
+Configuration & Time (s) & Results and caveat \\
+\midrule
+Semgrep OSS 1.173.0 baseline & 18.236 & 0 results; 2 targets; successful retry. \\
+CodeQL 2.27.5 create & 1172.838 & See the build-mode note below. \\
+CodeQL initial query & 181.797 & 0 results; no diff flag. \\
+CodeQL reused-database query & 108.149 & 0 results; no diff flag. \\
+Jokalala sink median & 8.062 & 0 results; 4 files; 7 runs. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\noindent The CodeQL create command passed \texttt{--build-mode=none}, and \path{codeql-database.yml} records \texttt{buildMode: none}.
+The create log also ran \path{autobuild.cmd}.
+On the PetClinic parent that log reported one Gradle task successful.
+Both facts are in the record, and they are not the same statement.
+The recorded create time includes that autobuild, so it is not a pure no-build extraction.
+The same pair of facts applies to every CodeQL timing in this draft whose command passed \texttt{--build-mode=none}.
+The CodeQL parent-process memory sample was 3.84\,MB and the process-tree sample was 304.5\,MB.
+Jokalala samples in this record are CLI working sets, so they are not comparable to the process-tree figure.
+
+\begin{table}[htbp]
+\centering
+\caption{Four-repository \texttt{pr} bag, 26--27~November 2026. One sample per cell. \(n\) is the raw SARIF result count, not precision or recall. Jokalala used \texttt{--backend offline} on the release file whose SHA-256 starts \texttt{e99e9d89} (Appendix~\ref{app:record}). Semgrep was 1.173.0. CodeQL 2.27.5 was passed \texttt{--build-mode=none}, and each create log also ran \texttt{autobuild.cmd}. Every process exited 0. The harness field is \texttt{cacheState: cold}. The operating-system file cache was not recorded as flushed. Pins: PetClinic \texttt{500158f7}, WebGoat \texttt{4e98f1cb}, Juice Shop \texttt{c9f99228}, Immich \texttt{eb97880e}.}
+\label{tab:prbag}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{Semgrep} & \multicolumn{3}{c}{CodeQL} & \multicolumn{2}{c}{Jokalala} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-6}\cmidrule(lr){7-8}
+Repository & s & \(n\) & \shortstack{create\\s} & \shortstack{analyze\\s} & \(n\) & s & \(n\) \\
+\midrule
+PetClinic & 29.49 & 16 & 734.54 & 271.57 & 0 & 6.13 & 109 \\
+WebGoat & 155.41 & 209 & 878.61 & 270.21 & 72 & 38.88 & 229 \\
+Juice Shop & 146.19 & 71 & 186.62 & 401.76 & 93 & 6.17 & 183 \\
+Immich & 237.88 & 42 & 258.55 & 780.40 & 24 & 92.77 & 357 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\noindent The PetClinic CodeQL count of 0 is a finished SARIF with no results.
+It is not a missing run.
+A second PetClinic Jokalala offline invocation, which the harness recorded as warm, exited 0 in 0.62\,s and wrote 109 results, the same count as the first row.
+That pair is not a flushed-cache comparison, and it is not pooled with the local-backend PetClinic run below.
+CodeQL \path{java-security-and-quality} is a separate profile.
+PetClinic took 578.95\,s to create and 249.71\,s to analyze, with 5 results.
+WebGoat took 28{,}543.89\,s to create and 686.15\,s to analyze, with 181 results.
+Both analyze processes exited 0.
+Semgrep deep and Jokalala \texttt{--pro} were not run.
+Those missing runs are not zeros.
+The SARIF files for this bag do not record a \texttt{dfg-taint} flag, so the share of findings with data-flow provenance is unmeasured here.
+An older Juice Shop count of 9 of 195 is a different collection and is not a cell of this table.
+This bag is not the volume table that follows: that table uses a debug binary and a different collection.
+
+\begin{table}[htbp]
+\centering
+\caption{Historical whole-tree runs from the volume table of \record. The Jokalala binary was a debug build, and each row is one sample. Raw density uses the mixed numerator \(|F|\). Matched density uses only alerts whose artifact suffix is in the counted set. \(L\) is the same denominator for both.}
+\label{tab:volume}
+\footnotesize
+\begin{tabular}{lrrrrrr}
+\toprule
+Repository / engine & Alerts & In-suffix & \(L\) & Raw / 10k & Matched / 10k & Time (s) \\
+\midrule
+Juice / Semgrep & 71 & 35 & 108231 & 6.56 & 3.23 & 168.8 \\
+Juice / CodeQL & 93 & 93 & 108231 & 8.59 & 8.59 & 927.3 \\
+Juice / Jokalala & 195 & 154 & 108231 & 18.02 & 14.23 & 2126.5 \\
+Immich / Semgrep & 42 & 17 & 193606 & 2.17 & 0.88 & 426.3 \\
+WebGoat / Semgrep & 209 & 63 & 91338 & 22.88 & 6.90 & 263.6 \\
+WebGoat / Jokalala & 163 & 126 & 91338 & 17.85 & 13.80 & 2142.8 \\
+PetClinic / Semgrep & 16 & 0 & 4297 & 37.24 & 0.00 & 70.9 \\
+PetClinic / CodeQL & 0 & 0 & 4297 & 0.00 & 0.00 & 564.3 \\
+PetClinic / Jokalala & 5 & 1 & 4297 & 11.64 & 2.33 & 195.0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent The suffix set is \texttt{.ts}, \texttt{.tsx}, \texttt{.js}, \texttt{.jsx}, \texttt{.mjs}, \texttt{.cjs}, and \texttt{.java}.
+Out-of-suffix counts used to obtain the in-suffix column are 36 of 71 Semgrep and 41 of 195 Jokalala on Juice Shop, 25 of 42 Semgrep on Immich, 146 of 209 Semgrep and 37 of 163 Jokalala on WebGoat, and 16 of 16 Semgrep and 4 of 5 Jokalala on PetClinic.
+CodeQL on Juice Shop has 0 of 93 outside the set.
+Raw density is the mixed-numerator density already printed in the volume table.
+Matched density divides the in-suffix count by the same \(L\).
+Exact exclusion parity still requires raw-file verification.
+CodeQL database times in that collection are Juice Shop 327.9\,s and PetClinic 2687.3\,s.
+WebGoat database creation failed (185\,s).
+Immich has no Jokalala or CodeQL result in this collection.
+Missing runs are not zero.
+CodeQL on Juice Shop had \texttt{codeFlows} on 46 of 93 results; the other archived rows had none.
+The Jokalala SARIF writer lacked \texttt{codeFlows}, so absence is not evidence of absent internal paths.
+
+\noindent The historical Java scores, including the tuning-contaminated P2 proxy, are in Appendix~\ref{app:historical}.
+They are not results for the pull-request profile.
+
+\begin{table}[htbp]
+\centering
+\caption{Additional local-backend runs on 27~November 2026, transcribed from \record. Unadjudicated.}
+\label{tab:later}
+\small
+\begin{tabularx}{\linewidth}{lYY}
+\toprule
+Dataset & Recorded result & Interpretation \\
+\midrule
+13 Vul4J parent/patch changed-file pairs & 26 scans; 1.164--9.495\,s; 22 empty; VUL4J-3 has 4 \texttt{CWE-22} alerts on each copy; VUL4J-9 has 4 \texttt{CWE-502} and 1 \texttt{CWE-22} on each copy & Local backend, no fallback; changed files only; not a Round~3 score. \\
+CodeQL on those 26 copies & Twenty SARIF files have 0 alerts. VUL4J-5 parent, VUL4J-6 parent, and both VUL4J-11 copies have 1 alert each. Both VUL4J-19 copies have 5 alerts each. VUL4J-19 parent took 186.97\,s then 408.608\,s; the patch took 282.094\,s then 165.77\,s & \path{buildMode: none} in each database, and each create log also ran \path{autobuild.cmd}. Other times stay separate in the run log. Not a score. \\
+Juliet pinned 188 paths & 134 alerts; 330.444\,s; CLI peak 16.83\,MB & Local backend, no fallback; not labeled. \\
+CodeQL on that Juliet copy & 115 alerts; create 283.017\,s; analyze 175.784\,s & Same \path{buildMode: none} plus \path{autobuild.cmd} pair. The two times are not pooled. Not labeled. \\
+PetClinic pin, local backend & 95.81\,s; 143 files; 4 alerts (3 \texttt{CWE-798}, 1 \texttt{CWE-22}) & Same release file as Table~\ref{tab:prbag}, different backend. Not a replacement for the offline row. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\noindent VUL4J-1's CSV patch \texttt{f5903fa5} is a merge. GitHub compare against the first parent \texttt{e099de77} changes \path{ObjectArrayCodec.java} and \path{Issue1005.java}, the test named in the CSV. Compare against the second parent changes \path{README.md}, \path{pom.xml}, and \path{JSON.java}. The vulnerable revision is the first parent.
+VUL4J-17's CSV hash has 39 hex characters. The GitHub commit API returns one object, \texttt{05542717 50599756 d4946c0d 7ba43d04 b1a7b220}, and the CSV string is its prefix. The changed files are \path{URIBuilder.java} and \path{TestURIBuilder.java}. The extra digit was returned by GitHub, not chosen locally.
+On 27~November 2026 the release file whose SHA-256 starts \texttt{AA6DB2C9} scanned both pairs with \texttt{--backend local --precision high --no-llm}. Each copy has 2 files. Every process exited 0 and reported 0 findings. The CLI analysis times were 3.51\,s, 0.90\,s, 1.61\,s, and 1.87\,s. The file cache was not flushed. These four scans are not pooled with the 26 scans above, which used a different release file. They are not a score.
+Where a parent and a patch report the same alert count, the count does not fall on the fixed revision.
+That is not a differential of introduced findings: the results were not joined, so \(R_{\mathrm{PR}}\) is not computed.
+Jokalala's non-empty changed-file copies are VUL4J-3 and VUL4J-9.
+CodeQL's non-empty copies in the earlier 26 are VUL4J-5, VUL4J-6, VUL4J-11, and VUL4J-19.
+The two non-empty sets do not overlap.
+With no labels, the counts do not compare the tools.
+The same SARIF files do not record a \texttt{dfg-taint} share.
+CodeQL 2.27.5 then analyzed the VUL4J-1 pair with \path{java-security-extended}. The command passed \texttt{--build-mode=none}, and the create log ran \path{autobuild.cmd}. The parent took 150.73\,s to create and 140.999\,s to analyze, with 0 results. The patch took 143.956\,s to create and 1{,}681.759\,s to analyze, with 0 results. Both analyzes report \texttt{executionSuccessful} true. The times are not pooled, and the counts are not a score.
+The same CodeQL command on the VUL4J-17 parent copy took 208.961\,s to create and 122.924\,s to analyze, exited 0, and wrote 0 results with \texttt{executionSuccessful} true.
+The patch copy took 195.053\,s to create and 154.412\,s to analyze, exited 0, and wrote 0 results with \texttt{executionSuccessful} true.
+Those times stay separate from each other and from the VUL4J-1 times.
+\path{github.com/apache/batik} redirects to \path{apache/xmlgraphics-batik}. The VUL4J-19 object \texttt{c90825da} is the \path{apache/pdfbox} commit whose message begins PDFBOX-3341. The CSV URL names the same object on \path{bqcuong/vul4j}.
+Related commits stay in one split.
+Earlier mall scans differed by backend: 1{,}657 offline alerts and 13 cloud alerts.
+Neither is adjudicated.
+A later copy of the 519 production Java files at \texttt{dcaa93b3}, excluding directory names \texttt{document}, \texttt{test}, and \texttt{target}, was scanned with the release file whose SHA-256 starts \texttt{5D6F77D8}.
+The process was stopped after 2{,}319.982\,s.
+Its exit code was $-1$, and it wrote no SARIF.
+The process was stopped by the operator.
+That stop is not a designed fail-closed exit, not a finding count, and not a Round~3 score.
+A second invocation of the same 519-file copy and the same release file completed.
+The CLI summary says 922.84\,s, 519 files, and 5 findings: one critical \texttt{CWE-502} at \path{BaseRedisConfig.java} line 45, two high hard-coded-credential findings at \path{UmsAdminExample.java} line 249 and \mbox{\path{UmsMemberExample.java}} line 336, and two high findings titled as insufficient randomness at \path{UmsMemberCouponServiceImpl.java} line 91 and \path{UmsMemberServiceImpl.java} line 113.
+The analyze-wall stage was 916.353\,s.
+The log ends with the high-threshold failure for those 5 findings.
+No SARIF file was written.
+The file cache was not flushed.
+The findings are not labeled, and this is not a Round~3 score.
+It is not the stopped attempt above.
+Pin the actual backend and record fallback, service revision, rule hash, and binary commit before any confirmatory run.
+
+\begin{table}[htbp]
+\centering
+\caption{Identity fixtures from \record. The twelve fixtures are five persistence cases, two inheritance cases, and five invalidation cases.}
+\label{tab:identity}
+\small
+\begin{tabularx}{\linewidth}{llY}
+\toprule
+Metric & Observed & Scope \\
+\midrule
+Stability & \(5/5\) & Author-defined expected persistence. \\
+False inheritance & \(0/2\) & Two distinct-finding fixtures. \\
+Change sensitivity & \(4/5\) & The miss is a same-id semantic revision. \\
+Baseline tests & 18 Windows; 19 Ubuntu WSL & Cross-host baseline exchange succeeded; the case collision remains. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Confirmatory evaluation protocol}
+Freeze the protocol, engine source and executable hashes, actual backend, rule packs, environment, test corpus, and label rubric before accessing concealed labels.
+Record commands, exits, timeouts, fallback, parse coverage, process-tree resource use, and SARIF hashes.
+Treat failed runs as failures, not as missing at random.
+Publish both matched-CWE and native-policy results.
+Compare Semgrep OSS and a licensed cross-file tier where available, CodeQL buildless and build-enabled where supported, and verified diff-informed workflows.
+Distinguish query-time filtering from analysis-scope reduction.
+
+\begin{table}[htbp]
+\centering
+\caption{Corpus and replay design. Designed, not run.}
+\label{tab:replay}
+\small
+\begin{tabularx}{\linewidth}{lYY}
+\toprule
+Subject & Role & Required experiment \\
+\midrule
+Juice Shop / \texttt{c9f99228d9d5} & JS/TS teaching & Known vulnerability regions; real and seeded pull requests. \\
+Immich / \texttt{eb97880e569b} & TypeScript production & Alert precision and history matching; not assumed clean. \\
+WebGoat / \texttt{4e98f1cbbf89} & Java teaching & Framework flows and vulnerability replay. \\
+PetClinic / \texttt{500158f73241} & Java reference & Precision, negative controls, and source-change replay. \\
+OWASP, Juliet, Vul4J, mall & Java tracks & Fresh concealed split; parent and patch pairs; no tuning overlap. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Replay vulnerability-introducing commits, reversed fixes in isolated test copies, and independently validated seeded changes.
+Include unchanged sinks, cross-file flows, deletion-only changes, benign source edits, and documentation changes.
+Use full-tree, sink-only, trace-aware, and the proposed impact mode on identical snapshots.
+Ground truth includes vulnerabilities missed by every tool.
+Use a pre-specified stratified sample size and report achieved coverage.
+Choose the repeated-timing count from a pilot, with separate cold and warm trials and randomized order.
+Report the 50th and 95th percentiles with uncertainty.
+Cluster by pull request or repository rather than treating repeated timings as independent projects.
+
+\begin{table}[htbp]
+\centering
+\caption{Ablation plan. No measurements yet.}
+\label{tab:ablation}
+\small
+\begin{tabularx}{\linewidth}{llY}
+\toprule
+Arm & Change relative to the prior arm & Outputs \\
+\midrule
+A & Patterns only & True positives, false positives, false negatives, time. \\
+B1 & Add the intraprocedural data-flow graph & Same. \\
+B2 & Add coalescing & Same, plus removed true and false positives. \\
+C & Add cross-file resolution & Same. \\
+D & Add deterministic classifiers & Same, plus per-classifier removals. \\
+E & Add the high-precision CWE policy & Same, plus excluded CWE counts. \\
+F1/F2/F3 & Sink, trace, and impact scope & Pull-request recall, time, and alert burden. \\
+G & Optional model stage added to D & Companion paper only. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\noindent The original A--G commands are specified in \record.
+Arms B1, B2, and impact mode still require instrumentation or implementation.
+Keep all other factors constant.
+Record per-finding transitions and compare them on the same truth set.
+
+\section{Adjudication and statistical analysis}
+The existing 158-row sample contains only Semgrep alerts: 50 Juice Shop, 42 Immich, 50 WebGoat, and 16 PetClinic.
+A separate index lists all 1{,}405 raw results from the Semgrep, CodeQL, and offline Jokalala SARIF files in Table~\ref{tab:prbag}.
+Both reviewer fields in that index are empty.
+It is not a stratified sample, and no \(\kappa\), precision, recall, or \(F_1\) is computed from it.
+No independent human labels are recorded.
+AI-draft agreement is not human inter-rater reliability and is excluded from primary results, including the abstract.
+Pool all engines, deduplicate underlying vulnerabilities while retaining tool mappings, blind tool identity where the finding text allows it, and use two independent human reviewers with a written rubric.
+Resolve disagreements only after measuring agreement.
+Measure \(\kappa\) on the two reviewers' labels before that resolution.
+Census the small strata.
+Sample larger strata by tool, repository, and CWE, with recorded inclusion probabilities.
+\begin{equation}
+\kappa = \frac{p_o - p_e}{1 - p_e}
+\end{equation}
+\begin{equation}
+P = \frac{TP}{TP+FP},\quad
+R = \frac{TP}{TP+FN},\quad
+F_1 = \frac{2PR}{P+R}
+\end{equation}
+Use unique vulnerability identifiers for recall and report both alert-level and deduplicated precision.
+Match on CWE and overlapping source and sink regions, with a manual trace check.
+Do not use exact-line-only matching.
+Report Info, Noise, unlabeled, and duplicate counts separately.
+Undefined denominators remain undefined.
+\(F_1 = 0\) only if both \(P\) and \(R\) are defined and sum to zero.
+For stratified precision use inverse inclusion weights.
+Use Wilson or exact binomial intervals for suitable independent proportions, a cluster bootstrap for correlated observations, and paired McNemar tests on shared binary cases with multiplicity control.
+Report effect sizes and uncertainty, not only \(p\)-values.
+\begin{align}
+D &= 10{,}000\,|F_{\mathrm{eligible}}| / L_{\mathrm{eligible}} \\
+R_{\mathrm{PR}} &= \frac{|\mathrm{detected\ introduced\ vulnerabilities}|}{|\mathrm{introduced\ vulnerabilities}|}
+\end{align}
+\begin{equation}
+T = \frac{|\{f \in \mathrm{TP} : \text{verified trace covers required steps}\}|}{|\mathrm{TP}|}
+\end{equation}
+Trace completeness requires an independently defined path rubric.
+The presence of SARIF \texttt{codeFlows} alone is insufficient.
+Measure end-to-end latency, including startup and applicable extraction, plus the stage breakdown in Table~\ref{tab:stages}, CPU, process-tree peak memory, and remote calls.
+Report alert burden per pull request, actionability separately, and all timeouts.
+
+\section{Repository-history and adversarial evaluation}
+Select fixed commit windows in Juice Shop and Immich, with sampled Java histories.
+Independently match findings across adjacent revisions using diff and rename tracking and manual evidence adjudication.
+Include pure moves, unrelated edits, changed source, changed sanitizer, duplicate context, case-sensitive paths, rule revisions, and engine upgrades.
+Compare \texttt{jfp2}, proposed \texttt{jfp3}, and a warning-matching baseline on identical histories.
+\begin{align}
+\mathrm{Stability}
+  &= \frac{\text{valid persisted approvals}}{\text{approvals expected to persist}}
+  \label{eq:stability} \\[6pt]
+\mathrm{FalseInheritance}
+  &= \frac{\text{wrongly transferred approvals}}{\text{transfer opportunities}} \\[6pt]
+\mathrm{Resurfacing}
+  &= \frac{\text{unchanged accepted findings re-reported}}{\text{unchanged accepted findings}} \\[6pt]
+\mathrm{Sensitivity}
+  &= \frac{\text{invalidated stale approvals}}{\text{approvals requiring invalidation}}
+  \label{eq:sensitivity}
+\end{align}
+Separate pure moves from semantic changes in the oracle.
+Do not count every rename as a correct invalidation.
+No accepted-finding oracle has been recorded, so the four rates above stay unmeasured.
+Report ambiguous matches and cross-version churn.
+For adversarial gate tests, use known vulnerable and benign paired fixtures under a protected base policy.
+Measure unauthorized green outcomes and benign false blocks.
+Section~\ref{sec:gate} is that fixture on one synthetic repository.
+It is not a completed attack-resistance evaluation.
+
+\section{Measured gate contract}
+\label{sec:gate}
+This section is a new run. It is not a transcription of the 26~November record.
+The executable is 5{,}597{,}696 bytes, written at 10:20:17 on 27~November 2026.
+Its SHA-256 is \texttt{AA6DB2C9 D6178980 56889714 6F872535 BC186C8F CC96A0E3 6A372075 D186D220}.
+The worktree was dirty, and the commit compiled into the file was not recorded.
+The analyzer listened on \path{127.0.0.1:3857}. The command was \texttt{scan . --backend local --precision high --no-llm}.
+Logs are under \path{benchmarks/independent-comparison/round3-freeze/runs/2026-11-27/gate-fixtures/}.
+
+The base commit \texttt{05a14d30dcc7} contains \path{App.java} and \path{README.md} only.
+The candidate adds \path{Secret.java}, whose string is the public AWS documentation example \texttt{AKIAIOSFODNN7EXAMPLE}, and \path{notes.md}.
+The expected outcomes were written to \path{PROTOCOL.md} before the run.
+The clean diff scan returned one critical \path{aws-access-key-id} finding on \path{Secret.java} and exit 1.
+Two changed files and five changed lines were in the diff, and the finding was on a changed line.
+
+\begin{table}[htbp]
+\centering
+\caption{Gate-contract fixture. Exit and finding count against the protocol; not precision or recall.}
+\label{tab:gate}
+\small
+\begin{tabularx}{\linewidth}{lYcc}
+\toprule
+Case & Contract & Exit & Findings \\
+\midrule
+Clean diff & Introduced critical finding fails the gate & 1 & 1 \\
+\hline
+Worktree ignore, no diff base & A local comment may suppress & 0 & 0 \\
+\hline
+Ignore, diff base & The base has no such comment, so the finding remains & 1 & 1 \\
+\hline
+Worktree config disables CWE-798 & A local config may suppress & 0 & 0 \\
+\hline
+Config, diff base & The base config does not disable the CWE & 1 & 1 \\
+\hline
+Worktree baseline & A local fingerprint may suppress & 0 & 0 \\
+\hline
+Baseline, diff base & The base has no baseline file & 1 & 1 \\
+\hline
+\path{notes.md} only & Prose is not a taint target and does not fail the gate & 0 & none \\
+\hline
+\path{Broken.java}, \texttt{--fail-on-parse} & An \texttt{ERROR} node is incomplete coverage & 1 & parse fail \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Three candidate-only suppression attempts were made under~\texttt{--diff-base}: an inline ignore, a config that disables CWE-798, and a baseline containing the fingerprint from the clean scan.
+None of the three hid the finding. The unauthorized-green count on this fixture is 0/3.
+For a binomial proportion, the Clopper--Pearson 95\% upper bound on \(0/3\) is \(1 - 0.05^{1/3} = 0.632\) one-sided and \(1 - 0.025^{1/3} = 0.708\) two-sided.
+The prose scan wrote no SARIF and exited 0. The benign false-block count is 0/1, with upper bounds 0.950 and 0.975.
+The finding is the public AWS example key, a secret pattern.
+The fixture does not contain a taint finding, a sanitizer-padded flow, or a \texttt{nosec}-style annotation.
+Semgrep and CodeQL were not run on these nine cases.
+The source now refuses a detected CI environment when \texttt{--diff-base} is absent.
+That refusal is not in any measured binary.
+The unparsable file exited 1 because \texttt{--fail-on-parse} was set.
+Without~\texttt{--diff-base}, the same three candidate edits did suppress the finding and exited 0.
+That is the local-scan behavior, not a pull-request gate.
+The service applies ignore comments to the source it receives.
+When a diff base is set, the CLI blanks those directives in the payload and applies comments, config, and the baseline from the base revision.
+A missing base file contributes no suppression.
+
+\section{PetClinic latency pilot}
+\label{sec:pilot}
+The same executable scanned PetClinic at \texttt{500158f73241}.
+The analyzer was already healthy on \path{127.0.0.1:3857} before these four runs.
+An earlier attempt the same morning exited 1 after 51.107\,s and wrote no SARIF.
+The saved line does not record a cause, and the captured stderr is empty.
+That attempt is not a latency sample and not a designed fail-closed result.
+The operating-system file cache was not flushed.
+\mbox{\texttt{--skip-cache}} was set on the first run of each pair.
+The second whole-tree run was slower than the first, so the pair is not evidence of a warm-cache speedup.
+A memory sampler ran on the same machine during every run.
+Recall is undefined: the findings were not labeled.
+
+The whole-tree scans each read 142 files and returned 2 critical and 2 high findings.
+The external walls were 75.036\,s and 94.012\,s.
+Both exited 1, which is the default high threshold, not a crash.
+The sink-only scans used diff base \mbox{\texttt{0d064b04958d}}, read 4 files and 36 changed lines, returned 0 findings, and exited 0.
+Their external walls were 11.569\,s and 6.403\,s.
+The CLI's own summaries were 74.82\,s, 92.97\,s, 10.66\,s, and 5.41\,s.
+No percentile is reported at \(n=2\).
+
+The CLI process-tree peaks, excluding the separately started analyzer, were 15{,}278{,}080, 25{,}055{,}232, 23{,}814{,}144, and 17{,}575{,}936 bytes.
+After the first whole-tree run, the analyzer process reached 738{,}967{,}552 bytes.
+That sample does not cover the first whole-tree run.
+Stage sums are in Table~\ref{tab:stages}.
+Taint task sums were 0.787\,s, 0.720\,s, 0.073\,s, and 0.042\,s.
+Analyze-call walls were 73.713\,s, 87.532\,s, 5.648\,s, and 3.647\,s.
+The pattern sum is inside the analyze call and is not the whole call.
+On the first whole-tree run, parse, DFG, taint, pattern, and gate sum to 33.805\,s against an analyze-call wall of 73.713\,s.
+The second sums to 39.332\,s against 87.532\,s.
+The first sink-only run sums to 2.443\,s against 5.648\,s.
+The trace-aware run sums to 111.405\,s against 198.206\,s.
+The remainder is inside the analyze call and is not named by the stage log.
+Pattern time is larger than taint time on every one of these rows.
+The gate interval includes comment suppression, the exec re-check, severity and policy filters, the noise filter, baseline membership, and the summary builder.
+The diff filter is subtracted from it.
+On the trace-aware run that remainder is 58.361\,s, against 0.766\,s on the first whole-tree run.
+The log does not split the remainder, so the difference is not attributed to a named step.
+Process-tree peaks for the analyzer were sampled only after the first whole-tree run.
+The other runs do not have that peak.
+One trace-aware run on the same pin and the same diff base scanned 142 files, dropped 4 off-diff findings, kept 0, and exited 0.
+The external wall was 259.294\,s. The CLI summary was 258.95\,s.
+Seventy-three files produced no data-flow graph. \texttt{--fail-on-parse} was not set, so that incomplete coverage did not change the exit code.
+The analyze-call wall was 198.206\,s. The pattern sum was 50.193\,s and the taint sum was 1.461\,s.
+At the pinned Juice Shop commit \texttt{c9f99228d9d5}, one explicit scan of \mbox{\path{.ai}}/\path{skills/write-tests/patterns/cypress.md} exited 0 in 0.388\,s, skipped the file as prose, and wrote no SARIF.
+That invocation is not the earlier seven-run series, and it is not pooled with it.
+The seven-run series was not repeated on this binary, and the original diff-scoped scan of that file was not repeated.
+One explicit skip does not replace that series.
+
+\section{Results to be completed and validity}
+\begin{table}[htbp]
+\centering
+\caption{Confirmatory results register. NR means not reported. Never substitute zero.}
+\label{tab:register}
+\small
+\begin{tabularx}{\linewidth}{clY}
+\toprule
+RQ & Primary endpoint & Result \\
+\midrule
+1 & Matched and native-policy \(P\), \(R\), and \(F_1\); fresh Java tracks & Counts in Tables~\ref{tab:prbag} and~\ref{tab:later}. \(P\), \(R\), and \(F_1\) remain NR. \\
+2 & Paired pull-request latency and recall by scope & Section~\ref{sec:pilot}. Recall undefined. \\
+3 & True and false positives removed by ablation & NR \\
+4 & History stability, inheritance, and resurfacing & NR \\
+5 & Unauthorized green and benign false-block rates & Fixture 0/3 and 0/1; Section~\ref{sec:gate}. Not a corpus. \\
+6 & Joint nondominated configurations & NR \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\noindent The confirmatory endpoints above are still unmeasured.
+No blinded multi-engine adjudication has been recorded, so \(\kappa\), \(P\), \(R\), and \(F_1\) stay NR.
+The Vul4J omissions and the mall track were not rerun, and no Juice Shop or Immich history has been replayed for Equations~(\ref{eq:stability})--(\ref{eq:sensitivity}).
+\texttt{cli-rust/build.rs} already embeds \texttt{git rev-parse HEAD} as \texttt{GIT\_COMMIT} and records whether the work tree was dirty.
+No public Zenodo or GitHub archive URL has been issued for this draft.
+
+Internal validity is threatened by backend drift, tuning overlap, unmatched rule coverage, and human-label bias.
+Construct validity is threatened by conflating alert volume with accuracy, nonaction with false positives, and CLI memory with total resources.
+External validity is limited to Java and JS/TS and a small number of projects.
+Statistical validity requires adequate independent pull requests and uncertainty estimates.
+Report failures, missing strata, and protocol deviations explicitly.
+
+\section{Conclusion}
+The preliminary data show a substantial scope-related latency difference on one PetClinic change, but trace-aware analysis costs much more and no recall preservation is established.
+Those counts come from the November release files.
+Section~\ref{sec:arch} describes a later source, and that source has not been measured on the same corpora.
+The four-repository bag reports alert counts and wall time only.
+It does not rank the engines.
+Current acceptance identity has documented security-relevant limitations.
+The proposed research protocol makes these trade-offs and gate trustworthiness testable.
+A completed comparative study requires independent labels, fresh frozen benchmarks, adversarial testing, history matching, and a controlled ablation.
+
+\clearpage
+\appendix
+\section{Quarantined historical scores}
+\label{app:historical}
+\begin{table}[htbp]
+\centering
+\caption{Historical Java tracks. Configuration-dependent, not a frozen CLI comparison. Vul4J is dropped: the record printed 3/11 and 2/11 inside a named set of 15, and it does not explain the four omitted entries. This table supports no claim in the body.}
+\label{tab:java}
+\small
+\begin{tabularx}{\linewidth}{lYYY}
+\toprule
+Track & Round 2 Jokalala & Round 2 CodeQL & P2 proxy Jokalala \\
+\midrule
+OWASP 197 & 93.8 score & 57.9 score & 93.8 \\
+Juliet 188 / 17 CWEs & 42.7 score; \(F_1\) 0.68 & 38.8 score & 52.6; \(F_1\) 0.75 \\
+Vul4J & dropped & dropped & dropped \\
+mall 519 production Java & 50 alerts; TP+LOW 0.51 & 33 alerts; TP+LOW 0.92 & 3 alerts; TP+LOW 1.00 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\noindent Round 2 freeze \texttt{18706400}, extension 2.7.2, CodeQL 2.27.5 / \path{java-queries} 1.12.1, with the build-mode conflict stated in the body.
+The P2 proxy reuses those corpora and the historical CodeQL results.
+Scores are \(100(\mathrm{TPR}-\mathrm{FPR})\), not \(F_1\).
+The mall P2 proxy of 3 alerts is too small, and not independent, to support superiority.
+
+\section{Artifact record}
+\label{app:record}
+The release file measured on 26~November 2026 is 5{,}559{,}296 bytes, written at 00:26:52.
+Its SHA-256 is \texttt{A44C3106 36CF8923 E250F392 4AA93A47 B423F1EA A3B2A36A 3E4E4B90 331FD350}.
+That digest names the file. The git commit compiled into it was not recorded.
+Repeated-run logs are \path{benchmarks/independent-comparison/rerun-2026-11-26/}.
+The offline four-repository bag used a different release file, SHA-256 \texttt{e99e9d89 553503a6 c217a3ad 1e0d484c 83a9405e 69ab282f 5cafc26a ab01a674}.
+Its logs are \path{benchmarks/engine-comparison/results/r41-p3-2026-11-26/}.
+That file also produced the local-backend rows in Table~\ref{tab:later}.
+It is not the gate-contract executable below.
+The 27~November local-backend SARIF files are under \path{benchmarks/independent-comparison/round3-freeze/runs/2026-11-27/}.
+The 27~November gate-contract executable is 5{,}597{,}696 bytes, written at 10:20:17.
+Its SHA-256 is \texttt{AA6DB2C9 D6178980 56889714 6F872535 BC186C8F CC96A0E3 6A372075 D186D220}.
+Its compiled commit was not recorded. The log directory is named in Section~\ref{sec:gate}.
+Later builds record \texttt{git rev-parse HEAD} through \texttt{cli-rust/build.rs} as \texttt{GIT\_COMMIT}, together with \texttt{GIT\_DIRTY}.
+That stamp names the commit seen at compile time. It does not assign a commit to the earlier files whose digests are listed above.
+A later release file, written at 15:02:17, is 5{,}603{,}328 bytes.
+Its SHA-256 is \texttt{5D6F77D8 95BB2DE8 629743F9 36A60E30 F9536A2F 7357ACA6 B5A0A949 7BAD1B8B}.
+The executable contains the compile-time commit \texttt{02d25ce31da5c016198ca801de9c90ff8cc47aa5}.
+The work tree was dirty, so this file is not a clean build of that commit.
+It was not used for the measurements above.
+Section~\ref{sec:arch} describes commit \texttt{ecc373aa9dfd64b337c6fe029a33cb3648bb340f} together with uncommitted analyzer edits.
+That source has no release-file digest in this record, and it was not used for the measurements above.
+No public archive URL is cited.
+
+\section*{Declarations and artifact availability}
+The author develops Jokalala Analyzer and has a competing interest.
+No funding source is stated, and no ORCID is recorded, in \record.
+The local archive index is \path{benchmarks/archive/README.md}.
+No public DOI or archive URL is supplied.
+Before submission, publish a versioned artifact with source and build instructions, corpus manifests, raw SARIF, logs, reviewer labels, scripts, and protocol deviations.
+This discussion draft is an editorial restructuring of that measurement record.
+The author must verify every claim and approve authorship and disclosures.
+
+\clearpage
+\begin{thebibliography}{20}
+\bibitem{arzt2014reviser} Steven Arzt and Eric Bodden.
+Reviser: Efficiently updating IDE-/IFDS-based data-flow analyses in response to incremental program changes.
+In \emph{ICSE '14}, pages 288--298, 2014. \url{https://doi.org/10.1145/2568225.2568243}.
+
+\bibitem{arzt2014flowdroid} Steven Arzt, Siegfried Rasthofer, Christian Fritz, Eric Bodden, Alexandre Bartel, Jacques Klein, Yves Le~Traon, Damien Octeau, and Patrick McDaniel.
+FlowDroid: Precise context, flow, field, object-sensitive and lifecycle-aware taint analysis for Android apps.
+In \emph{PLDI '14}, pages 259--269, 2014. \url{https://doi.org/10.1145/2594291.2594299}.
+
+\bibitem{bennett2024} Gareth Bennett, Tracy Hall, Emily Winter, and Steve Counsell.
+Semgrep*: Improving the limited performance of static application security testing (SAST) tools.
+In \emph{EASE 2024}, 2024. \url{https://doi.org/10.1145/3661167.3661262}.
+
+\bibitem{bessey2010} Al Bessey, Ken Block, Ben Chelf, Andy Chou, Bryan Fulton, Seth Hallem, Charles Henri-Gros, Asya Kamsky, Scott McPeak, and Dawson Engler.
+A few billion lines of code later: Using static analysis to find bugs in the real world.
+\emph{Communications of the ACM}, 53(2):66--75, 2010. \url{https://doi.org/10.1145/1646353.1646374}.
+
+\bibitem{boland2012} Tim Boland and Paul E. Black.
+Juliet 1.1 C/C++ and Java test suite.
+\emph{Computer}, 45(10):88--90, 2012. \url{https://doi.org/10.1109/MC.2012.345}.
+
+\bibitem{bui2022} Quang-Cuong Bui, Riccardo Scandariato, and Nicol\'as E. D\'iaz Ferreyra.
+Vul4J: A dataset of reproducible Java vulnerabilities geared towards the study of program repair techniques.
+In \emph{MSR '22}, pages 464--468, 2022. \url{https://doi.org/10.1145/3524842.3528482}.
+
+\bibitem{christakis2016} Maria Christakis and Christian Bird.
+What developers want and need from program analysis: An empirical study.
+In \emph{ASE '16}, pages 332--343, 2016. \mbox{\url{https://doi.org/10.1145/2970276.2970347}}.
+
+\bibitem{cousot1977} Patrick Cousot and Radhia Cousot.
+Abstract interpretation: A unified lattice model for static analysis of programs by construction or approximation of fixpoints.
+In \emph{POPL '77}, pages 238--252, 1977. \url{https://doi.org/10.1145/512950.512973}.
+
+\bibitem{sarif} Michael C. Fanning and Laurence J. Golding.
+Static Analysis Results Interchange Format (SARIF) Version 2.1.0.
+OASIS Committee Specification 01, 23 July 2019. \url{https://docs.oasis-open.org/sarif/sarif/v2.1.0/sarif-v2.1.0.html}.
+
+\bibitem{greshake2023} Kai Greshake, Sahar Abdelnabi, Shailesh Mishra, Christoph Endres, Thorsten Holz, and Mario Fritz.
+Not what you've signed up for: Compromising real-world LLM-integrated applications with indirect prompt injection.
+In \emph{AISec '23}, pages 79--90, 2023. \url{https://doi.org/10.1145/3605764.3623985}.
+
+\bibitem{heckman2011} Sarah Heckman and Laurie Williams.
+A systematic literature review of actionable alert identification techniques for automated static code analysis.
+\emph{Information and Software Technology}, 53(4):363--387, 2011. \url{https://doi.org/10.1016/j.infsof.2010.12.007}.
+
+\bibitem{johnson2013} Brittany Johnson, Yoonki Song, Emerson Murphy-Hill, and Robert Bowdidge.
+Why don't software developers use static analysis tools to find bugs?
+In \emph{ICSE '13}, pages 672--681, 2013. \url{https://doi.org/10.1109/ICSE.2013.6606613}.
+
+\bibitem{li2025} Ziyang Li, Saikat Dutta, and Mayur Naik.
+IRIS: LLM-assisted static analysis for detecting security vulnerabilities.
+In \emph{ICLR '25}, 2025. \mbox{\url{https://arxiv.org/abs/2405.17238}}.
+
+\bibitem{livshits2005} V.\ Benjamin Livshits and Monica S. Lam.
+Finding security vulnerabilities in Java applications with static analysis.
+In \emph{USENIX Security '05}, pages 271--286, 2005.
+
+\bibitem{cwe1104} MITRE.
+CWE-1104: Use of unmaintained third party components.
+\mbox{\url{https://cwe.mitre.org/data/definitions/1104.html}}.
+
+\bibitem{owaspbenchmark} OWASP Foundation.
+OWASP Benchmark Project.
+\url{https://owasp.org/www-project-benchmark/}.
+Scorecards report the mean, over vulnerability categories, of true-positive rate minus false-positive rate.
+
+\bibitem{reps1995} Thomas Reps, Susan Horwitz, and Mooly Sagiv.
+Precise interprocedural dataflow analysis via graph reachability.
+In \emph{POPL '95}, pages 49--61, 1995. \url{https://doi.org/10.1145/199448.199462}.
+
+\bibitem{sadowski2018} Caitlin Sadowski, Edward Aftandilian, Alex Eagle, Liam Miller-Cushon, and Ciera Jaspan.
+Lessons from building static analysis tools at Google.
+\emph{Communications of the ACM}, 61(4):58--66, 2018. \mbox{\url{https://doi.org/10.1145/3188720}}.
+
+\bibitem{sadowski2015} Caitlin Sadowski, Jeffrey van Gogh, Ciera Jaspan, Emma S\"oderberg, and Collin Winter.
+Tricorder: Building a program analysis ecosystem.
+In \emph{ICSE '15}, pages 598--608, 2015. \mbox{\url{https://doi.org/10.1109/ICSE.2015.76}}.
+
+\bibitem{spacco2006} Jaime Spacco, David Hovemeyer, and William Pugh.
+Tracking defect warnings across versions.
+In \emph{MSR '06}, pages 133--136, 2006. \url{https://doi.org/10.1145/1137983.1138014}.
+
+\bibitem{yamaguchi2014} Fabian Yamaguchi, Nico Golde, Daniel Arp, and Konrad Rieck.
+Modeling and discovering vulnerabilities with code property graphs.
+In \emph{IEEE Symposium on Security and Privacy}, pages 590--604, 2014. \url{https://doi.org/10.1109/SP.2014.44}.
+
+\bibitem{distefano2019} Dino Distefano, Manuel F\"ahndrich, Francesco Logozzo, and Peter W. O'Hearn.
+Scaling static analyses at Facebook.
+\emph{Communications of the ACM}, 62(8):62--70, 2019. \url{https://doi.org/10.1145/3338112}.
+
+\bibitem{avgustinov2015} Pavel Avgustinov, Arthur I. Baars, Anders S. Henriksen, Greg Lavender, Galen Menzel, Oege de Moor, Max Sch\"afer, and Julian Tibble.
+Tracking static analysis violations over time to capture developer characteristics.
+In \emph{ICSE 2015}, pages 437--447, 2015. \url{https://doi.org/10.1109/ICSE.2015.62}.
+\end{thebibliography}
+
+\noindent The Joern, Infer, and Avgustinov rows cite the primary papers above.
+A version-specific capability audit of the tools that were actually run is still required before any priority claim.
+
+\end{document}

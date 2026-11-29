@@ -1,0 +1,4 @@
+Skipped 2 prose file(s); taint analysis does not run on Markdown
+Scanning 3 files…
+STAGE_MS startup=228 discovery=4 analyze_wall=987 parse=0 dfg=2 taint=0 pattern=38 gate=8 diff=0 sarif=2
+✗ error: Parse coverage: 1 file(s) produced no data-flow graph: accepted.json

@@ -1,0 +1,8 @@
+﻿started_utc=2026-11-26T15:13:22.0403097Z
+argv=database analyze <existing petclinic db> --format=sarifv2.1.0 --output=codeql.sarif codeql/java-queries:codeql-suites/java-security-extended.qls
+db=c:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\independent-comparison\rerun-2026-11-26\diff-base\petclinic-codeql\db
+exit=0
+wall_s=108.149
+peak_working_set_mb_parent=3.84
+peak_working_set_mb_process_tree=304.5
+note=re-analyze of the 26 Nov database; not a volume-table row; no diff flag; create was not repeated

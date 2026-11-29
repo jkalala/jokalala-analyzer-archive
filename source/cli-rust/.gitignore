@@ -1,0 +1,47 @@
+# Rust build artifacts
+/target/
+/dist/
+
+# Cargo lock (keep for binary projects)
+# Cargo.lock
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Node.js (analyzer service)
+analyzer-service/node_modules/
+analyzer-service/dist/
+analyzer-service/*.log
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Logs
+*.log
+logs/
+
+# Test artifacts
+*.profraw
+coverage/
+
+# Release artifacts
+*.tar.gz
+*.zip
+checksums.sha256
+
+# Local platform binaries (published via platform packages, never commit)
+npm/jokalala-cli/lib/jokalala
+npm/jokalala-cli/lib/jokalala.exe
+npm/jokalala-cli/lib/*.exe
+*.exe
+!scripts/**/*.exe

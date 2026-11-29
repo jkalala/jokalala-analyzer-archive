@@ -1,0 +1,27 @@
+{
+  "target": "petclinic",
+  "role": "precision",
+  "language": "java",
+  "commit": "500158f732419217507c7656904b8e6aa1bcc0d6",
+  "diffBase": null,
+  "notes": [],
+  "runs": [
+    {
+      "engine": "jokalala-pr",
+      "seconds": 194.96,
+      "exitCode": 0,
+      "argv": [
+        "c:\\Users\\joaqu\\jokalala\\sprint-p2-wt\\cli-rust\\target\\debug\\jokalala.exe",
+        "scan",
+        ".",
+        "--precision",
+        "high",
+        "--no-llm",
+        "--output",
+        "sarif",
+        "--output-file",
+        "C:\\Users\\joaqu\\jokalala\\sprint-p2-wt\\benchmarks\\engine-comparison\\results\\petclinic-jokalala\\jokalala-pr.sarif"
+      ]
+    }
+  ]
+}

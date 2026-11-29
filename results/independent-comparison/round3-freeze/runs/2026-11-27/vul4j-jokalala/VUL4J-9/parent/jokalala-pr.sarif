@@ -1,0 +1,330 @@
+{
+  "$schema": "https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "Jokalala Security Analyzer",
+          "version": "0.2.21",
+          "informationUri": "https://jokalala.com",
+          "rules": [
+            {
+              "id": "CWE-502",
+              "name": "Deserialization of Untrusted Data",
+              "shortDescription": {
+                "text": "Deserialization of Untrusted Data"
+              },
+              "fullDescription": {
+                "text": "Untrusted data deserialized without validation - may lead to Remote Code Execution (RCE) (Detected by 3 patterns)"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "helpUri": "https://cwe.mitre.org/data/definitions/502.html",
+              "help": {
+                "text": "Never deserialize untrusted data. For Java, use ObjectInputFilter or avoid ObjectInputStream entirely. For Python, use yaml.safe_load() instead of yaml.load(). For PHP, avoid unserialize() with user input.",
+                "markdown": "**Deserialization of Untrusted Data**\n\nUntrusted data deserialized without validation - may lead to Remote Code Execution (RCE) (Detected by 3 patterns)\n\nNever deserialize untrusted data. For Java, use ObjectInputFilter or avoid ObjectInputStream entirely. For Python, use yaml.safe_load() instead of yaml.load(). For PHP, avoid unserialize() with user input."
+              },
+              "properties": {
+                "security-severity": "9.0",
+                "tags": [
+                  "security",
+                  "CWE-502"
+                ]
+              }
+            },
+            {
+              "id": "CWE-22",
+              "name": "path_traversal",
+              "shortDescription": {
+                "text": "path_traversal"
+              },
+              "fullDescription": {
+                "text": "File path taken from a variable without canonicalization / base-dir check"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "helpUri": "https://cwe.mitre.org/data/definitions/22.html",
+              "help": {
+                "text": "Resolve the user-supplied name against a fixed base directory, normalize it, and require the result to stay inside that directory before opening it. Reject \"..\" segments and absolute paths.\n\nRecommended libraries: java.nio.file.Path.normalize(), File.getCanonicalPath(), Spring StringUtils.cleanPath\n\nExample:\n// Java\nPath base = Paths.get(\"/safe/directory\").toRealPath();\nPath target = base.resolve(userInput).normalize();\nif (!target.startsWith(base)) {\n  throw new SecurityException(\"Invalid path\");\n}",
+                "markdown": "**path_traversal**\n\nFile path taken from a variable without canonicalization / base-dir check\n\nResolve the user-supplied name against a fixed base directory, normalize it, and require the result to stay inside that directory before opening it. Reject \"..\" segments and absolute paths.\n\nRecommended libraries: java.nio.file.Path.normalize(), File.getCanonicalPath(), Spring StringUtils.cleanPath\n\nExample:\n// Java\nPath base = Paths.get(\"/safe/directory\").toRealPath();\nPath target = base.resolve(userInput).normalize();\nif (!target.startsWith(base)) {\n  throw new SecurityException(\"Invalid path\");\n}"
+              },
+              "properties": {
+                "security-severity": "9.0",
+                "tags": [
+                  "security",
+                  "CWE-22"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "CWE-502",
+          "level": "error",
+          "message": {
+            "text": "Untrusted data deserialized without validation - may lead to Remote Code Execution (RCE) (Detected by 3 patterns)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/org/apache/commons/configuration2/YAMLConfiguration.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 69,
+                  "startColumn": 51,
+                  "snippet": {
+                    "text": "yaml.load(in)"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "a1b38e9fe65bc0026d22f8f1397e6dff836a05c50dc3e7da6f3306bee19ba648",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 72,
+            "detectionSources": [
+              "pattern"
+            ]
+          }
+        },
+        {
+          "ruleId": "CWE-502",
+          "level": "error",
+          "message": {
+            "text": "Untrusted data deserialized without validation - may lead to Remote Code Execution (RCE) (Detected by 3 patterns)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/org/apache/commons/configuration2/YAMLConfiguration.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 84,
+                  "startColumn": 51,
+                  "snippet": {
+                    "text": "yaml.load(in)"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "0efc3a5be5554e60cd7dd33009c2d0784b3c61797e96668c176fc86fe02d198c",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 72,
+            "detectionSources": [
+              "pattern"
+            ]
+          }
+        },
+        {
+          "ruleId": "CWE-502",
+          "level": "error",
+          "message": {
+            "text": "Untrusted data deserialized without validation - may lead to Remote Code Execution (RCE) (Detected by 3 patterns)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/org/apache/commons/configuration2/YAMLConfiguration.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 121,
+                  "startColumn": 51,
+                  "snippet": {
+                    "text": "yaml.load(in)"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "a1b38e9fe65bc0026d22f8f1397e6dff836a05c50dc3e7da6f3306bee19ba648",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 72,
+            "detectionSources": [
+              "pattern"
+            ]
+          }
+        },
+        {
+          "ruleId": "CWE-502",
+          "level": "error",
+          "message": {
+            "text": "Untrusted data deserialized without validation - may lead to Remote Code Execution (RCE) (Detected by 3 patterns)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/org/apache/commons/configuration2/YAMLConfiguration.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 136,
+                  "startColumn": 51,
+                  "snippet": {
+                    "text": "yaml.load(in)"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "0efc3a5be5554e60cd7dd33009c2d0784b3c61797e96668c176fc86fe02d198c",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 72,
+            "detectionSources": [
+              "pattern"
+            ]
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "error",
+          "message": {
+            "text": "File path taken from a variable without canonicalization / base-dir check"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/test/java/org/apache/commons/configuration2/TestYAMLConfiguration.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 50,
+                  "startColumn": 0,
+                  "snippet": {
+                    "text": "path_traversal"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "c99d36103e504300b03a6f55ebe9fe4664ec6d34128c84d634245b01088e3d2e",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 88
+          }
+        }
+      ],
+      "invocations": [
+        {
+          "executionSuccessful": true,
+          "properties": {
+            "jokalalaProvenance": {
+              "analyzerPackage": "jokalala-cli@0.2.21",
+              "argv": [
+                "C:\\Users\\joaqu\\jokalala\\sprint-p2-wt\\cli-rust\\target\\release\\jokalala.exe",
+                "scan",
+                ".",
+                "--backend",
+                "local",
+                "--precision",
+                "high",
+                "--no-llm",
+                "--output",
+                "sarif",
+                "--output-file",
+                "benchmarks\\independent-comparison\\round3-freeze\\runs\\2026-11-27\\vul4j-jokalala\\VUL4J-9\\parent\\jokalala-pr.sarif"
+              ],
+              "backend": "local",
+              "backendFallback": false,
+              "backendLabel": "local analyzer service",
+              "cliBinarySha256": "e99e9d89553503a6c217a3ad1e0d484c83a9405e69ab282f5cafc26aab01a674",
+              "cliVersion": "0.2.21",
+              "gitCommit": "a8d8ae87257a579b4a3c62b293db8b2ce3cf7171",
+              "gitDirty": true,
+              "host": {
+                "arch": "x86_64",
+                "os": "windows"
+              },
+              "policyPacks": [],
+              "profile": "pr",
+              "schemaVersion": "jokalala-provenance-1"
+            }
+          },
+          "commandLine": "C:\\Users\\joaqu\\jokalala\\sprint-p2-wt\\cli-rust\\target\\release\\jokalala.exe scan . --backend local --precision high --no-llm --output sarif --output-file benchmarks\\independent-comparison\\round3-freeze\\runs\\2026-11-27\\vul4j-jokalala\\VUL4J-9\\parent\\jokalala-pr.sarif",
+          "arguments": [
+            "C:\\Users\\joaqu\\jokalala\\sprint-p2-wt\\cli-rust\\target\\release\\jokalala.exe",
+            "scan",
+            ".",
+            "--backend",
+            "local",
+            "--precision",
+            "high",
+            "--no-llm",
+            "--output",
+            "sarif",
+            "--output-file",
+            "benchmarks\\independent-comparison\\round3-freeze\\runs\\2026-11-27\\vul4j-jokalala\\VUL4J-9\\parent\\jokalala-pr.sarif"
+          ]
+        }
+      ],
+      "originalUriBaseIds": {
+        "%SRCROOT%": {
+          "description": {
+            "text": "Repository root"
+          },
+          "uri": "file:///C:/Users/joaqu/jokalala/sprint-p2-wt/benchmarks/independent-comparison/round3-freeze/vul4j-filesets/VUL4J-9/parent/"
+        }
+      },
+      "properties": {
+        "jokalalaProvenance": {
+          "analyzerPackage": "jokalala-cli@0.2.21",
+          "argv": [
+            "C:\\Users\\joaqu\\jokalala\\sprint-p2-wt\\cli-rust\\target\\release\\jokalala.exe",
+            "scan",
+            ".",
+            "--backend",
+            "local",
+            "--precision",
+            "high",
+            "--no-llm",
+            "--output",
+            "sarif",
+            "--output-file",
+            "benchmarks\\independent-comparison\\round3-freeze\\runs\\2026-11-27\\vul4j-jokalala\\VUL4J-9\\parent\\jokalala-pr.sarif"
+          ],
+          "backend": "local",
+          "backendFallback": false,
+          "backendLabel": "local analyzer service",
+          "cliBinarySha256": "e99e9d89553503a6c217a3ad1e0d484c83a9405e69ab282f5cafc26aab01a674",
+          "cliVersion": "0.2.21",
+          "gitCommit": "a8d8ae87257a579b4a3c62b293db8b2ce3cf7171",
+          "gitDirty": true,
+          "host": {
+            "arch": "x86_64",
+            "os": "windows"
+          },
+          "policyPacks": [],
+          "profile": "pr",
+          "schemaVersion": "jokalala-provenance-1"
+        }
+      }
+    }
+  ]
+}

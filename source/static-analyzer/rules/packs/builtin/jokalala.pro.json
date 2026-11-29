@@ -1,0 +1,72 @@
+{
+  "id": "jokalala.pro",
+  "name": "Jokalala Pro — authz, resources, org heuristics",
+  "version": "1.0.0",
+  "description": "Pro-tier rules: missing auth before sensitive handlers, resource lifecycle heuristics. Loaded by default CLI packs and `--pro`.",
+  "author": "Jokalala",
+  "license": "MIT",
+  "rules": [
+    {
+      "id": "js-req-handler-secret-without-auth",
+      "cweId": "CWE-862",
+      "name": "Missing auth before secret access",
+      "category": "auth-bypass",
+      "severity": "high",
+      "languages": ["javascript", "typescript"],
+      "patterns": [
+        {
+          "type": "regex",
+          "value": "function\\s+\\w+\\s*\\(\\s*req\\b[^)]*\\)\\s*\\{(?:(?!requireAuth\\s*\\(|ensureAuth\\s*\\(|checkAuth\\s*\\(|isAuthenticated\\s*\\(|authorize\\s*\\()[^}])*\\bgetSecret\\s*\\(",
+          "flags": "gis"
+        }
+      ],
+      "message": "Request handler reaches getSecret() without an auth check (requireAuth/ensureAuth/checkAuth)",
+      "recommendation": "Call requireAuth(req) (or equivalent) before accessing secrets or privileged data",
+      "owaspCategory": "A01:2021 - Broken Access Control"
+    },
+    {
+      "id": "js-req-handler-vault-query-without-auth",
+      "cweId": "CWE-862",
+      "name": "Missing auth before vault/secret query",
+      "category": "auth-bypass",
+      "severity": "high",
+      "languages": ["javascript", "typescript"],
+      "patterns": [
+        {
+          "type": "regex",
+          "value": "function\\s+\\w+\\s*\\(\\s*req\\b[^)]*\\)\\s*\\{(?:(?!requireAuth\\s*\\(|ensureAuth\\s*\\(|checkAuth\\s*\\(|isAuthenticated\\s*\\()[^}])*(?:db|database|conn)\\.query\\s*\\(\\s*['\"`][^'\"`]*\\b(?:secret|vault|password|credential)",
+          "flags": "gis"
+        }
+      ],
+      "message": "Request handler runs a sensitive DB query without an auth check",
+      "recommendation": "Enforce authentication/authorization before querying secrets or vault tables",
+      "owaspCategory": "A01:2021 - Broken Access Control"
+    },
+    {
+      "id": "js-fs-opensync-without-close",
+      "cweId": "CWE-775",
+      "name": "fs.openSync without closeSync in same file",
+      "category": "resource-leaks",
+      "severity": "medium",
+      "languages": ["javascript", "typescript"],
+      "patterns": [
+        {
+          "type": "regex",
+          "value": "fs\\.openSync\\s*\\(",
+          "flags": "g"
+        },
+        {
+          "type": "pattern-not",
+          "pattern": {
+            "type": "regex",
+            "value": "fs\\.closeSync\\s*\\(",
+            "flags": "g"
+          }
+        }
+      ],
+      "message": "File descriptor opened with fs.openSync but no fs.closeSync in this file",
+      "recommendation": "Always close handles (fs.closeSync) or use fs.promises APIs with try/finally",
+      "owaspCategory": "A04:2021 - Insecure Design"
+    }
+  ]
+}

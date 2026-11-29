@@ -1,0 +1,27 @@
+{
+  "seed": 20261126,
+  "targetCount": 188,
+  "selectedCount": 188,
+  "listSha256": "ec1439e1139aefd4418f1e652e5e60e3fd65e890f32d98e2ae4773241c696ead",
+  "sourceRoot": "C:\\Users\\joaqu\\Downloads\\juliet-raw",
+  "excludedBasenameCount": 188,
+  "cweStrata": {
+    "CWE113": 17,
+    "CWE134": 15,
+    "CWE23": 11,
+    "CWE259": 17,
+    "CWE319": 11,
+    "CWE327": 8,
+    "CWE328": 8,
+    "CWE338": 8,
+    "CWE36": 11,
+    "CWE601": 13,
+    "CWE614": 8,
+    "CWE643": 10,
+    "CWE78": 11,
+    "CWE80": 10,
+    "CWE83": 9,
+    "CWE89": 11,
+    "CWE90": 10
+  }
+}

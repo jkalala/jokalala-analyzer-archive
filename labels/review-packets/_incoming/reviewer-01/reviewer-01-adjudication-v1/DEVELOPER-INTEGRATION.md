@@ -1,0 +1,3 @@
+# Integration
+
+Use repository + row as the stable sample identifier, verify file/line/ruleId/CWE against the original sample, and retain duplicates. Import aiDraftLabel separately; never copy it automatically to reviewer1Label. Empty labels remain unresolved. Keep original files immutable. Obtain signed reviewer approval, freeze both independent assignments, calculate agreement on paired valid labels with missingness reported, then resolve disagreements. Join to engine SARIF only with validated matching and scope; the current sample is Semgrep-only. Report alert-level versus vulnerability-level metrics separately. Do not overwrite the official adjudication dataset with these drafts.

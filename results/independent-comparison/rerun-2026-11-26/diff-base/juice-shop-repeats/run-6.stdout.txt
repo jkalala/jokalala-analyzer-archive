@@ -1,0 +1,8 @@
+Diff-scope: 1 finding(s) on changed lines (dropped 0 off-diff; 1 files / 1 lines in diff)
+✓ SARIF report saved to c:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\independent-comparison\rerun-2026-11-26\diff-base\juice-shop-repeats\run-6.sarif
+
+── Summary ───────────────────────────────────────
+
+  ✗ 0 critical   ✗ 1 high   ⚠ 0 medium   ● 0 low
+  1 files scanned, 1 with issues, in 5.67s
+

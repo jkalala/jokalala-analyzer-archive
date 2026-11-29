@@ -1,0 +1,10 @@
+﻿ended_utc=2026-11-27T07:09:47.1026955Z
+argv=scan . --backend local --precision high --no-llm --output sarif --output-file jokalala-pr.sarif
+binary=C:\Users\joaqu\jokalala\sprint-p2-wt\cli-rust\target\release\jokalala.exe
+list=juliet3-file-list.txt paths=188
+list_sha256_note=recorded pin matches SHA-256 of the 188 paths joined by LF with no trailing newline
+exit=0
+wall_s=330.444
+peak_working_set_mb=16.83
+copied_java=188
+note=Not labeled. Not a Round 3 score. File cache was not flushed.

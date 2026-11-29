@@ -1,0 +1,8 @@
+﻿codeql=C:\Users\joaqu\AppData\Local\codeql-2.27.5\codeql\codeql.exe
+version=2.27.5
+suite=codeql/java-queries:codeql-suites/java-security-extended.qls
+build_mode=none
+source=C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\independent-comparison\round3-freeze\runs\2026-11-27\juliet3-src
+name=create exit=0 wall_s=283.017
+create_note=database create exit 0 in 283.017 s. The wrapper treated the log line as a failure and did not start analyze. Analyze is a later invocation of the same database.
+name=analyze exit=0 wall_s=175.784

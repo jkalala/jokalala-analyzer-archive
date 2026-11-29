@@ -1,0 +1,10 @@
+﻿date=2026-11-26
+codeql=C:\Users\joaqu\AppData\Local\codeql-2.27.5\codeql\codeql.exe
+version=2.27.5
+repo=c:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\petclinic
+HEAD=500158f732419217507c7656904b8e6aa1bcc0d6
+buildMode=none
+suite=codeql/java-queries:codeql-suites/java-security-extended.qls
+note=whole-database create and analyze; diff restriction is a later count of result locations, not a CodeQL diff flag
+phase=create exit=0 wallSeconds=1172.838
+phase=analyze exit=0 wallSeconds=181.797

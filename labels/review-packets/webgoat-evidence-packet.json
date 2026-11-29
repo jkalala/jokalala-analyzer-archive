@@ -1,0 +1,1157 @@
+{
+  "target": "webgoat",
+  "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+  "status": "Draft notes only. matthew_label and frederico_label are for human sign-off and are empty.",
+  "rows": [
+    {
+      "id": "webgoat-001",
+      "file": ".github/dependabot.yml",
+      "line": 7,
+      "cwe": "CWE-829",
+      "ruleId": "package_managers.dependabot.dependabot-missing-cooldown.dependabot-missing-cooldown",
+      "code_snippet": "1|version: 2\n2|updates:\n3|    -   package-ecosystem: \"github-actions\"\n4|        directory: \"/\"\n5|        schedule:\n6|            interval: \"weekly\"\n7|    -   package-ecosystem: \"maven\"\n8|        directory: \"/\"\n9|        schedule:\n10|            interval: \"weekly\"\n11|    -   package-ecosystem: \"docker\"\n12|        directory: \"/\"\n13|        schedule:",
+      "subagent_a": {
+        "draft_label": "Info",
+        "confidence": "high",
+        "source_to_sink_summary": "dependabot.yml schedules weekly updates for github-actions, maven, and docker, and none of the entries set a cooldown. A newly published compromised release can be opened as an update immediately. The file does not pin a malicious package or embed a credential.",
+        "code_snippet": "1|version: 2\n2|updates:\n3|    -   package-ecosystem: \"github-actions\"\n4|        directory: \"/\"\n5|        schedule:\n6|            interval: \"weekly\"\n7|    -   package-ecosystem: \"maven\"\n8|        directory: \"/\"\n9|        schedule:\n10|            interval: \"weekly\"\n11|    -   package-ecosystem: \"docker\"\n12|        directory: \"/\"\n13|        schedule:"
+      },
+      "subagent_b": {
+        "draft_label": "Info",
+        "confidence": "high",
+        "source_to_sink_summary": "dependabot.yml schedules weekly github-actions, maven, and docker updates and does not set a cooldown. A newly published malicious release can be opened as an update immediately. That is a supply-chain timing control, not a vulnerable application sink.",
+        "code_snippet": "version: 2\nupdates:\n    -   package-ecosystem: \"github-actions\"\n        directory: \"/\"\n        schedule:\n            interval: \"weekly\"\n    -   package-ecosystem: \"maven\"\n        directory: \"/\"\n        schedule:\n            interval: \"weekly\"\n    -   package-ecosystem: \"docker\"\n        directory: \"/\"\n        schedule:\n            interval: \"weekly\""
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "webgoat-002",
+      "file": "src/main/resources/lessons/authbypass/html/AuthBypass.html",
+      "line": 23,
+      "cwe": "CWE-352",
+      "ruleId": "python.django.security.django-no-csrf-token.django-no-csrf-token",
+      "code_snippet": "17|            <!-- using attack-form class on your form, will allow your request to be ajaxified and stay within the display framework for webgoat -->\n18|            <!-- you can write your own custom forms, but standard form submission will take you to your endpoint and outside of the WebGoat framework -->\n19|            <!-- of course, you can write your own ajax submission /handling in your own javascript if you like -->\n20|\n21|            <!-- modify the action to point to the intended endpoint and set other attributes as desired -->\n22|            <script th:src=\"@{/lesson_js/bypass.js}\" />\n23|            <form class=\"attack-form\" accept-charset=\"UNKNOWN\" id=\"verify-account-form\"\n24|                  method=\"POST\" name=\"form\"\n25|                  successCallback=\"onBypassResponse\"\n26|                  th:action=\"@{/auth-bypass/verify-account}\">\n27|                <p>Verify Your Account by answering the questions below:</p>\n28|\n29|                <p>What is the name of your favorite teacher?</p>",
+      "subagent_a": {
+        "draft_label": "FP",
+        "confidence": "high",
+        "source_to_sink_summary": "AuthBypass.html line 23 is a Thymeleaf attack-form that posts to /auth-bypass/verify-account. The django-no-csrf-token rule looks for a Django {% csrf_token %} tag, and this file is not a Django template. The match is a cross-framework syntactic alarm on a lesson form.",
+        "code_snippet": "17|            <!-- using attack-form class on your form, will allow your request to be ajaxified and stay within the display framework for webgoat -->\n18|            <!-- you can write your own custom forms, but standard form submission will take you to your endpoint and outside of the WebGoat framework -->\n19|            <!-- of course, you can write your own ajax submission /handling in your own javascript if you like -->\n20|\n21|            <!-- modify the action to point to the intended endpoint and set other attributes as desired -->\n22|            <script th:src=\"@{/lesson_js/bypass.js}\" />\n23|            <form class=\"attack-form\" accept-charset=\"UNKNOWN\" id=\"verify-account-form\"\n24|                  method=\"POST\" name=\"form\"\n25|                  successCallback=\"onBypassResponse\"\n26|                  th:action=\"@{/auth-bypass/verify-account}\">\n27|                <p>Verify Your Account by answering the questions below:</p>\n28|\n29|                <p>What is the name of your favorite teacher?</p>"
+      },
+      "subagent_b": {
+        "draft_label": "FP",
+        "confidence": "high",
+        "source_to_sink_summary": "The form at line 23 is a Thymeleaf lesson form posting to /auth-bypass/verify-account. The check looks for Django's {% csrf_token %}, which this template engine never emits. WebGoat turns Spring CSRF off globally in WebSecurityConfig, and this page is the exercise UI rather than a Django view missing its token.",
+        "code_snippet": "            <script th:src=\"@{/lesson_js/bypass.js}\" />\n            <form class=\"attack-form\" accept-charset=\"UNKNOWN\" id=\"verify-account-form\"\n                  method=\"POST\" name=\"form\"\n                  successCallback=\"onBypassResponse\"\n                  th:action=\"@{/auth-bypass/verify-account}\">\n                <p>Verify Your Account by answering the questions below:</p>\n\n                <p>What is the name of your favorite teacher?</p>\n                <input name=\"secQuestion0\" value=\"\" type=\"TEXT\" /><br/>\n\n                <p>What is the name of the street you grew up on?</p>\n                <input name=\"secQuestion1\" value=\"\" type=\"TEXT\" /><br/><br />"
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "webgoat-003",
+      "file": "src/main/resources/lessons/hijacksession/html/HijackSession.html",
+      "line": 5,
+      "cwe": "CWE-353",
+      "ruleId": "html.security.audit.missing-integrity.missing-integrity",
+      "code_snippet": "1|<!DOCTYPE html>\n2|\n3|<html xmlns:th=\"http://www.thymeleaf.org\">\n4|\n5|<link rel=\"stylesheet\" type=\"text/css\"\n6|\thref=\"http://code.jquery.com/ui/1.9.1/themes/base/jquery-ui.css\" />\n7|\n8|<!-- 1 -->\n9|<div class=\"lesson-page-wrapper\">\n10|\t<div class=\"adoc-content\" th:replace=\"~{doc:lessons/hijacksession/documentation/HijackSession_plan.adoc}\"></div>\n11|</div>",
+      "subagent_a": {
+        "draft_label": "Info",
+        "confidence": "medium",
+        "source_to_sink_summary": "HijackSession.html loads http://code.jquery.com/ui/1.9.1/themes/base/jquery-ui.css with no integrity or crossorigin attribute. The resource is a third-party stylesheet over cleartext HTTP, so a network attacker can replace the CSS. The tag is not a script sink.",
+        "code_snippet": "1|<!DOCTYPE html>\n2|\n3|<html xmlns:th=\"http://www.thymeleaf.org\">\n4|\n5|<link rel=\"stylesheet\" type=\"text/css\"\n6|\thref=\"http://code.jquery.com/ui/1.9.1/themes/base/jquery-ui.css\" />\n7|\n8|<!-- 1 -->\n9|<div class=\"lesson-page-wrapper\">\n10|\t<div class=\"adoc-content\" th:replace=\"~{doc:lessons/hijacksession/documentation/HijackSession_plan.adoc}\"></div>\n11|</div>"
+      },
+      "subagent_b": {
+        "draft_label": "Info",
+        "confidence": "high",
+        "source_to_sink_summary": "Line 5 loads jquery-ui.css over http://code.jquery.com without a subresource integrity attribute. An on-path attacker could replace the stylesheet. The tag is CSS, so this is a third-party integrity gap rather than a script sink fed by application input.",
+        "code_snippet": "<!DOCTYPE html>\n\n<html xmlns:th=\"http://www.thymeleaf.org\">\n\n<link rel=\"stylesheet\" type=\"text/css\"\n\thref=\"http://code.jquery.com/ui/1.9.1/themes/base/jquery-ui.css\" />\n\n<!-- 1 -->\n<div class=\"lesson-page-wrapper\">\n\t<div class=\"adoc-content\" th:replace=\"~{doc:lessons/hijacksession/documentation/HijackSession_plan.adoc}\"></div>\n</div>"
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "webgoat-004",
+      "file": "src/main/resources/lessons/lessontemplate/html/LessonTemplate.html",
+      "line": 48,
+      "cwe": "CWE-352",
+      "ruleId": "python.django.security.django-no-csrf-token.django-no-csrf-token",
+      "code_snippet": "42|            <div class=\"assignment-success\"><i class=\"fa fa-2 fa-check hidden\" aria-hidden=\"true\"></i></div>\n43|            <!-- using attack-form class on your form, will allow your request to be ajaxified and stay within the display framework for webgoat -->\n44|            <!-- you can write your own custom forms, but standard form submission will take you to your endpoint and outside of the WebGoat framework -->\n45|            <!-- of course, you can write your own ajax submission /handling in your own javascript if you like -->\n46|\n47|            <!-- modify the action to point to the intended endpoint and set other attributes as desired -->\n48|            <form class=\"attack-form\" accept-charset=\"UNKNOWN\"\n49|                  method=\"POST\" name=\"form\"\n50|                  th:action=\"@{/lesson-template/sample-attack}\">\n51|                <table>\n52|                    <tr>\n53|                        <td>two random params</td>\n54|                        <td>parameter 1:<input name=\"param1\" value=\"\" type=\"TEXT\" /></td>",
+      "subagent_a": {
+        "draft_label": "FP",
+        "confidence": "high",
+        "source_to_sink_summary": "LessonTemplate.html line 48 is a Thymeleaf form posting to /lesson-template/sample-attack, which SampleAttack handles. The cited rule requires a Django csrf_token tag that Thymeleaf files never contain. The finding is a framework mismatch on this sample lesson form.",
+        "code_snippet": "42|            <div class=\"assignment-success\"><i class=\"fa fa-2 fa-check hidden\" aria-hidden=\"true\"></i></div>\n43|            <!-- using attack-form class on your form, will allow your request to be ajaxified and stay within the display framework for webgoat -->\n44|            <!-- you can write your own custom forms, but standard form submission will take you to your endpoint and outside of the WebGoat framework -->\n45|            <!-- of course, you can write your own ajax submission /handling in your own javascript if you like -->\n46|\n47|            <!-- modify the action to point to the intended endpoint and set other attributes as desired -->\n48|            <form class=\"attack-form\" accept-charset=\"UNKNOWN\"\n49|                  method=\"POST\" name=\"form\"\n50|                  th:action=\"@{/lesson-template/sample-attack}\">\n51|                <table>\n52|                    <tr>\n53|                        <td>two random params</td>\n54|                        <td>parameter 1:<input name=\"param1\" value=\"\" type=\"TEXT\" /></td>"
+      },
+      "subagent_b": {
+        "draft_label": "FP",
+        "confidence": "high",
+        "source_to_sink_summary": "LessonTemplate.html line 48 is a sample Thymeleaf attack-form posting to /lesson-template/sample-attack. It is not a Django template, so the absence of {% csrf_token %} is a syntactic mismatch. The form is the lesson-authoring stub.",
+        "code_snippet": "            <!-- modify the action to point to the intended endpoint and set other attributes as desired -->\n            <form class=\"attack-form\" accept-charset=\"UNKNOWN\"\n                  method=\"POST\" name=\"form\"\n                  th:action=\"@{/lesson-template/sample-attack}\">\n                <table>\n                    <tr>\n                        <td>two random params</td>\n                        <td>parameter 1:<input name=\"param1\" value=\"\" type=\"TEXT\" /></td>\n                        <td>parameter 2:<input name=\"param2\" value=\"\" type=\"TEXT\" /></td>\n                        <td>\n                            <input name=\"submit\" value=\"Submit\" type=\"SUBMIT\"/>\n                        </td>"
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "webgoat-005",
+      "file": "src/main/java/org/owasp/webgoat/lessons/sqlinjection/advanced/SqlInjectionChallenge.java",
+      "line": 61,
+      "cwe": "CWE-89",
+      "ruleId": "java.lang.security.audit.formatted-sql-string.formatted-sql-string",
+      "code_snippet": "55|    if (attackResult.assignmentSolved()) {\n56|\n57|      try (Connection connection = dataSource.getConnection()) {\n58|        String checkUserQuery =\n59|            \"select userid from sql_challenge_users where userid = '\" + username + \"'\";\n60|        Statement statement = connection.createStatement();\n61|        ResultSet resultSet = statement.executeQuery(checkUserQuery);\n62|\n63|        if (resultSet.next()) {\n64|          attackResult = failed(this).feedback(\"user.exists\").feedbackArgs(username).build();\n65|        } else {\n66|          PreparedStatement preparedStatement =\n67|              connection.prepareStatement(\"INSERT INTO sql_challenge_users VALUES (?, ?, ?)\");",
+      "subagent_a": {
+        "draft_label": "TP",
+        "confidence": "high",
+        "source_to_sink_summary": "registerNewUser builds checkUserQuery by concatenating the username_reg request parameter inside a quoted SQL literal, then statement.executeQuery runs it at line 61. checkArguments only rejects an empty value and a length above 250. The later INSERT uses a PreparedStatement, and this SELECT does not.",
+        "code_snippet": "55|    if (attackResult.assignmentSolved()) {\n56|\n57|      try (Connection connection = dataSource.getConnection()) {\n58|        String checkUserQuery =\n59|            \"select userid from sql_challenge_users where userid = '\" + username + \"'\";\n60|        Statement statement = connection.createStatement();\n61|        ResultSet resultSet = statement.executeQuery(checkUserQuery);\n62|\n63|        if (resultSet.next()) {\n64|          attackResult = failed(this).feedback(\"user.exists\").feedbackArgs(username).build();\n65|        } else {\n66|          PreparedStatement preparedStatement =\n67|              connection.prepareStatement(\"INSERT INTO sql_challenge_users VALUES (?, ?, ?)\");"
+      },
+      "subagent_b": {
+        "draft_label": "TP",
+        "confidence": "high",
+        "source_to_sink_summary": "registerNewUser takes username_reg from the request and concatenates it into checkUserQuery at line 59. Line 61 runs that string with Statement.executeQuery. The later INSERT uses a PreparedStatement, which does not protect this SELECT. checkArguments only rejects empty values and lengths over 250.",
+        "code_snippet": "      try (Connection connection = dataSource.getConnection()) {\n        String checkUserQuery =\n            \"select userid from sql_challenge_users where userid = '\" + username + \"'\";\n        Statement statement = connection.createStatement();\n        ResultSet resultSet = statement.executeQuery(checkUserQuery);\n\n        if (resultSet.next()) {\n          attackResult = failed(this).feedback(\"user.exists\").feedbackArgs(username).build();\n        } else {\n          PreparedStatement preparedStatement =\n              connection.prepareStatement(\"INSERT INTO sql_challenge_users VALUES (?, ?, ?)\");\n          preparedStatement.setString(1, username);"
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "webgoat-006",
+      "file": ".github/workflows/lesson-vulnerability-triage.yml",
+      "line": 17,
+      "cwe": "CWE-1357",
+      "ruleId": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+      "code_snippet": "11|    if: github.repository == 'WebGoat/WebGoat'\n12|    runs-on: ubuntu-latest\n13|    permissions:\n14|      issues: write\n15|      pull-requests: write\n16|    steps:\n17|      - uses: actions/github-script@v9\n18|        with:\n19|          script: |\n20|            const item = context.payload.issue ?? context.payload.pull_request;\n21|            const isPullRequest = Boolean(context.payload.pull_request);\n22|            if (!item || ['OWNER', 'MEMBER', 'COLLABORATOR'].includes(item.author_association)) return;\n23|",
+      "subagent_a": {
+        "draft_label": "Info",
+        "confidence": "high",
+        "source_to_sink_summary": "The triage job uses actions/github-script@v9, a floating major tag, on issues and pull_request_target. A moved v9 tag would change the script host that labels issues. The script body itself reads issue text in JavaScript and does not pass it to a shell.",
+        "code_snippet": "11|    if: github.repository == 'WebGoat/WebGoat'\n12|    runs-on: ubuntu-latest\n13|    permissions:\n14|      issues: write\n15|      pull-requests: write\n16|    steps:\n17|      - uses: actions/github-script@v9\n18|        with:\n19|          script: |\n20|            const item = context.payload.issue ?? context.payload.pull_request;\n21|            const isPullRequest = Boolean(context.payload.pull_request);\n22|            if (!item || ['OWNER', 'MEMBER', 'COLLABORATOR'].includes(item.author_association)) return;\n23|"
+      },
+      "subagent_b": {
+        "draft_label": "Info",
+        "confidence": "high",
+        "source_to_sink_summary": "The triage job uses actions/github-script@v9, a movable major tag, on issues and pull_request_target. The cited line is the action reference. Pinning that action to a commit is a supply-chain control.",
+        "code_snippet": "    permissions:\n      issues: write\n      pull-requests: write\n    steps:\n      - uses: actions/github-script@v9\n        with:\n          script: |\n            const item = context.payload.issue ?? context.payload.pull_request;\n            const isPullRequest = Boolean(context.payload.pull_request);\n            if (!item || ['OWNER', 'MEMBER', 'COLLABORATOR'].includes(item.author_association)) return;"
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "webgoat-007",
+      "file": "src/main/resources/lessons/jwt/documentation/JWT_libraries_assignment2.adoc",
+      "line": 7,
+      "cwe": "CWE-321",
+      "ruleId": "generic.secrets.security.detected-jwt-token.detected-jwt-token",
+      "code_snippet": "1|== Code review (2)\n2|\n3|Same as before but now we are only removing the signature part, leaving the algorithm as is.\n4|\n5|[source]\n6|----\n7|eyJhbGciOiJIUzI1NiJ9.ew0KICAiYWRtaW4iIDogdHJ1ZSwNCiAgImlhdCIgOiAxNTE2MjM5MDIyLA0KICAic3ViIiA6ICIxMjM0NTY3ODkwIiwNCiAgInVzZXIiIDogIkpvaG4gRG9lIg0KfQ.\n8|\n9|{\n10|  \"alg\" : \"HS256\"\n11|},\n12|{\n13|  \"admin\" : true,",
+      "subagent_a": {
+        "draft_label": "FP",
+        "confidence": "high",
+        "source_to_sink_summary": "JWT_libraries_assignment2.adoc shows a sample JWT whose payload is the documentation example admin=true, user John Doe, and whose signature section is empty. The string is lesson prose in an AsciiDoc file. The application does not load this token as a signing key or a session credential.",
+        "code_snippet": "1|== Code review (2)\n2|\n3|Same as before but now we are only removing the signature part, leaving the algorithm as is.\n4|\n5|[source]\n6|----\n7|eyJhbGciOiJIUzI1NiJ9.ew0KICAiYWRtaW4iIDogdHJ1ZSwNCiAgImlhdCIgOiAxNTE2MjM5MDIyLA0KICAic3ViIiA6ICIxMjM0NTY3ODkwIiwNCiAgInVzZXIiIDogIkpvaG4gRG9lIg0KfQ.\n8|\n9|{\n10|  \"alg\" : \"HS256\"\n11|},\n12|{\n13|  \"admin\" : true,"
+      },
+      "subagent_b": {
+        "draft_label": "FP",
+        "confidence": "high",
+        "source_to_sink_summary": "Line 7 is a lesson AsciiDoc example of a JWT whose signature segment was removed to show an unsigned parse. The payload is the public sample with admin true and user John Doe. It is documentation of the exercise, not a credential the server loads as a secret.",
+        "code_snippet": "== Code review (2)\n\nSame as before but now we are only removing the signature part, leaving the algorithm as is.\n\n[source]\n----\neyJhbGciOiJIUzI1NiJ9.ew0KICAiYWRtaW4iIDogdHJ1ZSwNCiAgImlhdCIgOiAxNTE2MjM5MDIyLA0KICAic3ViIiA6ICIxMjM0NTY3ODkwIiwNCiAgInVzZXIiIDogIkpvaG4gRG9lIg0KfQ.\n\n{\n  \"alg\" : \"HS256\"\n},\n{\n  \"admin\" : true,"
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "webgoat-008",
+      "file": "src/main/resources/lessons/cryptography/html/Cryptography.html",
+      "line": 48,
+      "cwe": "CWE-352",
+      "ruleId": "python.django.security.django-no-csrf-token.django-no-csrf-token",
+      "code_snippet": "42|\t<!-- 3. encoding xor -->\n43|\t<div class=\"lesson-page-wrapper\">\n44|\t\t<div class=\"adoc-content\" th:replace=\"~{doc:lessons/cryptography/documentation/encoding_plan2.adoc}\"></div>\n45|\t\t<!-- 3. assignment xor -->\n46|\t\t<div class=\"attack-container\">\n47|\t\t\t<div class=\"assignment-success\"><i class=\"fa fa-2 fa-check hidden\" aria-hidden=\"true\"></i></div>\n48|\t\t\t<form class=\"attack-form\" method=\"POST\" name=\"form\"\tth:action=\"@{/crypto/encoding/xor}\">\n49|\t\t\tSuppose you found the database password encoded as {xor}Oz4rPj0+LDovPiwsKDAtOw==<br/>\n50|\t\t\tWhat would be the actual password\n51|\t\t\t<input name=\"answer_pwd1\" value=\"\" type=\"TEXT\"/><br/>\n52|\t\t\t<input name=\"SUBMIT\" value=\"post the answer\" type=\"SUBMIT\"/>\n53|\t\t\t</form>\n54|\t\t\t<div class=\"attack-feedback\"></div>",
+      "subagent_a": {
+        "draft_label": "FP",
+        "confidence": "high",
+        "source_to_sink_summary": "Cryptography.html line 48 is a Thymeleaf attack-form posting the XOR exercise answer to /crypto/encoding/xor. The rule expects a Django csrf_token tag, and this template is Thymeleaf. The match does not identify a Django sink.",
+        "code_snippet": "42|\t<!-- 3. encoding xor -->\n43|\t<div class=\"lesson-page-wrapper\">\n44|\t\t<div class=\"adoc-content\" th:replace=\"~{doc:lessons/cryptography/documentation/encoding_plan2.adoc}\"></div>\n45|\t\t<!-- 3. assignment xor -->\n46|\t\t<div class=\"attack-container\">\n47|\t\t\t<div class=\"assignment-success\"><i class=\"fa fa-2 fa-check hidden\" aria-hidden=\"true\"></i></div>\n48|\t\t\t<form class=\"attack-form\" method=\"POST\" name=\"form\"\tth:action=\"@{/crypto/encoding/xor}\">\n49|\t\t\tSuppose you found the database password encoded as {xor}Oz4rPj0+LDovPiwsKDAtOw==<br/>\n50|\t\t\tWhat would be the actual password\n51|\t\t\t<input name=\"answer_pwd1\" value=\"\" type=\"TEXT\"/><br/>\n52|\t\t\t<input name=\"SUBMIT\" value=\"post the answer\" type=\"SUBMIT\"/>\n53|\t\t\t</form>\n54|\t\t\t<div class=\"attack-feedback\"></div>"
+      },
+      "subagent_b": {
+        "draft_label": "FP",
+        "confidence": "high",
+        "source_to_sink_summary": "Line 48 is a Thymeleaf form posting the XOR-decoding answer to /crypto/encoding/xor. The Django csrf_token marker is not part of this template language. The form submits a lesson answer.",
+        "code_snippet": "\t\t<div class=\"attack-container\">\n\t\t\t<div class=\"assignment-success\"><i class=\"fa fa-2 fa-check hidden\" aria-hidden=\"true\"></i></div>\n\t\t\t<form class=\"attack-form\" method=\"POST\" name=\"form\"\tth:action=\"@{/crypto/encoding/xor}\">\n\t\t\tSuppose you found the database password encoded as {xor}Oz4rPj0+LDovPiwsKDAtOw==<br/>\n\t\t\tWhat would be the actual password\n\t\t\t<input name=\"answer_pwd1\" value=\"\" type=\"TEXT\"/><br/>\n\t\t\t<input name=\"SUBMIT\" value=\"post the answer\" type=\"SUBMIT\"/>\n\t\t\t</form>\n\t\t\t<div class=\"attack-feedback\"></div>\n\t\t\t<div class=\"attack-output\"></div>\n\t\t</div>"
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "webgoat-009",
+      "file": "src/main/java/org/owasp/webgoat/lessons/jwt/JWTSecretKeyEndpoint.java",
+      "line": 38,
+      "cwe": "CWE-330",
+      "ruleId": "java.lang.security.audit.crypto.weak-random.weak-random",
+      "code_snippet": "32|public class JWTSecretKeyEndpoint implements AssignmentEndpoint {\n33|\n34|  public static final String[] SECRETS = {\n35|    \"victory\", \"business\", \"available\", \"shipping\", \"washington\"\n36|  };\n37|  public static final String JWT_SECRET =\n38|      TextCodec.BASE64.encode(SECRETS[new Random().nextInt(SECRETS.length)]);\n39|  private static final String WEBGOAT_USER = \"WebGoat\";\n40|  private static final List<String> expectedClaims =\n41|      List.of(\"iss\", \"iat\", \"exp\", \"aud\", \"sub\", \"username\", \"Email\", \"Role\");\n42|\n43|  @RequestMapping(path = \"/JWT/secret/gettoken\", produces = MediaType.TEXT_HTML_VALUE)\n44|  @ResponseBody",
+      "subagent_a": {
+        "draft_label": "TP",
+        "confidence": "high",
+        "source_to_sink_summary": "JWT_SECRET is SECRETS[new Random().nextInt(SECRETS.length)] encoded in Base64, and SECRETS is the five-word array victory, business, available, shipping, washington. getSecretToken signs with that key and login parses attacker-supplied tokens with the same key. Trying the five words forges a token whose username claim is WebGoat.",
+        "code_snippet": "32|public class JWTSecretKeyEndpoint implements AssignmentEndpoint {\n33|\n34|  public static final String[] SECRETS = {\n35|    \"victory\", \"business\", \"available\", \"shipping\", \"washington\"\n36|  };\n37|  public static final String JWT_SECRET =\n38|      TextCodec.BASE64.encode(SECRETS[new Random().nextInt(SECRETS.length)]);\n39|  private static final String WEBGOAT_USER = \"WebGoat\";\n40|  private static final List<String> expectedClaims =\n41|      List.of(\"iss\", \"iat\", \"exp\", \"aud\", \"sub\", \"username\", \"Email\", \"Role\");\n42|\n43|  @RequestMapping(path = \"/JWT/secret/gettoken\", produces = MediaType.TEXT_HTML_VALUE)\n44|  @ResponseBody"
+      },
+      "subagent_b": {
+        "draft_label": "TP",
+        "confidence": "high",
+        "source_to_sink_summary": "JWT_SECRET is SECRETS[new Random().nextInt(SECRETS.length)], and SECRETS is the five public words victory, business, available, shipping, and washington. getSecretToken signs with that value using HS256, and login verifies the caller-supplied token with the same key. The key space is the word list, so the token can be forged.",
+        "code_snippet": "  public static final String[] SECRETS = {\n    \"victory\", \"business\", \"available\", \"shipping\", \"washington\"\n  };\n  public static final String JWT_SECRET =\n      TextCodec.BASE64.encode(SECRETS[new Random().nextInt(SECRETS.length)]);\n  private static final String WEBGOAT_USER = \"WebGoat\";\n  private static final List<String> expectedClaims =\n      List.of(\"iss\", \"iat\", \"exp\", \"aud\", \"sub\", \"username\", \"Email\", \"Role\");\n\n  @RequestMapping(path = \"/JWT/secret/gettoken\", produces = MediaType.TEXT_HTML_VALUE)\n  @ResponseBody\n  public String getSecretToken() {"
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "webgoat-010",
+      "file": "src/main/resources/lessons/sqlinjection/html/SqlInjection.html",
+      "line": 189,
+      "cwe": "CWE-352",
+      "ruleId": "python.django.security.django-no-csrf-token.django-no-csrf-token",
+      "code_snippet": "183|</div>\n184|\n185|<div class=\"lesson-page-wrapper\">\n186|    <div class=\"adoc-content\" th:replace=\"~{doc:lessons/sqlinjection/documentation/SqlInjection_introduction_content12.adoc}\"></div>\n187|    <div class=\"attack-container\">\n188|        <div class=\"assignment-success\"><i class=\"fa fa-2 fa-check hidden\" aria-hidden=\"true\"></i></div>\n189|        <form class=\"attack-form\" accept-charset=\"UNKNOWN\"\n190|              method=\"POST\" name=\"form\"\n191|              th:action=\"@{/SqlInjection/assignment5b}\">\n192|            <table>\n193|                <tr>\n194|                    <td>Login_Count:</td>\n195|                    <td><input name=\"login_count\" type=\"text\" required=\"true\"/></td>",
+      "subagent_a": {
+        "draft_label": "FP",
+        "confidence": "high",
+        "source_to_sink_summary": "SqlInjection.html line 189 is a Thymeleaf form posting to /SqlInjection/assignment5b. The rule looks for a missing Django csrf_token, and the file is a Thymeleaf lesson page. The SQL injection for this assignment is in SqlInjectionLesson5b.java, not in this form tag.",
+        "code_snippet": "183|</div>\n184|\n185|<div class=\"lesson-page-wrapper\">\n186|    <div class=\"adoc-content\" th:replace=\"~{doc:lessons/sqlinjection/documentation/SqlInjection_introduction_content12.adoc}\"></div>\n187|    <div class=\"attack-container\">\n188|        <div class=\"assignment-success\"><i class=\"fa fa-2 fa-check hidden\" aria-hidden=\"true\"></i></div>\n189|        <form class=\"attack-form\" accept-charset=\"UNKNOWN\"\n190|              method=\"POST\" name=\"form\"\n191|              th:action=\"@{/SqlInjection/assignment5b}\">\n192|            <table>\n193|                <tr>\n194|                    <td>Login_Count:</td>\n195|                    <td><input name=\"login_count\" type=\"text\" required=\"true\"/></td>"
+      },
+      "subagent_b": {
+        "draft_label": "FP",
+        "confidence": "high",
+        "source_to_sink_summary": "The form at line 189 posts login_count and userid to /SqlInjection/assignment5b from a Thymeleaf lesson page. A Django {% csrf_token %} tag would not be rendered here. The SQL injection itself is in SqlInjectionLesson5b, not in the missing Django tag.",
+        "code_snippet": "    <div class=\"attack-container\">\n        <div class=\"assignment-success\"><i class=\"fa fa-2 fa-check hidden\" aria-hidden=\"true\"></i></div>\n        <form class=\"attack-form\" accept-charset=\"UNKNOWN\"\n              method=\"POST\" name=\"form\"\n              th:action=\"@{/SqlInjection/assignment5b}\">\n            <table>\n                <tr>\n                    <td>Login_Count:</td>\n                    <td><input name=\"login_count\" type=\"text\" required=\"true\"/></td>\n                </tr>\n                <tr>\n                    <td>User_Id:</td>\n                    <td><input name=\"userid\" type=\"TEXT\" required=\"true\"/></td>"
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "webgoat-011",
+      "file": "src/main/resources/lessons/httpproxies/html/HttpProxies.html",
+      "line": 42,
+      "cwe": "CWE-352",
+      "ruleId": "python.django.security.django-no-csrf-token.django-no-csrf-token",
+      "code_snippet": "36|\t</div>\n37|\n38|    <div class=\"lesson-page-wrapper\">\n39|        <div class=\"adoc-content\" th:replace=\"~{doc:lessons/httpproxies/documentation/5burpassignment.adoc}\"></div>\n40|        <div class=\"attack-container\">\n41|            <div class=\"assignment-success\"><i class=\"fa fa-2 fa-check hidden\" aria-hidden=\"true\"></i></div>\n42|            <form class=\"attack-form\" accept-charset=\"UNKNOWN\" name=\"intercept-request\"\n43|                  method=\"POST\"\n44|                  th:action=\"@{/HttpProxies/intercept-request}\">\n45|\n46|                <input type=\"text\" value=\"doesn't matter really\" name=\"changeMe\" />\n47|                <input type=\"submit\" value=\"Submit\" />\n48|",
+      "subagent_a": {
+        "draft_label": "FP",
+        "confidence": "high",
+        "source_to_sink_summary": "HttpProxies.html line 42 is a Thymeleaf form posting to /HttpProxies/intercept-request. It is not a Django template, so the absence of {% csrf_token %} is a syntactic mismatch for this rule. The form is the lesson widget for the proxy exercise.",
+        "code_snippet": "36|\t</div>\n37|\n38|    <div class=\"lesson-page-wrapper\">\n39|        <div class=\"adoc-content\" th:replace=\"~{doc:lessons/httpproxies/documentation/5burpassignment.adoc}\"></div>\n40|        <div class=\"attack-container\">\n41|            <div class=\"assignment-success\"><i class=\"fa fa-2 fa-check hidden\" aria-hidden=\"true\"></i></div>\n42|            <form class=\"attack-form\" accept-charset=\"UNKNOWN\" name=\"intercept-request\"\n43|                  method=\"POST\"\n44|                  th:action=\"@{/HttpProxies/intercept-request}\">\n45|\n46|                <input type=\"text\" value=\"doesn't matter really\" name=\"changeMe\" />\n47|                <input type=\"submit\" value=\"Submit\" />\n48|"
+      },
+      "subagent_b": {
+        "draft_label": "FP",
+        "confidence": "high",
+        "source_to_sink_summary": "The intercept-request form is Thymeleaf and posts to /HttpProxies/intercept-request. The finding expects a Django CSRF template tag in a Java lesson page. That tag is not the control this stack uses, and the form is the proxy exercise.",
+        "code_snippet": "        <div class=\"attack-container\">\n            <div class=\"assignment-success\"><i class=\"fa fa-2 fa-check hidden\" aria-hidden=\"true\"></i></div>\n            <form class=\"attack-form\" accept-charset=\"UNKNOWN\" name=\"intercept-request\"\n                  method=\"POST\"\n                  th:action=\"@{/HttpProxies/intercept-request}\">\n\n                <input type=\"text\" value=\"doesn't matter really\" name=\"changeMe\" />\n                <input type=\"submit\" value=\"Submit\" />\n\n            </form>\n            <div class=\"attack-feedback\"></div>\n            <div class=\"attack-output\"></div>"
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "webgoat-012",
+      "file": "src/main/resources/lessons/xss/html/CrossSiteScripting.html",
+      "line": 134,
+      "cwe": "CWE-352",
+      "ruleId": "python.django.security.django-no-csrf-token.django-no-csrf-token",
+      "code_snippet": "128|</div>\n129|\n130|<div class=\"lesson-page-wrapper\">\n131|\t<div class=\"adoc-content\" th:replace=\"~{doc:lessons/xss/documentation/CrossSiteScripting_content6a.adoc}\"></div>\n132|\t<div class=\"attack-container\">\n133|\t\t<div class=\"assignment-success\"><i class=\"fa fa-2 fa-check hidden\" aria-hidden=\"true\"></i></div>\n134|\t\t<form class=\"attack-form\" accept-charset=\"UNKNOWN\"\n135|\t\t\t  method=\"POST\" name=\"DOMTestRoute\"\n136|\t\t\t  th:action=\"@{/CrossSiteScripting/attack6a}\">\n137|\t\t\t<input name=\"DOMTestRoute\" value=\"\" type=\"TEXT\" />\n138|\t\t\t<input name=\"SubmitTestRoute\" value=\"Submit\" type=\"SUBMIT\"/>\n139|\t\t</form>\n140|\t\t<div class=\"attack-feedback\"></div>",
+      "subagent_a": {
+        "draft_label": "FP",
+        "confidence": "high",
+        "source_to_sink_summary": "CrossSiteScripting.html line 134 is a Thymeleaf form posting DOMTestRoute to /CrossSiteScripting/attack6a. The django-no-csrf-token rule does not apply to Thymeleaf. The XSS exercise is a different sink from this form tag.",
+        "code_snippet": "128|</div>\n129|\n130|<div class=\"lesson-page-wrapper\">\n131|\t<div class=\"adoc-content\" th:replace=\"~{doc:lessons/xss/documentation/CrossSiteScripting_content6a.adoc}\"></div>\n132|\t<div class=\"attack-container\">\n133|\t\t<div class=\"assignment-success\"><i class=\"fa fa-2 fa-check hidden\" aria-hidden=\"true\"></i></div>\n134|\t\t<form class=\"attack-form\" accept-charset=\"UNKNOWN\"\n135|\t\t\t  method=\"POST\" name=\"DOMTestRoute\"\n136|\t\t\t  th:action=\"@{/CrossSiteScripting/attack6a}\">\n137|\t\t\t<input name=\"DOMTestRoute\" value=\"\" type=\"TEXT\" />\n138|\t\t\t<input name=\"SubmitTestRoute\" value=\"Submit\" type=\"SUBMIT\"/>\n139|\t\t</form>\n140|\t\t<div class=\"attack-feedback\"></div>"
+      },
+      "subagent_b": {
+        "draft_label": "FP",
+        "confidence": "high",
+        "source_to_sink_summary": "The DOMTestRoute form posts to /CrossSiteScripting/attack6a using th:action. It is a Thymeleaf lesson form, so a missing Django csrf_token tag is a framework mismatch. The page is the XSS exercise UI.",
+        "code_snippet": "\t<div class=\"attack-container\">\n\t\t<div class=\"assignment-success\"><i class=\"fa fa-2 fa-check hidden\" aria-hidden=\"true\"></i></div>\n\t\t<form class=\"attack-form\" accept-charset=\"UNKNOWN\"\n\t\t\t  method=\"POST\" name=\"DOMTestRoute\"\n\t\t\t  th:action=\"@{/CrossSiteScripting/attack6a}\">\n\t\t\t<input name=\"DOMTestRoute\" value=\"\" type=\"TEXT\" />\n\t\t\t<input name=\"SubmitTestRoute\" value=\"Submit\" type=\"SUBMIT\"/>\n\t\t</form>\n\t\t<div class=\"attack-feedback\"></div>\n\t\t<div class=\"attack-output\"></div>\n\t</div>"
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "webgoat-013",
+      "file": "src/main/java/org/owasp/webgoat/lessons/challenges/challenge5/Assignment5.java",
+      "line": 45,
+      "cwe": "CWE-89",
+      "ruleId": "java.spring.security.injection.tainted-sql-string.tainted-sql-string",
+      "code_snippet": "39|    if (!\"Larry\".equals(username_login)) {\n40|      return failed(this).feedback(\"user.not.larry\").feedbackArgs(username_login).build();\n41|    }\n42|    try (var connection = dataSource.getConnection()) {\n43|      PreparedStatement statement =\n44|          connection.prepareStatement(\n45|              \"select password from challenge_users where userid = '\"\n46|                  + username_login\n47|                  + \"' and password = '\"\n48|                  + password_login\n49|                  + \"'\");\n50|      ResultSet resultSet = statement.executeQuery();\n51|",
+      "subagent_a": {
+        "draft_label": "TP",
+        "confidence": "high",
+        "source_to_sink_summary": "Assignment5.login requires username_login to equal Larry and then concatenates password_login into the SQL string passed to prepareStatement. There are no placeholders. A password value that closes the quote changes the WHERE clause, and executeQuery runs that string.",
+        "code_snippet": "39|    if (!\"Larry\".equals(username_login)) {\n40|      return failed(this).feedback(\"user.not.larry\").feedbackArgs(username_login).build();\n41|    }\n42|    try (var connection = dataSource.getConnection()) {\n43|      PreparedStatement statement =\n44|          connection.prepareStatement(\n45|              \"select password from challenge_users where userid = '\"\n46|                  + username_login\n47|                  + \"' and password = '\"\n48|                  + password_login\n49|                  + \"'\");\n50|      ResultSet resultSet = statement.executeQuery();\n51|"
+      },
+      "subagent_b": {
+        "draft_label": "TP",
+        "confidence": "high",
+        "source_to_sink_summary": "login requires username_login to equal Larry and then builds a PreparedStatement whose SQL still concatenates username_login and password_login. Placeholders are not used, so the password parameter can close the quote. Because AND binds tighter than OR, a password value of ' OR '1'='1 makes the WHERE clause true.",
+        "code_snippet": "    if (!\"Larry\".equals(username_login)) {\n      return failed(this).feedback(\"user.not.larry\").feedbackArgs(username_login).build();\n    }\n    try (var connection = dataSource.getConnection()) {\n      PreparedStatement statement =\n          connection.prepareStatement(\n              \"select password from challenge_users where userid = '\"\n                  + username_login\n                  + \"' and password = '\"\n                  + password_login\n                  + \"'\");\n      ResultSet resultSet = statement.executeQuery();"
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "webgoat-014",
+      "file": "src/main/java/org/owasp/webgoat/lessons/sqlinjection/mitigation/Servers.java",
+      "line": 51,
+      "cwe": "CWE-89",
+      "ruleId": "java.spring.security.injection.tainted-sql-string.tainted-sql-string",
+      "code_snippet": "45|  public List<Server> sort(@RequestParam String column) throws Exception {\n46|    List<Server> servers = new ArrayList<>();\n47|\n48|    try (var connection = dataSource.getConnection()) {\n49|      try (var statement =\n50|          connection.prepareStatement(\n51|              \"select id, hostname, ip, mac, status, description from SERVERS where status <> 'out\"\n52|                  + \" of order' order by \"\n53|                  + column)) {\n54|        try (var rs = statement.executeQuery()) {\n55|          while (rs.next()) {\n56|            Server server =\n57|                new Server(",
+      "subagent_a": {
+        "draft_label": "TP",
+        "confidence": "high",
+        "source_to_sink_summary": "Servers.sort appends the column request parameter after ORDER BY inside the SQL string given to prepareStatement. There is no column allowlist and no placeholder for the sort field. executeQuery runs the resulting statement, so the query string is attacker-controlled.",
+        "code_snippet": "45|  public List<Server> sort(@RequestParam String column) throws Exception {\n46|    List<Server> servers = new ArrayList<>();\n47|\n48|    try (var connection = dataSource.getConnection()) {\n49|      try (var statement =\n50|          connection.prepareStatement(\n51|              \"select id, hostname, ip, mac, status, description from SERVERS where status <> 'out\"\n52|                  + \" of order' order by \"\n53|                  + column)) {\n54|        try (var rs = statement.executeQuery()) {\n55|          while (rs.next()) {\n56|            Server server =\n57|                new Server("
+      },
+      "subagent_b": {
+        "draft_label": "TP",
+        "confidence": "high",
+        "source_to_sink_summary": "sort takes the column request parameter and appends it after ORDER BY inside prepareStatement. The statement has no placeholder for column, and there is no column allowlist. The attacker controls the sort expression that executeQuery runs.",
+        "code_snippet": "  public List<Server> sort(@RequestParam String column) throws Exception {\n    List<Server> servers = new ArrayList<>();\n\n    try (var connection = dataSource.getConnection()) {\n      try (var statement =\n          connection.prepareStatement(\n              \"select id, hostname, ip, mac, status, description from SERVERS where status <> 'out\"\n                  + \" of order' order by \"\n                  + column)) {\n        try (var rs = statement.executeQuery()) {\n          while (rs.next()) {"
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "webgoat-015",
+      "file": "src/main/resources/lessons/passwordstorage/html/PasswordStorage.html",
+      "line": 104,
+      "cwe": "CWE-352",
+      "ruleId": "python.django.security.django-no-csrf-token.django-no-csrf-token",
+      "code_snippet": "98|        <div class=\"password-storage-blog-header\">Database-only compromise, version 4</div>\n99|        <pre id=\"password-storage-stage4-dump\" class=\"password-storage-tool-output password-storage-wrap\"\n100|             th:data-url=\"@{/PasswordStorage/api/stage4}\">Loading database record...</pre>\n101|    </div>\n102|    <div class=\"attack-container\">\n103|        <div class=\"assignment-success\"><i class=\"fa fa-2 fa-check hidden\" aria-hidden=\"true\"></i></div>\n104|        <form class=\"attack-form\" method=\"POST\" th:action=\"@{/PasswordStorage/stage4}\">\n105|            <label for=\"password-storage-database-sufficient\">Can the database dump verify offline guesses by itself?</label>\n106|            <select class=\"form-control\" id=\"password-storage-database-sufficient\" name=\"databaseSufficient\">\n107|                <option value=\"\">Choose an answer</option>\n108|                <option value=\"yes\">Yes</option>\n109|                <option value=\"no\">No</option>\n110|            </select>",
+      "subagent_a": {
+        "draft_label": "FP",
+        "confidence": "high",
+        "source_to_sink_summary": "PasswordStorage.html line 104 is a Thymeleaf form posting a stage-4 answer to /PasswordStorage/stage4. The cited rule searches for a Django csrf_token tag in a non-Django template. The form is an in-lesson answer widget.",
+        "code_snippet": "98|        <div class=\"password-storage-blog-header\">Database-only compromise, version 4</div>\n99|        <pre id=\"password-storage-stage4-dump\" class=\"password-storage-tool-output password-storage-wrap\"\n100|             th:data-url=\"@{/PasswordStorage/api/stage4}\">Loading database record...</pre>\n101|    </div>\n102|    <div class=\"attack-container\">\n103|        <div class=\"assignment-success\"><i class=\"fa fa-2 fa-check hidden\" aria-hidden=\"true\"></i></div>\n104|        <form class=\"attack-form\" method=\"POST\" th:action=\"@{/PasswordStorage/stage4}\">\n105|            <label for=\"password-storage-database-sufficient\">Can the database dump verify offline guesses by itself?</label>\n106|            <select class=\"form-control\" id=\"password-storage-database-sufficient\" name=\"databaseSufficient\">\n107|                <option value=\"\">Choose an answer</option>\n108|                <option value=\"yes\">Yes</option>\n109|                <option value=\"no\">No</option>\n110|            </select>"
+      },
+      "subagent_b": {
+        "draft_label": "FP",
+        "confidence": "high",
+        "source_to_sink_summary": "The stage-4 form posts a multiple-choice answer to /PasswordStorage/stage4 through Thymeleaf. The Django CSRF tag the rule wants is not valid in this file. The form is the lesson answer control.",
+        "code_snippet": "        <div class=\"password-storage-blog-header\">Database-only compromise, version 4</div>\n        <pre id=\"password-storage-stage4-dump\" class=\"password-storage-tool-output password-storage-wrap\"\n             th:data-url=\"@{/PasswordStorage/api/stage4}\">Loading database record...</pre>\n    </div>\n    <div class=\"attack-container\">\n        <div class=\"assignment-success\"><i class=\"fa fa-2 fa-check hidden\" aria-hidden=\"true\"></i></div>\n        <form class=\"attack-form\" method=\"POST\" th:action=\"@{/PasswordStorage/stage4}\">\n            <label for=\"password-storage-database-sufficient\">Can the database dump verify offline guesses by itself?</label>\n            <select class=\"form-control\" id=\"password-storage-database-sufficient\" name=\"databaseSufficient\">\n                <option value=\"\">Choose an answer</option>\n                <option value=\"yes\">Yes</option>\n                <option value=\"no\">No</option>\n            </select>\n            <label for=\"password-storage-missing-value\">Which additional value is required?</label>"
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "webgoat-016",
+      "file": "src/main/resources/webgoat/static/js/libs/underscore-min.js",
+      "line": 6,
+      "cwe": "CWE-915",
+      "ruleId": "javascript.lang.security.audit.prototype-pollution.prototype-pollution-loop.prototype-pollution-loop",
+      "code_snippet": "1|!function(n,r){var t,e;\"object\"==typeof exports&&\"undefined\"!=typeof module?module.exports=r():\"function\"==typeof define&&define.amd?define(\"underscore\",r):(t=n._,e=r(),(n._=e).noConflict=function(){return n._=t,e})}(this,function(){\n2|//     Underscore.js 1.10.2\n3|//     https://underscorejs.org\n4|//     (c) 2009-2020 Jeremy Ashkenas, DocumentCloud and Investigative Reporters & Editors\n5|//     Underscore may be freely distributed under the MIT license.\n6|... uments.length;if(c&&(n=Object(n)),r<2||null==n)return n;for(var t=1;t<r;t++)for(var e=arguments[t],u=f(e),o=u.length,i=0;i<o;i++){var a=u[i];c&&void 0!==n[a]||(n[a]=e[a])}return n}}var kn=Nn(An),In=Nn(Sn);function Tn(n,r,t){r=b(r,t);for(var e,u=Sn(n) ...",
+      "subagent_a": {
+        "draft_label": "FP",
+        "confidence": "medium",
+        "source_to_sink_summary": "underscore-min.js 1.10.2 implements _.extend with a loop that assigns n[a] = e[a] for keys of the source object. Application callers pass fixed objects, such as {dataType: 'html'} in LessonContentModel and HTMLContentModel, or Backbone.Events in the controllers. No request body is merged into that loop.",
+        "code_snippet": "1|!function(n,r){var t,e;\"object\"==typeof exports&&\"undefined\"!=typeof module?module.exports=r():\"function\"==typeof define&&define.amd?define(\"underscore\",r):(t=n._,e=r(),(n._=e).noConflict=function(){return n._=t,e})}(this,function(){\n2|//     Underscore.js 1.10.2\n3|//     https://underscorejs.org\n4|//     (c) 2009-2020 Jeremy Ashkenas, DocumentCloud and Investigative Reporters & Editors\n5|//     Underscore may be freely distributed under the MIT license.\n6|... uments.length;if(c&&(n=Object(n)),r<2||null==n)return n;for(var t=1;t<r;t++)for(var e=arguments[t],u=f(e),o=u.length,i=0;i<o;i++){var a=u[i];c&&void 0!==n[a]||(n[a]=e[a])}return n}}var kn=Nn(An),In=Nn(Sn);function Tn(n,r,t){r=b(r,t);for(var e,u=Sn(n) ..."
+      },
+      "subagent_b": {
+        "draft_label": "Info",
+        "confidence": "medium",
+        "source_to_sink_summary": "underscore-min.js 1.10.2 is one minified library line whose extend helper assigns n[a] = e[a] for keys taken from the source object, with no __proto__ rejection. Backbone views load this file. This row does not show a request object reaching that assignment, so the hit is the library merge primitive.",
+        "code_snippet": "!function(n,r){var t,e;\"object\"==typeof exports&&\"undefined\"!=typeof module?module.exports=r():\"function\"==typeof define&&define.amd?define(\"underscore\",r):(t=n._,e=r(),(n._=e).noConflict=function(){return n._=t,e})}(this,function(){\n//     Underscore.js 1.10.2\n//     https://underscorejs.org\n//     (c) 2009-2020 Jeremy Ashkenas, DocumentCloud and Investigative Reporters & Editors\n//     Underscore may be freely distributed under the MIT license.\nvar n=\"object\"==typeof self&&self.self===self&&self||\"object\"==typeof global&&global.global===global&&global||Function(\"return this\")()||{},e=Array.prototype,i=Object.prototype;function Nn(f,c){return function(n){for(var t=1;t<arguments.length;t++)for(var e=arguments[t],u=f(e),o=u.length,i=0;i<o;i++){var a=u[i];c&&void 0!==n[a]||(n[a]=e[a])}return n}}"
+      },
+      "agreement_status": "DISAGREE \u2014 PRIORITY HUMAN REVIEW",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "webgoat-017",
+      "file": "src/main/resources/lessons/webgoatintroduction/html/WebGoatIntroduction.html",
+      "line": 35,
+      "cwe": "CWE-352",
+      "ruleId": "python.django.security.django-no-csrf-token.django-no-csrf-token",
+      "code_snippet": "29|                </div>\n30|            </div>\n31|        </form>\n32|        <br/>\n33|        <br/>\n34|        <!-- <div class=\"assignment-success\"><i class=\"fa fa-2 fa-check hidden\" aria-hidden=\"true\"></i></div>-->\n35|        <form class=\"attack-form\" accept-charset=\"UNKNOWN\"  style=\"position:relative;top:-50px\"\n36|              method=\"POST\" name=\"secondform\"\n37|              th:action=\"@{/WebGoat/mail/send}\">\n38|            <div class=\"container-fluid\">\n39|                <div class=\"row\">\n40|                    <div class=\"col-md-4\">\n41|                        <div class=\"form-group input-group\">",
+      "subagent_a": {
+        "draft_label": "FP",
+        "confidence": "high",
+        "source_to_sink_summary": "WebGoatIntroduction.html line 35 opens a Thymeleaf form that posts to /WebGoat/mail/send. The file is not a Django template, so a missing {% csrf_token %} is the rule's syntactic pattern rather than a traced Django sink. The mail fields are the lesson widget.",
+        "code_snippet": "29|                </div>\n30|            </div>\n31|        </form>\n32|        <br/>\n33|        <br/>\n34|        <!-- <div class=\"assignment-success\"><i class=\"fa fa-2 fa-check hidden\" aria-hidden=\"true\"></i></div>-->\n35|        <form class=\"attack-form\" accept-charset=\"UNKNOWN\"  style=\"position:relative;top:-50px\"\n36|              method=\"POST\" name=\"secondform\"\n37|              th:action=\"@{/WebGoat/mail/send}\">\n38|            <div class=\"container-fluid\">\n39|                <div class=\"row\">\n40|                    <div class=\"col-md-4\">\n41|                        <div class=\"form-group input-group\">"
+      },
+      "subagent_b": {
+        "draft_label": "FP",
+        "confidence": "high",
+        "source_to_sink_summary": "Line 35 starts a Thymeleaf form that posts to /WebGoat/mail/send. The rule is looking for a Django CSRF token in a Java template. The page is the introduction mail exercise.",
+        "code_snippet": "        <!-- <div class=\"assignment-success\"><i class=\"fa fa-2 fa-check hidden\" aria-hidden=\"true\"></i></div>-->\n        <form class=\"attack-form\" accept-charset=\"UNKNOWN\"  style=\"position:relative;top:-50px\"\n              method=\"POST\" name=\"secondform\"\n              th:action=\"@{/WebGoat/mail/send}\">\n            <div class=\"container-fluid\">\n                <div class=\"row\">\n                    <div class=\"col-md-4\">\n                        <div class=\"form-group input-group\">\n          <span class=\"input-group-addon\">\n            @\n          </span>"
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "webgoat-018",
+      "file": ".github/workflows/release.yml",
+      "line": 47,
+      "cwe": "CWE-1357",
+      "ruleId": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+      "code_snippet": "41|          files: |\n42|            target/webgoat-${{ env.WEBGOAT_MAVEN_VERSION }}.jar\n43|        env:\n44|          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n45|\n46|      - name: \"Set up QEMU\"\n47|        uses: docker/setup-qemu-action@v4.2.0\n48|        with:\n49|          platforms: all\n50|\n51|      - name: \"Set up Docker Buildx\"\n52|        uses: docker/setup-buildx-action@v4\n53|",
+      "subagent_a": {
+        "draft_label": "Info",
+        "confidence": "high",
+        "source_to_sink_summary": "Set up QEMU uses docker/setup-qemu-action@v4.2.0. The version tag is not a commit SHA and can be moved. The step's only input is platforms: all, and the tag reference is a supply-chain note.",
+        "code_snippet": "41|          files: |\n42|            target/webgoat-${{ env.WEBGOAT_MAVEN_VERSION }}.jar\n43|        env:\n44|          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n45|\n46|      - name: \"Set up QEMU\"\n47|        uses: docker/setup-qemu-action@v4.2.0\n48|        with:\n49|          platforms: all\n50|\n51|      - name: \"Set up Docker Buildx\"\n52|        uses: docker/setup-buildx-action@v4\n53|"
+      },
+      "subagent_b": {
+        "draft_label": "Info",
+        "confidence": "high",
+        "source_to_sink_summary": "docker/setup-qemu-action is referenced as @v4.2.0, a tag rather than a commit SHA, so the publisher can move it. The step's platforms input is the literal all. This is an unpinned action in the release workflow.",
+        "code_snippet": "      - name: \"Set up QEMU\"\n        uses: docker/setup-qemu-action@v4.2.0\n        with:\n          platforms: all\n\n      - name: \"Set up Docker Buildx\"\n        uses: docker/setup-buildx-action@v4\n\n      - name: \"Login to dockerhub\"\n        uses: docker/login-action@v4.7.0"
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "webgoat-019",
+      "file": "src/main/resources/lessons/passwordreset/templates/password_reset.html",
+      "line": 12,
+      "cwe": "CWE-352",
+      "ruleId": "python.django.security.django-no-csrf-token.django-no-csrf-token",
+      "code_snippet": "6|</head>\n7|\n8|<body>\n9|<div class=\"container\">\n10|    <div class=\"row\">\n11|        <div class=\"col-xs-12 col-sm-8 col-md-6 col-sm-offset-2 col-md-offset-3\">\n12|            <form role=\"form\" method=\"POST\" th:action=\"@{/PasswordReset/reset/change-password}\" th:object=\"${form}\" novalidate=\"novalidate\">\n13|                <h2 class=\"sign_up_title\">Reset your password</h2>\n14|                    <div class=\"form-group\" th:classappend=\"${#fields.hasErrors('password')}? 'has-error'\">\n15|                        <input type=\"hidden\" name=\"resetLink\" th:field=\"*{resetLink}\" />\n16|                        <label for=\"password\" class=\"control-label\" th:text=\"#{password}\">Password</label>\n17|                        <input type=\"password\" class=\"form-control\" id=\"password\" placeholder=\"Password\"\n18|                               name='password' th:value=\"*{password}\"/>",
+      "subagent_a": {
+        "draft_label": "FP",
+        "confidence": "high",
+        "source_to_sink_summary": "password_reset.html posts password and a hidden resetLink to /PasswordReset/reset/change-password. ResetLinkAssignment.changePassword returns the not-found view unless resetLinks.contains(form.getResetLink()), and those links are random UUIDs. A cross-site page that does not know the link cannot set the password, and the template is Thymeleaf rather than Django.",
+        "code_snippet": "6|</head>\n7|\n8|<body>\n9|<div class=\"container\">\n10|    <div class=\"row\">\n11|        <div class=\"col-xs-12 col-sm-8 col-md-6 col-sm-offset-2 col-md-offset-3\">\n12|            <form role=\"form\" method=\"POST\" th:action=\"@{/PasswordReset/reset/change-password}\" th:object=\"${form}\" novalidate=\"novalidate\">\n13|                <h2 class=\"sign_up_title\">Reset your password</h2>\n14|                    <div class=\"form-group\" th:classappend=\"${#fields.hasErrors('password')}? 'has-error'\">\n15|                        <input type=\"hidden\" name=\"resetLink\" th:field=\"*{resetLink}\" />\n16|                        <label for=\"password\" class=\"control-label\" th:text=\"#{password}\">Password</label>\n17|                        <input type=\"password\" class=\"form-control\" id=\"password\" placeholder=\"Password\"\n18|                               name='password' th:value=\"*{password}\"/>"
+      },
+      "subagent_b": {
+        "draft_label": "FP",
+        "confidence": "high",
+        "source_to_sink_summary": "The reset form posts password and a hidden resetLink to /PasswordReset/reset/change-password. ResetLinkAssignment.changePassword rejects the request unless resetLink is in the server-side UUID list. A cross-site page must supply that unguessable link itself, and the template is Thymeleaf, so the Django token check does not describe this control.",
+        "code_snippet": "</head>\n\n<body>\n<div class=\"container\">\n    <div class=\"row\">\n        <div class=\"col-xs-12 col-sm-8 col-md-6 col-sm-offset-2 col-md-offset-3\">\n            <form role=\"form\" method=\"POST\" th:action=\"@{/PasswordReset/reset/change-password}\" th:object=\"${form}\" novalidate=\"novalidate\">\n                <h2 class=\"sign_up_title\">Reset your password</h2>\n                    <div class=\"form-group\" th:classappend=\"${#fields.hasErrors('password')}? 'has-error'\">\n                        <input type=\"hidden\" name=\"resetLink\" th:field=\"*{resetLink}\" />\n                        <label for=\"password\" class=\"control-label\" th:text=\"#{password}\">Password</label>\n                        <input type=\"password\" class=\"form-control\" id=\"password\" placeholder=\"Password\"\n                               name='password' th:value=\"*{password}\"/>\n                        <span th:if=\"${#fields.hasErrors('password')}\" th:errors=\"*{password}\">Password error</span>\n                    </div>"
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "webgoat-020",
+      "file": "src/main/resources/lessons/securepasswords/html/SecurePasswords.html",
+      "line": 21,
+      "cwe": "CWE-352",
+      "ruleId": "python.django.security.django-no-csrf-token.django-no-csrf-token",
+      "code_snippet": "15|</div>\n16|\n17|<div class=\"lesson-page-wrapper\">\n18|    <div class=\"adoc-content\" th:replace=\"~{doc:lessons/securepasswords/documentation/SecurePasswords_assignment_introduction.adoc}\"></div>\n19|    <div class=\"attack-container\">\n20|        <div class=\"assignment-success\"><i class=\"fa fa-2 fa-check hidden\" aria-hidden=\"true\"></i></div>\n21|        <form class=\"attack-form\" accept-charset=\"UNKNOWN\"\n22|              method=\"POST\" name=\"form\"\n23|              th:action=\"@{/SecurePasswords/assignment}\"\n24|              autocomplete=\"off\">\n25|\n26|            <div class=\"input-group input-group\">\n27|                <input id=\"myInput\" name=\"password\" value=\"\" type=\"password\" class=\"form-control\"",
+      "subagent_a": {
+        "draft_label": "FP",
+        "confidence": "high",
+        "source_to_sink_summary": "SecurePasswords.html line 21 is a Thymeleaf attack-form posting to /SecurePasswords/assignment. The django-no-csrf-token rule looks for Django template syntax that this file does not use. The form submits the lesson answer.",
+        "code_snippet": "15|</div>\n16|\n17|<div class=\"lesson-page-wrapper\">\n18|    <div class=\"adoc-content\" th:replace=\"~{doc:lessons/securepasswords/documentation/SecurePasswords_assignment_introduction.adoc}\"></div>\n19|    <div class=\"attack-container\">\n20|        <div class=\"assignment-success\"><i class=\"fa fa-2 fa-check hidden\" aria-hidden=\"true\"></i></div>\n21|        <form class=\"attack-form\" accept-charset=\"UNKNOWN\"\n22|              method=\"POST\" name=\"form\"\n23|              th:action=\"@{/SecurePasswords/assignment}\"\n24|              autocomplete=\"off\">\n25|\n26|            <div class=\"input-group input-group\">\n27|                <input id=\"myInput\" name=\"password\" value=\"\" type=\"password\" class=\"form-control\""
+      },
+      "subagent_b": {
+        "draft_label": "FP",
+        "confidence": "high",
+        "source_to_sink_summary": "The assignment form posts to /SecurePasswords/assignment with th:action. It is not a Django template, so {% csrf_token %} is the wrong marker. The form collects the lesson answer.",
+        "code_snippet": "<div class=\"lesson-page-wrapper\">\n    <div class=\"adoc-content\" th:replace=\"~{doc:lessons/securepasswords/documentation/SecurePasswords_2.adoc}\"></div>\n</div>\n\n<div class=\"lesson-page-wrapper\">\n    <div class=\"adoc-content\" th:replace=\"~{doc:lessons/securepasswords/documentation/SecurePasswords_assignment_introduction.adoc}\"></div>\n    <div class=\"attack-container\">\n        <div class=\"assignment-success\"><i class=\"fa fa-2 fa-check hidden\" aria-hidden=\"true\"></i></div>\n        <form class=\"attack-form\" accept-charset=\"UNKNOWN\"\n              method=\"POST\" name=\"form\"\n              th:action=\"@{/SecurePasswords/assignment}\"\n              autocomplete=\"off\">\n\n            <div class=\"input-group input-group\">"
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "webgoat-021",
+      "file": "src/main/java/org/owasp/webgoat/webwolf/FileServer.java",
+      "line": 95,
+      "cwe": "CWE-23",
+      "ruleId": "java.spring.security.injection.tainted-file-path.tainted-file-path",
+      "code_snippet": "89|    // https://stackoverflow.com/questions/60336929/java-nio-file-nosuchfileexception-when-file-transferto-is-called\n90|    try (InputStream is = multipartFile.getInputStream()) {\n91|      var destinationFile = destinationDir.toPath().resolve(multipartFile.getOriginalFilename());\n92|      Files.deleteIfExists(destinationFile);\n93|      Files.copy(is, destinationFile);\n94|    }\n95|    log.debug(\"File saved to {}\", new File(destinationDir, multipartFile.getOriginalFilename()));\n96|\n97|    return new ModelAndView(\n98|        new RedirectView(\"files\", true),\n99|        new ModelMap().addAttribute(\"uploadSuccess\", UPLOAD_SUCCESSFUL));\n100|  }\n101|",
+      "subagent_a": {
+        "draft_label": "TP",
+        "confidence": "high",
+        "source_to_sink_summary": "importFile resolves destinationDir.toPath().resolve(multipartFile.getOriginalFilename()) and Files.copy writes the upload there. Line 95 builds the same user-controlled name with new File(destinationDir, originalFilename) for the log. There is no normalization, no rejection of absolute paths or .., and Path.resolve will leave the user directory when the filename is absolute or contains parent segments.",
+        "code_snippet": "89|    // https://stackoverflow.com/questions/60336929/java-nio-file-nosuchfileexception-when-file-transferto-is-called\n90|    try (InputStream is = multipartFile.getInputStream()) {\n91|      var destinationFile = destinationDir.toPath().resolve(multipartFile.getOriginalFilename());\n92|      Files.deleteIfExists(destinationFile);\n93|      Files.copy(is, destinationFile);\n94|    }\n95|    log.debug(\"File saved to {}\", new File(destinationDir, multipartFile.getOriginalFilename()));\n96|\n97|    return new ModelAndView(\n98|        new RedirectView(\"files\", true),\n99|        new ModelMap().addAttribute(\"uploadSuccess\", UPLOAD_SUCCESSFUL));\n100|  }\n101|"
+      },
+      "subagent_b": {
+        "draft_label": "TP",
+        "confidence": "high",
+        "source_to_sink_summary": "importFile resolves multipartFile.getOriginalFilename() against destinationDir and passes the result to Files.copy. Java Path.resolve keeps a .. segment and replaces the base when the filename is absolute, and nothing calls normalize or checks the result stays under the user directory. The authenticated upload therefore writes outside ftp-style user storage.",
+        "code_snippet": "    var destinationDir = new File(fileLocation, username);\n    destinationDir.mkdirs();\n    // DO NOT use multipartFile.transferTo(), see\n    // https://stackoverflow.com/questions/60336929/java-nio-file-nosuchfileexception-when-file-transferto-is-called\n    try (InputStream is = multipartFile.getInputStream()) {\n      var destinationFile = destinationDir.toPath().resolve(multipartFile.getOriginalFilename());\n      Files.deleteIfExists(destinationFile);\n      Files.copy(is, destinationFile);\n    }\n    log.debug(\"File saved to {}\", new File(destinationDir, multipartFile.getOriginalFilename()));"
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "webgoat-022",
+      "file": "src/main/resources/lessons/securitymisconfiguration/html/SecurityMisconfiguration.html",
+      "line": 18,
+      "cwe": "CWE-352",
+      "ruleId": "python.django.security.django-no-csrf-token.django-no-csrf-token",
+      "code_snippet": "12|    <div class=\"adoc-content\"\n13|         th:replace=\"~{doc:lessons/securitymisconfiguration/documentation/SecurityMisconfiguration_Task1.adoc}\"></div>\n14|    <div class=\"attack-container\">\n15|        <div class=\"assignment-success\">\n16|            <i class=\"fa fa-2 fa-check hidden\" aria-hidden=\"true\"></i>\n17|        </div>\n18|        <form class=\"attack-form\" method=\"POST\" th:action=\"@{/SecurityMisconfiguration/task1}\">\n19|          <div class=\"form-group\">\n20|            <label for=\"username\">Username</label>\n21|            <input class=\"form-control\" id=\"username\" name=\"username\" placeholder=\"Try the default admin username\" autocomplete=\"username\" />\n22|          </div>\n23|          <div class=\"form-group\">\n24|            <label for=\"password\">Password</label>",
+      "subagent_a": {
+        "draft_label": "FP",
+        "confidence": "high",
+        "source_to_sink_summary": "SecurityMisconfiguration.html line 18 is a Thymeleaf form posting username and password to /SecurityMisconfiguration/task1. The rule expects a Django csrf_token tag. This is a Thymeleaf lesson form, so the match is a framework mismatch.",
+        "code_snippet": "12|    <div class=\"adoc-content\"\n13|         th:replace=\"~{doc:lessons/securitymisconfiguration/documentation/SecurityMisconfiguration_Task1.adoc}\"></div>\n14|    <div class=\"attack-container\">\n15|        <div class=\"assignment-success\">\n16|            <i class=\"fa fa-2 fa-check hidden\" aria-hidden=\"true\"></i>\n17|        </div>\n18|        <form class=\"attack-form\" method=\"POST\" th:action=\"@{/SecurityMisconfiguration/task1}\">\n19|          <div class=\"form-group\">\n20|            <label for=\"username\">Username</label>\n21|            <input class=\"form-control\" id=\"username\" name=\"username\" placeholder=\"Try the default admin username\" autocomplete=\"username\" />\n22|          </div>\n23|          <div class=\"form-group\">\n24|            <label for=\"password\">Password</label>"
+      },
+      "subagent_b": {
+        "draft_label": "FP",
+        "confidence": "high",
+        "source_to_sink_summary": "The task-1 form posts username and password to /SecurityMisconfiguration/task1 from Thymeleaf. The Django CSRF snippet is not applicable to this template. The page is the misconfiguration lesson form.",
+        "code_snippet": "        <form class=\"attack-form\" method=\"POST\" th:action=\"@{/SecurityMisconfiguration/task1}\">\n          <div class=\"form-group\">\n            <label for=\"username\">Username</label>\n            <input class=\"form-control\" id=\"username\" name=\"username\" placeholder=\"Try the default admin username\" autocomplete=\"username\" />\n          </div>\n          <div class=\"form-group\">\n            <label for=\"password\">Password</label>\n            <input class=\"form-control\" id=\"password\" name=\"password\" type=\"password\" placeholder=\"And the matching default password\" autocomplete=\"current-password\" />\n          </div>\n          <button type=\"submit\" class=\"btn btn-primary btn-block\" style=\"margin-top:10px;\">Attempt login</button>\n        </form>"
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "webgoat-023",
+      "file": ".github/workflows/release.yml",
+      "line": 24,
+      "cwe": "CWE-78",
+      "ruleId": "yaml.github-actions.security.run-shell-injection.run-shell-injection",
+      "code_snippet": "18|      - name: Set up JDK\n19|        uses: ./.github/actions/java-setup\n20|        with:\n21|          cache: 'maven'\n22|\n23|      - name: \"Set labels for ${{ github.ref }}\"\n24|        run: |\n25|          echo \"WEBGOAT_TAG_VERSION=${{ github.ref_name }}\" >> $GITHUB_ENV\n26|          WEBGOAT_MAVEN_VERSION=${{ github.ref_name }}\n27|          echo \"WEBGOAT_MAVEN_VERSION=${WEBGOAT_MAVEN_VERSION:1}\" >> $GITHUB_ENV\n28|      - name: Build with Maven\n29|        run: |\n30|          mvn --no-transfer-progress versions:set -DnewVersion=${{ env.WEBGOAT_MAVEN_VERSION }}",
+      "subagent_a": {
+        "draft_label": "TP",
+        "confidence": "medium",
+        "source_to_sink_summary": "The release job runs on tags matching v*, and the run script at lines 25-27 expands ${{ github.ref_name }} into both a shell assignment and a GITHUB_ENV write. A tag such as v1;id still matches v* and is expanded before bash parses the script. The ref name is not passed through an environment variable.",
+        "code_snippet": "18|      - name: Set up JDK\n19|        uses: ./.github/actions/java-setup\n20|        with:\n21|          cache: 'maven'\n22|\n23|      - name: \"Set labels for ${{ github.ref }}\"\n24|        run: |\n25|          echo \"WEBGOAT_TAG_VERSION=${{ github.ref_name }}\" >> $GITHUB_ENV\n26|          WEBGOAT_MAVEN_VERSION=${{ github.ref_name }}\n27|          echo \"WEBGOAT_MAVEN_VERSION=${WEBGOAT_MAVEN_VERSION:1}\" >> $GITHUB_ENV\n28|      - name: Build with Maven\n29|        run: |\n30|          mvn --no-transfer-progress versions:set -DnewVersion=${{ env.WEBGOAT_MAVEN_VERSION }}"
+      },
+      "subagent_b": {
+        "draft_label": "Info",
+        "confidence": "medium",
+        "source_to_sink_summary": "The label step writes ${{ github.ref_name }} into the shell and into GITHUB_ENV. The workflow runs only on tag pushes matching v*, and GitHub loads the workflow from the tagged commit. A principal who can push that tag can already replace the workflow, so the interpolation is unsafe style without an external injection path.",
+        "code_snippet": "      - name: Set up JDK\n        uses: ./.github/actions/java-setup\n        with:\n          cache: 'maven'\n\n      - name: \"Set labels for ${{ github.ref }}\"\n        run: |\n          echo \"WEBGOAT_TAG_VERSION=${{ github.ref_name }}\" >> $GITHUB_ENV\n          WEBGOAT_MAVEN_VERSION=${{ github.ref_name }}\n          echo \"WEBGOAT_MAVEN_VERSION=${WEBGOAT_MAVEN_VERSION:1}\" >> $GITHUB_ENV\n      - name: Build with Maven\n        run: |\n          mvn --no-transfer-progress versions:set -DnewVersion=${{ env.WEBGOAT_MAVEN_VERSION }}\n          mvn --no-transfer-progress install -DskipTests"
+      },
+      "agreement_status": "DISAGREE \u2014 PRIORITY HUMAN REVIEW",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "webgoat-024",
+      "file": ".github/workflows/build.yml",
+      "line": 29,
+      "cwe": "CWE-1357",
+      "ruleId": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+      "code_snippet": "23|                    python-version: \"3.9\"\n24|            -   name: Setup Java\n25|                uses: ./.github/actions/java-setup\n26|                with:\n27|                    cache: \"\"\n28|            -   name: Pre-commit checks\n29|                uses: pre-commit/action@v3.0.1\n30|            -   name: pre-commit-c-lite\n31|                uses: pre-commit-ci/lite-action@v1.2.0\n32|                if: always()\n33|    build:\n34|        runs-on: ${{ matrix.os }}\n35|        needs: [ pre-commit ]",
+      "subagent_a": {
+        "draft_label": "Info",
+        "confidence": "high",
+        "source_to_sink_summary": "Pre-commit checks uses pre-commit/action@v3.0.1, a movable version tag rather than a commit SHA. The step has no with: inputs from the pull request body. The unpinned action is a supply-chain note.",
+        "code_snippet": "23|                    python-version: \"3.9\"\n24|            -   name: Setup Java\n25|                uses: ./.github/actions/java-setup\n26|                with:\n27|                    cache: \"\"\n28|            -   name: Pre-commit checks\n29|                uses: pre-commit/action@v3.0.1\n30|            -   name: pre-commit-c-lite\n31|                uses: pre-commit-ci/lite-action@v1.2.0\n32|                if: always()\n33|    build:\n34|        runs-on: ${{ matrix.os }}\n35|        needs: [ pre-commit ]"
+      },
+      "subagent_b": {
+        "draft_label": "Info",
+        "confidence": "high",
+        "source_to_sink_summary": "Pre-commit uses pre-commit/action@v3.0.1, a version tag rather than a commit SHA. The step has no untrusted with: payload. Retargeting the tag would change the CI check.",
+        "code_snippet": "            -   name: Setup python\n                uses: actions/setup-python@v7\n                with:\n                    python-version: \"3.9\"\n            -   name: Setup Java\n                uses: ./.github/actions/java-setup\n                with:\n                    cache: \"\"\n            -   name: Pre-commit checks\n                uses: pre-commit/action@v3.0.1\n            -   name: pre-commit-c-lite\n                uses: pre-commit-ci/lite-action@v1.2.0\n                if: always()\n    build:\n        runs-on: ${{ matrix.os }}"
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "webgoat-025",
+      "file": "src/main/resources/lessons/passwordstorage/html/PasswordStorage.html",
+      "line": 42,
+      "cwe": "CWE-352",
+      "ruleId": "python.django.security.django-no-csrf-token.django-no-csrf-token",
+      "code_snippet": "36|             th:data-url=\"@{/PasswordStorage/api/stage2}\">Loading database dump...</div>\n37|        <button id=\"password-storage-stage2-crack\" class=\"btn btn-default\" type=\"button\">Run salted wordlist attack</button>\n38|        <pre id=\"password-storage-stage2-output\" class=\"password-storage-tool-output\" aria-live=\"polite\"></pre>\n39|    </div>\n40|    <div class=\"attack-container\">\n41|        <div class=\"assignment-success\"><i class=\"fa fa-2 fa-check hidden\" aria-hidden=\"true\"></i></div>\n42|        <form class=\"attack-form\" method=\"POST\" th:action=\"@{/PasswordStorage/stage2}\">\n43|            <label for=\"password-storage-stage2-inference\">What can Alice and Bob's different hashes tell you?</label>\n44|            <select class=\"form-control\" id=\"password-storage-stage2-inference\" name=\"inference\">\n45|                <option value=\"\">Choose an answer</option>\n46|                <option value=\"different-passwords\">Their passwords must be different</option>\n47|                <option value=\"different-salts-hide-equality\">Hash inequality no longer reveals whether their passwords match</option>\n48|                <option value=\"salt-is-secret\">Their salts must remain secret</option>",
+      "subagent_a": {
+        "draft_label": "FP",
+        "confidence": "high",
+        "source_to_sink_summary": "PasswordStorage.html line 42 is a Thymeleaf form posting the stage-2 answer to /PasswordStorage/stage2. The cited rule is a Django csrf_token check against a Thymeleaf template. The form is the lesson answer widget.",
+        "code_snippet": "36|             th:data-url=\"@{/PasswordStorage/api/stage2}\">Loading database dump...</div>\n37|        <button id=\"password-storage-stage2-crack\" class=\"btn btn-default\" type=\"button\">Run salted wordlist attack</button>\n38|        <pre id=\"password-storage-stage2-output\" class=\"password-storage-tool-output\" aria-live=\"polite\"></pre>\n39|    </div>\n40|    <div class=\"attack-container\">\n41|        <div class=\"assignment-success\"><i class=\"fa fa-2 fa-check hidden\" aria-hidden=\"true\"></i></div>\n42|        <form class=\"attack-form\" method=\"POST\" th:action=\"@{/PasswordStorage/stage2}\">\n43|            <label for=\"password-storage-stage2-inference\">What can Alice and Bob's different hashes tell you?</label>\n44|            <select class=\"form-control\" id=\"password-storage-stage2-inference\" name=\"inference\">\n45|                <option value=\"\">Choose an answer</option>\n46|                <option value=\"different-passwords\">Their passwords must be different</option>\n47|                <option value=\"different-salts-hide-equality\">Hash inequality no longer reveals whether their passwords match</option>\n48|                <option value=\"salt-is-secret\">Their salts must remain secret</option>"
+      },
+      "subagent_b": {
+        "draft_label": "FP",
+        "confidence": "high",
+        "source_to_sink_summary": "The stage-2 form posts an inference answer to /PasswordStorage/stage2. It is Thymeleaf, and the rule is a Django template check. The form does not implement a Django view.",
+        "code_snippet": "        <div id=\"password-storage-stage2-dump\" class=\"password-storage-dump\"\n             th:data-url=\"@{/PasswordStorage/api/stage2}\">Loading database dump...</div>\n        <button id=\"password-storage-stage2-crack\" class=\"btn btn-default\" type=\"button\">Run salted wordlist attack</button>\n        <pre id=\"password-storage-stage2-output\" class=\"password-storage-tool-output\" aria-live=\"polite\"></pre>\n    </div>\n    <div class=\"attack-container\">\n        <div class=\"assignment-success\"><i class=\"fa fa-2 fa-check hidden\" aria-hidden=\"true\"></i></div>\n        <form class=\"attack-form\" method=\"POST\" th:action=\"@{/PasswordStorage/stage2}\">\n            <label for=\"password-storage-stage2-inference\">What can Alice and Bob's different hashes tell you?</label>\n            <select class=\"form-control\" id=\"password-storage-stage2-inference\" name=\"inference\">\n                <option value=\"\">Choose an answer</option>\n                <option value=\"different-passwords\">Their passwords must be different</option>\n                <option value=\"different-salts-hide-equality\">Hash inequality no longer reveals whether their passwords match</option>\n            </select>"
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "webgoat-026",
+      "file": "src/main/java/org/owasp/webgoat/lessons/sqlinjection/introduction/SqlInjectionLesson8.java",
+      "line": 142,
+      "cwe": "CWE-89",
+      "ruleId": "java.lang.security.audit.sqli.jdbc-sqli.jdbc-sqli",
+      "code_snippet": "136|\n137|    String logQuery =\n138|        \"INSERT INTO access_log (time, action) VALUES ('\" + time + \"', '\" + action + \"')\";\n139|\n140|    try {\n141|      Statement statement = connection.createStatement(TYPE_SCROLL_SENSITIVE, CONCUR_UPDATABLE);\n142|      statement.executeUpdate(logQuery);\n143|    } catch (SQLException e) {\n144|      System.err.println(e.getMessage());\n145|    }\n146|  }\n147|}",
+      "subagent_a": {
+        "draft_label": "FP",
+        "confidence": "high",
+        "source_to_sink_summary": "log() receives the query string, replaces every single quote with a double quote, and only then concatenates it into the access_log INSERT. time comes from SimpleDateFormat of the server clock. The quote replacement keeps the logged action inside the SQL string, so this executeUpdate is not an open injection; the unsanitized query is executeQuery at line 62.",
+        "code_snippet": "136|\n137|    String logQuery =\n138|        \"INSERT INTO access_log (time, action) VALUES ('\" + time + \"', '\" + action + \"')\";\n139|\n140|    try {\n141|      Statement statement = connection.createStatement(TYPE_SCROLL_SENSITIVE, CONCUR_UPDATABLE);\n142|      statement.executeUpdate(logQuery);\n143|    } catch (SQLException e) {\n144|      System.err.println(e.getMessage());\n145|    }\n146|  }\n147|}"
+      },
+      "subagent_b": {
+        "draft_label": "FP",
+        "confidence": "high",
+        "source_to_sink_summary": "log() copies the query into action, replaces every single quote with a double quote, and inserts that string plus a server-generated timestamp. The SQL delimiters are single quotes, and time does not come from the request. The quote replacement closes the injection into this INSERT; the exploitable query is executeQuery at line 62.",
+        "code_snippet": "  public static void log(Connection connection, String action) {\n    action = action.replace('\\'', '\"');\n    Calendar cal = Calendar.getInstance();\n    SimpleDateFormat sdf = new SimpleDateFormat(\"yyyy-MM-dd HH:mm:ss\");\n    String time = sdf.format(cal.getTime());\n\n    String logQuery =\n        \"INSERT INTO access_log (time, action) VALUES ('\" + time + \"', '\" + action + \"')\";\n\n    try {\n      Statement statement = connection.createStatement(TYPE_SCROLL_SENSITIVE, CONCUR_UPDATABLE);\n      statement.executeUpdate(logQuery);\n    } catch (SQLException e) {\n      System.err.println(e.getMessage());\n    }"
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "webgoat-027",
+      "file": "src/main/resources/lessons/sqlinjection/html/SqlInjection.html",
+      "line": 16,
+      "cwe": "CWE-352",
+      "ruleId": "python.django.security.django-no-csrf-token.django-no-csrf-token",
+      "code_snippet": "10|\n11|<!--Page 2-->\n12|<div class=\"lesson-page-wrapper\">\n13|    <div class=\"adoc-content\" th:replace=\"~{doc:lessons/sqlinjection/documentation/SqlInjection_introduction_content1.adoc}\"></div>\n14|    <div class=\"attack-container\">\n15|        <div class=\"assignment-success\"><i class=\"fa fa-2 fa-check hidden\" aria-hidden=\"true\"></i></div>\n16|        <form class=\"attack-form\" accept-charset=\"UNKNOWN\"\n17|              method=\"POST\" name=\"form\"\n18|              th:action=\"@{/SqlInjection/attack2}\"\n19|              autocomplete=\"off\">\n20|            <table>\n21|                <tr>\n22|                    <td><label>SQL query</label></td>",
+      "subagent_a": {
+        "draft_label": "FP",
+        "confidence": "high",
+        "source_to_sink_summary": "SqlInjection.html line 16 is a Thymeleaf form posting to /SqlInjection/attack2. The django-no-csrf-token pattern does not apply to Thymeleaf lesson markup. The SQL sink for the lesson is in the Java assignment endpoints.",
+        "code_snippet": "10|\n11|<!--Page 2-->\n12|<div class=\"lesson-page-wrapper\">\n13|    <div class=\"adoc-content\" th:replace=\"~{doc:lessons/sqlinjection/documentation/SqlInjection_introduction_content1.adoc}\"></div>\n14|    <div class=\"attack-container\">\n15|        <div class=\"assignment-success\"><i class=\"fa fa-2 fa-check hidden\" aria-hidden=\"true\"></i></div>\n16|        <form class=\"attack-form\" accept-charset=\"UNKNOWN\"\n17|              method=\"POST\" name=\"form\"\n18|              th:action=\"@{/SqlInjection/attack2}\"\n19|              autocomplete=\"off\">\n20|            <table>\n21|                <tr>\n22|                    <td><label>SQL query</label></td>"
+      },
+      "subagent_b": {
+        "draft_label": "FP",
+        "confidence": "high",
+        "source_to_sink_summary": "Line 16 is the Thymeleaf form for /SqlInjection/attack2. The Django CSRF token syntax does not apply to this file. The SQL lesson implementation is in the Java endpoints.",
+        "code_snippet": "</div>\n\n<!--Page 2-->\n<div class=\"lesson-page-wrapper\">\n    <div class=\"adoc-content\" th:replace=\"~{doc:lessons/sqlinjection/documentation/SqlInjection_introduction_content1.adoc}\"></div>\n    <div class=\"attack-container\">\n        <div class=\"assignment-success\"><i class=\"fa fa-2 fa-check hidden\" aria-hidden=\"true\"></i></div>\n        <form class=\"attack-form\" accept-charset=\"UNKNOWN\"\n              method=\"POST\" name=\"form\"\n              th:action=\"@{/SqlInjection/attack2}\"\n              autocomplete=\"off\">\n            <table>"
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "webgoat-028",
+      "file": "src/main/resources/lessons/logging/html/LogSpoofing.html",
+      "line": 17,
+      "cwe": "CWE-352",
+      "ruleId": "python.django.security.django-no-csrf-token.django-no-csrf-token",
+      "code_snippet": "11|\n12|<div class=\"lesson-page-wrapper\">\n13|    <!-- stripped down without extra comments -->\n14|    <div class=\"adoc-content\" th:replace=\"~{doc:lessons/logging/documentation/logSpoofing_Task.adoc}\"></div>\n15|    <div class=\"attack-container\">\n16|        <div class=\"assignment-success\"><i class=\"fa fa-2 fa-check hidden\" aria-hidden=\"true\"></i></div>\n17|        <form class=\"attack-form\" accept-charset=\"UNKNOWN\" name=\"task\"\n18|              method=\"POST\"\n19|              th:action=\"@{/LogSpoofing/log-spoofing}\">\n20|\n21|            <input type=\"text\" value=\"\" name=\"username\" placeholder=\"username\"/>\n22|            <input type=\"password\" value=\"\" name=\"password\" placeholder=\"password\"/>\n23|            <input type=\"submit\" value=\"Submit\"/>",
+      "subagent_a": {
+        "draft_label": "FP",
+        "confidence": "high",
+        "source_to_sink_summary": "LogSpoofing.html line 17 is a Thymeleaf form posting username and password to /LogSpoofing/log-spoofing. It is not a Django template, so the missing {% csrf_token %} match is syntactic. The log-spoofing behavior is implemented in the lesson endpoint, not by this rule.",
+        "code_snippet": "11|\n12|<div class=\"lesson-page-wrapper\">\n13|    <!-- stripped down without extra comments -->\n14|    <div class=\"adoc-content\" th:replace=\"~{doc:lessons/logging/documentation/logSpoofing_Task.adoc}\"></div>\n15|    <div class=\"attack-container\">\n16|        <div class=\"assignment-success\"><i class=\"fa fa-2 fa-check hidden\" aria-hidden=\"true\"></i></div>\n17|        <form class=\"attack-form\" accept-charset=\"UNKNOWN\" name=\"task\"\n18|              method=\"POST\"\n19|              th:action=\"@{/LogSpoofing/log-spoofing}\">\n20|\n21|            <input type=\"text\" value=\"\" name=\"username\" placeholder=\"username\"/>\n22|            <input type=\"password\" value=\"\" name=\"password\" placeholder=\"password\"/>\n23|            <input type=\"submit\" value=\"Submit\"/>"
+      },
+      "subagent_b": {
+        "draft_label": "FP",
+        "confidence": "high",
+        "source_to_sink_summary": "The log-spoofing form posts to /LogSpoofing/log-spoofing from a Thymeleaf lesson page. A missing Django {% csrf_token %} is a syntactic hit on the wrong template language. The exercise is log injection, implemented in the Java lesson.",
+        "code_snippet": "    <div class=\"attack-container\">\n        <div class=\"assignment-success\"><i class=\"fa fa-2 fa-check hidden\" aria-hidden=\"true\"></i></div>\n        <form class=\"attack-form\" accept-charset=\"UNKNOWN\" name=\"task\"\n              method=\"POST\"\n              th:action=\"@{/LogSpoofing/log-spoofing}\">\n\n            <input type=\"text\" value=\"\" name=\"username\" placeholder=\"username\"/>\n            <input type=\"password\" value=\"\" name=\"password\" placeholder=\"password\"/>\n            <input type=\"submit\" value=\"Submit\"/>\n\n        </form>"
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "webgoat-029",
+      "file": "src/main/java/org/owasp/webgoat/lessons/hijacksession/cas/HijackSessionAuthenticationProvider.java",
+      "line": 25,
+      "cwe": "CWE-330",
+      "ruleId": "java.lang.security.audit.crypto.weak-random.weak-random",
+      "code_snippet": "19|\n20|@ApplicationScope\n21|@Component\n22|public class HijackSessionAuthenticationProvider implements AuthenticationProvider<Authentication> {\n23|\n24|  private Queue<String> sessions = new LinkedList<>();\n25|  private static long id = new Random().nextLong() & Long.MAX_VALUE;\n26|  protected static final int MAX_SESSIONS = 50;\n27|\n28|  private static final DoublePredicate PROBABILITY_DOUBLE_PREDICATE = pr -> pr < 0.75;\n29|  private static final Supplier<String> GENERATE_SESSION_ID =\n30|      () -> ++id + \"-\" + Instant.now().toEpochMilli();\n31|  public static final Supplier<Authentication> AUTHENTICATION_SUPPLIER =",
+      "subagent_a": {
+        "draft_label": "TP",
+        "confidence": "high",
+        "source_to_sink_summary": "HijackSessionAuthenticationProvider seeds id with new Random().nextLong() and GENERATE_SESSION_ID returns ++id plus the current epoch millis. authenticate accepts any id that is already in the sessions queue and otherwise issues the next incremented id. Observing one session identifier reveals the subsequent identifiers.",
+        "code_snippet": "19|\n20|@ApplicationScope\n21|@Component\n22|public class HijackSessionAuthenticationProvider implements AuthenticationProvider<Authentication> {\n23|\n24|  private Queue<String> sessions = new LinkedList<>();\n25|  private static long id = new Random().nextLong() & Long.MAX_VALUE;\n26|  protected static final int MAX_SESSIONS = 50;\n27|\n28|  private static final DoublePredicate PROBABILITY_DOUBLE_PREDICATE = pr -> pr < 0.75;\n29|  private static final Supplier<String> GENERATE_SESSION_ID =\n30|      () -> ++id + \"-\" + Instant.now().toEpochMilli();\n31|  public static final Supplier<Authentication> AUTHENTICATION_SUPPLIER ="
+      },
+      "subagent_b": {
+        "draft_label": "TP",
+        "confidence": "high",
+        "source_to_sink_summary": "The session counter starts at new Random().nextLong() and GENERATE_SESSION_ID returns ++id plus the current epoch millis. authenticate treats any id already in the in-memory queue as authenticated. Seeing one id reveals the next counter value, which is the session-hijack exercise.",
+        "code_snippet": "  private Queue<String> sessions = new LinkedList<>();\n  private static long id = new Random().nextLong() & Long.MAX_VALUE;\n  protected static final int MAX_SESSIONS = 50;\n\n  private static final DoublePredicate PROBABILITY_DOUBLE_PREDICATE = pr -> pr < 0.75;\n  private static final Supplier<String> GENERATE_SESSION_ID =\n      () -> ++id + \"-\" + Instant.now().toEpochMilli();\n  public static final Supplier<Authentication> AUTHENTICATION_SUPPLIER =\n      () -> Authentication.builder().id(GENERATE_SESSION_ID.get()).build();\n\n  @Override\n  public Authentication authenticate(Authentication authentication) {"
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "webgoat-030",
+      "file": "src/main/resources/lessons/ssrf/html/SSRF.html",
+      "line": 35,
+      "cwe": "CWE-352",
+      "ruleId": "python.django.security.django-no-csrf-token.django-no-csrf-token",
+      "code_snippet": "29|    </div>\n30|\n31|    <div class=\"lesson-page-wrapper\">\n32|        <div class=\"adoc-content\" th:replace=\"~{doc:lessons/ssrf/documentation/SSRF_Task2.adoc}\"></div>\n33|        <div class=\"attack-container\">\n34|            <div class=\"assignment-success\"><i class=\"fa fa-2 fa-check hidden\" aria-hidden=\"true\"></i></div>\n35|            <form class=\"attack-form\" accept-charset=\"UNKNOWN\"\n36|                  method=\"POST\" name=\"form\"\n37|                  th:action=\"@{/SSRF/task2}\">\n38|                <table>\n39|                    <tr>\n40|                        <td><input type=\"hidden\" id=\"url2\" name=\"url\" value=\"images/cat.png\"/></td>\n41|",
+      "subagent_a": {
+        "draft_label": "FP",
+        "confidence": "high",
+        "source_to_sink_summary": "SSRF.html line 35 is a Thymeleaf form posting to /SSRF/task2. The rule looks for a Django csrf_token in a file that uses Thymeleaf. The SSRF exercise is the url parameter handled by the Java lesson, not this template dialect.",
+        "code_snippet": "29|    </div>\n30|\n31|    <div class=\"lesson-page-wrapper\">\n32|        <div class=\"adoc-content\" th:replace=\"~{doc:lessons/ssrf/documentation/SSRF_Task2.adoc}\"></div>\n33|        <div class=\"attack-container\">\n34|            <div class=\"assignment-success\"><i class=\"fa fa-2 fa-check hidden\" aria-hidden=\"true\"></i></div>\n35|            <form class=\"attack-form\" accept-charset=\"UNKNOWN\"\n36|                  method=\"POST\" name=\"form\"\n37|                  th:action=\"@{/SSRF/task2}\">\n38|                <table>\n39|                    <tr>\n40|                        <td><input type=\"hidden\" id=\"url2\" name=\"url\" value=\"images/cat.png\"/></td>\n41|"
+      },
+      "subagent_b": {
+        "draft_label": "FP",
+        "confidence": "high",
+        "source_to_sink_summary": "The task-2 form posts a URL to /SSRF/task2 using Thymeleaf. The Django CSRF rule does not match this renderer. The SSRF behavior lives in the lesson endpoint, not in a missing Django tag.",
+        "code_snippet": "        <div class=\"attack-container\">\n            <div class=\"assignment-success\"><i class=\"fa fa-2 fa-check hidden\" aria-hidden=\"true\"></i></div>\n            <form class=\"attack-form\" accept-charset=\"UNKNOWN\"\n                  method=\"POST\" name=\"form\"\n                  th:action=\"@{/SSRF/task2}\">\n                <table>\n                    <tr>\n                        <td><input type=\"hidden\" id=\"url2\" name=\"url\" value=\"images/cat.png\"/></td>\n\n                        <td><input\n                                name=\"try this\" value=\"try this\" type=\"SUBMIT\"/></td>"
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "webgoat-031",
+      "file": ".github/workflows/welcome.yml",
+      "line": 13,
+      "cwe": "CWE-1357",
+      "ruleId": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+      "code_snippet": "7|\n8|jobs:\n9|  greeting:\n10|    if: github.repository == 'WebGoat/WebGoat'\n11|    runs-on: ubuntu-latest\n12|    steps:\n13|      - uses: actions/first-interaction@v3.1.0\n14|        with:\n15|          repo_token: ${{ secrets.GITHUB_TOKEN }}\n16|          issue_message: 'Thanks for submitting your first issue, we will have a look as quickly as possible.'\n17|          pr_message: 'Thanks so much for your contribution, really appreciated! We will have a look and merge it if everything checks out!'",
+      "subagent_a": {
+        "draft_label": "Info",
+        "confidence": "high",
+        "source_to_sink_summary": "The greeting job uses actions/first-interaction@v3.1.0, a floating version tag. The step passes only a repository token and fixed welcome strings. The movable tag is a supply-chain note.",
+        "code_snippet": "7|\n8|jobs:\n9|  greeting:\n10|    if: github.repository == 'WebGoat/WebGoat'\n11|    runs-on: ubuntu-latest\n12|    steps:\n13|      - uses: actions/first-interaction@v3.1.0\n14|        with:\n15|          repo_token: ${{ secrets.GITHUB_TOKEN }}\n16|          issue_message: 'Thanks for submitting your first issue, we will have a look as quickly as possible.'\n17|          pr_message: 'Thanks so much for your contribution, really appreciated! We will have a look and merge it if everything checks out!'"
+      },
+      "subagent_b": {
+        "draft_label": "Info",
+        "confidence": "high",
+        "source_to_sink_summary": "The greeting job uses actions/first-interaction@v3.1.0, a movable tag, and passes fixed thank-you strings plus GITHUB_TOKEN. There is no shell interpolation of the issue body at this line. The issue is the unpinned action.",
+        "code_snippet": "on:\n  issues:\n    types:\n      - opened\n\njobs:\n  greeting:\n    if: github.repository == 'WebGoat/WebGoat'\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/first-interaction@v3.1.0\n        with:\n          repo_token: ${{ secrets.GITHUB_TOKEN }}\n          issue_message: 'Thanks for submitting your first issue, we will have a look as quickly as possible.'\n          pr_message: 'Thanks so much for your contribution, really appreciated! We will have a look and merge it if everything checks out!'"
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "webgoat-032",
+      "file": "src/main/java/org/owasp/webgoat/lessons/sqlinjection/advanced/SqlInjectionChallenge.java",
+      "line": 59,
+      "cwe": "CWE-89",
+      "ruleId": "java.spring.security.injection.tainted-sql-string.tainted-sql-string",
+      "code_snippet": "53|    AttackResult attackResult = checkArguments(username, email, password);\n54|\n55|    if (attackResult.assignmentSolved()) {\n56|\n57|      try (Connection connection = dataSource.getConnection()) {\n58|        String checkUserQuery =\n59|            \"select userid from sql_challenge_users where userid = '\" + username + \"'\";\n60|        Statement statement = connection.createStatement();\n61|        ResultSet resultSet = statement.executeQuery(checkUserQuery);\n62|\n63|        if (resultSet.next()) {\n64|          attackResult = failed(this).feedback(\"user.exists\").feedbackArgs(username).build();\n65|        } else {",
+      "subagent_a": {
+        "draft_label": "TP",
+        "confidence": "high",
+        "source_to_sink_summary": "registerNewUser concatenates username_reg into select userid from sql_challenge_users where userid = '...' at line 59. The value is the request parameter, limited only by a non-empty check and a 250-character cap. statement.executeQuery on the next line runs that string, while the INSERT below uses placeholders.",
+        "code_snippet": "53|    AttackResult attackResult = checkArguments(username, email, password);\n54|\n55|    if (attackResult.assignmentSolved()) {\n56|\n57|      try (Connection connection = dataSource.getConnection()) {\n58|        String checkUserQuery =\n59|            \"select userid from sql_challenge_users where userid = '\" + username + \"'\";\n60|        Statement statement = connection.createStatement();\n61|        ResultSet resultSet = statement.executeQuery(checkUserQuery);\n62|\n63|        if (resultSet.next()) {\n64|          attackResult = failed(this).feedback(\"user.exists\").feedbackArgs(username).build();\n65|        } else {"
+      },
+      "subagent_b": {
+        "draft_label": "TP",
+        "confidence": "high",
+        "source_to_sink_summary": "username from @RequestParam(\"username_reg\") is concatenated into the userid predicate at line 59 and executed at line 61. Length and emptiness checks do not encode quotes. The registration lookup is SQL injection; only the subsequent insert is parameterized.",
+        "code_snippet": "    if (attackResult.assignmentSolved()) {\n\n      try (Connection connection = dataSource.getConnection()) {\n        String checkUserQuery =\n            \"select userid from sql_challenge_users where userid = '\" + username + \"'\";\n        Statement statement = connection.createStatement();\n        ResultSet resultSet = statement.executeQuery(checkUserQuery);\n\n        if (resultSet.next()) {\n          attackResult = failed(this).feedback(\"user.exists\").feedbackArgs(username).build();"
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "webgoat-033",
+      "file": "src/main/java/org/owasp/webgoat/lessons/sqlinjection/introduction/SqlInjectionLesson8.java",
+      "line": 62,
+      "cwe": "CWE-89",
+      "ruleId": "java.lang.security.audit.sqli.jdbc-sqli.jdbc-sqli",
+      "code_snippet": "56|    try (Connection connection = dataSource.getConnection()) {\n57|      try {\n58|        Statement statement =\n59|            connection.createStatement(\n60|                ResultSet.TYPE_SCROLL_INSENSITIVE, ResultSet.CONCUR_UPDATABLE);\n61|        log(connection, query);\n62|        ResultSet results = statement.executeQuery(query);\n63|\n64|        if (results.getStatement() != null) {\n65|          if (results.first()) {\n66|            output.append(generateTable(results));\n67|            results.last();\n68|",
+      "subagent_a": {
+        "draft_label": "TP",
+        "confidence": "high",
+        "source_to_sink_summary": "injectableQueryConfidentiality concatenates the name and auth_tan request parameters into SELECT * FROM employees WHERE last_name = '...' AND auth_tan = '...'. completed() passes those parameters through from the POST /SqlInjection/attack8. statement.executeQuery(query) at line 62 runs the string with no escaping.",
+        "code_snippet": "56|    try (Connection connection = dataSource.getConnection()) {\n57|      try {\n58|        Statement statement =\n59|            connection.createStatement(\n60|                ResultSet.TYPE_SCROLL_INSENSITIVE, ResultSet.CONCUR_UPDATABLE);\n61|        log(connection, query);\n62|        ResultSet results = statement.executeQuery(query);\n63|\n64|        if (results.getStatement() != null) {\n65|          if (results.first()) {\n66|            output.append(generateTable(results));\n67|            results.last();\n68|"
+      },
+      "subagent_b": {
+        "draft_label": "TP",
+        "confidence": "high",
+        "source_to_sink_summary": "completed passes name and auth_tan from the request into injectableQueryConfidentiality, which concatenates both into a SELECT and runs it with Statement.executeQuery at line 62. There is no placeholder or escaping on those fields. Returning more than one employee row solves the lesson, which is the intended injection.",
+        "code_snippet": "    String query =\n        \"SELECT * FROM employees WHERE last_name = '\"\n            + name\n            + \"' AND auth_tan = '\"\n            + auth_tan\n            + \"'\";\n\n    try (Connection connection = dataSource.getConnection()) {\n      try {\n        Statement statement =\n            connection.createStatement(\n                ResultSet.TYPE_SCROLL_INSENSITIVE, ResultSet.CONCUR_UPDATABLE);\n        log(connection, query);\n        ResultSet results = statement.executeQuery(query);"
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "webgoat-034",
+      "file": "src/main/resources/lessons/csrf/html/CSRF.html",
+      "line": 93,
+      "cwe": "CWE-352",
+      "ruleId": "python.django.security.django-no-csrf-token.django-no-csrf-token",
+      "code_snippet": "87|\n88|                </div>\n89|\n90|                <div class=\"attack-container\">\n91|                    <div class=\"post-footer\">\n92|                        <div class=\"input-group\">\n93|                            <form class=\"attack-form\" accept-charset=\"UNKNOWN\" id=\"csrf-review\"\n94|                                  method=\"POST\" name=\"review-form\"\n95|                                  successCallback=\"\"\n96|                                  th:action=\"@{/csrf/review}\">\n97|                                <input class=\"form-control\" id=\"reviewText\" name=\"reviewText\" placeholder=\"Add a Review\"\n98|                                       type=\"text\"/>\n99|                                <input class=\"form-control\" id=\"reviewStars\" name=\"stars\" type=\"text\"/>",
+      "subagent_a": {
+        "draft_label": "TP",
+        "confidence": "high",
+        "source_to_sink_summary": "The csrf-review form posts reviewText and stars to /csrf/review with no anti-CSRF token. WebSecurityConfig disables CSRF for the application, and ForgedReviews accepts that POST as the lesson's forged-review assignment. A page on another origin can submit the same fields.",
+        "code_snippet": "87|\n88|                </div>\n89|\n90|                <div class=\"attack-container\">\n91|                    <div class=\"post-footer\">\n92|                        <div class=\"input-group\">\n93|                            <form class=\"attack-form\" accept-charset=\"UNKNOWN\" id=\"csrf-review\"\n94|                                  method=\"POST\" name=\"review-form\"\n95|                                  successCallback=\"\"\n96|                                  th:action=\"@{/csrf/review}\">\n97|                                <input class=\"form-control\" id=\"reviewText\" name=\"reviewText\" placeholder=\"Add a Review\"\n98|                                       type=\"text\"/>\n99|                                <input class=\"form-control\" id=\"reviewStars\" name=\"stars\" type=\"text\"/>"
+      },
+      "subagent_b": {
+        "draft_label": "TP",
+        "confidence": "high",
+        "source_to_sink_summary": "The review form posts reviewText, stars, and a hidden validateReq of 2aa14227b9a13d0bede0388a7fba9aa9 to /csrf/review. ForgedReviews compares that field to the same hardcoded weakAntiCSRF and then succeeds when the referer host differs from the request host. A page on another origin can replay the published token and store a review as the logged-in user.",
+        "code_snippet": "                            <form class=\"attack-form\" accept-charset=\"UNKNOWN\" id=\"csrf-review\"\n                                  method=\"POST\" name=\"review-form\"\n                                  successCallback=\"\"\n                                  th:action=\"@{/csrf/review}\">\n                                <input class=\"form-control\" id=\"reviewText\" name=\"reviewText\" placeholder=\"Add a Review\"\n                                       type=\"text\"/>\n                                <input class=\"form-control\" id=\"reviewStars\" name=\"stars\" type=\"text\"/>\n                                <input type=\"hidden\" name=\"validateReq\" value=\"2aa14227b9a13d0bede0388a7fba9aa9\"/>\n                                <input type=\"submit\" name=\"submit\" value=\"Submit review\"/>\n                            </form>"
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "webgoat-035",
+      "file": "src/main/resources/lessons/sqlinjection/html/SqlInjection.html",
+      "line": 88,
+      "cwe": "CWE-352",
+      "ruleId": "python.django.security.django-no-csrf-token.django-no-csrf-token",
+      "code_snippet": "82|\n83|<!--Page 5-->\n84|<div class=\"lesson-page-wrapper\">\n85|    <div class=\"adoc-content\" th:replace=\"~{doc:lessons/sqlinjection/documentation/SqlInjection_introduction_content4.adoc}\"></div>\n86|    <div class=\"attack-container\">\n87|        <div class=\"assignment-success\"><i class=\"fa fa-2 fa-check hidden\" aria-hidden=\"true\"></i></div>\n88|        <form class=\"attack-form\" accept-charset=\"UNKNOWN\"\n89|              method=\"POST\" name=\"form\"\n90|              th:action=\"@{/SqlInjection/attack5}\"\n91|              autocomplete=\"off\">\n92|            <table>\n93|                <tr>\n94|                    <td><label>SQL query</label></td>",
+      "subagent_a": {
+        "draft_label": "FP",
+        "confidence": "high",
+        "source_to_sink_summary": "SqlInjection.html line 88 is a Thymeleaf form posting to /SqlInjection/attack5. The django-no-csrf-token rule is matching the absence of Django syntax in a Thymeleaf lesson page. The form is the assignment widget for that SQL lesson.",
+        "code_snippet": "82|\n83|<!--Page 5-->\n84|<div class=\"lesson-page-wrapper\">\n85|    <div class=\"adoc-content\" th:replace=\"~{doc:lessons/sqlinjection/documentation/SqlInjection_introduction_content4.adoc}\"></div>\n86|    <div class=\"attack-container\">\n87|        <div class=\"assignment-success\"><i class=\"fa fa-2 fa-check hidden\" aria-hidden=\"true\"></i></div>\n88|        <form class=\"attack-form\" accept-charset=\"UNKNOWN\"\n89|              method=\"POST\" name=\"form\"\n90|              th:action=\"@{/SqlInjection/attack5}\"\n91|              autocomplete=\"off\">\n92|            <table>\n93|                <tr>\n94|                    <td><label>SQL query</label></td>"
+      },
+      "subagent_b": {
+        "draft_label": "FP",
+        "confidence": "high",
+        "source_to_sink_summary": "Line 88 is the Thymeleaf form posting to /SqlInjection/attack5. The rule wants a Django CSRF token in a non-Django template. The injection flaw, where present, is in the Java lesson rather than this markup check.",
+        "code_snippet": "        <div class=\"attack-feedback\"></div>\n        <div class=\"attack-output\"></div>\n    </div>\n</div>\n\n<!--Page 5-->\n<div class=\"lesson-page-wrapper\">\n    <div class=\"adoc-content\" th:replace=\"~{doc:lessons/sqlinjection/documentation/SqlInjection_introduction_content4.adoc}\"></div>\n    <div class=\"attack-container\">\n        <div class=\"assignment-success\"><i class=\"fa fa-2 fa-check hidden\" aria-hidden=\"true\"></i></div>\n        <form class=\"attack-form\" accept-charset=\"UNKNOWN\"\n              method=\"POST\" name=\"form\"\n              th:action=\"@{/SqlInjection/attack5}\"\n              autocomplete=\"off\">\n            <table>"
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "webgoat-036",
+      "file": "src/main/resources/lessons/challenges/html/Challenge1.html",
+      "line": 38,
+      "cwe": "CWE-352",
+      "ruleId": "python.django.security.django-no-csrf-token.django-no-csrf-token",
+      "code_snippet": "32|                        <button class=\"btn btn-primary btn-block\" type=\"submit\" th:text=\"#{sign.in}\">Sign in</button>\n33|                    </form>\n34|                </div>\n35|            </div>\n36|        </div>\n37|\n38|        <form class=\"attack-form challenge-flag-form\" method=\"POST\" name=\"form\" th:action=\"@{/challenge/flag/1}\">\n39|            <div class=\"form-group\">\n40|                <div class=\"input-group\">\n41|                    <div class=\"input-group-addon\"><i class=\"fa fa-flag-checkered\" aria-hidden=\"true\"></i></div>\n42|                    <input type=\"text\" class=\"form-control\" id=\"flag\" name=\"flag\"\n43|                           placeholder=\"a7179f89-906b-4fec-9d99-f15b796e7208\"/>\n44|                </div>",
+      "subagent_a": {
+        "draft_label": "FP",
+        "confidence": "high",
+        "source_to_sink_summary": "Challenge1.html line 38 is a Thymeleaf form posting a flag to /challenge/flag/1. The file is not a Django template, so the missing {% csrf_token %} finding is a syntactic mismatch. The form submits the challenge flag.",
+        "code_snippet": "32|                        <button class=\"btn btn-primary btn-block\" type=\"submit\" th:text=\"#{sign.in}\">Sign in</button>\n33|                    </form>\n34|                </div>\n35|            </div>\n36|        </div>\n37|\n38|        <form class=\"attack-form challenge-flag-form\" method=\"POST\" name=\"form\" th:action=\"@{/challenge/flag/1}\">\n39|            <div class=\"form-group\">\n40|                <div class=\"input-group\">\n41|                    <div class=\"input-group-addon\"><i class=\"fa fa-flag-checkered\" aria-hidden=\"true\"></i></div>\n42|                    <input type=\"text\" class=\"form-control\" id=\"flag\" name=\"flag\"\n43|                           placeholder=\"a7179f89-906b-4fec-9d99-f15b796e7208\"/>\n44|                </div>"
+      },
+      "subagent_b": {
+        "draft_label": "FP",
+        "confidence": "high",
+        "source_to_sink_summary": "The flag form posts the flag the user typed to /challenge/flag/1. It is Thymeleaf, so the Django csrf_token check is a syntactic mismatch. Submitting the flag still requires the attacker to know the flag value.",
+        "code_snippet": "        <form class=\"attack-form challenge-flag-form\" method=\"POST\" name=\"form\" th:action=\"@{/challenge/flag/1}\">\n            <div class=\"form-group\">\n                <div class=\"input-group\">\n                    <div class=\"input-group-addon\"><i class=\"fa fa-flag-checkered\" aria-hidden=\"true\"></i></div>\n                    <input type=\"text\" class=\"form-control\" id=\"flag\" name=\"flag\"\n                           placeholder=\"a7179f89-906b-4fec-9d99-f15b796e7208\"/>\n                </div>\n                <div class=\"input-group\" style=\"margin-top: 10px\">\n                    <button type=\"submit\" class=\"btn btn-primary\">Submit result</button>\n                </div>\n            </div>"
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "webgoat-037",
+      "file": "src/main/resources/lessons/sqlinjection/html/SqlInjectionAdvanced.html",
+      "line": 169,
+      "cwe": "CWE-352",
+      "ruleId": "python.django.security.django-no-csrf-token.django-no-csrf-token",
+      "code_snippet": "163|    <script th:src=\"@{/js/quiz.js}\" language=\"JavaScript\"></script>\n164|    <link rel=\"import\" type=\"application/json\" th:href=\"@{/lesson_js/questions.json}\"/>\n165|    <div class=\"adoc-content\" th:replace=\"~{doc:lessons/sqlinjection/documentation/SqlInjection_quiz.adoc}\"></div>\n166|        <div class=\"attack-container\">\n167|            <div class=\"assignment-success\"><i class=\"fa fa-2 fa-check hidden\" aria-hidden=\"true\"></i></div>\n168|            <div class=\"container-fluid\">\n169|                <form id=\"quiz-form\" class=\"attack-form\" accept-charset=\"UNKNOWN\"\n170|                      method=\"POST\" name=\"form\"\n171|                      th:action=\"@{/SqlInjectionAdvanced/quiz}\"\n172|                      role=\"form\">\n173|                    <div id=\"q_container\"></div>\n174|                    <br />\n175|                <input name=\"Quiz_solutions\" value=\"Submit answers\" type=\"SUBMIT\"/>",
+      "subagent_a": {
+        "draft_label": "FP",
+        "confidence": "high",
+        "source_to_sink_summary": "SqlInjectionAdvanced.html line 169 is a Thymeleaf quiz form posting to /SqlInjectionAdvanced/quiz. The cited rule expects a Django csrf_token tag. This is Thymeleaf lesson markup.",
+        "code_snippet": "163|    <script th:src=\"@{/js/quiz.js}\" language=\"JavaScript\"></script>\n164|    <link rel=\"import\" type=\"application/json\" th:href=\"@{/lesson_js/questions.json}\"/>\n165|    <div class=\"adoc-content\" th:replace=\"~{doc:lessons/sqlinjection/documentation/SqlInjection_quiz.adoc}\"></div>\n166|        <div class=\"attack-container\">\n167|            <div class=\"assignment-success\"><i class=\"fa fa-2 fa-check hidden\" aria-hidden=\"true\"></i></div>\n168|            <div class=\"container-fluid\">\n169|                <form id=\"quiz-form\" class=\"attack-form\" accept-charset=\"UNKNOWN\"\n170|                      method=\"POST\" name=\"form\"\n171|                      th:action=\"@{/SqlInjectionAdvanced/quiz}\"\n172|                      role=\"form\">\n173|                    <div id=\"q_container\"></div>\n174|                    <br />\n175|                <input name=\"Quiz_solutions\" value=\"Submit answers\" type=\"SUBMIT\"/>"
+      },
+      "subagent_b": {
+        "draft_label": "FP",
+        "confidence": "high",
+        "source_to_sink_summary": "The quiz form posts to /SqlInjectionAdvanced/quiz from Thymeleaf. The Django token pattern does not belong in this file. The form submits quiz answers.",
+        "code_snippet": "            <div class=\"container-fluid\">\n                <form id=\"quiz-form\" class=\"attack-form\" accept-charset=\"UNKNOWN\"\n                      method=\"POST\" name=\"form\"\n                      th:action=\"@{/SqlInjectionAdvanced/quiz}\"\n                      role=\"form\">\n                    <div id=\"q_container\"></div>\n                    <br />\n                <input name=\"Quiz_solutions\" value=\"Submit answers\" type=\"SUBMIT\"/>\n                </form>\n            </div>"
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "webgoat-038",
+      "file": "src/main/resources/lessons/commandinjection/html/CommandInjection.html",
+      "line": 97,
+      "cwe": "CWE-352",
+      "ruleId": "python.django.security.django-no-csrf-token.django-no-csrf-token",
+      "code_snippet": "91|             role=\"status\"\n92|             aria-live=\"polite\"\n93|             th:attr=\"data-status-url=@{/CommandInjection/safety/status}\">\n94|            Checking runtime status...\n95|        </div>\n96|        <div class=\"assignment-success\"><i class=\"fa fa-2 fa-check hidden\" aria-hidden=\"true\"></i></div>\n97|        <form id=\"safety-form\"\n98|              class=\"attack-form\"\n99|              method=\"POST\"\n100|              successCallback=\"refreshCommandInjectionSafetyStatus\"\n101|              th:action=\"@{/CommandInjection/safety}\">\n102|            <div class=\"form-group\">\n103|                <label for=\"ack\">Type the acknowledgement</label>",
+      "subagent_a": {
+        "draft_label": "FP",
+        "confidence": "high",
+        "source_to_sink_summary": "CommandInjection.html line 97 is a Thymeleaf form posting an acknowledgement to /CommandInjection/safety. The django-no-csrf-token check does not apply to Thymeleaf. The form is the lesson's safety acknowledgement widget.",
+        "code_snippet": "91|             role=\"status\"\n92|             aria-live=\"polite\"\n93|             th:attr=\"data-status-url=@{/CommandInjection/safety/status}\">\n94|            Checking runtime status...\n95|        </div>\n96|        <div class=\"assignment-success\"><i class=\"fa fa-2 fa-check hidden\" aria-hidden=\"true\"></i></div>\n97|        <form id=\"safety-form\"\n98|              class=\"attack-form\"\n99|              method=\"POST\"\n100|              successCallback=\"refreshCommandInjectionSafetyStatus\"\n101|              th:action=\"@{/CommandInjection/safety}\">\n102|            <div class=\"form-group\">\n103|                <label for=\"ack\">Type the acknowledgement</label>"
+      },
+      "subagent_b": {
+        "draft_label": "FP",
+        "confidence": "high",
+        "source_to_sink_summary": "The safety acknowledgement form posts to /CommandInjection/safety using th:action. It is not a Django template. The command-injection sink is the task endpoint, not this Django-token check.",
+        "code_snippet": "        <div class=\"assignment-success\"><i class=\"fa fa-2 fa-check hidden\" aria-hidden=\"true\"></i></div>\n        <form id=\"safety-form\"\n              class=\"attack-form\"\n              method=\"POST\"\n              successCallback=\"refreshCommandInjectionSafetyStatus\"\n              th:action=\"@{/CommandInjection/safety}\">\n            <div class=\"form-group\">\n                <label for=\"ack\">Type the acknowledgement</label>\n                <input class=\"form-control\" id=\"ack\" name=\"ack\" placeholder=\"I understand commands will execute\"\n                       autocomplete=\"off\"/>\n            </div>\n            <button type=\"submit\" class=\"btn btn-warning btn-block\">I understand the risk</button>\n        </form>"
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "webgoat-039",
+      "file": "src/main/resources/lessons/commandinjection/html/CommandInjection.html",
+      "line": 119,
+      "cwe": "CWE-352",
+      "ruleId": "python.django.security.django-no-csrf-token.django-no-csrf-token",
+      "code_snippet": "113|\n114|<div class=\"lesson-page-wrapper\">\n115|    <div class=\"adoc-content\"\n116|         th:replace=\"~{doc:lessons/commandinjection/documentation/CommandInjection_Task1.adoc}\"></div>\n117|    <div class=\"attack-container\">\n118|        <div class=\"assignment-success\"><i class=\"fa fa-2 fa-check hidden\" aria-hidden=\"true\"></i></div>\n119|        <form id=\"task1-form\" class=\"attack-form\" method=\"POST\" th:action=\"@{/CommandInjection/task1/run}\">\n120|            <div class=\"form-group\">\n121|                <label for=\"host\">Select host</label>\n122|                <select class=\"form-control\" id=\"host\" name=\"host\">\n123|                    <option value=\"localhost\">localhost</option>\n124|                    <option value=\"192.168.0.10\">192.168.0.10</option>\n125|                    <option value=\"support.internal\">support.internal</option>",
+      "subagent_a": {
+        "draft_label": "FP",
+        "confidence": "high",
+        "source_to_sink_summary": "CommandInjection.html line 119 is a Thymeleaf form posting the selected host to /CommandInjection/task1/run. The rule is a Django template check on a Thymeleaf file. The command-injection sink is the Java task handler, not this form tag.",
+        "code_snippet": "113|\n114|<div class=\"lesson-page-wrapper\">\n115|    <div class=\"adoc-content\"\n116|         th:replace=\"~{doc:lessons/commandinjection/documentation/CommandInjection_Task1.adoc}\"></div>\n117|    <div class=\"attack-container\">\n118|        <div class=\"assignment-success\"><i class=\"fa fa-2 fa-check hidden\" aria-hidden=\"true\"></i></div>\n119|        <form id=\"task1-form\" class=\"attack-form\" method=\"POST\" th:action=\"@{/CommandInjection/task1/run}\">\n120|            <div class=\"form-group\">\n121|                <label for=\"host\">Select host</label>\n122|                <select class=\"form-control\" id=\"host\" name=\"host\">\n123|                    <option value=\"localhost\">localhost</option>\n124|                    <option value=\"192.168.0.10\">192.168.0.10</option>\n125|                    <option value=\"support.internal\">support.internal</option>"
+      },
+      "subagent_b": {
+        "draft_label": "FP",
+        "confidence": "high",
+        "source_to_sink_summary": "The task-1 form posts host and custom to /CommandInjection/task1/run. The markup is Thymeleaf, and the rule looks for a Django CSRF tag. Command injection, if present, is in the Java handler of those parameters, not in this token check.",
+        "code_snippet": "    <div class=\"attack-container\">\n        <div class=\"assignment-success\"><i class=\"fa fa-2 fa-check hidden\" aria-hidden=\"true\"></i></div>\n        <form id=\"task1-form\" class=\"attack-form\" method=\"POST\" th:action=\"@{/CommandInjection/task1/run}\">\n            <div class=\"form-group\">\n                <label for=\"host\">Select host</label>\n                <select class=\"form-control\" id=\"host\" name=\"host\">\n                    <option value=\"localhost\">localhost</option>\n                    <option value=\"192.168.0.10\">192.168.0.10</option>\n                    <option value=\"support.internal\">support.internal</option>\n                </select>\n            </div>"
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "webgoat-040",
+      "file": "src/main/java/org/owasp/webgoat/lessons/sqlinjection/introduction/SqlInjectionLesson5b.java",
+      "line": 69,
+      "cwe": "CWE-89",
+      "ruleId": "java.lang.security.audit.formatted-sql-string.formatted-sql-string",
+      "code_snippet": "63|      }\n64|\n65|      query.setInt(1, count);\n66|      // String query = \"SELECT * FROM user_data WHERE Login_Count = \" + login_count + \" and userid\n67|      // = \" + accountName, ;\n68|      try {\n69|        ResultSet results = query.executeQuery();\n70|\n71|        if ((results != null) && (results.first() == true)) {\n72|          ResultSetMetaData resultsMetaData = results.getMetaData();\n73|          StringBuilder output = new StringBuilder();\n74|\n75|          output.append(SqlInjectionLesson5a.writeTable(results, resultsMetaData));",
+      "subagent_a": {
+        "draft_label": "TP",
+        "confidence": "high",
+        "source_to_sink_summary": "injectableQuery builds SELECT * From user_data WHERE Login_Count = ? and userid= plus accountName, which is the userid request parameter. login_count is parsed as an integer and bound with setInt, and userid is concatenated with no quotes and no placeholder. query.executeQuery at line 69 runs that statement.",
+        "code_snippet": "63|      }\n64|\n65|      query.setInt(1, count);\n66|      // String query = \"SELECT * FROM user_data WHERE Login_Count = \" + login_count + \" and userid\n67|      // = \" + accountName, ;\n68|      try {\n69|        ResultSet results = query.executeQuery();\n70|\n71|        if ((results != null) && (results.first() == true)) {\n72|          ResultSetMetaData resultsMetaData = results.getMetaData();\n73|          StringBuilder output = new StringBuilder();\n74|\n75|          output.append(SqlInjectionLesson5a.writeTable(results, resultsMetaData));"
+      },
+      "subagent_b": {
+        "draft_label": "TP",
+        "confidence": "high",
+        "source_to_sink_summary": "completed passes the userid request parameter into injectableQuery as accountName, and line 45 concatenates it after userid= with no quotes or placeholder. login_count is parsed as an integer and bound with setInt, which does not cover accountName. executeQuery at line 69 runs that string, and returning at least six rows solves the lesson.",
+        "code_snippet": "      query.setInt(1, count);\n      // String query = \"SELECT * FROM user_data WHERE Login_Count = \" + login_count + \" and userid\n      // = \" + accountName, ;\n      try {\n        ResultSet results = query.executeQuery();\n\n        if ((results != null) && (results.first() == true)) {\n          ResultSetMetaData resultsMetaData = results.getMetaData();\n          StringBuilder output = new StringBuilder();\n\n          output.append(SqlInjectionLesson5a.writeTable(results, resultsMetaData));\n          results.last();"
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "webgoat-041",
+      "file": "src/main/resources/lessons/openredirect/html/OpenRedirect.html",
+      "line": 48,
+      "cwe": "CWE-352",
+      "ruleId": "python.django.security.django-no-csrf-token.django-no-csrf-token",
+      "code_snippet": "42|  </div>\n43|\n44|  <div class=\"lesson-page-wrapper\">\n45|    <div class=\"adoc-content\" th:replace=\"~{doc:lessons/openredirect/documentation/OpenRedirect_Task3.adoc}\"></div>\n46|    <div class=\"attack-container\">\n47|      <div class=\"assignment-success\"><i class=\"fa fa-2 fa-check hidden\" aria-hidden=\"true\"></i></div>\n48|      <form class=\"attack-form\" method=\"POST\" th:action=\"@{/OpenRedirect/task3}\">\n49|        <label for=\"t3target\">Target URL</label>\n50|        <input id=\"t3target\" name=\"target\" placeholder=\"https://webgoat.local@evil.com\" size=\"55\" />\n51|        <label for=\"t3token\">Tracking Token</label>\n52|        <input id=\"t3token\" name=\"token\" value=\"abc123\" size=\"15\" />\n53|        <button type=\"submit\">Simulate Redirect</button>\n54|      </form>",
+      "subagent_a": {
+        "draft_label": "FP",
+        "confidence": "high",
+        "source_to_sink_summary": "OpenRedirect.html line 48 is a Thymeleaf form posting target and token to /OpenRedirect/task3. The file uses Thymeleaf, and the rule looks for a Django csrf_token tag. The redirect behavior is in the Java task, not in Django template syntax.",
+        "code_snippet": "42|  </div>\n43|\n44|  <div class=\"lesson-page-wrapper\">\n45|    <div class=\"adoc-content\" th:replace=\"~{doc:lessons/openredirect/documentation/OpenRedirect_Task3.adoc}\"></div>\n46|    <div class=\"attack-container\">\n47|      <div class=\"assignment-success\"><i class=\"fa fa-2 fa-check hidden\" aria-hidden=\"true\"></i></div>\n48|      <form class=\"attack-form\" method=\"POST\" th:action=\"@{/OpenRedirect/task3}\">\n49|        <label for=\"t3target\">Target URL</label>\n50|        <input id=\"t3target\" name=\"target\" placeholder=\"https://webgoat.local@evil.com\" size=\"55\" />\n51|        <label for=\"t3token\">Tracking Token</label>\n52|        <input id=\"t3token\" name=\"token\" value=\"abc123\" size=\"15\" />\n53|        <button type=\"submit\">Simulate Redirect</button>\n54|      </form>"
+      },
+      "subagent_b": {
+        "draft_label": "FP",
+        "confidence": "high",
+        "source_to_sink_summary": "The task-3 form posts target and token to /OpenRedirect/task3 from Thymeleaf. The Django CSRF rule does not apply to this template. Open redirect behavior is in the lesson endpoint that reads target.",
+        "code_snippet": "      <div class=\"attack-output\"></div>\n      <div class=\"note\">The filter only checks if the supplied URL contains the substring 'webgoat'.</div>\n    </div>\n  </div>\n\n  <div class=\"lesson-page-wrapper\">\n    <div class=\"adoc-content\" th:replace=\"~{doc:lessons/openredirect/documentation/OpenRedirect_Task3.adoc}\"></div>\n    <div class=\"attack-container\">\n      <div class=\"assignment-success\"><i class=\"fa fa-2 fa-check hidden\" aria-hidden=\"true\"></i></div>\n      <form class=\"attack-form\" method=\"POST\" th:action=\"@{/OpenRedirect/task3}\">\n        <label for=\"t3target\">Target URL</label>\n        <input id=\"t3target\" name=\"target\" placeholder=\"https://webgoat.local@evil.com\" size=\"55\" />\n        <label for=\"t3token\">Tracking Token</label>\n        <input id=\"t3token\" name=\"token\" value=\"abc123\" size=\"15\" />"
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "webgoat-042",
+      "file": "src/main/resources/lessons/sqlinjection/html/SqlInjection.html",
+      "line": 245,
+      "cwe": "CWE-352",
+      "ruleId": "python.django.security.django-no-csrf-token.django-no-csrf-token",
+      "code_snippet": "239|\n240|<!--Page 10-->\n241|<div class=\"lesson-page-wrapper\">\n242|    <div class=\"adoc-content\" th:replace=\"~{doc:lessons/sqlinjection/documentation/SqlInjection_introduction_content9.adoc}\"></div>\n243|    <div class=\"attack-container\">\n244|        <div class=\"assignment-success\"><i class=\"fa fa-2 fa-check hidden\" aria-hidden=\"true\"></i></div>\n245|        <form class=\"attack-form\" accept-charset=\"UNKNOWN\"\n246|              method=\"POST\" name=\"form\"\n247|              th:action=\"@{/SqlInjection/attack9}\"\n248|              autocomplete=\"off\">\n249|            <table>\n250|                <tr>\n251|                    <td><label>Employee Name:</label></td>",
+      "subagent_a": {
+        "draft_label": "FP",
+        "confidence": "high",
+        "source_to_sink_summary": "SqlInjection.html line 245 is a Thymeleaf form posting to /SqlInjection/attack9. The django-no-csrf-token rule does not match a real Django sink here. The form is the employee-name assignment widget.",
+        "code_snippet": "239|\n240|<!--Page 10-->\n241|<div class=\"lesson-page-wrapper\">\n242|    <div class=\"adoc-content\" th:replace=\"~{doc:lessons/sqlinjection/documentation/SqlInjection_introduction_content9.adoc}\"></div>\n243|    <div class=\"attack-container\">\n244|        <div class=\"assignment-success\"><i class=\"fa fa-2 fa-check hidden\" aria-hidden=\"true\"></i></div>\n245|        <form class=\"attack-form\" accept-charset=\"UNKNOWN\"\n246|              method=\"POST\" name=\"form\"\n247|              th:action=\"@{/SqlInjection/attack9}\"\n248|              autocomplete=\"off\">\n249|            <table>\n250|                <tr>\n251|                    <td><label>Employee Name:</label></td>"
+      },
+      "subagent_b": {
+        "draft_label": "FP",
+        "confidence": "high",
+        "source_to_sink_summary": "Line 245 is the Thymeleaf form for /SqlInjection/attack9. The missing Django csrf_token tag is a false match on this template type. The form is another SQL lesson page.",
+        "code_snippet": "        </form>\n        <div class=\"attack-feedback\"></div>\n        <div class=\"attack-output\"></div>\n    </div>\n</div>\n\n<!--Page 10-->\n<div class=\"lesson-page-wrapper\">\n    <div class=\"adoc-content\" th:replace=\"~{doc:lessons/sqlinjection/documentation/SqlInjection_introduction_content9.adoc}\"></div>\n    <div class=\"attack-container\">\n        <div class=\"assignment-success\"><i class=\"fa fa-2 fa-check hidden\" aria-hidden=\"true\"></i></div>\n        <form class=\"attack-form\" accept-charset=\"UNKNOWN\"\n              method=\"POST\" name=\"form\"\n              th:action=\"@{/SqlInjection/attack9}\"\n              autocomplete=\"off\">"
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "webgoat-043",
+      "file": ".github/workflows/build.yml",
+      "line": 19,
+      "cwe": "CWE-1357",
+      "ruleId": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+      "code_snippet": "13|jobs:\n14|    pre-commit:\n15|        name: Pre-commit check\n16|        runs-on: ubuntu-latest\n17|        steps:\n18|            -   name: Checkout git repository\n19|                uses: actions/checkout@v7\n20|            -   name: Setup python\n21|                uses: actions/setup-python@v7\n22|                with:\n23|                    python-version: \"3.9\"\n24|            -   name: Setup Java\n25|                uses: ./.github/actions/java-setup",
+      "subagent_a": {
+        "draft_label": "Info",
+        "confidence": "high",
+        "source_to_sink_summary": "The build workflow checks out the repository with actions/checkout@v7, a floating major tag. The tag can be moved by the action publisher. The step has no attacker-controlled shell input.",
+        "code_snippet": "13|jobs:\n14|    pre-commit:\n15|        name: Pre-commit check\n16|        runs-on: ubuntu-latest\n17|        steps:\n18|            -   name: Checkout git repository\n19|                uses: actions/checkout@v7\n20|            -   name: Setup python\n21|                uses: actions/setup-python@v7\n22|                with:\n23|                    python-version: \"3.9\"\n24|            -   name: Setup Java\n25|                uses: ./.github/actions/java-setup"
+      },
+      "subagent_b": {
+        "draft_label": "Info",
+        "confidence": "high",
+        "source_to_sink_summary": "The build checks out the repository with actions/checkout@v7, a floating major tag. The step has no extra attacker-controlled input. The finding is the unpinned action.",
+        "code_snippet": "        branches:\n            - main\n\njobs:\n    pre-commit:\n        name: Pre-commit check\n        runs-on: ubuntu-latest\n        steps:\n            -   name: Checkout git repository\n                uses: actions/checkout@v7\n            -   name: Setup python\n                uses: actions/setup-python@v7\n                with:\n                    python-version: \"3.9\"\n            -   name: Setup Java"
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "webgoat-044",
+      "file": "src/main/resources/lessons/sqlinjection/html/SqlInjectionMitigations.html",
+      "line": 176,
+      "cwe": "CWE-352",
+      "ruleId": "python.django.security.django-no-csrf-token.django-no-csrf-token",
+      "code_snippet": "170|                    </div>\n171|                </div>\n172|                <br/>\n173|                <br/>\n174|            </div>\n175|        </form>\n176|        <form class=\"attack-form\" method=\"POST\" name=\"form\" th:action=\"@{/SqlInjectionMitigations/attack12a}\">\n177|            <div class=\"form-group\">\n178|                <div class=\"input-group\">\n179|                    <div class=\"input-group-addon\">IP address webgoat-prd server:</div>\n180|                    <input type=\"text\" class=\"form-control\" id=\"ip\" name=\"ip\"\n181|                           placeholder=\"192.1.0.12\"/>\n182|                </div>",
+      "subagent_a": {
+        "draft_label": "FP",
+        "confidence": "high",
+        "source_to_sink_summary": "SqlInjectionMitigations.html line 176 is a Thymeleaf form posting an IP address to /SqlInjectionMitigations/attack12a. The cited rule searches Django templates for csrf_token. This page is Thymeleaf.",
+        "code_snippet": "170|                    </div>\n171|                </div>\n172|                <br/>\n173|                <br/>\n174|            </div>\n175|        </form>\n176|        <form class=\"attack-form\" method=\"POST\" name=\"form\" th:action=\"@{/SqlInjectionMitigations/attack12a}\">\n177|            <div class=\"form-group\">\n178|                <div class=\"input-group\">\n179|                    <div class=\"input-group-addon\">IP address webgoat-prd server:</div>\n180|                    <input type=\"text\" class=\"form-control\" id=\"ip\" name=\"ip\"\n181|                           placeholder=\"192.1.0.12\"/>\n182|                </div>"
+      },
+      "subagent_b": {
+        "draft_label": "FP",
+        "confidence": "high",
+        "source_to_sink_summary": "The mitigation form posts an IP answer to /SqlInjectionMitigations/attack12a. The page is Thymeleaf, so the Django CSRF token check is a syntactic false alarm. ORDER BY injection for this lesson is in Servers.java.",
+        "code_snippet": "        <form class=\"attack-form\" method=\"POST\" name=\"form\" th:action=\"@{/SqlInjectionMitigations/attack12a}\">\n            <div class=\"form-group\">\n                <div class=\"input-group\">\n                    <div class=\"input-group-addon\">IP address webgoat-prd server:</div>\n                    <input type=\"text\" class=\"form-control\" id=\"ip\" name=\"ip\"\n                           placeholder=\"192.1.0.12\"/>\n                </div>\n                <div class=\"input-group\" style=\"margin-top: 10px\">\n                    <button type=\"submit\" class=\"btn btn-primary\">Submit</button>\n                </div>\n            </div>\n        </form>"
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "webgoat-045",
+      "file": "src/main/resources/lessons/webauthn/html/WebAuthn.html",
+      "line": 31,
+      "cwe": "CWE-352",
+      "ruleId": "python.django.security.django-no-csrf-token.django-no-csrf-token",
+      "code_snippet": "25|            <p>\n26|                <button id=\"webauthn-reg-begin\" type=\"button\" class=\"btn btn-primary\">1. Add a security key</button>\n27|                <button id=\"webauthn-reg-touch\" type=\"button\" class=\"btn btn-secondary\" disabled>2. Touch the security key</button>\n28|            </p>\n29|            <label for=\"webauthn-reg-options\">Options returned by <code>/WebAuthn/registration/options</code></label>\n30|            <pre id=\"webauthn-reg-options\" class=\"webauthn-json\"></pre>\n31|            <form class=\"attack-form\" method=\"POST\" name=\"form\" accept-charset=\"UNKNOWN\"\n32|                  th:action=\"@{/WebAuthn/registration/finish}\"\n33|                  contentType=\"application/json\"\n34|                  prepareData=\"webauthnRegistrationBody\">\n35|                <label for=\"webauthn-reg-body\">Request body for <code>/WebAuthn/registration/finish</code></label>\n36|                <textarea id=\"webauthn-reg-body\" class=\"form-control webauthn-json\" rows=\"16\" spellcheck=\"false\"></textarea>\n37|                <button type=\"submit\" class=\"btn btn-primary webauthn-submit\">3. Finish registration</button>",
+      "subagent_a": {
+        "draft_label": "FP",
+        "confidence": "high",
+        "source_to_sink_summary": "WebAuthn.html line 31 is a Thymeleaf form posting the registration body to /WebAuthn/registration/finish. It is not a Django template, so the missing {% csrf_token %} match is syntactic. The form carries the WebAuthn finish payload for the lesson.",
+        "code_snippet": "25|            <p>\n26|                <button id=\"webauthn-reg-begin\" type=\"button\" class=\"btn btn-primary\">1. Add a security key</button>\n27|                <button id=\"webauthn-reg-touch\" type=\"button\" class=\"btn btn-secondary\" disabled>2. Touch the security key</button>\n28|            </p>\n29|            <label for=\"webauthn-reg-options\">Options returned by <code>/WebAuthn/registration/options</code></label>\n30|            <pre id=\"webauthn-reg-options\" class=\"webauthn-json\"></pre>\n31|            <form class=\"attack-form\" method=\"POST\" name=\"form\" accept-charset=\"UNKNOWN\"\n32|                  th:action=\"@{/WebAuthn/registration/finish}\"\n33|                  contentType=\"application/json\"\n34|                  prepareData=\"webauthnRegistrationBody\">\n35|                <label for=\"webauthn-reg-body\">Request body for <code>/WebAuthn/registration/finish</code></label>\n36|                <textarea id=\"webauthn-reg-body\" class=\"form-control webauthn-json\" rows=\"16\" spellcheck=\"false\"></textarea>\n37|                <button type=\"submit\" class=\"btn btn-primary webauthn-submit\">3. Finish registration</button>"
+      },
+      "subagent_b": {
+        "draft_label": "FP",
+        "confidence": "high",
+        "source_to_sink_summary": "The registration form posts a WebAuthn body to /WebAuthn/registration/finish via Thymeleaf. The Django csrf_token marker is not how this page is rendered. The form carries the ceremony payload the user generated in the page.",
+        "code_snippet": "            <label for=\"webauthn-reg-options\">Options returned by <code>/WebAuthn/registration/options</code></label>\n            <pre id=\"webauthn-reg-options\" class=\"webauthn-json\"></pre>\n            <form class=\"attack-form\" method=\"POST\" name=\"form\" accept-charset=\"UNKNOWN\"\n                  th:action=\"@{/WebAuthn/registration/finish}\"\n                  contentType=\"application/json\"\n                  prepareData=\"webauthnRegistrationBody\">\n                <label for=\"webauthn-reg-body\">Request body for <code>/WebAuthn/registration/finish</code></label>\n                <textarea id=\"webauthn-reg-body\" class=\"form-control webauthn-json\" rows=\"16\" spellcheck=\"false\"></textarea>\n                <button type=\"submit\" class=\"btn btn-primary webauthn-submit\">3. Finish registration</button>\n            </form>"
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "webgoat-046",
+      "file": "src/main/resources/lessons/passwordstorage/html/PasswordStorage.html",
+      "line": 21,
+      "cwe": "CWE-352",
+      "ruleId": "python.django.security.django-no-csrf-token.django-no-csrf-token",
+      "code_snippet": "15|             th:data-url=\"@{/PasswordStorage/api/stage1}\">Loading database dump...</div>\n16|        <button id=\"password-storage-stage1-crack\" class=\"btn btn-default\" type=\"button\">Run supplied wordlist</button>\n17|        <pre id=\"password-storage-stage1-output\" class=\"password-storage-tool-output\" aria-live=\"polite\"></pre>\n18|    </div>\n19|    <div class=\"attack-container\">\n20|        <div class=\"assignment-success\"><i class=\"fa fa-2 fa-check hidden\" aria-hidden=\"true\"></i></div>\n21|        <form class=\"attack-form\" method=\"POST\" th:action=\"@{/PasswordStorage/stage1}\">\n22|            <label for=\"password-storage-stage1-password\">Maria's password</label>\n23|            <input class=\"form-control\" id=\"password-storage-stage1-password\" name=\"password\" autocomplete=\"off\" />\n24|            <button type=\"submit\" class=\"btn btn-primary\">Submit password</button>\n25|        </form>\n26|        <div class=\"attack-feedback\"></div>\n27|        <div class=\"attack-output\"></div>",
+      "subagent_a": {
+        "draft_label": "FP",
+        "confidence": "high",
+        "source_to_sink_summary": "PasswordStorage.html line 21 is a Thymeleaf form posting Maria's password to /PasswordStorage/stage1. The django-no-csrf-token rule targets Django templates. This is a Thymeleaf lesson form.",
+        "code_snippet": "15|             th:data-url=\"@{/PasswordStorage/api/stage1}\">Loading database dump...</div>\n16|        <button id=\"password-storage-stage1-crack\" class=\"btn btn-default\" type=\"button\">Run supplied wordlist</button>\n17|        <pre id=\"password-storage-stage1-output\" class=\"password-storage-tool-output\" aria-live=\"polite\"></pre>\n18|    </div>\n19|    <div class=\"attack-container\">\n20|        <div class=\"assignment-success\"><i class=\"fa fa-2 fa-check hidden\" aria-hidden=\"true\"></i></div>\n21|        <form class=\"attack-form\" method=\"POST\" th:action=\"@{/PasswordStorage/stage1}\">\n22|            <label for=\"password-storage-stage1-password\">Maria's password</label>\n23|            <input class=\"form-control\" id=\"password-storage-stage1-password\" name=\"password\" autocomplete=\"off\" />\n24|            <button type=\"submit\" class=\"btn btn-primary\">Submit password</button>\n25|        </form>\n26|        <div class=\"attack-feedback\"></div>\n27|        <div class=\"attack-output\"></div>"
+      },
+      "subagent_b": {
+        "draft_label": "FP",
+        "confidence": "high",
+        "source_to_sink_summary": "The stage-1 form posts a cracked password to /PasswordStorage/stage1. It is a Thymeleaf lesson form, and the rule looks for Django syntax. The form submits the lesson answer.",
+        "code_snippet": "        <div id=\"password-storage-stage1-dump\" class=\"password-storage-dump\"\n             th:data-url=\"@{/PasswordStorage/api/stage1}\">Loading database dump...</div>\n        <button id=\"password-storage-stage1-crack\" class=\"btn btn-default\" type=\"button\">Run supplied wordlist</button>\n        <pre id=\"password-storage-stage1-output\" class=\"password-storage-tool-output\" aria-live=\"polite\"></pre>\n    </div>\n    <div class=\"attack-container\">\n        <div class=\"assignment-success\"><i class=\"fa fa-2 fa-check hidden\" aria-hidden=\"true\"></i></div>\n        <form class=\"attack-form\" method=\"POST\" th:action=\"@{/PasswordStorage/stage1}\">\n            <label for=\"password-storage-stage1-password\">Maria's password</label>\n            <input class=\"form-control\" id=\"password-storage-stage1-password\" name=\"password\" autocomplete=\"off\" />\n            <button type=\"submit\" class=\"btn btn-primary\">Submit password</button>\n        </form>\n        <div class=\"attack-feedback\"></div>"
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "webgoat-047",
+      "file": "src/main/resources/lessons/csrf/html/CSRF.html",
+      "line": 213,
+      "cwe": "CWE-352",
+      "ruleId": "python.django.security.django-no-csrf-token.django-no-csrf-token",
+      "code_snippet": "207|\n208|    <div class=\"attack-container\">\n209|        <div class=\"assignment-success\">\n210|            <i class=\"fa fa-2 fa-check hidden\" aria-hidden=\"true\">\n211|            </i>\n212|        </div>\n213|        <form class=\"attack-form\" accept-charset=\"UNKNOWN\" id=\"confirm-flag-feedback\"\n214|              method=\"POST\" name=\"form2\"\n215|              th:action=\"@{/csrf/feedback}\">\n216|\n217|            Confirm Flag Value:\n218|            <input type=\"text\" length=\"6\" name=\"confirmFlagVal\" value=\"\"/>\n219|",
+      "subagent_a": {
+        "draft_label": "TP",
+        "confidence": "medium",
+        "source_to_sink_summary": "The confirm-flag-feedback form posts confirmFlagVal to /csrf/feedback with no CSRF token. WebSecurityConfig.csrf is disabled, so the framework does not require a token on that POST. The form is part of the CSRF lesson and accepts the confirmation value from the request body.",
+        "code_snippet": "207|\n208|    <div class=\"attack-container\">\n209|        <div class=\"assignment-success\">\n210|            <i class=\"fa fa-2 fa-check hidden\" aria-hidden=\"true\">\n211|            </i>\n212|        </div>\n213|        <form class=\"attack-form\" accept-charset=\"UNKNOWN\" id=\"confirm-flag-feedback\"\n214|              method=\"POST\" name=\"form2\"\n215|              th:action=\"@{/csrf/feedback}\">\n216|\n217|            Confirm Flag Value:\n218|            <input type=\"text\" length=\"6\" name=\"confirmFlagVal\" value=\"\"/>\n219|"
+      },
+      "subagent_b": {
+        "draft_label": "FP",
+        "confidence": "medium",
+        "source_to_sink_summary": "The confirm form posts confirmFlagVal to /csrf/feedback. CSRFFeedback accepts that flag only when it matches the value already stored in the user session from the earlier forged request. The Django token check is the wrong template rule, and forging this form still requires the per-session flag.",
+        "code_snippet": "        <form class=\"attack-form\" accept-charset=\"UNKNOWN\" id=\"confirm-flag-feedback\"\n              method=\"POST\" name=\"form2\"\n              th:action=\"@{/csrf/feedback}\">\n\n            Confirm Flag Value:\n            <input type=\"text\" length=\"6\" name=\"confirmFlagVal\" value=\"\"/>\n\n            <input name=\"submit\" value=\"Submit\" type=\"submit\"/>\n\n        </form>\n        <div class=\"attack-feedback\"></div>\n        <div class=\"attack-output\"></div>"
+      },
+      "agreement_status": "DISAGREE \u2014 PRIORITY HUMAN REVIEW",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "webgoat-048",
+      "file": "src/main/resources/lessons/cryptography/html/Cryptography.html",
+      "line": 31,
+      "cwe": "CWE-352",
+      "ruleId": "python.django.security.django-no-csrf-token.django-no-csrf-token",
+      "code_snippet": "25|\t\t<div class=\"adoc-content\" th:replace=\"~{doc:lessons/cryptography/documentation/encoding_plan.adoc}\"></div>\n26|\t\t<!-- 2. assignment -->\n27|\t\t<div class=\"attack-container\">\n28|\t\t\t<div class=\"assignment-success\"><i class=\"fa fa-2 fa-check hidden\" aria-hidden=\"true\"></i></div>\n29|\t\t\tNow suppose you have intercepted the following header:<br/>\n30|\t\t\t<div id=\"basicauthtoken\" ></div><br/>\n31|\t\t\t<form class=\"attack-form\" method=\"POST\" name=\"form\"\tth:action=\"@{/crypto/encoding/basic-auth}\">\n32|\t\t\tThen what was the username\n33|\t\t\t<input name=\"answer_user\" value=\"\" type=\"TEXT\"/>\n34|\t\t\tand what was the password:\n35|\t\t\t<input name=\"answer_pwd\" value=\"\" type=\"TEXT\"/>\n36|\t\t\t<input name=\"SUBMIT\" value=\"post the answer\" type=\"SUBMIT\"/>\n37|\t\t\t</form>",
+      "subagent_a": {
+        "draft_label": "FP",
+        "confidence": "high",
+        "source_to_sink_summary": "Cryptography.html line 31 is a Thymeleaf form posting answer_user and answer_pwd to /crypto/encoding/basic-auth. The rule expects Django csrf_token syntax, which this Thymeleaf file does not use. The form submits the encoding exercise.",
+        "code_snippet": "25|\t\t<div class=\"adoc-content\" th:replace=\"~{doc:lessons/cryptography/documentation/encoding_plan.adoc}\"></div>\n26|\t\t<!-- 2. assignment -->\n27|\t\t<div class=\"attack-container\">\n28|\t\t\t<div class=\"assignment-success\"><i class=\"fa fa-2 fa-check hidden\" aria-hidden=\"true\"></i></div>\n29|\t\t\tNow suppose you have intercepted the following header:<br/>\n30|\t\t\t<div id=\"basicauthtoken\" ></div><br/>\n31|\t\t\t<form class=\"attack-form\" method=\"POST\" name=\"form\"\tth:action=\"@{/crypto/encoding/basic-auth}\">\n32|\t\t\tThen what was the username\n33|\t\t\t<input name=\"answer_user\" value=\"\" type=\"TEXT\"/>\n34|\t\t\tand what was the password:\n35|\t\t\t<input name=\"answer_pwd\" value=\"\" type=\"TEXT\"/>\n36|\t\t\t<input name=\"SUBMIT\" value=\"post the answer\" type=\"SUBMIT\"/>\n37|\t\t\t</form>"
+      },
+      "subagent_b": {
+        "draft_label": "FP",
+        "confidence": "high",
+        "source_to_sink_summary": "Line 31 is the Thymeleaf form posting basic-auth quiz answers to /crypto/encoding/basic-auth. The Django CSRF tag is not part of this page. The form collects the decoded username and password for the lesson.",
+        "code_snippet": "\t\t<div class=\"attack-container\">\n\t\t\t<div class=\"assignment-success\"><i class=\"fa fa-2 fa-check hidden\" aria-hidden=\"true\"></i></div>\n\t\t\tNow suppose you have intercepted the following header:<br/>\n\t\t\t<div id=\"basicauthtoken\" ></div><br/>\n\t\t\t<form class=\"attack-form\" method=\"POST\" name=\"form\"\tth:action=\"@{/crypto/encoding/basic-auth}\">\n\t\t\tThen what was the username\n\t\t\t<input name=\"answer_user\" value=\"\" type=\"TEXT\"/>\n\t\t\tand what was the password:\n\t\t\t<input name=\"answer_pwd\" value=\"\" type=\"TEXT\"/>\n\t\t\t<input name=\"SUBMIT\" value=\"post the answer\" type=\"SUBMIT\"/>\n\t\t\t</form>"
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "webgoat-049",
+      "file": "src/main/resources/lessons/httpbasics/html/HttpBasics.html",
+      "line": 45,
+      "cwe": "CWE-352",
+      "ruleId": "python.django.security.django-no-csrf-token.django-no-csrf-token",
+      "code_snippet": "39|\t</div>\n40|\n41|    <div class=\"lesson-page-wrapper\">\n42|        <div class=\"adoc-content\" th:replace=\"~{doc:lessons/httpbasics/documentation/HttpBasics_send_external.adoc}\"></div>\n43|        <div class=\"attack-container\">\n44|            <div class=\"assignment-success\"><i class=\"fa fa-2 fa-check hidden\" aria-hidden=\"true\"></i></div>\n45|            <form class=\"attack-form\" accept-charset=\"UNKNOWN\" name=\"intercept-request\"\n46|                  method=\"POST\"\n47|                  th:action=\"@{/HttpBasics/externalcheck}\">\n48|                <input type=\"text\" value=\"\" name=\"code\"/>\n49|                <input type=\"submit\" value=\"Submit\"/>\n50|            </form>\n51|            <div class=\"attack-feedback\"></div>",
+      "subagent_a": {
+        "draft_label": "FP",
+        "confidence": "high",
+        "source_to_sink_summary": "HttpBasics.html line 45 is a Thymeleaf form posting code to /HttpBasics/externalcheck. The django-no-csrf-token pattern is a Django-template check on a Thymeleaf lesson page. The form is the HTTP-basics answer widget.",
+        "code_snippet": "39|\t</div>\n40|\n41|    <div class=\"lesson-page-wrapper\">\n42|        <div class=\"adoc-content\" th:replace=\"~{doc:lessons/httpbasics/documentation/HttpBasics_send_external.adoc}\"></div>\n43|        <div class=\"attack-container\">\n44|            <div class=\"assignment-success\"><i class=\"fa fa-2 fa-check hidden\" aria-hidden=\"true\"></i></div>\n45|            <form class=\"attack-form\" accept-charset=\"UNKNOWN\" name=\"intercept-request\"\n46|                  method=\"POST\"\n47|                  th:action=\"@{/HttpBasics/externalcheck}\">\n48|                <input type=\"text\" value=\"\" name=\"code\"/>\n49|                <input type=\"submit\" value=\"Submit\"/>\n50|            </form>\n51|            <div class=\"attack-feedback\"></div>"
+      },
+      "subagent_b": {
+        "draft_label": "FP",
+        "confidence": "high",
+        "source_to_sink_summary": "The external-check form posts a code to /HttpBasics/externalcheck from Thymeleaf. The rule expects a Django CSRF token that this file will never contain. The form is the HTTP-basics exercise.",
+        "code_snippet": "        <div class=\"attack-container\">\n            <div class=\"assignment-success\"><i class=\"fa fa-2 fa-check hidden\" aria-hidden=\"true\"></i></div>\n            <form class=\"attack-form\" accept-charset=\"UNKNOWN\" name=\"intercept-request\"\n                  method=\"POST\"\n                  th:action=\"@{/HttpBasics/externalcheck}\">\n                <input type=\"text\" value=\"\" name=\"code\"/>\n                <input type=\"submit\" value=\"Submit\"/>\n            </form>\n            <div class=\"attack-feedback\"></div>\n            <div class=\"attack-output\"></div>"
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "webgoat-050",
+      "file": "src/main/java/org/owasp/webgoat/lessons/challenges/challenge2/ChainedXmlService.java",
+      "line": 65,
+      "cwe": "CWE-611",
+      "ruleId": "java.lang.security.audit.xxe.documentbuilderfactory-disallow-doctype-decl-missing.documentbuilderfactory-disallow-doctype-decl-missing",
+      "code_snippet": "59|    factory.setFeature(\"http://xml.org/sax/features/external-general-entities\", true);\n60|    factory.setFeature(\"http://xml.org/sax/features/external-parameter-entities\", false);\n61|    factory.setFeature(\"http://apache.org/xml/features/nonvalidating/load-external-dtd\", false);\n62|    factory.setAttribute(XMLConstants.ACCESS_EXTERNAL_DTD, \"\");\n63|    factory.setAttribute(XMLConstants.ACCESS_EXTERNAL_SCHEMA, \"\");\n64|\n65|    DocumentBuilder builder = factory.newDocumentBuilder();\n66|    AtomicInteger entityCount = new AtomicInteger();\n67|    builder.setEntityResolver(\n68|        (publicId, systemId) ->\n69|            resolveEntity(systemId, state, importUri, entityCount, reachedInternalThroughRedirect));\n70|    return builder;\n71|  }",
+      "subagent_a": {
+        "draft_label": "TP",
+        "confidence": "high",
+        "source_to_sink_summary": "newDocumentBuilder never sets http://apache.org/xml/features/disallow-doctype-decl, and it sets external-general-entities to true. The entity resolver calls fetchService.fetch on the system id, and parse() feeds the request XML to that builder. DOCTYPE entities are therefore resolved through the lesson HTTP client, which is the challenge's internal-reach chain, while external-parameter-entities and external DTD loading are turned off.",
+        "code_snippet": "59|    factory.setFeature(\"http://xml.org/sax/features/external-general-entities\", true);\n60|    factory.setFeature(\"http://xml.org/sax/features/external-parameter-entities\", false);\n61|    factory.setFeature(\"http://apache.org/xml/features/nonvalidating/load-external-dtd\", false);\n62|    factory.setAttribute(XMLConstants.ACCESS_EXTERNAL_DTD, \"\");\n63|    factory.setAttribute(XMLConstants.ACCESS_EXTERNAL_SCHEMA, \"\");\n64|\n65|    DocumentBuilder builder = factory.newDocumentBuilder();\n66|    AtomicInteger entityCount = new AtomicInteger();\n67|    builder.setEntityResolver(\n68|        (publicId, systemId) ->\n69|            resolveEntity(systemId, state, importUri, entityCount, reachedInternalThroughRedirect));\n70|    return builder;\n71|  }"
+      },
+      "subagent_b": {
+        "draft_label": "TP",
+        "confidence": "high",
+        "source_to_sink_summary": "FeedImportEndpoint.parse is reached from POST /northstar/import with the xml request parameter. newDocumentBuilder never sets disallow-doctype-decl, and line 59 turns external-general-entities on. The custom EntityResolver then calls fetchService.fetch on the entity system id, which is the lesson's external-entity chain.",
+        "code_snippet": "    factory.setFeature(\"http://xml.org/sax/features/external-parameter-entities\", false);\n    factory.setFeature(\"http://apache.org/xml/features/nonvalidating/load-external-dtd\", false);\n    factory.setAttribute(XMLConstants.ACCESS_EXTERNAL_DTD, \"\");\n    factory.setAttribute(XMLConstants.ACCESS_EXTERNAL_SCHEMA, \"\");\n\n    DocumentBuilder builder = factory.newDocumentBuilder();\n    AtomicInteger entityCount = new AtomicInteger();\n    builder.setEntityResolver(\n        (publicId, systemId) ->\n            resolveEntity(systemId, state, importUri, entityCount, reachedInternalThroughRedirect));\n    return builder;"
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    }
+  ]
+}

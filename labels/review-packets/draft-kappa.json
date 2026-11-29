@@ -1,0 +1,365 @@
+{
+  "statistic": "unweighted Cohen kappa",
+  "raters": [
+    "subagent_a.draft_label",
+    "subagent_b.draft_label"
+  ],
+  "categories": [
+    "TP",
+    "FP",
+    "Info",
+    "Noise"
+  ],
+  "not": "reviewer kappa; not an input to P, R, or F1",
+  "resolution": "disagreements are kept; resolution is empty",
+  "targets": {
+    "juice-shop": {
+      "n": 50,
+      "po": 0.7,
+      "pe": 0.2632,
+      "kappa": 0.5928338762214983,
+      "matrix_rows_A_cols_B": {
+        "TP": {
+          "TP": 14,
+          "FP": 0,
+          "Info": 4,
+          "Noise": 0
+        },
+        "FP": {
+          "TP": 0,
+          "FP": 7,
+          "Info": 2,
+          "Noise": 0
+        },
+        "Info": {
+          "TP": 0,
+          "FP": 0,
+          "Info": 12,
+          "Noise": 0
+        },
+        "Noise": {
+          "TP": 0,
+          "FP": 1,
+          "Info": 8,
+          "Noise": 2
+        }
+      },
+      "disagreements": [
+        {
+          "id": "juice-shop-002",
+          "file": "infrastructure/terraform/networking.tf",
+          "line": 160,
+          "cwe": "CWE-326",
+          "draft_a": "FP",
+          "draft_b": "Info",
+          "resolution": ""
+        },
+        {
+          "id": "juice-shop-007",
+          "file": "data/static/codefixes/iacLeakedKeyChallenge_2.tf",
+          "line": 159,
+          "cwe": "CWE-326",
+          "draft_a": "Noise",
+          "draft_b": "Info",
+          "resolution": ""
+        },
+        {
+          "id": "juice-shop-011",
+          "file": "data/static/codefixes/iacLeakedKeyChallenge_1.tf",
+          "line": 121,
+          "cwe": "CWE-326",
+          "draft_a": "Noise",
+          "draft_b": "Info",
+          "resolution": ""
+        },
+        {
+          "id": "juice-shop-013",
+          "file": "data/static/codefixes/restfulXssChallenge_2.ts",
+          "line": 48,
+          "cwe": "CWE-79",
+          "draft_a": "Noise",
+          "draft_b": "Info",
+          "resolution": ""
+        },
+        {
+          "id": "juice-shop-018",
+          "file": "terraform/networking.tf",
+          "line": 160,
+          "cwe": "CWE-326",
+          "draft_a": "FP",
+          "draft_b": "Info",
+          "resolution": ""
+        },
+        {
+          "id": "juice-shop-026",
+          "file": "data/static/codefixes/iacLeakedKeyChallenge_1.tf",
+          "line": 17,
+          "cwe": "CWE-1220",
+          "draft_a": "Noise",
+          "draft_b": "Info",
+          "resolution": ""
+        },
+        {
+          "id": "juice-shop-029",
+          "file": ".github/workflows/update-challenges-www-legacy.yml",
+          "line": 36,
+          "cwe": "CWE-78",
+          "draft_a": "TP",
+          "draft_b": "Info",
+          "resolution": ""
+        },
+        {
+          "id": "juice-shop-033",
+          "file": "data/static/codefixes/dbSchemaChallenge_3.ts",
+          "line": 11,
+          "cwe": "CWE-89",
+          "draft_a": "Noise",
+          "draft_b": "FP",
+          "resolution": ""
+        },
+        {
+          "id": "juice-shop-034",
+          "file": "data/static/codefixes/restfulXssChallenge_2.ts",
+          "line": 48,
+          "cwe": "CWE-79",
+          "draft_a": "Noise",
+          "draft_b": "Info",
+          "resolution": ""
+        },
+        {
+          "id": "juice-shop-035",
+          "file": "data/static/codefixes/iacLeakedKeyChallenge_1.tf",
+          "line": 159,
+          "cwe": "CWE-326",
+          "draft_a": "Noise",
+          "draft_b": "Info",
+          "resolution": ""
+        },
+        {
+          "id": "juice-shop-042",
+          "file": "data/static/codefixes/iacLeakedKeyChallenge_3_correct.tf",
+          "line": 121,
+          "cwe": "CWE-326",
+          "draft_a": "Noise",
+          "draft_b": "Info",
+          "resolution": ""
+        },
+        {
+          "id": "juice-shop-043",
+          "file": "data/static/codefixes/iacLeakedKeyChallenge_3_correct.tf",
+          "line": 17,
+          "cwe": "CWE-1220",
+          "draft_a": "Noise",
+          "draft_b": "Info",
+          "resolution": ""
+        },
+        {
+          "id": "juice-shop-045",
+          "file": ".github/workflows/update-challenges-www-legacy.yml",
+          "line": 27,
+          "cwe": "CWE-78",
+          "draft_a": "TP",
+          "draft_b": "Info",
+          "resolution": ""
+        },
+        {
+          "id": "juice-shop-049",
+          "file": ".github/workflows/update-challenges-www.yml",
+          "line": 46,
+          "cwe": "CWE-78",
+          "draft_a": "TP",
+          "draft_b": "Info",
+          "resolution": ""
+        },
+        {
+          "id": "juice-shop-050",
+          "file": ".github/workflows/update-challenges-www.yml",
+          "line": 28,
+          "cwe": "CWE-78",
+          "draft_a": "TP",
+          "draft_b": "Info",
+          "resolution": ""
+        }
+      ]
+    },
+    "immich": {
+      "n": 42,
+      "po": 0.9523809523809523,
+      "pe": 0.41496598639455784,
+      "kappa": 0.9186046511627906,
+      "matrix_rows_A_cols_B": {
+        "TP": {
+          "TP": 0,
+          "FP": 0,
+          "Info": 0,
+          "Noise": 0
+        },
+        "FP": {
+          "TP": 0,
+          "FP": 22,
+          "Info": 0,
+          "Noise": 0
+        },
+        "Info": {
+          "TP": 0,
+          "FP": 2,
+          "Info": 12,
+          "Noise": 0
+        },
+        "Noise": {
+          "TP": 0,
+          "FP": 0,
+          "Info": 0,
+          "Noise": 6
+        }
+      },
+      "disagreements": [
+        {
+          "id": "immich-010",
+          "file": "i18n/he.json",
+          "line": 441,
+          "cwe": "CWE-94",
+          "draft_a": "Info",
+          "draft_b": "FP",
+          "resolution": ""
+        },
+        {
+          "id": "immich-019",
+          "file": "mobile/android/app/src/main/AndroidManifest.xml",
+          "line": 181,
+          "cwe": "CWE-926",
+          "draft_a": "Info",
+          "draft_b": "FP",
+          "resolution": ""
+        }
+      ]
+    },
+    "webgoat": {
+      "n": 50,
+      "po": 0.94,
+      "pe": 0.4424,
+      "kappa": 0.8923959827833572,
+      "matrix_rows_A_cols_B": {
+        "TP": {
+          "TP": 11,
+          "FP": 1,
+          "Info": 1,
+          "Noise": 0
+        },
+        "FP": {
+          "TP": 0,
+          "FP": 29,
+          "Info": 1,
+          "Noise": 0
+        },
+        "Info": {
+          "TP": 0,
+          "FP": 0,
+          "Info": 7,
+          "Noise": 0
+        },
+        "Noise": {
+          "TP": 0,
+          "FP": 0,
+          "Info": 0,
+          "Noise": 0
+        }
+      },
+      "disagreements": [
+        {
+          "id": "webgoat-016",
+          "file": "src/main/resources/webgoat/static/js/libs/underscore-min.js",
+          "line": 6,
+          "cwe": "CWE-915",
+          "draft_a": "FP",
+          "draft_b": "Info",
+          "resolution": ""
+        },
+        {
+          "id": "webgoat-023",
+          "file": ".github/workflows/release.yml",
+          "line": 24,
+          "cwe": "CWE-78",
+          "draft_a": "TP",
+          "draft_b": "Info",
+          "resolution": ""
+        },
+        {
+          "id": "webgoat-047",
+          "file": "src/main/resources/lessons/csrf/html/CSRF.html",
+          "line": 213,
+          "cwe": "CWE-352",
+          "draft_a": "TP",
+          "draft_b": "FP",
+          "resolution": ""
+        }
+      ]
+    },
+    "petclinic": {
+      "n": 16,
+      "po": 1.0,
+      "pe": 0.515625,
+      "kappa": 1.0,
+      "matrix_rows_A_cols_B": {
+        "TP": {
+          "TP": 1,
+          "FP": 0,
+          "Info": 0,
+          "Noise": 0
+        },
+        "FP": {
+          "TP": 0,
+          "FP": 3,
+          "Info": 0,
+          "Noise": 0
+        },
+        "Info": {
+          "TP": 0,
+          "FP": 0,
+          "Info": 11,
+          "Noise": 0
+        },
+        "Noise": {
+          "TP": 0,
+          "FP": 0,
+          "Info": 0,
+          "Noise": 1
+        }
+      },
+      "disagreements": []
+    }
+  },
+  "pooled": {
+    "n": 158,
+    "po": 0.8734177215189873,
+    "pe": 0.308684505688191,
+    "kappa": 0.8168965117626608,
+    "matrix_rows_A_cols_B": {
+      "TP": {
+        "TP": 26,
+        "FP": 1,
+        "Info": 5,
+        "Noise": 0
+      },
+      "FP": {
+        "TP": 0,
+        "FP": 61,
+        "Info": 3,
+        "Noise": 0
+      },
+      "Info": {
+        "TP": 0,
+        "FP": 2,
+        "Info": 42,
+        "Noise": 0
+      },
+      "Noise": {
+        "TP": 0,
+        "FP": 1,
+        "Info": 8,
+        "Noise": 9
+      }
+    },
+    "note": "Stacks the four templates. Not a pre-registered endpoint."
+  }
+}

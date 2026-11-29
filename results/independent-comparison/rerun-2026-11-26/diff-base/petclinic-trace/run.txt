@@ -1,0 +1,10 @@
+﻿date=2026-11-26
+exe=c:\Users\joaqu\jokalala\sprint-p2-wt\cli-rust\target\release\jokalala.exe
+sha256=A44C310636CF8923E250F3924AA93A47B423F1EAA3B2A36A3E4E4B90331FD350
+repo=c:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\petclinic
+HEAD=500158f732419217507c7656904b8e6aa1bcc0d6
+diffBase=0d064b04958da7715a9138459bafbde3bd10949d
+argv=scan . --precision high --no-llm --diff-base 0d064b04958da7715a9138459bafbde3bd10949d --diff-report trace --output sarif --output-file run.sarif
+wallSeconds=189.691
+exit=0
+peakWorkingSetMB=16.68

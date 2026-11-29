@@ -1,0 +1,4 @@
+Scanning 188 files…
+Started local analyzer-service (monorepo) on 127.0.0.1:3847
+✗ error: 134 blocking issue(s) — 97 critical, 37 high
+  └─ hint: run `jokalala fix` to apply fixes interactively

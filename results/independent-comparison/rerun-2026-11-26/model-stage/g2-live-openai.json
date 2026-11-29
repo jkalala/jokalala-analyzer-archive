@@ -1,0 +1,16 @@
+{
+  "called": true,
+  "provider": "openai",
+  "endpoint": "https://api.openai.com/v1/chat/completions",
+  "model": "gpt-4-turbo-preview",
+  "temperature": 0.1,
+  "maxTokens": 900,
+  "httpStatus": 404,
+  "elapsedMs": 2429,
+  "usage": null,
+  "content": "",
+  "promptWasHandAssembledForThisSyntheticFinding": true,
+  "notProducedByBuildPrompt": true,
+  "followedDeepSeekHttp402": true,
+  "errorExcerpt": "{\n    \"error\": {\n        \"message\": \"The model `gpt-4-turbo-preview` does not exist or you do not have access to it.\",\n        \"type\": \"invalid_request_error\",\n        \"param\": null,\n        \"code\": \"model_not_found\"\n    }\n}\n"
+}

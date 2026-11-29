@@ -1,0 +1,51 @@
+{
+  "hardware": "Record the machine in each run (vCPU, RAM). Do not compare timings taken on different machines.",
+  "profiles": {
+    "pr": "Fast gate. Semgrep p/default with optional baseline commit. CodeQL security-extended. Jokalala --precision high --no-llm, plus --diff-base when a base ref is passed.",
+    "deep": "Whole repo. Semgrep --pro when a token is present. CodeQL security-and-quality. Jokalala --pro."
+  },
+  "targets": [
+    {
+      "id": "juice-shop",
+      "role": "recall",
+      "language": "javascript",
+      "ecosystem": "typescript",
+      "url": "https://github.com/juice-shop/juice-shop.git",
+      "ref": "master",
+      "commit": "c9f99228d9d56afb5f5ca7925376292f7fa44b13",
+      "measures": ["DOM XSS", "NoSQLi", "JWT", "Express middleware taint"]
+    },
+    {
+      "id": "immich",
+      "role": "precision",
+      "language": "javascript",
+      "ecosystem": "typescript",
+      "url": "https://github.com/immich-app/immich.git",
+      "ref": "main",
+      "commit": "eb97880e569b7f614261efa62e2512a0bac50d71",
+      "measures": ["monorepo paths", "ORM queries", "RegExp.exec false positives"]
+    },
+    {
+      "id": "webgoat",
+      "role": "recall",
+      "language": "java",
+      "ecosystem": "spring",
+      "url": "https://github.com/WebGoat/WebGoat.git",
+      "ref": "main",
+      "commit": "4e98f1cbbf896fdd06edcc9930515ebe0ade7c69",
+      "buildCommand": "./mvnw -DskipTests -q package",
+      "measures": ["SpEL", "Jackson deserialization", "SSRF", "JPA SQLi"]
+    },
+    {
+      "id": "petclinic",
+      "role": "precision",
+      "language": "java",
+      "ecosystem": "spring",
+      "url": "https://github.com/spring-projects/spring-petclinic.git",
+      "ref": "main",
+      "commit": "500158f732419217507c7656904b8e6aa1bcc0d6",
+      "buildCommand": "./mvnw -DskipTests -q package",
+      "measures": ["Maven cold start", "@Autowired", "Spring annotations"]
+    }
+  ]
+}

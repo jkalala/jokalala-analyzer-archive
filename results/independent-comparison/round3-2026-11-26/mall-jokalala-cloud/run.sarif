@@ -1,0 +1,636 @@
+{
+  "$schema": "https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "Jokalala Security Analyzer",
+          "version": "0.2.21",
+          "informationUri": "https://jokalala.com",
+          "rules": [
+            {
+              "id": "CWE-798",
+              "name": "Hard-coded Credentials",
+              "shortDescription": {
+                "text": "Hard-coded Credentials"
+              },
+              "fullDescription": {
+                "text": "Hard-coded credentials found in source code"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "helpUri": "https://cwe.mitre.org/data/definitions/798.html",
+              "help": {
+                "text": "Use environment variables or secure credential storage",
+                "markdown": "**Hard-coded Credentials**\n\nHard-coded credentials found in source code\n\nUse environment variables or secure credential storage"
+              },
+              "properties": {
+                "security-severity": "7.0",
+                "tags": [
+                  "security",
+                  "CWE-798"
+                ]
+              }
+            },
+            {
+              "id": "CWE-330",
+              "name": "Use of Insufficiently Random Values",
+              "shortDescription": {
+                "text": "Use of Insufficiently Random Values"
+              },
+              "fullDescription": {
+                "text": "Weak random number generator used for security-sensitive values (Detected by 2 patterns)"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "helpUri": "https://cwe.mitre.org/data/definitions/330.html",
+              "help": {
+                "text": "Use cryptographically secure random: crypto.randomBytes (Node.js), secrets (Python), SecureRandom (Java)",
+                "markdown": "**Use of Insufficiently Random Values**\n\nWeak random number generator used for security-sensitive values (Detected by 2 patterns)\n\nUse cryptographically secure random: crypto.randomBytes (Node.js), secrets (Python), SecureRandom (Java)"
+              },
+              "properties": {
+                "security-severity": "7.0",
+                "tags": [
+                  "security",
+                  "CWE-330"
+                ]
+              }
+            },
+            {
+              "id": "CWE-502",
+              "name": "Deserialization of Untrusted Data",
+              "shortDescription": {
+                "text": "Deserialization of Untrusted Data"
+              },
+              "fullDescription": {
+                "text": "Untrusted data deserialized without validation - may lead to Remote Code Execution (RCE)"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "helpUri": "https://cwe.mitre.org/data/definitions/502.html",
+              "help": {
+                "text": "Never deserialize untrusted data. For Java, use ObjectInputFilter or avoid ObjectInputStream entirely. For Python, use yaml.safe_load() instead of yaml.load(). For PHP, avoid unserialize() with user input.",
+                "markdown": "**Deserialization of Untrusted Data**\n\nUntrusted data deserialized without validation - may lead to Remote Code Execution (RCE)\n\nNever deserialize untrusted data. For Java, use ObjectInputFilter or avoid ObjectInputStream entirely. For Python, use yaml.safe_load() instead of yaml.load(). For PHP, avoid unserialize() with user input."
+              },
+              "properties": {
+                "security-severity": "9.0",
+                "tags": [
+                  "security",
+                  "CWE-502"
+                ]
+              }
+            },
+            {
+              "id": "jwt-in-source",
+              "name": "Hardcoded JWT",
+              "shortDescription": {
+                "text": "Hardcoded JWT"
+              },
+              "fullDescription": {
+                "text": "Possible hardcoded JSON Web Token"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "helpUri": "https://cwe.mitre.org/data/definitions/798.html",
+              "help": {
+                "text": "Do not commit tokens; issue them at runtime",
+                "markdown": "**Hardcoded JWT**\n\nPossible hardcoded JSON Web Token\n\nDo not commit tokens; issue them at runtime"
+              },
+              "properties": {
+                "security-severity": "7.0",
+                "tags": [
+                  "security",
+                  "CWE-798"
+                ]
+              }
+            },
+            {
+              "id": "pack:jokalala.secrets/entropy-B",
+              "name": "hardcoded_secret_entropy",
+              "shortDescription": {
+                "text": "hardcoded_secret_entropy"
+              },
+              "fullDescription": {
+                "text": "Possible hardcoded secret (high-entropy string near \"MINIO_ROOT_PASSWORD\")"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "helpUri": "https://cwe.mitre.org/data/definitions/798.html",
+              "help": {
+                "text": "Move secrets to environment configuration or a vault; rotate if exposed",
+                "markdown": "**hardcoded_secret_entropy**\n\nPossible hardcoded secret (high-entropy string near \"MINIO_ROOT_PASSWORD\")\n\nMove secrets to environment configuration or a vault; rotate if exposed"
+              },
+              "properties": {
+                "security-severity": "7.0",
+                "tags": [
+                  "security",
+                  "CWE-798"
+                ]
+              }
+            },
+            {
+              "id": "js-sql-string-concat",
+              "name": "SQL-like string concatenation",
+              "shortDescription": {
+                "text": "SQL-like string concatenation"
+              },
+              "fullDescription": {
+                "text": "SQL query built with string concatenation"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "helpUri": "https://cwe.mitre.org/data/definitions/89.html",
+              "help": {
+                "text": "Use parameterized queries or an ORM",
+                "markdown": "**SQL-like string concatenation**\n\nSQL query built with string concatenation\n\nUse parameterized queries or an ORM"
+              },
+              "properties": {
+                "security-severity": "7.0",
+                "tags": [
+                  "security",
+                  "CWE-89"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "pack:jokalala.secrets/entropy-B",
+          "level": "error",
+          "message": {
+            "text": "Possible hardcoded secret (high-entropy string near \"MINIO_ROOT_PASSWORD\")"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "document/docker/docker-compose-env.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 95,
+                  "startColumn": 8,
+                  "endLine": 95,
+                  "snippet": {
+                    "text": "MINI******************dmin"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "9626b2c9c94cfa56782ec2d9e790796f27196d286ad9a45065c1eb0688cb32f5",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 70,
+            "detectionSources": [
+              "entropy-heuristic"
+            ]
+          }
+        },
+        {
+          "ruleId": "jwt-in-source",
+          "level": "error",
+          "message": {
+            "text": "Possible hardcoded JSON Web Token"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "document/postman/mall-admin.postman_collection.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 106,
+                  "startColumn": 24,
+                  "endLine": 106,
+                  "snippet": {
+                    "text": "eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJhZG1pbiIsImNyZWF0ZWQiOjE1Mzg5OTExNzkwODAsImV4cCI6MTUzOTU5NTk3OX0.u_fUHf09ONw6CCQW0ERufOgfuGUY1g7hu-o9thMl6wsFlBlkn1QmOZJwlU1ejsc65-N3p3k1pb11vTeqrVnYIw"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "4a25db1fa4d62a2f7a39047071e2d34124588ea3255119bf0a4885dd18832001",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 80,
+            "detectionSources": [
+              "pack-ast",
+              "pattern"
+            ]
+          }
+        },
+        {
+          "ruleId": "jwt-in-source",
+          "level": "error",
+          "message": {
+            "text": "Possible hardcoded JSON Web Token"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "document/postman/mall-admin.postman_collection.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 89,
+                  "startColumn": 24,
+                  "endLine": 89,
+                  "snippet": {
+                    "text": "eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJhZG1pbiIsImNyZWF0ZWQiOjE1Mzg5OTExNzkwODAsImV4cCI6MTUzOTU5NTk3OX0.u_fUHf09ONw6CCQW0ERufOgfuGUY1g7hu-o9thMl6wsFlBlkn1QmOZJwlU1ejsc65-N3p3k1pb11vTeqrVnYIw"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "4a25db1fa4d62a2f7a39047071e2d34124588ea3255119bf0a4885dd18832001",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 80,
+            "detectionSources": [
+              "pack-ast",
+              "pattern"
+            ]
+          }
+        },
+        {
+          "ruleId": "jwt-in-source",
+          "level": "error",
+          "message": {
+            "text": "Possible hardcoded JSON Web Token"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "document/postman/mall-admin.postman_collection.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 178,
+                  "startColumn": 24,
+                  "endLine": 178,
+                  "snippet": {
+                    "text": "eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJhZG1pbiIsImNyZWF0ZWQiOjE1NTIzNTYzNzg0NjUsImV4cCI6MTU1Mjk2MTE3OH0.cxT6ULWfA17_QOh5nAcdU8FVldrSxLC2yi3y4fiHetCCrNzBBF9k6iRN-gfFmYa1_Ptav4WjgUAspZDBQa7SsA"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "7aba5dbee8cb31a221d475dac2f634e6e37623c206861ef9f161f1081c0e8bb6",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 80,
+            "detectionSources": [
+              "pack-ast",
+              "pattern"
+            ]
+          }
+        },
+        {
+          "ruleId": "jwt-in-source",
+          "level": "error",
+          "message": {
+            "text": "Possible hardcoded JSON Web Token"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "document/postman/mall-admin.postman_collection.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 144,
+                  "startColumn": 24,
+                  "endLine": 144,
+                  "snippet": {
+                    "text": "eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJhZG1pbiIsImNyZWF0ZWQiOjE1Mzg5OTExNzkwODAsImV4cCI6MTUzOTU5NTk3OX0.u_fUHf09ONw6CCQW0ERufOgfuGUY1g7hu-o9thMl6wsFlBlkn1QmOZJwlU1ejsc65-N3p3k1pb11vTeqrVnYIw"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "4a25db1fa4d62a2f7a39047071e2d34124588ea3255119bf0a4885dd18832001",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 80,
+            "detectionSources": [
+              "pack-ast",
+              "pattern"
+            ]
+          }
+        },
+        {
+          "ruleId": "jwt-in-source",
+          "level": "error",
+          "message": {
+            "text": "Possible hardcoded JSON Web Token"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "document/postman/mall-admin.postman_collection.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 161,
+                  "startColumn": 24,
+                  "endLine": 161,
+                  "snippet": {
+                    "text": "eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJhZG1pbiIsImNyZWF0ZWQiOjE1Mzg5OTExNzkwODAsImV4cCI6MTUzOTU5NTk3OX0.u_fUHf09ONw6CCQW0ERufOgfuGUY1g7hu-o9thMl6wsFlBlkn1QmOZJwlU1ejsc65-N3p3k1pb11vTeqrVnYIw"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "4a25db1fa4d62a2f7a39047071e2d34124588ea3255119bf0a4885dd18832001",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 80,
+            "detectionSources": [
+              "pack-ast",
+              "pattern"
+            ]
+          }
+        },
+        {
+          "ruleId": "js-sql-string-concat",
+          "level": "error",
+          "message": {
+            "text": "SQL query built with string concatenation"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "document/reference/mysql.md",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 31,
+                  "startColumn": 10,
+                  "endLine": 66,
+                  "snippet": {
+                    "text": "insert into emp (ename,hiredate,sal,deptno) values ('zhangsan','2018-01-01','2000',1)\r\n- 不指定名称插入：insert into emp values ('lisi','2018-01-01','2000',1)\r\n- 批量插入数据：insert into dept values(1,'dept1'),(2,'"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "ef4e791e03e935ac6da3e51507139c2639de3336373a9de091e46a07c4e2942d",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 80,
+            "detectionSources": [
+              "pack-ast"
+            ]
+          }
+        },
+        {
+          "ruleId": "CWE-502",
+          "level": "error",
+          "message": {
+            "text": "Untrusted data deserialized without validation - may lead to Remote Code Execution (RCE)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "mall-common/src/main/java/com/macro/mall/common/config/BaseRedisConfig.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 45,
+                  "startColumn": 22,
+                  "snippet": {
+                    "text": "activateDefaultTyping("
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "e62137ab97bd5e2fcbf825e73967050343251177ef325b8de9f03fa21497cce9",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 70,
+            "detectionSources": [
+              "pattern"
+            ]
+          }
+        },
+        {
+          "ruleId": "CWE-798",
+          "level": "error",
+          "message": {
+            "text": "Hard-coded credentials found in source code"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "mall-mbg/src/main/java/com/macro/mall/model/UmsAdminExample.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 249,
+                  "startColumn": 27,
+                  "snippet": {
+                    "text": "password =\", value, \""
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "32c74f771f8323214d125c1d316bf56b045f865e2e46458cc784049d5dbea795",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 70,
+            "detectionSources": [
+              "pattern"
+            ]
+          }
+        },
+        {
+          "ruleId": "CWE-798",
+          "level": "error",
+          "message": {
+            "text": "Hard-coded credentials found in source code"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "mall-mbg/src/main/java/com/macro/mall/model/UmsMemberExample.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 336,
+                  "startColumn": 27,
+                  "snippet": {
+                    "text": "password =\", value, \""
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "ef3e6caea4e43d880a9bdeb6a275fa8931a9fafd84fe329c6e95697dfddbba18",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 70,
+            "detectionSources": [
+              "pattern"
+            ]
+          }
+        },
+        {
+          "ruleId": "CWE-798",
+          "level": "error",
+          "message": {
+            "text": "Hard-coded credentials found in source code"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "mall-mbg/src/main/resources/generatorConfig.xml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 33,
+                  "startColumn": 25,
+                  "snippet": {
+                    "text": "password=\"${jdbc.password}\""
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "359bbf52449e4f6e51f091822d95366a700039efd443cf5379ce74ffa12c099c",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 70,
+            "detectionSources": [
+              "pattern"
+            ]
+          }
+        },
+        {
+          "ruleId": "CWE-330",
+          "level": "error",
+          "message": {
+            "text": "Weak random number generator used for security-sensitive values (Detected by 2 patterns)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "mall-portal/src/main/java/com/macro/mall/portal/service/impl/UmsMemberCouponServiceImpl.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 91,
+                  "startColumn": 23,
+                  "snippet": {
+                    "text": "new Random()"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "d3e4c7d9d7fa51bf432473caafea9eb758edcc2798cdef3ce23d9c4ba6a3f1f8",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 70,
+            "detectionSources": [
+              "pattern"
+            ]
+          }
+        },
+        {
+          "ruleId": "CWE-330",
+          "level": "error",
+          "message": {
+            "text": "Weak random number generator used for security-sensitive values (Detected by 2 patterns)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "mall-portal/src/main/java/com/macro/mall/portal/service/impl/UmsMemberServiceImpl.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 113,
+                  "startColumn": 25,
+                  "snippet": {
+                    "text": "new Random()"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "15f5949bd22de5cdb3b22dcce6b6e2938c956d64363a78a26720d04ba689aa11",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 70,
+            "detectionSources": [
+              "pattern"
+            ]
+          }
+        }
+      ],
+      "invocations": [
+        {
+          "executionSuccessful": true
+        }
+      ],
+      "originalUriBaseIds": {
+        "%SRCROOT%": {
+          "description": {
+            "text": "Repository root"
+          },
+          "uri": "file:///c:/Users/joaqu/jokalala/sprint-p2-wt/benchmarks/independent-comparison/round3-2026-11-26/mall/"
+        }
+      }
+    }
+  ]
+}

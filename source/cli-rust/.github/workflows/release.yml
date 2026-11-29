@@ -1,0 +1,18 @@
+# Deprecated: workflows live at repo root `.github/workflows/cli-rust-*.yml`.
+# Nested workflows under package folders are ignored by GitHub Actions.
+#
+# See:
+#   ../../.github/workflows/cli-rust-ci.yml
+#   ../../.github/workflows/cli-rust-release.yml
+name: (moved) CLI Rust Release (GitHub assets)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  notice:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "This nested workflow is inactive. Use .github/workflows/cli-rust-release.yml"
+          exit 1

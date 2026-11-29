@@ -1,0 +1,5 @@
+engine,seconds,exitCode
+semgrep-pr,29.49,0
+codeql-db-pr,734.54,0
+codeql-pr,271.57,0
+jokalala-pr,6.13,0

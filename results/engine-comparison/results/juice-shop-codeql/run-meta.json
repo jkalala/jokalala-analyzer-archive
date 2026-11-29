@@ -1,0 +1,39 @@
+{
+  "target": "juice-shop",
+  "role": "recall",
+  "language": "javascript",
+  "commit": "c9f99228d9d56afb5f5ca7925376292f7fa44b13",
+  "diffBase": null,
+  "notes": [],
+  "runs": [
+    {
+      "engine": "codeql-db-pr",
+      "seconds": 327.9,
+      "exitCode": 0,
+      "argv": [
+        "codeql",
+        "database",
+        "create",
+        "C:\\Users\\joaqu\\jokalala\\sprint-p2-wt\\benchmarks\\engine-comparison\\results\\juice-shop-codeql\\codeql-db-pr",
+        "--language=javascript",
+        "--overwrite",
+        "--source-root",
+        "."
+      ]
+    },
+    {
+      "engine": "codeql-pr",
+      "seconds": 927.26,
+      "exitCode": 0,
+      "argv": [
+        "codeql",
+        "database",
+        "analyze",
+        "C:\\Users\\joaqu\\jokalala\\sprint-p2-wt\\benchmarks\\engine-comparison\\results\\juice-shop-codeql\\codeql-db-pr",
+        "codeql/javascript-queries:codeql-suites/javascript-security-extended.qls",
+        "--format=sarif-latest",
+        "--output=C:\\Users\\joaqu\\jokalala\\sprint-p2-wt\\benchmarks\\engine-comparison\\results\\juice-shop-codeql\\codeql-pr.sarif"
+      ]
+    }
+  ]
+}

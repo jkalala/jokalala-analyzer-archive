@@ -1,0 +1,1 @@
+critical src/main/java/org/apache/commons/fileupload/disk/DiskFileItem.java:587 CWE-22 finding

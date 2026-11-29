@@ -1,0 +1,14 @@
+﻿date=2026-11-26
+exe=c:\Users\joaqu\jokalala\sprint-p2-wt\cli-rust\target\release\jokalala.exe
+exeBytes=5559296
+exeWrite=2026-11-26 00:26:52
+repo=c:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\petclinic
+HEAD=500158f732419217507c7656904b8e6aa1bcc0d6
+diffBase=0d064b04958da7715a9138459bafbde3bd10949d
+argv=scan . --precision high --no-llm --diff-base 0d064b04958da7715a9138459bafbde3bd10949d --output sarif --output-file run.sarif
+wallSeconds=1.79
+exit=
+peakWorkingSetMB=10.51
+changedFiles=4
+numstat=OwnerController.java 9/1; VetController.java 7/1; OwnerControllerTests.java 9/0; VetControllerTests.java 11/0
+dependenciesInDiff=none (no pom, lock, or build file in the four-file diff)

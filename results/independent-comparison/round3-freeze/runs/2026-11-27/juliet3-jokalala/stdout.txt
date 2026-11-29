@@ -1,0 +1,7 @@
+✓ SARIF report saved to C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\independent-comparison\round3-freeze\runs\2026-11-27\juliet3-jokalala\jokalala-pr.sarif
+
+── Summary ───────────────────────────────────────
+
+  ✗ 97 critical   ✗ 37 high   ⚠ 0 medium   ● 0 low
+  188 files scanned, 61 with issues, in 329.27s
+

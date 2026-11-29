@@ -1,0 +1,91 @@
+{
+  "$schema": "https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "Jokalala Security Analyzer",
+          "version": "0.2.21",
+          "informationUri": "https://jokalala.com",
+          "rules": [
+            {
+              "id": "CWE-22",
+              "name": "Path Traversal",
+              "shortDescription": {
+                "text": "Path Traversal"
+              },
+              "fullDescription": {
+                "text": "Untrusted data used in file path (Detected by 2 patterns)"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "helpUri": "https://cwe.mitre.org/data/definitions/22.html",
+              "help": {
+                "text": "Validate file paths against a whitelist and use path normalization. Prevent directory traversal by checking for \"..\" sequences. Use path.resolve() or realpath() to get absolute paths.\n\nRecommended libraries: path.resolve (Node.js)\n\nExample:\n// JavaScript\nconst path = require('path');\nconst safePath = path.resolve('/safe/directory', path.basename(userInput));",
+                "markdown": "**Path Traversal**\n\nUntrusted data used in file path (Detected by 2 patterns)\n\nValidate file paths against a whitelist and use path normalization. Prevent directory traversal by checking for \"..\" sequences. Use path.resolve() or realpath() to get absolute paths.\n\nRecommended libraries: path.resolve (Node.js)\n\nExample:\n// JavaScript\nconst path = require('path');\nconst safePath = path.resolve('/safe/directory', path.basename(userInput));"
+              },
+              "properties": {
+                "security-severity": "7.0",
+                "tags": [
+                  "security",
+                  "CWE-22"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "CWE-22",
+          "level": "error",
+          "message": {
+            "text": "Untrusted data used in file path (Detected by 2 patterns)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".ai/skills/write-tests/patterns/cypress.md",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 46,
+                  "startColumn": 303,
+                  "snippet": {
+                    "text": "../"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "50ddbbd3f54700a499aec33e32cffeaedf99134786b09c0112d5908a10191fc8",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 70,
+            "detectionSources": [
+              "pattern"
+            ]
+          }
+        }
+      ],
+      "invocations": [
+        {
+          "executionSuccessful": true
+        }
+      ],
+      "originalUriBaseIds": {
+        "%SRCROOT%": {
+          "description": {
+            "text": "Repository root"
+          },
+          "uri": "file:///c:/Users/joaqu/jokalala/sprint-p2-wt/benchmarks/engine-comparison/checkouts/juice-shop/"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,1157 @@
+{
+  "target": "juice-shop",
+  "commit": "c9f99228d9d56afb5f5ca7925376292f7fa44b13",
+  "status": "Draft notes only. matthew_label and frederico_label are for human sign-off and are empty.",
+  "rows": [
+    {
+      "id": "juice-shop-001",
+      "file": ".github/workflows/ci.yml",
+      "line": 353,
+      "cwe": "CWE-78",
+      "ruleId": "yaml.github-actions.security.gha-curl-pipe-shell.gha-curl-pipe-shell",
+      "code_snippet": "347|    needs: [frontend-test, server-test, api-test, e2e-test, custom-config-test]\n348|    runs-on: ubuntu-latest\n349|    steps:\n350|      - name: \"Check out Git repository\"\n351|        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 #v7.0.1\n352|      - name: \"Install Heroku CLI\"\n353|        run: curl https://cli-assets.heroku.com/install.sh | sh\n354|      - name: \"Set Heroku app & branch for ${{ github.ref }}\"\n355|        run: |\n356|          if [ \"$GITHUB_REF\" == \"refs/heads/master\" ]; then\n357|          echo \"HEROKU_APP=juice-shop\" >> $GITHUB_ENV\n358|          echo \"HEROKU_BRANCH=master\" >> $GITHUB_ENV\n359|          else",
+      "subagent_a": {
+        "draft_label": "Info",
+        "confidence": "medium",
+        "source_to_sink_summary": "The heroku job step Install Heroku CLI runs curl https://cli-assets.heroku.com/install.sh piped to sh. The URL and the pipeline are fixed literals, and no GitHub expression is interpolated into that command. Executing an unpinned remote installer is a supply-chain trust choice, and there is no attacker-controlled argument in this step.",
+        "code_snippet": "347|    needs: [frontend-test, server-test, api-test, e2e-test, custom-config-test]\n348|    runs-on: ubuntu-latest\n349|    steps:\n350|      - name: \"Check out Git repository\"\n351|        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 #v7.0.1\n352|      - name: \"Install Heroku CLI\"\n353|        run: curl https://cli-assets.heroku.com/install.sh | sh\n354|      - name: \"Set Heroku app & branch for ${{ github.ref }}\"\n355|        run: |\n356|          if [ \"$GITHUB_REF\" == \"refs/heads/master\" ]; then\n357|          echo \"HEROKU_APP=juice-shop\" >> $GITHUB_ENV\n358|          echo \"HEROKU_BRANCH=master\" >> $GITHUB_ENV\n359|          else"
+      },
+      "subagent_b": {
+        "draft_label": "Info",
+        "confidence": "high",
+        "source_to_sink_summary": "The heroku job at ci.yml:353 runs curl https://cli-assets.heroku.com/install.sh piped into sh. The URL is a fixed HTTPS literal and no workflow expression or attacker-controlled value is interpolated into the command. Compromise of that host would execute in CI, which is a supply-chain hardening gap rather than an unguarded application taint path.",
+        "code_snippet": "    needs: [frontend-test, server-test, api-test, e2e-test, custom-config-test]\n    runs-on: ubuntu-latest\n    steps:\n      - name: \"Check out Git repository\"\n        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 #v7.0.1\n      - name: \"Install Heroku CLI\"\n        run: curl https://cli-assets.heroku.com/install.sh | sh\n      - name: \"Set Heroku app & branch for ${{ github.ref }}\"\n        run: |\n          if [ \"$GITHUB_REF\" == \"refs/heads/master\" ]; then\n          echo \"HEROKU_APP=juice-shop\" >> $GITHUB_ENV\n          echo \"HEROKU_BRANCH=master\" >> $GITHUB_ENV\n          else\n          echo \"HEROKU_APP=juice-shop-staging\" >> $GITHUB_ENV"
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "juice-shop-002",
+      "file": "infrastructure/terraform/networking.tf",
+      "line": 160,
+      "cwe": "CWE-326",
+      "ruleId": "terraform.aws.security.insecure-load-balancer-tls-version.insecure-load-balancer-tls-version",
+      "code_snippet": "154|  }\n155|}\n156|\n157|resource \"aws_lb_listener\" \"http\" {\n158|  load_balancer_arn = aws_lb.juice_shop.arn\n159|  port              = 80\n160|  protocol          = \"HTTP\"\n161|\n162|  default_action {\n163|    type             = \"forward\"\n164|    target_group_arn = aws_lb_target_group.juice_shop.arn\n165|  }\n166|}",
+      "subagent_a": {
+        "draft_label": "FP",
+        "confidence": "high",
+        "source_to_sink_summary": "aws_lb_listener.http at lines 157-166 sets protocol HTTP on port 80. The companion listener aws_lb_listener.https at lines 183-188 sets ssl_policy to ELBSecurityPolicy-TLS13-1-2-2021-06, which requires TLS 1.2 or 1.3. The cited line is the cleartext listener and does not select a weak TLS policy.",
+        "code_snippet": "154|  }\n155|}\n156|\n157|resource \"aws_lb_listener\" \"http\" {\n158|  load_balancer_arn = aws_lb.juice_shop.arn\n159|  port              = 80\n160|  protocol          = \"HTTP\"\n161|\n162|  default_action {\n163|    type             = \"forward\"\n164|    target_group_arn = aws_lb_target_group.juice_shop.arn\n165|  }\n166|}"
+      },
+      "subagent_b": {
+        "draft_label": "Info",
+        "confidence": "medium",
+        "source_to_sink_summary": "aws_lb_listener.http at networking.tf:157-165 sets protocol = \"HTTP\" on port 80 and forwards to the target group. The HTTPS listener at lines 183-188 sets ssl_policy = \"ELBSecurityPolicy-TLS13-1-2-2021-06\", which is TLS 1.2 and 1.3. The cited line is cleartext forwarding, a transport hardening gap, and does not select a weak TLS version.",
+        "code_snippet": "resource \"aws_lb_listener\" \"http\" {\n  load_balancer_arn = aws_lb.juice_shop.arn\n  port              = 80\n  protocol          = \"HTTP\"\n\n  default_action {\n    type             = \"forward\"\n    target_group_arn = aws_lb_target_group.juice_shop.arn\n  }\n}\n\nresource \"aws_iam_server_certificate\" \"juice_shop_tls\" {\n  name             = \"${var.project_name}-tls-cert\"\n  certificate_body = file(\"${path.module}/certs/server.crt\")"
+      },
+      "agreement_status": "DISAGREE \u2014 PRIORITY HUMAN REVIEW",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "juice-shop-003",
+      "file": "routes/userProfile.ts",
+      "line": 65,
+      "cwe": "CWE-95",
+      "ruleId": "javascript.browser.security.eval-detected.eval-detected",
+      "code_snippet": "59|        req.app.locals.abused_ssti_bug = true\n60|        const code = username?.substring(2, username.length - 1)\n61|        try {\n62|          if (!code) {\n63|            throw new Error('Username is null')\n64|          }\n65|          username = eval(code) // eslint-disable-line no-eval\n66|        } catch (err) {\n67|          username = '\\\\' + username\n68|        }\n69|      } else {\n70|        username = '\\\\' + username\n71|      }",
+      "subagent_a": {
+        "draft_label": "TP",
+        "confidence": "high",
+        "source_to_sink_summary": "getUserProfile loads the stored username and, when usernameXssChallenge is enabled, takes the text inside #{...} and passes it to eval at line 65. The profile update stores that username from the request body, and nothing escapes or allowlists the expression before eval. The result is written back into the Pug template and sent to the browser.",
+        "code_snippet": "59|        req.app.locals.abused_ssti_bug = true\n60|        const code = username?.substring(2, username.length - 1)\n61|        try {\n62|          if (!code) {\n63|            throw new Error('Username is null')\n64|          }\n65|          username = eval(code) // eslint-disable-line no-eval\n66|        } catch (err) {\n67|          username = '\\\\' + username\n68|        }\n69|      } else {\n70|        username = '\\\\' + username\n71|      }"
+      },
+      "subagent_b": {
+        "draft_label": "TP",
+        "confidence": "high",
+        "source_to_sink_summary": "getUserProfile loads the logged-in user and, when usernameXssChallenge is enabled, slices username between #{ and } at line 60 and passes that string to eval at line 65. The username is stored profile data the user can set, and there is no sandbox or allowlist around eval. The result is written back into the Pug template and compiled.",
+        "code_snippet": "    if (utils.isChallengeEnabled(challenges.usernameXssChallenge)) {\n      if (username?.match(/#{(.*)}/) !== null) {\n        req.app.locals.abused_ssti_bug = true\n        const code = username?.substring(2, username.length - 1)\n        try {\n          if (!code) {\n            throw new Error('Username is null')\n          }\n          username = eval(code) // eslint-disable-line no-eval\n        } catch (err) {\n          username = '\\\\' + username\n        }\n      } else {\n        username = '\\\\' + username\n      }"
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "juice-shop-004",
+      "file": "data/static/users.yml",
+      "line": 151,
+      "cwe": "CWE-798",
+      "ruleId": "generic.secrets.security.detected-generic-secret.detected-generic-secret",
+      "code_snippet": "145|    id: 1\n146|    answer: 'azjTLprq2im6p86RbFrA41L'\n147|-\n148|  email: wurstbrot\n149|  username: wurstbrot\n150|  password: 'EinBelegtesBrotMitSchinkenSCHINKEN!'\n151|  totpSecret: IFTXE3SPOEYVURT2MRYGI52TKJ4HC3KH\n152|  key: timo\n153|  role: 'admin'\n154|  securityQuestion:\n155|    id: 1\n156|    answer: 'NZMJLjEinU7TFElDIYW8'\n157|-",
+      "subagent_a": {
+        "draft_label": "TP",
+        "confidence": "high",
+        "source_to_sink_summary": "data/static/users.yml seeds the live user wurstbrot, and line 151 sets totpSecret to the fixed Base32 value IFTXE3SPOEYVURT2MRYGI52TKJ4HC3KH. That value is the TOTP shared secret for an admin account loaded at startup. Anyone who can read the repository can mint valid second-factor codes for that user.",
+        "code_snippet": "145|    id: 1\n146|    answer: 'azjTLprq2im6p86RbFrA41L'\n147|-\n148|  email: wurstbrot\n149|  username: wurstbrot\n150|  password: 'EinBelegtesBrotMitSchinkenSCHINKEN!'\n151|  totpSecret: IFTXE3SPOEYVURT2MRYGI52TKJ4HC3KH\n152|  key: timo\n153|  role: 'admin'\n154|  securityQuestion:\n155|    id: 1\n156|    answer: 'NZMJLjEinU7TFElDIYW8'\n157|-"
+      },
+      "subagent_b": {
+        "draft_label": "TP",
+        "confidence": "high",
+        "source_to_sink_summary": "users.yml is the live seed loaded for the shop accounts, not a unit-test fixture. Line 151 hardcodes totpSecret IFTXE3SPOEYVURT2MRYGI52TKJ4HC3KH for the admin user wurstbrot, next to that account's password. Anyone with the source can mint valid TOTP codes for that account.",
+        "code_snippet": "-\n  email: wurstbrot\n  username: wurstbrot\n  password: 'EinBelegtesBrotMitSchinkenSCHINKEN!'\n  totpSecret: IFTXE3SPOEYVURT2MRYGI52TKJ4HC3KH\n  key: timo\n  role: 'admin'\n  securityQuestion:\n    id: 1\n    answer: 'NZMJLjEinU7TFElDIYW8'\n-\n  email: amy\n  password: 'K1f.....................'\n  key: amy"
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "juice-shop-005",
+      "file": ".github/workflows/codeql-analysis.yml",
+      "line": 36,
+      "cwe": "CWE-1357",
+      "ruleId": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+      "code_snippet": "27|        config: |\n28|          paths-ignore:\n29|            - 'data/static/codefixes'\n30|          query-filters:\n31|          - exclude:\n32|               id: js/missing-rate-limiting\n33|    - name: Autobuild\n34|      uses: github/codeql-action/autobuild@v3\n35|    - name: Perform CodeQL Analysis\n36|      uses: github/codeql-action/analyze@v3",
+      "subagent_a": {
+        "draft_label": "Info",
+        "confidence": "high",
+        "source_to_sink_summary": "The Perform CodeQL Analysis step uses github/codeql-action/analyze@v3, a floating major tag. The checkout step in the same job is pinned to a commit SHA, and this analyze step is not. A moved v3 tag would change the code that runs in the workflow, which is a supply-chain hardening gap without an injection path inside this file.",
+        "code_snippet": "27|        config: |\n28|          paths-ignore:\n29|            - 'data/static/codefixes'\n30|          query-filters:\n31|          - exclude:\n32|               id: js/missing-rate-limiting\n33|    - name: Autobuild\n34|      uses: github/codeql-action/autobuild@v3\n35|    - name: Perform CodeQL Analysis\n36|      uses: github/codeql-action/analyze@v3"
+      },
+      "subagent_b": {
+        "draft_label": "Info",
+        "confidence": "high",
+        "source_to_sink_summary": "The analyze step uses github/codeql-action/analyze@v3, a floating major tag, while checkout on line 21 is pinned to a commit SHA. A moved tag would change what the workflow runs, and there is no untrusted input in this step. Pinning to a SHA is the hardening fix.",
+        "code_snippet": "        queries: security-extended\n        config: |\n          paths-ignore:\n            - 'data/static/codefixes'\n          query-filters:\n          - exclude:\n               id: js/missing-rate-limiting\n    - name: Autobuild\n      uses: github/codeql-action/autobuild@v3\n    - name: Perform CodeQL Analysis\n      uses: github/codeql-action/analyze@v3"
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "juice-shop-006",
+      "file": "routes/fileServer.ts",
+      "line": 32,
+      "cwe": "CWE-73",
+      "ruleId": "javascript.express.security.audit.express-res-sendfile.express-res-sendfile",
+      "code_snippet": "26|    if (file && (endsWithAllowlistedFileType(file) || (file === 'incident-support.kdbx'))) {\n27|      file = security.cutOffPoisonNullByte(file)\n28|\n29|      challengeUtils.solveIf(challenges.directoryListingChallenge, () => { return file.toLowerCase() === 'acquisitions.md' })\n30|      verifySuccessfulPoisonNullByteExploit(file)\n31|\n32|      res.sendFile(path.resolve('ftp/', file))\n33|    } else {\n34|      res.status(403)\n35|      next(new Error('Only .md and .pdf files are allowed!'))\n36|    }\n37|  }\n38|",
+      "subagent_a": {
+        "draft_label": "TP",
+        "confidence": "high",
+        "source_to_sink_summary": "servePublicFiles reads params.file, rejects names that contain a slash, then checks the .md or .pdf suffix before security.cutOffPoisonNullByte. A name such as secret.bak%00.md passes the suffix check, the null-byte cutoff rewrites the name, and res.sendFile(path.resolve('ftp/', file)) serves the truncated path. There is no root-prefix check after the rewrite.",
+        "code_snippet": "26|    if (file && (endsWithAllowlistedFileType(file) || (file === 'incident-support.kdbx'))) {\n27|      file = security.cutOffPoisonNullByte(file)\n28|\n29|      challengeUtils.solveIf(challenges.directoryListingChallenge, () => { return file.toLowerCase() === 'acquisitions.md' })\n30|      verifySuccessfulPoisonNullByteExploit(file)\n31|\n32|      res.sendFile(path.resolve('ftp/', file))\n33|    } else {\n34|      res.status(403)\n35|      next(new Error('Only .md and .pdf files are allowed!'))\n36|    }\n37|  }\n38|"
+      },
+      "subagent_b": {
+        "draft_label": "TP",
+        "confidence": "high",
+        "source_to_sink_summary": "servePublicFiles takes params.file, rejects names that contain '/', and allowlists a .md or .pdf suffix or the name incident-support.kdbx before res.sendFile(path.resolve('ftp/', file)). cutOffPoisonNullByte runs only after that check and strips a literal %00, so a name such as coupons_2013.md.bak%00.md passes endsWith('.md') and is then truncated to the backup file. The resolved path is still attacker-chosen inside ftp/.",
+        "code_snippet": "  function verify (file: string, res: Response, next: NextFunction) {\n    if (file && (endsWithAllowlistedFileType(file) || (file === 'incident-support.kdbx'))) {\n      file = security.cutOffPoisonNullByte(file)\n\n      challengeUtils.solveIf(challenges.directoryListingChallenge, () => { return file.toLowerCase() === 'acquisitions.md' })\n      verifySuccessfulPoisonNullByteExploit(file)\n\n      res.sendFile(path.resolve('ftp/', file))\n    } else {\n      res.status(403)\n      next(new Error('Only .md and .pdf files are allowed!'))\n    }\n  }"
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "juice-shop-007",
+      "file": "data/static/codefixes/iacLeakedKeyChallenge_2.tf",
+      "line": 159,
+      "cwe": "CWE-326",
+      "ruleId": "terraform.aws.security.insecure-load-balancer-tls-version.insecure-load-balancer-tls-version",
+      "code_snippet": "153|  }\n154|}\n155|\n156|resource \"aws_lb_listener\" \"http\" {\n157|  load_balancer_arn = aws_lb.juice_shop.arn\n158|  port              = 80\n159|  protocol          = \"HTTP\"\n160|\n161|  default_action {\n162|    type             = \"forward\"\n163|    target_group_arn = aws_lb_target_group.juice_shop.arn\n164|  }\n165|}",
+      "subagent_a": {
+        "draft_label": "Noise",
+        "confidence": "high",
+        "source_to_sink_summary": "iacLeakedKeyChallenge_2.tf is a static coding-challenge fixture under data/static/codefixes, excluded from compilation and not applied as infrastructure. Line 159 is protocol HTTP on the fixture's port-80 listener. The file is challenge text, and this row does not reach a running Terraform sink.",
+        "code_snippet": "153|  }\n154|}\n155|\n156|resource \"aws_lb_listener\" \"http\" {\n157|  load_balancer_arn = aws_lb.juice_shop.arn\n158|  port              = 80\n159|  protocol          = \"HTTP\"\n160|\n161|  default_action {\n162|    type             = \"forward\"\n163|    target_group_arn = aws_lb_target_group.juice_shop.arn\n164|  }\n165|}"
+      },
+      "subagent_b": {
+        "draft_label": "Info",
+        "confidence": "medium",
+        "source_to_sink_summary": "This coding-challenge copy of the load balancer sets aws_lb_listener.http protocol = \"HTTP\" and forwards on port 80. The cited line does not set an ssl_policy. It is the same cleartext-listener hardening note as the live networking file, with no request taint into Terraform.",
+        "code_snippet": "resource \"aws_lb_listener\" \"http\" {\n  load_balancer_arn = aws_lb.juice_shop.arn\n  port              = 80\n  protocol          = \"HTTP\"\n\n  default_action {\n    type             = \"forward\"\n    target_group_arn = aws_lb_target_group.juice_shop.arn\n  }\n}\n\nresource \"aws_iam_server_certificate\" \"juice_shop_tls\" {\n  name             = \"${var.project_name}-tls-cert\""
+      },
+      "agreement_status": "DISAGREE \u2014 PRIORITY HUMAN REVIEW",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "juice-shop-008",
+      "file": "server.ts",
+      "line": 273,
+      "cwe": "CWE-548",
+      "ruleId": "javascript.express.security.audit.express-check-directory-listing.express-check-directory-listing",
+      "code_snippet": "267|      origEnd.apply(this, arguments)\n268|    }\n269|    next()\n270|  }\n271|\n272|  /* /infrastructure directory browsing */\n273|  app.use('/infrastructure', serveIndexMiddleware, serveIndex('infrastructure', { icons: true, view: 'details', filter: (filename) => filename !== 'README.md' }))\n274|  app.use('/infrastructure', verify.accessControlChallenges())\n275|  app.use('/infrastructure', (req: Request, res: Response, next: NextFunction) => {\n276|    const filePath = path.resolve('infrastructure', path.normalize(req.path).replace(/^[\\\\/]+/, ''))\n277|    if (!filePath.startsWith(path.resolve('infrastructure')) || filePath.endsWith('README.md')) {\n278|      return res.status(403).end()\n279|    }",
+      "subagent_a": {
+        "draft_label": "TP",
+        "confidence": "high",
+        "source_to_sink_summary": "configureApp mounts serveIndex('infrastructure') at /infrastructure with no authentication. The following middleware reads files under that directory and returns Terraform and YAML contents, including the private key embedded in networking.tf. Directory listing plus that handler exposes the infrastructure tree to any client.",
+        "code_snippet": "267|      origEnd.apply(this, arguments)\n268|    }\n269|    next()\n270|  }\n271|\n272|  /* /infrastructure directory browsing */\n273|  app.use('/infrastructure', serveIndexMiddleware, serveIndex('infrastructure', { icons: true, view: 'details', filter: (filename) => filename !== 'README.md' }))\n274|  app.use('/infrastructure', verify.accessControlChallenges())\n275|  app.use('/infrastructure', (req: Request, res: Response, next: NextFunction) => {\n276|    const filePath = path.resolve('infrastructure', path.normalize(req.path).replace(/^[\\\\/]+/, ''))\n277|    if (!filePath.startsWith(path.resolve('infrastructure')) || filePath.endsWith('README.md')) {\n278|      return res.status(403).end()\n279|    }"
+      },
+      "subagent_b": {
+        "draft_label": "TP",
+        "confidence": "high",
+        "source_to_sink_summary": "configureApp mounts serveIndex('infrastructure') at /infrastructure before the access-control middleware on the next line. An unauthenticated GET receives a directory listing of the Terraform and related files. The filter only hides README.md, so the leaked-key IaC remains discoverable and is then readable through the static handler below.",
+        "code_snippet": "      origEnd.apply(this, arguments)\n    }\n    next()\n  }\n\n  /* /infrastructure directory browsing */\n  app.use('/infrastructure', serveIndexMiddleware, serveIndex('infrastructure', { icons: true, view: 'details', filter: (filename) => filename !== 'README.md' }))\n  app.use('/infrastructure', verify.accessControlChallenges())\n  app.use('/infrastructure', (req: Request, res: Response, next: NextFunction) => {\n    const filePath = path.resolve('infrastructure', path.normalize(req.path).replace(/^[\\\\/]+/, ''))\n    if (!filePath.startsWith(path.resolve('infrastructure')) || filePath.endsWith('README.md')) {\n      return res.status(403).end()\n    }"
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "juice-shop-009",
+      "file": "routes/captcha.ts",
+      "line": 22,
+      "cwe": "CWE-95",
+      "ruleId": "javascript.browser.security.eval-detected.eval-detected",
+      "code_snippet": "16|    const thirdTerm = Math.floor((Math.random() * 10) + 1)\n17|\n18|    const firstOperator = operators[Math.floor((Math.random() * 3))]\n19|    const secondOperator = operators[Math.floor((Math.random() * 3))]\n20|\n21|    const expression = firstTerm.toString() + firstOperator + secondTerm.toString() + secondOperator + thirdTerm.toString()\n22|    const answer = eval(expression).toString() // eslint-disable-line no-eval\n23|\n24|    const captcha = {\n25|      captchaId,\n26|      captcha: expression,\n27|      answer\n28|    }",
+      "subagent_a": {
+        "draft_label": "FP",
+        "confidence": "high",
+        "source_to_sink_summary": "captchas builds expression from three integers produced by Math.floor and two operators chosen from the fixed array ['*', '+', '-']. eval(expression) at line 22 therefore evaluates only that server-side arithmetic. No request parameter, cookie, or header is concatenated into the expression.",
+        "code_snippet": "16|    const thirdTerm = Math.floor((Math.random() * 10) + 1)\n17|\n18|    const firstOperator = operators[Math.floor((Math.random() * 3))]\n19|    const secondOperator = operators[Math.floor((Math.random() * 3))]\n20|\n21|    const expression = firstTerm.toString() + firstOperator + secondTerm.toString() + secondOperator + thirdTerm.toString()\n22|    const answer = eval(expression).toString() // eslint-disable-line no-eval\n23|\n24|    const captcha = {\n25|      captchaId,\n26|      captcha: expression,\n27|      answer\n28|    }"
+      },
+      "subagent_b": {
+        "draft_label": "FP",
+        "confidence": "high",
+        "source_to_sink_summary": "captchas builds expression from three Math.floor random integers and operators chosen from the fixed array ['*', '+', '-']. eval(expression) therefore only evaluates that server-generated arithmetic string. The request body is not concatenated into the expression.",
+        "code_snippet": "    const firstTerm = Math.floor((Math.random() * 10) + 1)\n    const secondTerm = Math.floor((Math.random() * 10) + 1)\n    const thirdTerm = Math.floor((Math.random() * 10) + 1)\n\n    const firstOperator = operators[Math.floor((Math.random() * 3))]\n    const secondOperator = operators[Math.floor((Math.random() * 3))]\n\n    const expression = firstTerm.toString() + firstOperator + secondTerm.toString() + secondOperator + thirdTerm.toString()\n    const answer = eval(expression).toString() // eslint-disable-line no-eval\n\n    const captcha = {\n      captchaId,\n      captcha: expression,\n      answer\n    }"
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "juice-shop-010",
+      "file": ".github/workflows/image_actions.yml",
+      "line": 42,
+      "cwe": "CWE-1357",
+      "ruleId": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+      "code_snippet": "36|          ignorePaths: '**/3d_keychain.jpg,**/favorite-hiking-place.png,**/5.png'\n37|          compressOnly: ${{ github.event_name != 'pull_request' }}\n38|      - name: Create Pull Request\n39|        if: |\n40|          github.event_name != 'pull_request' &&\n41|          steps.calibre.outputs.markdown != ''\n42|        uses: peter-evans/create-pull-request@v8\n43|        with:\n44|          title: Auto Compress Images\n45|          delete-branch: true\n46|          commit-message: Compress Images\n47|          body: ${{ steps.calibre.outputs.markdown }}",
+      "subagent_a": {
+        "draft_label": "Info",
+        "confidence": "high",
+        "source_to_sink_summary": "The Create Pull Request step uses peter-evans/create-pull-request@v8, a floating major tag. The workflow also limits execution to the juice-shop repository. The tag can be moved by the action owner, which is a supply-chain note, and this line does not interpolate untrusted text into a shell.",
+        "code_snippet": "36|          ignorePaths: '**/3d_keychain.jpg,**/favorite-hiking-place.png,**/5.png'\n37|          compressOnly: ${{ github.event_name != 'pull_request' }}\n38|      - name: Create Pull Request\n39|        if: |\n40|          github.event_name != 'pull_request' &&\n41|          steps.calibre.outputs.markdown != ''\n42|        uses: peter-evans/create-pull-request@v8\n43|        with:\n44|          title: Auto Compress Images\n45|          delete-branch: true\n46|          commit-message: Compress Images\n47|          body: ${{ steps.calibre.outputs.markdown }}"
+      },
+      "subagent_b": {
+        "draft_label": "Info",
+        "confidence": "high",
+        "source_to_sink_summary": "The pull-request step uses peter-evans/create-pull-request@v8, a movable major tag, with GITHUB_TOKEN available to the job. No attacker-controlled script is passed into the action at this line. The risk is a retargeted upstream tag, which is a pinning gap.",
+        "code_snippet": "      - name: Create Pull Request\n        if: |\n          github.event_name != 'pull_request' &&\n          steps.calibre.outputs.markdown != ''\n        uses: peter-evans/create-pull-request@v8\n        with:\n          title: Auto Compress Images\n          delete-branch: true\n          commit-message: Compress Images\n          body: ${{ steps.calibre.outputs.markdown }}"
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "juice-shop-011",
+      "file": "data/static/codefixes/iacLeakedKeyChallenge_1.tf",
+      "line": 121,
+      "cwe": "CWE-326",
+      "ruleId": "terraform.aws.security.aws-elb-access-logs-not-enabled.aws-elb-access-logs-not-enabled",
+      "code_snippet": "115|    Name        = \"${var.project_name}-ecs-sg\"\n116|    Project     = var.project_name\n117|    Environment = var.environment\n118|  }\n119|}\n120|\n121|resource \"aws_lb\" \"juice_shop\" {\n122|  name               = \"${var.project_name}-alb\"\n123|  internal           = false\n124|  load_balancer_type = \"application\"\n125|  security_groups    = [aws_security_group.alb.id]\n126|  subnets            = aws_subnet.public[*].id\n127|",
+      "subagent_a": {
+        "draft_label": "Noise",
+        "confidence": "high",
+        "source_to_sink_summary": "iacLeakedKeyChallenge_1.tf is a static codefix fixture and is not the Terraform configuration the server applies. The aws_lb.juice_shop resource starting at line 121 has no access_logs block. That omission lives only in the challenge snippet.",
+        "code_snippet": "115|    Name        = \"${var.project_name}-ecs-sg\"\n116|    Project     = var.project_name\n117|    Environment = var.environment\n118|  }\n119|}\n120|\n121|resource \"aws_lb\" \"juice_shop\" {\n122|  name               = \"${var.project_name}-alb\"\n123|  internal           = false\n124|  load_balancer_type = \"application\"\n125|  security_groups    = [aws_security_group.alb.id]\n126|  subnets            = aws_subnet.public[*].id\n127|"
+      },
+      "subagent_b": {
+        "draft_label": "Info",
+        "confidence": "high",
+        "source_to_sink_summary": "aws_lb.juice_shop in this challenge snippet is an internet-facing application load balancer and has no access_logs block. Missing logs do not open a request path into the balancer. They remove a detective control.",
+        "code_snippet": "}\n\nresource \"aws_lb\" \"juice_shop\" {\n  name               = \"${var.project_name}-alb\"\n  internal           = false\n  load_balancer_type = \"application\"\n  security_groups    = [aws_security_group.alb.id]\n  subnets            = aws_subnet.public[*].id\n\n  tags = {\n    Project     = var.project_name\n    Environment = var.environment\n  }\n}"
+      },
+      "agreement_status": "DISAGREE \u2014 PRIORITY HUMAN REVIEW",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "juice-shop-012",
+      "file": "infrastructure/terraform/networking.tf",
+      "line": 122,
+      "cwe": "CWE-326",
+      "ruleId": "terraform.aws.security.aws-elb-access-logs-not-enabled.aws-elb-access-logs-not-enabled",
+      "code_snippet": "116|    Name        = \"${var.project_name}-ecs-sg\"\n117|    Project     = var.project_name\n118|    Environment = var.environment\n119|  }\n120|}\n121|\n122|resource \"aws_lb\" \"juice_shop\" {\n123|  name               = \"${var.project_name}-alb\"\n124|  internal           = false\n125|  load_balancer_type = \"application\"\n126|  security_groups    = [aws_security_group.alb.id]\n127|  subnets            = aws_subnet.public[*].id\n128|",
+      "subagent_a": {
+        "draft_label": "Info",
+        "confidence": "high",
+        "source_to_sink_summary": "aws_lb.juice_shop is declared at line 122 with name, subnets, and security groups, and the block never sets access_logs. Requests through the load balancer are therefore not written to an access log. Missing logs are a detection gap, and this resource does not by itself give an attacker a request path into the application.",
+        "code_snippet": "116|    Name        = \"${var.project_name}-ecs-sg\"\n117|    Project     = var.project_name\n118|    Environment = var.environment\n119|  }\n120|}\n121|\n122|resource \"aws_lb\" \"juice_shop\" {\n123|  name               = \"${var.project_name}-alb\"\n124|  internal           = false\n125|  load_balancer_type = \"application\"\n126|  security_groups    = [aws_security_group.alb.id]\n127|  subnets            = aws_subnet.public[*].id\n128|"
+      },
+      "subagent_b": {
+        "draft_label": "Info",
+        "confidence": "high",
+        "source_to_sink_summary": "The live aws_lb.juice_shop resource at networking.tf:122-133 is public and does not set access_logs. That omits request logging for the load balancer. It does not by itself expose an injection or authentication bypass.",
+        "code_snippet": "}\n\nresource \"aws_lb\" \"juice_shop\" {\n  name               = \"${var.project_name}-alb\"\n  internal           = false\n  load_balancer_type = \"application\"\n  security_groups    = [aws_security_group.alb.id]\n  subnets            = aws_subnet.public[*].id\n\n  tags = {\n    Project     = var.project_name\n    Environment = var.environment\n  }\n}"
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "juice-shop-013",
+      "file": "data/static/codefixes/restfulXssChallenge_2.ts",
+      "line": 48,
+      "cwe": "CWE-79",
+      "ruleId": "javascript.audit.detect-replaceall-sanitization.detect-replaceall-sanitization",
+      "code_snippet": "41|      },\n42|      error: (err) => { console.log(err) }\n43|    })\n44|  }\n45|\n46|  encodeProductDescription (tableData: any[]) {\n47|    for (let i = 0; i < tableData.length; i++) {\n48|      tableData[i].description = tableData[i].description.replaceAll('<', '&lt;').replaceAll('>', '&gt;')\n49|    }\n50|  }",
+      "subagent_a": {
+        "draft_label": "Noise",
+        "confidence": "high",
+        "source_to_sink_summary": "restfulXssChallenge_2.ts is a static codefix fixture excluded from the TypeScript build. encodeProductDescription replaces < and > via replaceAll and is not mounted as a route. The running application does not call this function.",
+        "code_snippet": "41|      },\n42|      error: (err) => { console.log(err) }\n43|    })\n44|  }\n45|\n46|  encodeProductDescription (tableData: any[]) {\n47|    for (let i = 0; i < tableData.length; i++) {\n48|      tableData[i].description = tableData[i].description.replaceAll('<', '&lt;').replaceAll('>', '&gt;')\n49|    }\n50|  }"
+      },
+      "subagent_b": {
+        "draft_label": "Info",
+        "confidence": "medium",
+        "source_to_sink_summary": "encodeProductDescription in this static challenge fragment replaces '<' and '>' on product descriptions and does not escape quotes or ampersands. The file is a code-fix sample, not the live product route, and the snippet has no HTML sink of its own. Bracket escaping blocks new tags in a text context, so this is an incomplete encoder rather than a traced exploit.",
+        "code_snippet": "        this.routerSubscription = this.router.events.subscribe(() => {\n          this.filterTable()\n        })\n        this.cdRef.detectChanges()\n      },\n      error: (err) => { console.log(err) }\n    })\n  }\n\n  encodeProductDescription (tableData: any[]) {\n    for (let i = 0; i < tableData.length; i++) {\n      tableData[i].description = tableData[i].description.replaceAll('<', '&lt;').replaceAll('>', '&gt;')\n    }\n  }"
+      },
+      "agreement_status": "DISAGREE \u2014 PRIORITY HUMAN REVIEW",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "juice-shop-014",
+      "file": "routes/login.ts",
+      "line": 34,
+      "cwe": "CWE-89",
+      "ruleId": "javascript.sequelize.security.audit.sequelize-injection-express.express-sequelize-injection",
+      "code_snippet": "28|        next(error)\n29|      })\n30|  }\n31|\n32|  return (req: Request, res: Response, next: NextFunction) => {\n33|    verifyPreLoginChallenges(req) // vuln-code-snippet hide-line\n34|    models.sequelize.query(`SELECT * FROM Users WHERE email = '${req.body.email || ''}' AND password = '${security.hash(req.body.password || '')}' AND deletedAt IS NULL`, { model: UserModel, plain: true }) // vuln-code-snippet vuln-line log ...[truncated]\n35|      .then((authenticatedUser) => { // vuln-code-snippet neutral-line loginAdminChallenge loginBenderChallenge loginJimChallenge\n36|        const user = utils.queryResultToJson(authenticatedUser)\n37|        if (user.data?.id && user.data.totpSecret !== '') {\n38|          res.status(401).json({\n39|            status: 'totp_token_required',\n40|            data: {",
+      "subagent_a": {
+        "draft_label": "TP",
+        "confidence": "high",
+        "source_to_sink_summary": "login interpolates req.body.email directly into sequelize.query: SELECT * FROM Users WHERE email = '${email}' AND password = '${security.hash(password)}'. hash() covers only the password, so a quote in email breaks out of the literal. There is no bind parameter or escaping on the email value before the query executes.",
+        "code_snippet": "28|        next(error)\n29|      })\n30|  }\n31|\n32|  return (req: Request, res: Response, next: NextFunction) => {\n33|    verifyPreLoginChallenges(req) // vuln-code-snippet hide-line\n34|    models.sequelize.query(`SELECT * FROM Users WHERE email = '${req.body.email || ''}' AND password = '${security.hash(req.body.password || '')}' AND deletedAt IS NULL`, { model: UserModel, plain: true }) // vuln-code-snippet vuln-line log ...[truncated]\n35|      .then((authenticatedUser) => { // vuln-code-snippet neutral-line loginAdminChallenge loginBenderChallenge loginJimChallenge\n36|        const user = utils.queryResultToJson(authenticatedUser)\n37|        if (user.data?.id && user.data.totpSecret !== '') {\n38|          res.status(401).json({\n39|            status: 'totp_token_required',\n40|            data: {"
+      },
+      "subagent_b": {
+        "draft_label": "TP",
+        "confidence": "high",
+        "source_to_sink_summary": "login interpolates req.body.email directly into a Sequelize raw query string at line 34. The password is passed through security.hash before interpolation, but the email value is not parameterized or escaped. A quote in email breaks out of the literal and changes the authentication query.",
+        "code_snippet": "  return (req: Request, res: Response, next: NextFunction) => {\n    verifyPreLoginChallenges(req) // vuln-code-snippet hide-line\n    models.sequelize.query(`SELECT * FROM Users WHERE email = '${req.body.email || ''}' AND password = '${security.hash(req.body.password || '')}' AND deletedAt IS NULL`, { model: UserModel, plain: true }) // vuln-code-snippet vuln-line loginAdminChallenge loginBenderChallenge loginJimChallenge\n      .then((authenticatedUser) => { // vuln-code-snippet neutral-line loginAdminChallenge loginBenderChallenge loginJimChallenge\n        const user = utils.queryResultToJson(authenticatedUser)\n        if (user.data?.id && user.data.totpSecret !== '') {\n          res.status(401).json({\n            status: 'totp_token_required',\n            data: {\n              tmpToken: security.authorize({\n                userId: user.data.id,\n                type: 'password_valid_needs_second_factor_token'\n              })"
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "juice-shop-015",
+      "file": "server.ts",
+      "line": 294,
+      "cwe": "CWE-548",
+      "ruleId": "javascript.express.security.audit.express-check-directory-listing.express-check-directory-listing",
+      "code_snippet": "288|      express.static('infrastructure')(req, res, next)\n289|    }\n290|  })\n291|\n292|  // vuln-code-snippet start directoryListingChallenge accessLogDisclosureChallenge\n293|  /* /ftp directory browsing and file download */ // vuln-code-snippet neutral-line directoryListingChallenge\n294|  app.use('/ftp', serveIndexMiddleware, serveIndex('ftp', { icons: true })) // vuln-code-snippet vuln-line directoryListingChallenge\n295|  app.use('/ftp(?!/quarantine)/:file', servePublicFiles()) // vuln-code-snippet vuln-line directoryListingChallenge\n296|  app.use('/ftp/quarantine/:file', serveQuarantineFiles()) // vuln-code-snippet neutral-line directoryListingChallenge\n297|\n298|  app.use('/.well-known', serveIndexMiddleware, serveIndex('.well-known', { icons: true, view: 'details' }))\n299|  app.use('/.well-known', express.static('.well-known'))\n300|",
+      "subagent_a": {
+        "draft_label": "TP",
+        "confidence": "high",
+        "source_to_sink_summary": "configureApp mounts serveIndex('ftp') on /ftp with no authentication, which is the directoryListingChallenge sink. The next route, /ftp/:file, downloads files from that directory through servePublicFiles. Listing the ftp directory exposes backup and coupon filenames to any client.",
+        "code_snippet": "288|      express.static('infrastructure')(req, res, next)\n289|    }\n290|  })\n291|\n292|  // vuln-code-snippet start directoryListingChallenge accessLogDisclosureChallenge\n293|  /* /ftp directory browsing and file download */ // vuln-code-snippet neutral-line directoryListingChallenge\n294|  app.use('/ftp', serveIndexMiddleware, serveIndex('ftp', { icons: true })) // vuln-code-snippet vuln-line directoryListingChallenge\n295|  app.use('/ftp(?!/quarantine)/:file', servePublicFiles()) // vuln-code-snippet vuln-line directoryListingChallenge\n296|  app.use('/ftp/quarantine/:file', serveQuarantineFiles()) // vuln-code-snippet neutral-line directoryListingChallenge\n297|\n298|  app.use('/.well-known', serveIndexMiddleware, serveIndex('.well-known', { icons: true, view: 'details' }))\n299|  app.use('/.well-known', express.static('.well-known'))\n300|"
+      },
+      "subagent_b": {
+        "draft_label": "TP",
+        "confidence": "high",
+        "source_to_sink_summary": "app.use('/ftp', serveIndex('ftp', { icons: true })) turns GET /ftp into a directory listing with no authentication check in this middleware. The listing exposes backup and other files that servePublicFiles can then return. This is the directory-listing sink.",
+        "code_snippet": "  })\n\n  // vuln-code-snippet start directoryListingChallenge accessLogDisclosureChallenge\n  /* /ftp directory browsing and file download */ // vuln-code-snippet neutral-line directoryListingChallenge\n  app.use('/ftp', serveIndexMiddleware, serveIndex('ftp', { icons: true })) // vuln-code-snippet vuln-line directoryListingChallenge\n  app.use('/ftp(?!/quarantine)/:file', servePublicFiles()) // vuln-code-snippet vuln-line directoryListingChallenge\n  app.use('/ftp/quarantine/:file', serveQuarantineFiles()) // vuln-code-snippet neutral-line directoryListingChallenge\n\n  app.use('/.well-known', serveIndexMiddleware, serveIndex('.well-known', { icons: true, view: 'details' }))\n  app.use('/.well-known', express.static('.well-known'))\n\n  /* /encryptionkeys directory browsing */\n  app.use('/encryptionkeys', serveIndexMiddleware, serveIndex('encryptionkeys', { icons: true, view: 'details' }))"
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "juice-shop-016",
+      "file": ".github/workflows/codeql-analysis.yml",
+      "line": 34,
+      "cwe": "CWE-1357",
+      "ruleId": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+      "code_snippet": "27|        config: |\n28|          paths-ignore:\n29|            - 'data/static/codefixes'\n30|          query-filters:\n31|          - exclude:\n32|               id: js/missing-rate-limiting\n33|    - name: Autobuild\n34|      uses: github/codeql-action/autobuild@v3\n35|    - name: Perform CodeQL Analysis\n36|      uses: github/codeql-action/analyze@v3",
+      "subagent_a": {
+        "draft_label": "Info",
+        "confidence": "high",
+        "source_to_sink_summary": "The Autobuild step uses github/codeql-action/autobuild@v3, a floating major tag, while checkout in the same workflow is pinned to a SHA. A retargeted v3 tag would change the build code that runs here. There is no shell interpolation of untrusted event data on this line.",
+        "code_snippet": "27|        config: |\n28|          paths-ignore:\n29|            - 'data/static/codefixes'\n30|          query-filters:\n31|          - exclude:\n32|               id: js/missing-rate-limiting\n33|    - name: Autobuild\n34|      uses: github/codeql-action/autobuild@v3\n35|    - name: Perform CodeQL Analysis\n36|      uses: github/codeql-action/analyze@v3"
+      },
+      "subagent_b": {
+        "draft_label": "Info",
+        "confidence": "high",
+        "source_to_sink_summary": "Autobuild uses github/codeql-action/autobuild@v3, a major-version tag that the publisher can move. The step has no attacker-controlled with: input. The issue is an unpinned third-party action reference.",
+        "code_snippet": "        languages: ${{ matrix.language }}\n        queries: security-extended\n        config: |\n          paths-ignore:\n            - 'data/static/codefixes'\n          query-filters:\n          - exclude:\n               id: js/missing-rate-limiting\n    - name: Autobuild\n      uses: github/codeql-action/autobuild@v3\n    - name: Perform CodeQL Analysis\n      uses: github/codeql-action/analyze@v3"
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "juice-shop-017",
+      "file": "routes/videoHandler.ts",
+      "line": 71,
+      "cwe": "CWE-79",
+      "ruleId": "javascript.lang.security.audit.unknown-value-with-script-tag.unknown-value-with-script-tag",
+      "code_snippet": "65|      template = template.replace(/_navColor_/g, theme.navColor)\n66|      template = template.replace(/_primLight_/g, theme.primLight)\n67|      template = template.replace(/_primDark_/g, theme.primDark)\n68|      const pug = (await import('pug')).default\n69|      const fn = pug.compile(template)\n70|      let compiledTemplate = fn()\n71|      compiledTemplate = compiledTemplate.replace('<script id=\"subtitle\"></script>', '<script id=\"subtitle\" type=\"text/vtt\" data-label=\"English\" data-lang=\"en\">' + subs + '</script>')\n72|      res.send(compiledTemplate)\n73|    })\n74|  }\n75|  function favicon () {\n76|    return utils.extractFilename(config.get('application.favicon'))\n77|  }",
+      "subagent_a": {
+        "draft_label": "TP",
+        "confidence": "high",
+        "source_to_sink_summary": "promotionVideo reads subtitle text with getSubsFromFile and concatenates it into a script element at line 71 with no HTML encoding. getSubsFromFile loads application.promotion.subtitles (default owasp_promo.vtt) from the videos directory. The complaint upload path can overwrite that file via a zip-slip archive, so the next request to /promotion executes the uploaded script.",
+        "code_snippet": "65|      template = template.replace(/_navColor_/g, theme.navColor)\n66|      template = template.replace(/_primLight_/g, theme.primLight)\n67|      template = template.replace(/_primDark_/g, theme.primDark)\n68|      const pug = (await import('pug')).default\n69|      const fn = pug.compile(template)\n70|      let compiledTemplate = fn()\n71|      compiledTemplate = compiledTemplate.replace('<script id=\"subtitle\"></script>', '<script id=\"subtitle\" type=\"text/vtt\" data-label=\"English\" data-lang=\"en\">' + subs + '</script>')\n72|      res.send(compiledTemplate)\n73|    })\n74|  }\n75|  function favicon () {\n76|    return utils.extractFilename(config.get('application.favicon'))\n77|  }"
+      },
+      "subagent_b": {
+        "draft_label": "TP",
+        "confidence": "high",
+        "source_to_sink_summary": "promotionVideo compiles the Pug page and then replaces an empty script tag with the subtitle file contents held in subs. getSubsFromFile reads application.promotion.subtitles from disk with no HTML encoding. The video XSS challenge is solved when that file contains </script><script>alert(`xss`)</script>, which this concatenation will emit.",
+        "code_snippet": "      const pug = (await import('pug')).default\n      const fn = pug.compile(template)\n      let compiledTemplate = fn()\n      compiledTemplate = compiledTemplate.replace('<script id=\"subtitle\"></script>', '<script id=\"subtitle\" type=\"text/vtt\" data-label=\"English\" data-lang=\"en\">' + subs + '</script>')\n      res.send(compiledTemplate)\n    })\n  }\n  function favicon () {\n    return utils.extractFilename(config.get('application.favicon'))\n  }\n}\n\nfunction getSubsFromFile () {\n  const subtitles = config.get<string>('application.promotion.subtitles') ?? 'owasp_promo.vtt'"
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "juice-shop-018",
+      "file": "terraform/networking.tf",
+      "line": 160,
+      "cwe": "CWE-326",
+      "ruleId": "terraform.aws.security.insecure-load-balancer-tls-version.insecure-load-balancer-tls-version",
+      "code_snippet": "154|  }\n155|}\n156|\n157|resource \"aws_lb_listener\" \"http\" {\n158|  load_balancer_arn = aws_lb.juice_shop.arn\n159|  port              = 80\n160|  protocol          = \"HTTP\"\n161|\n162|  default_action {\n163|    type             = \"forward\"\n164|    target_group_arn = aws_lb_target_group.juice_shop.arn\n165|  }\n166|}",
+      "subagent_a": {
+        "draft_label": "FP",
+        "confidence": "high",
+        "source_to_sink_summary": "terraform/networking.tf line 160 is protocol HTTP on aws_lb_listener.http. The HTTPS listener in the same file sets ssl_policy to ELBSecurityPolicy-TLS13-1-2-2021-06. The cited line does not configure a deprecated TLS version.",
+        "code_snippet": "154|  }\n155|}\n156|\n157|resource \"aws_lb_listener\" \"http\" {\n158|  load_balancer_arn = aws_lb.juice_shop.arn\n159|  port              = 80\n160|  protocol          = \"HTTP\"\n161|\n162|  default_action {\n163|    type             = \"forward\"\n164|    target_group_arn = aws_lb_target_group.juice_shop.arn\n165|  }\n166|}"
+      },
+      "subagent_b": {
+        "draft_label": "Info",
+        "confidence": "medium",
+        "source_to_sink_summary": "terraform/networking.tf defines the same aws_lb_listener.http with protocol = \"HTTP\" and a forward action. The HTTPS listener in this file sets ssl_policy to ELBSecurityPolicy-TLS13-1-2-2021-06. The cited line is cleartext HTTP, not a deprecated TLS policy.",
+        "code_snippet": "resource \"aws_lb_listener\" \"http\" {\n  load_balancer_arn = aws_lb.juice_shop.arn\n  port              = 80\n  protocol          = \"HTTP\"\n\n  default_action {\n    type             = \"forward\"\n    target_group_arn = aws_lb_target_group.juice_shop.arn\n  }\n}\n\nresource \"aws_iam_server_certificate\" \"juice_shop_tls\" {"
+      },
+      "agreement_status": "DISAGREE \u2014 PRIORITY HUMAN REVIEW",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "juice-shop-019",
+      "file": "routes/search.ts",
+      "line": 23,
+      "cwe": "CWE-89",
+      "ruleId": "javascript.sequelize.security.audit.sequelize-injection-express.express-sequelize-injection",
+      "code_snippet": "17|\n18|// vuln-code-snippet start unionSqlInjectionChallenge dbSchemaChallenge\n19|export function searchProducts () {\n20|  return (req: Request, res: Response, next: NextFunction) => {\n21|    let criteria: any = req.query.q === 'undefined' ? '' : req.query.q ?? ''\n22|    criteria = (criteria.length <= 200) ? criteria : criteria.substring(0, 200)\n23|    models.sequelize.query(`SELECT * FROM Products WHERE ((name LIKE '%${criteria}%' OR description LIKE '%${criteria}%') AND deletedAt IS NULL) ORDER BY name`) // vuln-code-snippet vuln-line unionSqlInjectionChallenge dbSchemaChallenge\n24|      .then(([products]: any) => {\n25|        const dataString = JSON.stringify(products)\n26|        if (challengeUtils.notSolved(challenges.unionSqlInjectionChallenge)) { // vuln-code-snippet hide-start\n27|          let solved = true\n28|          UserModel.findAll().then(data => {\n29|            const users = utils.queryResultToJson(data)",
+      "subagent_a": {
+        "draft_label": "TP",
+        "confidence": "high",
+        "source_to_sink_summary": "searchProducts copies req.query.q into criteria, truncates it to 200 characters, and interpolates it into a LIKE clause: name LIKE '%${criteria}%'. The length cap does not encode quotes or SQL metacharacters. sequelize.query executes that string with no bind parameters.",
+        "code_snippet": "17|\n18|// vuln-code-snippet start unionSqlInjectionChallenge dbSchemaChallenge\n19|export function searchProducts () {\n20|  return (req: Request, res: Response, next: NextFunction) => {\n21|    let criteria: any = req.query.q === 'undefined' ? '' : req.query.q ?? ''\n22|    criteria = (criteria.length <= 200) ? criteria : criteria.substring(0, 200)\n23|    models.sequelize.query(`SELECT * FROM Products WHERE ((name LIKE '%${criteria}%' OR description LIKE '%${criteria}%') AND deletedAt IS NULL) ORDER BY name`) // vuln-code-snippet vuln-line unionSqlInjectionChallenge dbSchemaChallenge\n24|      .then(([products]: any) => {\n25|        const dataString = JSON.stringify(products)\n26|        if (challengeUtils.notSolved(challenges.unionSqlInjectionChallenge)) { // vuln-code-snippet hide-start\n27|          let solved = true\n28|          UserModel.findAll().then(data => {\n29|            const users = utils.queryResultToJson(data)"
+      },
+      "subagent_b": {
+        "draft_label": "TP",
+        "confidence": "high",
+        "source_to_sink_summary": "searchProducts copies req.query.q into criteria, truncates it to 200 characters, and interpolates it into a Sequelize raw SELECT. There is no parameterization or quote escaping. The UNION and schema challenges are solved by that same query returning other tables.",
+        "code_snippet": "export function searchProducts () {\n  return (req: Request, res: Response, next: NextFunction) => {\n    let criteria: any = req.query.q === 'undefined' ? '' : req.query.q ?? ''\n    criteria = (criteria.length <= 200) ? criteria : criteria.substring(0, 200)\n    models.sequelize.query(`SELECT * FROM Products WHERE ((name LIKE '%${criteria}%' OR description LIKE '%${criteria}%') AND deletedAt IS NULL) ORDER BY name`) // vuln-code-snippet vuln-line unionSqlInjectionChallenge dbSchemaChallenge\n      .then(([products]: any) => {\n        const dataString = JSON.stringify(products)\n        if (challengeUtils.notSolved(challenges.unionSqlInjectionChallenge)) { // vuln-code-snippet hide-start\n          let solved = true\n          UserModel.findAll().then(data => {"
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "juice-shop-020",
+      "file": "server.ts",
+      "line": 159,
+      "cwe": "CWE-134",
+      "ruleId": "javascript.lang.security.audit.unsafe-formatstring.unsafe-formatstring",
+      "code_snippet": "153|    const end = startupGauge.startTimer({ task: name })\n154|    try {\n155|      const res = await func(...args)\n156|      end()\n157|      return res\n158|    } catch (err) {\n159|      console.error('Error in timed startup function: ' + name, err)\n160|      throw err\n161|    }\n162|  }\n163|}\n164|\n165|/* Sets view engine to hbs */",
+      "subagent_a": {
+        "draft_label": "FP",
+        "confidence": "high",
+        "source_to_sink_summary": "collectDurationPromise logs console.error('Error in timed startup function: ' + name, err). Every caller passes a fixed task name such as validatePreconditions, cleanupFtpFolder, validateConfig, customizeApplication, or customizeEasterEgg. name never comes from a request, so the concatenated message is not an attacker format string.",
+        "code_snippet": "153|    const end = startupGauge.startTimer({ task: name })\n154|    try {\n155|      const res = await func(...args)\n156|      end()\n157|      return res\n158|    } catch (err) {\n159|      console.error('Error in timed startup function: ' + name, err)\n160|      throw err\n161|    }\n162|  }\n163|}\n164|\n165|/* Sets view engine to hbs */"
+      },
+      "subagent_b": {
+        "draft_label": "FP",
+        "confidence": "high",
+        "source_to_sink_summary": "collectDurationPromise logs 'Error in timed startup function: ' concatenated with its name argument. The only callers pass the literals validatePreconditions, cleanupFtpFolder, and validateConfig. name is not taken from a request, so the console.error format string is not attacker-controlled.",
+        "code_snippet": "const collectDurationPromise = (name: string, func: (...args: any) => Promise<any>) => {\n  return async (...args: any) => {\n    const end = startupGauge.startTimer({ task: name })\n    try {\n      const res = await func(...args)\n      end()\n      return res\n    } catch (err) {\n      console.error('Error in timed startup function: ' + name, err)\n      throw err\n    }\n  }\n}"
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "juice-shop-021",
+      "file": "terraform/networking.tf",
+      "line": 122,
+      "cwe": "CWE-326",
+      "ruleId": "terraform.aws.security.aws-elb-access-logs-not-enabled.aws-elb-access-logs-not-enabled",
+      "code_snippet": "116|    Name        = \"${var.project_name}-ecs-sg\"\n117|    Project     = var.project_name\n118|    Environment = var.environment\n119|  }\n120|}\n121|\n122|resource \"aws_lb\" \"juice_shop\" {\n123|  name               = \"${var.project_name}-alb\"\n124|  internal           = false\n125|  load_balancer_type = \"application\"\n126|  security_groups    = [aws_security_group.alb.id]\n127|  subnets            = aws_subnet.public[*].id\n128|",
+      "subagent_a": {
+        "draft_label": "Info",
+        "confidence": "high",
+        "source_to_sink_summary": "terraform/networking.tf declares aws_lb.juice_shop at line 122 without an access_logs block. The load balancer would not record HTTP access logs if this file were applied. That is a logging gap, and the resource has no request-to-sink injection path.",
+        "code_snippet": "116|    Name        = \"${var.project_name}-ecs-sg\"\n117|    Project     = var.project_name\n118|    Environment = var.environment\n119|  }\n120|}\n121|\n122|resource \"aws_lb\" \"juice_shop\" {\n123|  name               = \"${var.project_name}-alb\"\n124|  internal           = false\n125|  load_balancer_type = \"application\"\n126|  security_groups    = [aws_security_group.alb.id]\n127|  subnets            = aws_subnet.public[*].id\n128|"
+      },
+      "subagent_b": {
+        "draft_label": "Info",
+        "confidence": "high",
+        "source_to_sink_summary": "aws_lb.juice_shop in terraform/networking.tf has no access_logs block. The omission is a logging gap on a public application load balancer. It does not create a data-flow into the balancer configuration.",
+        "code_snippet": "}\n\nresource \"aws_lb\" \"juice_shop\" {\n  name               = \"${var.project_name}-alb\"\n  internal           = false\n  load_balancer_type = \"application\"\n  security_groups    = [aws_security_group.alb.id]\n  subnets            = aws_subnet.public[*].id\n\n  tags = {\n    Project     = var.project_name\n    Environment = var.environment\n  }\n}"
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "juice-shop-022",
+      "file": "lib/utils.ts",
+      "line": 142,
+      "cwe": "CWE-1333",
+      "ruleId": "javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp",
+      "code_snippet": "136|    }).on('error', reject)\n137|  })\n138|}\n139|\n140|export const replaceInFile = (file: string, regex: string | RegExp, replacement: string) => {\n141|  const content = fs.readFileSync(file, 'utf8')\n142|  const replaced = content.replace(new RegExp(regex, 'gm'), replacement)\n143|  if (replaced !== content) {\n144|    fs.writeFileSync(file, replaced)\n145|  }\n146|}\n147|\n148|export const downloadToFile = async (",
+      "subagent_a": {
+        "draft_label": "FP",
+        "confidence": "high",
+        "source_to_sink_summary": "replaceInFile compiles its regex argument with new RegExp(regex, 'gm'). Callers in customizeApplication, customizeEasterEgg, and datacreator pass regex literals or the fixed string http://localhost:3000. No request value reaches the pattern, so this is not a ReDoS sink.",
+        "code_snippet": "136|    }).on('error', reject)\n137|  })\n138|}\n139|\n140|export const replaceInFile = (file: string, regex: string | RegExp, replacement: string) => {\n141|  const content = fs.readFileSync(file, 'utf8')\n142|  const replaced = content.replace(new RegExp(regex, 'gm'), replacement)\n143|  if (replaced !== content) {\n144|    fs.writeFileSync(file, replaced)\n145|  }\n146|}\n147|\n148|export const downloadToFile = async ("
+      },
+      "subagent_b": {
+        "draft_label": "FP",
+        "confidence": "high",
+        "source_to_sink_summary": "replaceInFile compiles its regex argument with new RegExp(regex, 'gm'). Callers in customizeApplication and customizeEasterEgg pass literal regular expressions, and datacreator passes the constant string http://localhost:3000. No request parameter reaches this constructor.",
+        "code_snippet": "export const replaceInFile = (file: string, regex: string | RegExp, replacement: string) => {\n  const content = fs.readFileSync(file, 'utf8')\n  const replaced = content.replace(new RegExp(regex, 'gm'), replacement)\n  if (replaced !== content) {\n    fs.writeFileSync(file, replaced)\n  }\n}\n\nexport const downloadToFile = async (\n  url: string,\n  dest: string,\n  downloadData: (url: string, options: DownloadOptions) => Promise<Buffer> = download\n) => {"
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "juice-shop-023",
+      "file": ".github/workflows/codeql-analysis.yml",
+      "line": 23,
+      "cwe": "CWE-1357",
+      "ruleId": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+      "code_snippet": "17|      matrix:\n18|        language: [ 'javascript-typescript' ]\n19|    steps:\n20|    - name: Checkout repository\n21|      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 #v7.0.1\n22|    - name: Initialize CodeQL\n23|      uses: github/codeql-action/init@v3\n24|      with:\n25|        languages: ${{ matrix.language }}\n26|        queries: security-extended\n27|        config: |\n28|          paths-ignore:\n29|            - 'data/static/codefixes'",
+      "subagent_a": {
+        "draft_label": "Info",
+        "confidence": "high",
+        "source_to_sink_summary": "Initialize CodeQL uses github/codeql-action/init@v3, a floating major tag. The checkout step immediately above is pinned to a commit SHA. The unpinned tag is a supply-chain hardening note, and the step's with: block does not pass untrusted shell input.",
+        "code_snippet": "17|      matrix:\n18|        language: [ 'javascript-typescript' ]\n19|    steps:\n20|    - name: Checkout repository\n21|      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 #v7.0.1\n22|    - name: Initialize CodeQL\n23|      uses: github/codeql-action/init@v3\n24|      with:\n25|        languages: ${{ matrix.language }}\n26|        queries: security-extended\n27|        config: |\n28|          paths-ignore:\n29|            - 'data/static/codefixes'"
+      },
+      "subagent_b": {
+        "draft_label": "Info",
+        "confidence": "high",
+        "source_to_sink_summary": "CodeQL init is referenced as github/codeql-action/init@v3. The tag can move, and the languages input is the workflow matrix value javascript-typescript. This is an unpinned action, not a tainted shell command.",
+        "code_snippet": "    - name: Checkout repository\n      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 #v7.0.1\n    - name: Initialize CodeQL\n      uses: github/codeql-action/init@v3\n      with:\n        languages: ${{ matrix.language }}\n        queries: security-extended\n        config: |\n          paths-ignore:\n            - 'data/static/codefixes'"
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "juice-shop-024",
+      "file": "views/promotionVideo.pug",
+      "line": 75,
+      "cwe": "CWE-79",
+      "ruleId": "javascript.express.security.audit.xss.pug.explicit-unescape.template-explicit-unescape",
+      "code_snippet": "69|            var start = null;\n70|            var end = null;\n71|            var payload = null;\n72|            for (var i = 0; i < lines.length; i++) {\n73|            if (lines[i].indexOf('-->') >= 0) {\n74|            var splitted = lines[i].split(/[ \\\\t]+-->[ \\t]+/);\n75|            if (splitted.length != 2) {\n76|            throw 'Error when splitting \"-->\": ' + lines[i];\n77|            }\n78|            // Already ignoring anything past the \"end\" timestamp (i.e. cue settings).\n79|            start = parse_timestamp(splitted[0]);\n80|            end = parse_timestamp(splitted[1]);\n81|            } else if (lines[i] == '') {",
+      "subagent_a": {
+        "draft_label": "FP",
+        "confidence": "high",
+        "source_to_sink_summary": "Line 75 of promotionVideo.pug is the JavaScript condition splitted.length != 2 inside a script. block. Pug unescaped interpolation would be !{...} or a Pug != expression, and this file contains neither. The video XSS sink is the string replace in routes/videoHandler.ts, not this parser check.",
+        "code_snippet": "69|            var start = null;\n70|            var end = null;\n71|            var payload = null;\n72|            for (var i = 0; i < lines.length; i++) {\n73|            if (lines[i].indexOf('-->') >= 0) {\n74|            var splitted = lines[i].split(/[ \\\\t]+-->[ \\t]+/);\n75|            if (splitted.length != 2) {\n76|            throw 'Error when splitting \"-->\": ' + lines[i];\n77|            }\n78|            // Already ignoring anything past the \"end\" timestamp (i.e. cue settings).\n79|            start = parse_timestamp(splitted[0]);\n80|            end = parse_timestamp(splitted[1]);\n81|            } else if (lines[i] == '') {"
+      },
+      "subagent_b": {
+        "draft_label": "FP",
+        "confidence": "high",
+        "source_to_sink_summary": "Line 75 is JavaScript inside a Pug script. literal block: if (splitted.length != 2). The != token is a comparison in the subtitle parser, and the file contains no Pug unescaped interpolation !{ }. The XSS sink for this page is the string replace in videoHandler.ts, not this line.",
+        "code_snippet": "            var payload = null;\n            for (var i = 0; i < lines.length; i++) {\n            if (lines[i].indexOf('-->') >= 0) {\n            var splitted = lines[i].split(/[ \\\\t]+-->[ \\t]+/);\n            if (splitted.length != 2) {\n            throw 'Error when splitting \"-->\": ' + lines[i];\n            }\n            // Already ignoring anything past the \"end\" timestamp (i.e. cue settings).\n            start = parse_timestamp(splitted[0]);\n            end = parse_timestamp(splitted[1]);\n            } else if (lines[i] == '') {"
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "juice-shop-025",
+      "file": "routes/quarantineServer.ts",
+      "line": 14,
+      "cwe": "CWE-73",
+      "ruleId": "javascript.express.security.audit.express-res-sendfile.express-res-sendfile",
+      "code_snippet": "8|\n9|export function serveQuarantineFiles () {\n10|  return ({ params, query }: Request, res: Response, next: NextFunction) => {\n11|    const file = params.file\n12|\n13|    if (!file.includes('/')) {\n14|      res.sendFile(path.resolve('ftp/quarantine/', file))\n15|    } else {\n16|      res.status(403)\n17|      next(new Error('File names cannot contain forward slashes!'))\n18|    }\n19|  }\n20|}",
+      "subagent_a": {
+        "draft_label": "TP",
+        "confidence": "medium",
+        "source_to_sink_summary": "serveQuarantineFiles takes params.file from /ftp/quarantine/:file and, when the name contains no slash, calls res.sendFile(path.resolve('ftp/quarantine/', file)). The handler does not reject .., does not use path.basename, and does not check that the resolved path stays under ftp/quarantine. The route is unauthenticated.",
+        "code_snippet": "8|\n9|export function serveQuarantineFiles () {\n10|  return ({ params, query }: Request, res: Response, next: NextFunction) => {\n11|    const file = params.file\n12|\n13|    if (!file.includes('/')) {\n14|      res.sendFile(path.resolve('ftp/quarantine/', file))\n15|    } else {\n16|      res.status(403)\n17|      next(new Error('File names cannot contain forward slashes!'))\n18|    }\n19|  }\n20|}"
+      },
+      "subagent_b": {
+        "draft_label": "TP",
+        "confidence": "medium",
+        "source_to_sink_summary": "serveQuarantineFiles passes params.file to res.sendFile(path.resolve('ftp/quarantine/', file)) after rejecting only a forward slash. There is no extension allowlist and no check that the resolved path stays under ftp/quarantine. path.resolve with a file value of .. leaves the quarantine directory, and on Windows a backslash in the single URL segment is a separator.",
+        "code_snippet": "export function serveQuarantineFiles () {\n  return ({ params, query }: Request, res: Response, next: NextFunction) => {\n    const file = params.file\n\n    if (!file.includes('/')) {\n      res.sendFile(path.resolve('ftp/quarantine/', file))\n    } else {\n      res.status(403)\n      next(new Error('File names cannot contain forward slashes!'))\n    }\n  }\n}"
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "juice-shop-026",
+      "file": "data/static/codefixes/iacLeakedKeyChallenge_1.tf",
+      "line": 17,
+      "cwe": "CWE-1220",
+      "ruleId": "terraform.aws.security.aws-subnet-has-public-ip-address.aws-subnet-has-public-ip-address",
+      "code_snippet": "11|    Name        = \"${var.project_name}-vpc\"\n12|    Project     = var.project_name\n13|    Environment = var.environment\n14|  }\n15|}\n16|\n17|resource \"aws_subnet\" \"public\" {\n18|  count                   = length(var.public_subnet_cidrs)\n19|  vpc_id                  = aws_vpc.main.id\n20|  cidr_block              = var.public_subnet_cidrs[count.index]\n21|  availability_zone       = data.aws_availability_zones.available.names[count.index]\n22|  map_public_ip_on_launch = true\n23|",
+      "subagent_a": {
+        "draft_label": "Noise",
+        "confidence": "high",
+        "source_to_sink_summary": "iacLeakedKeyChallenge_1.tf is a static codefix fixture, not applied infrastructure. The aws_subnet.public resource that starts at line 17 sets map_public_ip_on_launch = true on line 23. The setting exists only in the challenge snippet.",
+        "code_snippet": "11|    Name        = \"${var.project_name}-vpc\"\n12|    Project     = var.project_name\n13|    Environment = var.environment\n14|  }\n15|}\n16|\n17|resource \"aws_subnet\" \"public\" {\n18|  count                   = length(var.public_subnet_cidrs)\n19|  vpc_id                  = aws_vpc.main.id\n20|  cidr_block              = var.public_subnet_cidrs[count.index]\n21|  availability_zone       = data.aws_availability_zones.available.names[count.index]\n22|  map_public_ip_on_launch = true\n23|"
+      },
+      "subagent_b": {
+        "draft_label": "Info",
+        "confidence": "high",
+        "source_to_sink_summary": "aws_subnet.public sets map_public_ip_on_launch = true on the subnets that also hold the internet-facing load balancer. The ECS security group in the same file allows port 3000 only from the load-balancer security group. Auto-assigned public IPs on a subnet named public are a design choice here, not an open admin port.",
+        "code_snippet": "resource \"aws_subnet\" \"public\" {\n  count                   = length(var.public_subnet_cidrs)\n  vpc_id                  = aws_vpc.main.id\n  cidr_block              = var.public_subnet_cidrs[count.index]\n  availability_zone       = data.aws_availability_zones.available.names[count.index]\n  map_public_ip_on_launch = true\n\n  tags = {\n    Name        = \"${var.project_name}-public-${count.index}\"\n    Project     = var.project_name\n    Environment = var.environment\n  }\n}"
+      },
+      "agreement_status": "DISAGREE \u2014 PRIORITY HUMAN REVIEW",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "juice-shop-027",
+      "file": "lib/antiCheat.ts",
+      "line": 202,
+      "cwe": "CWE-22",
+      "ruleId": "javascript.lang.security.audit.path-traversal.path-join-resolve-traversal.path-join-resolve-traversal",
+      "code_snippet": "196|\n197|function loadSourceFile (relativePath: string): string {\n198|  if (sourceFileCache.has(relativePath)) {\n199|    return sourceFileCache.get(relativePath)!\n200|  }\n201|  try {\n202|    const content = fs.readFileSync(path.resolve(relativePath), 'utf8')\n203|    sourceFileCache.set(relativePath, content)\n204|    return content\n205|  } catch {\n206|    return ''\n207|  }\n208|}",
+      "subagent_a": {
+        "draft_label": "FP",
+        "confidence": "high",
+        "source_to_sink_summary": "loadSourceFile calls fs.readFileSync(path.resolve(relativePath)) with relativePath taken from the static challengeSourceFiles map, whose values are fixed paths such as ftp/package.json.bak. checkForSourceFileOverlap uses the user submission only as text to compare with those files. The submission string is not the path argument.",
+        "code_snippet": "196|\n197|function loadSourceFile (relativePath: string): string {\n198|  if (sourceFileCache.has(relativePath)) {\n199|    return sourceFileCache.get(relativePath)!\n200|  }\n201|  try {\n202|    const content = fs.readFileSync(path.resolve(relativePath), 'utf8')\n203|    sourceFileCache.set(relativePath, content)\n204|    return content\n205|  } catch {\n206|    return ''\n207|  }\n208|}"
+      },
+      "subagent_b": {
+        "draft_label": "FP",
+        "confidence": "high",
+        "source_to_sink_summary": "loadSourceFile calls path.resolve(relativePath) and readFileSync. checkForSourceFileOverlap only passes paths stored in the static challengeSourceFiles map, such as ftp/package.json.bak. The request's challenge key selects that map and is not concatenated into the path.",
+        "code_snippet": "const sourceFileCache = new Map<string, string>()\n\nfunction loadSourceFile (relativePath: string): string {\n  if (sourceFileCache.has(relativePath)) {\n    return sourceFileCache.get(relativePath)!\n  }\n  try {\n    const content = fs.readFileSync(path.resolve(relativePath), 'utf8')\n    sourceFileCache.set(relativePath, content)\n    return content\n  } catch {\n    return ''\n  }\n}"
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "juice-shop-028",
+      "file": "frontend/src/hacking-instructor/helpers/helpers.ts",
+      "line": 49,
+      "cwe": "CWE-915",
+      "ruleId": "javascript.lang.security.audit.prototype-pollution.prototype-pollution-loop.prototype-pollution-loop",
+      "code_snippet": "43|        const json = await res.json()\n44|        config = json.config\n45|      }\n46|      const propertyChain = options.replacement[1].split('.')\n47|      let replacementValue = config\n48|      for (const property of propertyChain) {\n49|        replacementValue = replacementValue[property]\n50|      }\n51|      value = value.replace(options.replacement[0], replacementValue)\n52|    }\n53|\n54|    while (true) {\n55|      if (options.ignoreCase && inputElement.value.toLowerCase() === value.toLowerCase()) {",
+      "subagent_a": {
+        "draft_label": "FP",
+        "confidence": "high",
+        "source_to_sink_summary": "waitForInputToHaveValue splits options.replacement[1] on dots and reads replacementValue = replacementValue[property] in a loop. The loop never assigns to a computed key, so it does not write Object.prototype. The property chain comes from the hacking-instructor options object, not from an attacker-controlled merge payload.",
+        "code_snippet": "43|        const json = await res.json()\n44|        config = json.config\n45|      }\n46|      const propertyChain = options.replacement[1].split('.')\n47|      let replacementValue = config\n48|      for (const property of propertyChain) {\n49|        replacementValue = replacementValue[property]\n50|      }\n51|      value = value.replace(options.replacement[0], replacementValue)\n52|    }\n53|\n54|    while (true) {\n55|      if (options.ignoreCase && inputElement.value.toLowerCase() === value.toLowerCase()) {"
+      },
+      "subagent_b": {
+        "draft_label": "FP",
+        "confidence": "high",
+        "source_to_sink_summary": "waitForInputToHaveValue walks options.replacement[1] with replacementValue = replacementValue[property]. The loop only reads properties from the application-configuration JSON. It never assigns through a dynamic key, so it does not pollute Object.prototype.",
+        "code_snippet": "      const propertyChain = options.replacement[1].split('.')\n      let replacementValue = config\n      for (const property of propertyChain) {\n        replacementValue = replacementValue[property]\n      }\n      value = value.replace(options.replacement[0], replacementValue)\n    }\n\n    while (true) {\n      if (options.ignoreCase && inputElement.value.toLowerCase() === value.toLowerCase()) {\n        break\n      } else if (!options.ignoreCase && inputElement.value === value) {"
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "juice-shop-029",
+      "file": ".github/workflows/update-challenges-www-legacy.yml",
+      "line": 36,
+      "cwe": "CWE-78",
+      "ruleId": "yaml.github-actions.security.run-shell-injection.run-shell-injection",
+      "code_snippet": "30|        else\n31|          DEST_FILE=\"_data/challenges_dev.yml\"\n32|        fi\n33|        rm -f $DEST_FILE\n34|        cp juice-shop/data/static/challenges.yml $DEST_FILE\n35|    - name: Update snippets\n36|      run: |\n37|        if [ \"${{ github.ref_name }}\" = \"master\" ]; then\n38|          DEST_FILE=\"_data/snippets.json\"\n39|        else\n40|          DEST_FILE=\"_data/snippets_dev.json\"\n41|        fi\n42|        rm -f $DEST_FILE",
+      "subagent_a": {
+        "draft_label": "TP",
+        "confidence": "medium",
+        "source_to_sink_summary": "The Update snippets step interpolates ${{ github.ref_name }} directly into the shell if statement that chooses DEST_FILE. The workflow allows workflow_dispatch, and a branch name may contain shell metacharacters that Git accepts. The value is expanded by Actions before bash runs, and it is not passed through an environment variable.",
+        "code_snippet": "30|        else\n31|          DEST_FILE=\"_data/challenges_dev.yml\"\n32|        fi\n33|        rm -f $DEST_FILE\n34|        cp juice-shop/data/static/challenges.yml $DEST_FILE\n35|    - name: Update snippets\n36|      run: |\n37|        if [ \"${{ github.ref_name }}\" = \"master\" ]; then\n38|          DEST_FILE=\"_data/snippets.json\"\n39|        else\n40|          DEST_FILE=\"_data/snippets_dev.json\"\n41|        fi\n42|        rm -f $DEST_FILE"
+      },
+      "subagent_b": {
+        "draft_label": "Info",
+        "confidence": "medium",
+        "source_to_sink_summary": "The snippets step interpolates github.ref_name inside a bash if before the shell parses the script. The workflow runs on push to master or develop, where ref_name is one of those two names, or on workflow_dispatch, which uses the workflow file from the selected ref. An outsider cannot inject a pull-request title, and a caller who can push an arbitrary ref can already change the workflow.",
+        "code_snippet": "    - name: Update snippets\n      run: |\n        if [ \"${{ github.ref_name }}\" = \"master\" ]; then\n          DEST_FILE=\"_data/snippets.json\"\n        else\n          DEST_FILE=\"_data/snippets_dev.json\"\n        fi\n        rm -f $DEST_FILE\n        CHALLENGES=$(ls juice-shop/data/static/codefixes/*.info.yml | xargs -n 1 basename | sed 's/\\.info\\.yml//' | jq -R . | jq -s -c '{\"challenges\": .}')\n        echo $CHALLENGES > $DEST_FILE"
+      },
+      "agreement_status": "DISAGREE \u2014 PRIORITY HUMAN REVIEW",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "juice-shop-030",
+      "file": "lib/insecurity.ts",
+      "line": 150,
+      "cwe": "CWE-798",
+      "ruleId": "javascript.lang.security.audit.hardcoded-hmac-key.hardcoded-hmac-key",
+      "code_snippet": "144|  deluxe: 'deluxe',\n145|  accounting: 'accounting',\n146|  admin: 'admin'\n147|}\n148|\n149|export const deluxeToken = (email: string) => {\n150|  const hmac = crypto.createHmac('sha256', privateKey)\n151|  return hmac.update(email + roles.deluxe).digest('hex')\n152|}\n153|\n154|export const isAccounting = () => {\n155|  return (req: Request, res: Response, next: NextFunction) => {\n156|    const decodedToken = verify(utils.jwtFrom(req)) && decode(utils.jwtFrom(req))",
+      "subagent_a": {
+        "draft_label": "TP",
+        "confidence": "high",
+        "source_to_sink_summary": "deluxeToken calls crypto.createHmac('sha256', privateKey), and privateKey is the RSA private key hardcoded at line 21 of the same module. The digest is the deluxe-role authenticator checked by isDeluxe. Because the key is in source, a client can forge a deluxeToken for any email.",
+        "code_snippet": "144|  deluxe: 'deluxe',\n145|  accounting: 'accounting',\n146|  admin: 'admin'\n147|}\n148|\n149|export const deluxeToken = (email: string) => {\n150|  const hmac = crypto.createHmac('sha256', privateKey)\n151|  return hmac.update(email + roles.deluxe).digest('hex')\n152|}\n153|\n154|export const isAccounting = () => {\n155|  return (req: Request, res: Response, next: NextFunction) => {\n156|    const decodedToken = verify(utils.jwtFrom(req)) && decode(utils.jwtFrom(req))"
+      },
+      "subagent_b": {
+        "draft_label": "TP",
+        "confidence": "high",
+        "source_to_sink_summary": "deluxeToken calls createHmac('sha256', privateKey), and privateKey is the RSA PEM hardcoded at line 21. isDeluxe accepts a token when its deluxeToken matches this HMAC of the email. Anyone who reads the source can forge a deluxe token.",
+        "code_snippet": "export const roles = {\n  customer: 'customer',\n  deluxe: 'deluxe',\n  accounting: 'accounting',\n  admin: 'admin'\n}\n\nexport const deluxeToken = (email: string) => {\n  const hmac = crypto.createHmac('sha256', privateKey)\n  return hmac.update(email + roles.deluxe).digest('hex')\n}\n\nexport const isAccounting = () => {"
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "juice-shop-031",
+      "file": ".github/workflows/image_actions.yml",
+      "line": 30,
+      "cwe": "CWE-1357",
+      "ruleId": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+      "code_snippet": "24|    if: |\n25|      github.repository == 'juice-shop/juice-shop' &&\n26|      (github.event_name != 'pull_request' ||\n27|       github.event.pull_request.head.repo.full_name == github.repository)\n28|    steps:\n29|      - name: Checkout Branch\n30|        uses: actions/checkout@v6\n31|      - name: Compress Images\n32|        id: calibre\n33|        uses: calibreapp/image-actions@main\n34|        with:\n35|          githubToken: ${{ secrets.GITHUB_TOKEN }}\n36|          ignorePaths: '**/3d_keychain.jpg,**/favorite-hiking-place.png,**/5.png'",
+      "subagent_a": {
+        "draft_label": "Info",
+        "confidence": "high",
+        "source_to_sink_summary": "Checkout Branch uses actions/checkout@v6, a floating major tag. Other workflows in this repository pin checkout to a commit SHA. An owner who moves the v6 tag changes the code that checks out the repository, which is a supply-chain note without an in-file injection sink.",
+        "code_snippet": "24|    if: |\n25|      github.repository == 'juice-shop/juice-shop' &&\n26|      (github.event_name != 'pull_request' ||\n27|       github.event.pull_request.head.repo.full_name == github.repository)\n28|    steps:\n29|      - name: Checkout Branch\n30|        uses: actions/checkout@v6\n31|      - name: Compress Images\n32|        id: calibre\n33|        uses: calibreapp/image-actions@main\n34|        with:\n35|          githubToken: ${{ secrets.GITHUB_TOKEN }}\n36|          ignorePaths: '**/3d_keychain.jpg,**/favorite-hiking-place.png,**/5.png'"
+      },
+      "subagent_b": {
+        "draft_label": "Info",
+        "confidence": "high",
+        "source_to_sink_summary": "Checkout uses actions/checkout@v6, a floating major tag. The step does not pass untrusted input into a shell. The finding is an unpinned action reference.",
+        "code_snippet": "      github.repository == 'juice-shop/juice-shop' &&\n      (github.event_name != 'pull_request' ||\n       github.event.pull_request.head.repo.full_name == github.repository)\n    steps:\n      - name: Checkout Branch\n        uses: actions/checkout@v6\n      - name: Compress Images\n        id: calibre\n        uses: calibreapp/image-actions@main\n        with:\n          githubToken: ${{ secrets.GITHUB_TOKEN }}\n          ignorePaths: '**/3d_keychain.jpg,**/favorite-hiking-place.png,**/5.png'\n          compressOnly: ${{ github.event_name != 'pull_request' }}"
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "juice-shop-032",
+      "file": ".npmrc",
+      "line": 1,
+      "cwe": "CWE-829",
+      "ruleId": "package_managers.npm.npm-missing-minimum-release-age.npm-missing-minimum-release-age",
+      "code_snippet": "1|package-lock=false",
+      "subagent_a": {
+        "draft_label": "Info",
+        "confidence": "high",
+        "source_to_sink_summary": ".npmrc contains only package-lock=false and does not set min-release-age. npm can therefore install a package version published immediately before the install. That is a supply-chain hardening gap, and the file does not embed a malicious package or a credential.",
+        "code_snippet": "1|package-lock=false"
+      },
+      "subagent_b": {
+        "draft_label": "Info",
+        "confidence": "high",
+        "source_to_sink_summary": "The only .npmrc setting is package-lock=false, so npm has no min-release-age delay before installing a newly published version. That widens the window for a compromised release during install. It is not a vulnerable sink in the running application.",
+        "code_snippet": "package-lock=false"
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "juice-shop-033",
+      "file": "data/static/codefixes/dbSchemaChallenge_3.ts",
+      "line": 11,
+      "cwe": "CWE-89",
+      "ruleId": "javascript.sequelize.security.audit.sequelize-injection-express.express-sequelize-injection",
+      "code_snippet": "5|    let criteria: any = req.query.q === 'undefined' ? '' : req.query.q ?? ''\n6|    criteria = (criteria.length <= 200) ? criteria : criteria.substring(0, 200)\n7|    if (criteria.match(injectionChars)) {\n8|      res.status(400).send()\n9|      return\n10|    }\n11|    models.sequelize.query(`SELECT * FROM Products WHERE ((name LIKE '%${criteria}%' OR description LIKE '%${criteria}%') AND deletedAt IS NULL) ORDER BY name`)\n12|      .then(([products]: any) => {\n13|        const dataString = JSON.stringify(products)\n14|        for (let i = 0; i < products.length; i++) {\n15|          products[i].name = req.__(products[i].name)\n16|          products[i].description = req.__(products[i].description)\n17|          if (typeof products[i].alternateImages === 'string') {",
+      "subagent_a": {
+        "draft_label": "Noise",
+        "confidence": "high",
+        "source_to_sink_summary": "dbSchemaChallenge_3.ts is a static codefix fixture and is not the handler registered for product search. The live query is routes/search.ts. This snippet's denylist and concatenated query are challenge text, not a mounted route.",
+        "code_snippet": "5|    let criteria: any = req.query.q === 'undefined' ? '' : req.query.q ?? ''\n6|    criteria = (criteria.length <= 200) ? criteria : criteria.substring(0, 200)\n7|    if (criteria.match(injectionChars)) {\n8|      res.status(400).send()\n9|      return\n10|    }\n11|    models.sequelize.query(`SELECT * FROM Products WHERE ((name LIKE '%${criteria}%' OR description LIKE '%${criteria}%') AND deletedAt IS NULL) ORDER BY name`)\n12|      .then(([products]: any) => {\n13|        const dataString = JSON.stringify(products)\n14|        for (let i = 0; i < products.length; i++) {\n15|          products[i].name = req.__(products[i].name)\n16|          products[i].description = req.__(products[i].description)\n17|          if (typeof products[i].alternateImages === 'string') {"
+      },
+      "subagent_b": {
+        "draft_label": "FP",
+        "confidence": "medium",
+        "source_to_sink_summary": "This static fix fragment still concatenates criteria into a LIKE query, but first rejects the request when criteria matches quotes, semicolons, #, and the words and or or. The SQL string is opened and closed with single quotes, and that denylist removes the character required to leave the literal. The file is a challenge option and is not the live searchProducts handler.",
+        "code_snippet": "    let criteria: any = req.query.q === 'undefined' ? '' : req.query.q ?? ''\n    criteria = (criteria.length <= 200) ? criteria : criteria.substring(0, 200)\n    if (criteria.match(injectionChars)) {\n      res.status(400).send()\n      return\n    }\n    models.sequelize.query(`SELECT * FROM Products WHERE ((name LIKE '%${criteria}%' OR description LIKE '%${criteria}%') AND deletedAt IS NULL) ORDER BY name`)\n      .then(([products]: any) => {\n        const dataString = JSON.stringify(products)\n        for (let i = 0; i < products.length; i++) {"
+      },
+      "agreement_status": "DISAGREE \u2014 PRIORITY HUMAN REVIEW",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "juice-shop-034",
+      "file": "data/static/codefixes/restfulXssChallenge_2.ts",
+      "line": 48,
+      "cwe": "CWE-79",
+      "ruleId": "javascript.audit.detect-replaceall-sanitization.detect-replaceall-sanitization",
+      "code_snippet": "41|      },\n42|      error: (err) => { console.log(err) }\n43|    })\n44|  }\n45|\n46|  encodeProductDescription (tableData: any[]) {\n47|    for (let i = 0; i < tableData.length; i++) {\n48|      tableData[i].description = tableData[i].description.replaceAll('<', '&lt;').replaceAll('>', '&gt;')\n49|    }\n50|  }",
+      "subagent_a": {
+        "draft_label": "Noise",
+        "confidence": "high",
+        "source_to_sink_summary": "This is the same static fixture as restfulXssChallenge_2.ts. encodeProductDescription is challenge text under data/static/codefixes and is excluded from the build. The server does not call it on a request path.",
+        "code_snippet": "41|      },\n42|      error: (err) => { console.log(err) }\n43|    })\n44|  }\n45|\n46|  encodeProductDescription (tableData: any[]) {\n47|    for (let i = 0; i < tableData.length; i++) {\n48|      tableData[i].description = tableData[i].description.replaceAll('<', '&lt;').replaceAll('>', '&gt;')\n49|    }\n50|  }"
+      },
+      "subagent_b": {
+        "draft_label": "Info",
+        "confidence": "medium",
+        "source_to_sink_summary": "The same encodeProductDescription fragment only replaceAll-escapes angle brackets on description text. It is challenge sample code with no template sink in the file. The encoder is incomplete for attribute context and is a hardening note on this copy.",
+        "code_snippet": "        this.routerSubscription = this.router.events.subscribe(() => {\n          this.filterTable()\n        })\n        this.cdRef.detectChanges()\n      },\n      error: (err) => { console.log(err) }\n    })\n  }\n\n  encodeProductDescription (tableData: any[]) {\n    for (let i = 0; i < tableData.length; i++) {\n      tableData[i].description = tableData[i].description.replaceAll('<', '&lt;').replaceAll('>', '&gt;')\n    }\n  }"
+      },
+      "agreement_status": "DISAGREE \u2014 PRIORITY HUMAN REVIEW",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "juice-shop-035",
+      "file": "data/static/codefixes/iacLeakedKeyChallenge_1.tf",
+      "line": 159,
+      "cwe": "CWE-326",
+      "ruleId": "terraform.aws.security.insecure-load-balancer-tls-version.insecure-load-balancer-tls-version",
+      "code_snippet": "153|  }\n154|}\n155|\n156|resource \"aws_lb_listener\" \"http\" {\n157|  load_balancer_arn = aws_lb.juice_shop.arn\n158|  port              = 80\n159|  protocol          = \"HTTP\"\n160|\n161|  default_action {\n162|    type             = \"forward\"\n163|    target_group_arn = aws_lb_target_group.juice_shop.arn\n164|  }\n165|}",
+      "subagent_a": {
+        "draft_label": "Noise",
+        "confidence": "high",
+        "source_to_sink_summary": "iacLeakedKeyChallenge_1.tf is a static codefix fixture. Line 159 sets protocol HTTP on the fixture's port-80 listener, and the fixture's HTTPS listener uses ELBSecurityPolicy-TLS13-1-2-2021-06. The file is not applied by the running application.",
+        "code_snippet": "153|  }\n154|}\n155|\n156|resource \"aws_lb_listener\" \"http\" {\n157|  load_balancer_arn = aws_lb.juice_shop.arn\n158|  port              = 80\n159|  protocol          = \"HTTP\"\n160|\n161|  default_action {\n162|    type             = \"forward\"\n163|    target_group_arn = aws_lb_target_group.juice_shop.arn\n164|  }\n165|}"
+      },
+      "subagent_b": {
+        "draft_label": "Info",
+        "confidence": "medium",
+        "source_to_sink_summary": "iacLeakedKeyChallenge_1.tf line 159 is protocol = \"HTTP\" on aws_lb_listener.http, which forwards port 80. The line does not configure a TLS policy. Cleartext listener exposure is a hardening note in this challenge copy.",
+        "code_snippet": "resource \"aws_lb_listener\" \"http\" {\n  load_balancer_arn = aws_lb.juice_shop.arn\n  port              = 80\n  protocol          = \"HTTP\"\n\n  default_action {\n    type             = \"forward\"\n    target_group_arn = aws_lb_target_group.juice_shop.arn\n  }\n}"
+      },
+      "agreement_status": "DISAGREE \u2014 PRIORITY HUMAN REVIEW",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "juice-shop-036",
+      "file": "lib/insecurity.ts",
+      "line": 42,
+      "cwe": "CWE-798",
+      "ruleId": "javascript.lang.security.audit.hardcoded-hmac-key.hardcoded-hmac-key",
+      "code_snippet": "36|  tokenOf: (user: UserModel) => string | undefined\n37|  from: (req: Request) => ResponseWithUser | undefined\n38|  updateFrom: (req: Request, user: ResponseWithUser) => any\n39|}\n40|\n41|export const hash = (data: string) => crypto.createHash('md5').update(data).digest('hex')\n42|export const hmac = (data: string) => crypto.createHmac('sha256', 'pa4qacea4VK9t9nGv7yZtwmj').update(data).digest('hex')\n43|\n44|export const cutOffPoisonNullByte = (str: string) => {\n45|  const nullByte = '%00'\n46|  if (str.includes(nullByte)) {\n47|    return str.substring(0, str.indexOf(nullByte))\n48|  }",
+      "subagent_a": {
+        "draft_label": "TP",
+        "confidence": "high",
+        "source_to_sink_summary": "hmac() calls crypto.createHmac('sha256', 'pa4qacea4VK9t9nGv7yZtwmj') with a key embedded in source. models/securityAnswer.ts stores security.hmac(answer), and routes/resetPassword.ts accepts a reset when security.hmac(answer) matches the stored digest. Knowing the key lets an attacker forge any security-answer digest.",
+        "code_snippet": "36|  tokenOf: (user: UserModel) => string | undefined\n37|  from: (req: Request) => ResponseWithUser | undefined\n38|  updateFrom: (req: Request, user: ResponseWithUser) => any\n39|}\n40|\n41|export const hash = (data: string) => crypto.createHash('md5').update(data).digest('hex')\n42|export const hmac = (data: string) => crypto.createHmac('sha256', 'pa4qacea4VK9t9nGv7yZtwmj').update(data).digest('hex')\n43|\n44|export const cutOffPoisonNullByte = (str: string) => {\n45|  const nullByte = '%00'\n46|  if (str.includes(nullByte)) {\n47|    return str.substring(0, str.indexOf(nullByte))\n48|  }"
+      },
+      "subagent_b": {
+        "draft_label": "TP",
+        "confidence": "high",
+        "source_to_sink_summary": "hmac() always uses the literal key pa4qacea4VK9t9nGv7yZtwmj with SHA-256. models/securityAnswer.ts stores answers through this function, and routes/resetPassword.ts compares security.hmac(answer) to the stored value. The key is recoverable from source, so the answer MAC can be forged.",
+        "code_snippet": "export const hash = (data: string) => crypto.createHash('md5').update(data).digest('hex')\nexport const hmac = (data: string) => crypto.createHmac('sha256', 'pa4qacea4VK9t9nGv7yZtwmj').update(data).digest('hex')\n\nexport const cutOffPoisonNullByte = (str: string) => {\n  const nullByte = '%00'\n  if (str.includes(nullByte)) {\n    return str.substring(0, str.indexOf(nullByte))\n  }\n  return str\n}"
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "juice-shop-037",
+      "file": "server.ts",
+      "line": 302,
+      "cwe": "CWE-548",
+      "ruleId": "javascript.express.security.audit.express-check-directory-listing.express-check-directory-listing",
+      "code_snippet": "296|  app.use('/ftp/quarantine/:file', serveQuarantineFiles()) // vuln-code-snippet neutral-line directoryListingChallenge\n297|\n298|  app.use('/.well-known', serveIndexMiddleware, serveIndex('.well-known', { icons: true, view: 'details' }))\n299|  app.use('/.well-known', express.static('.well-known'))\n300|\n301|  /* /encryptionkeys directory browsing */\n302|  app.use('/encryptionkeys', serveIndexMiddleware, serveIndex('encryptionkeys', { icons: true, view: 'details' }))\n303|  app.use('/encryptionkeys/:file', serveKeyFiles())\n304|\n305|  /* /logs directory browsing */ // vuln-code-snippet neutral-line accessLogDisclosureChallenge\n306|  app.use('/support/logs', serveIndexMiddleware, serveIndex('logs', { icons: true, view: 'details' })) // vuln-code-snippet vuln-line accessLogDisclosureChallenge\n307|  app.use('/support/logs', verify.accessControlChallenges()) // vuln-code-snippet hide-line\n308|  app.use('/support/logs/:file', serveLogFiles()) // vuln-code-snippet vuln-line accessLogDisclosureChallenge",
+      "subagent_a": {
+        "draft_label": "TP",
+        "confidence": "high",
+        "source_to_sink_summary": "configureApp mounts serveIndex('encryptionkeys') at /encryptionkeys with no authentication. serveKeyFiles then sendFile's whatever single-segment name the client requests from that directory. The listing reveals key filenames, and the download route returns the key files.",
+        "code_snippet": "296|  app.use('/ftp/quarantine/:file', serveQuarantineFiles()) // vuln-code-snippet neutral-line directoryListingChallenge\n297|\n298|  app.use('/.well-known', serveIndexMiddleware, serveIndex('.well-known', { icons: true, view: 'details' }))\n299|  app.use('/.well-known', express.static('.well-known'))\n300|\n301|  /* /encryptionkeys directory browsing */\n302|  app.use('/encryptionkeys', serveIndexMiddleware, serveIndex('encryptionkeys', { icons: true, view: 'details' }))\n303|  app.use('/encryptionkeys/:file', serveKeyFiles())\n304|\n305|  /* /logs directory browsing */ // vuln-code-snippet neutral-line accessLogDisclosureChallenge\n306|  app.use('/support/logs', serveIndexMiddleware, serveIndex('logs', { icons: true, view: 'details' })) // vuln-code-snippet vuln-line accessLogDisclosureChallenge\n307|  app.use('/support/logs', verify.accessControlChallenges()) // vuln-code-snippet hide-line\n308|  app.use('/support/logs/:file', serveLogFiles()) // vuln-code-snippet vuln-line accessLogDisclosureChallenge"
+      },
+      "subagent_b": {
+        "draft_label": "TP",
+        "confidence": "high",
+        "source_to_sink_summary": "GET /encryptionkeys is served by serveIndex with icons and details, with no authentication middleware on that mount. The listing reveals key filenames, and the following route serveKeyFiles downloads the chosen file. Directory listing of the private-key folder is exploitable information disclosure.",
+        "code_snippet": "  app.use('/ftp/quarantine/:file', serveQuarantineFiles()) // vuln-code-snippet neutral-line directoryListingChallenge\n\n  app.use('/.well-known', serveIndexMiddleware, serveIndex('.well-known', { icons: true, view: 'details' }))\n  app.use('/.well-known', express.static('.well-known'))\n\n  /* /encryptionkeys directory browsing */\n  app.use('/encryptionkeys', serveIndexMiddleware, serveIndex('encryptionkeys', { icons: true, view: 'details' }))\n  app.use('/encryptionkeys/:file', serveKeyFiles())\n\n  /* /logs directory browsing */ // vuln-code-snippet neutral-line accessLogDisclosureChallenge\n  app.use('/support/logs', serveIndexMiddleware, serveIndex('logs', { icons: true, view: 'details' })) // vuln-code-snippet vuln-line accessLogDisclosureChallenge\n  app.use('/support/logs', verify.accessControlChallenges()) // vuln-code-snippet hide-line"
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "juice-shop-038",
+      "file": "frontend/src/app/last-login-ip/last-login-ip.component.spec.ts",
+      "line": 72,
+      "cwe": "CWE-321",
+      "ruleId": "generic.secrets.security.detected-jwt-token.detected-jwt-token",
+      "code_snippet": "66|        localStorage.setItem('token', 'definitelyInvalidJWT')\n67|        component.ngOnInit()\n68|        expect(console.log).toHaveBeenCalled()\n69|    })\n70|\n71|    it('should set Last-Login IP from JWT as trusted HTML', () => {\n72|        localStorage.setItem('token', 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYXRhIjp7Imxhc3RMb2dpbklwIjoiMS4yLjMuNCJ9fQ.RAkmdqwNypuOxv3SDjPO4xMKvd1CddKvDFYDBfUt3bg')\n73|        component.ngOnInit()\n74|        expect(sanitizer.bypassSecurityTrustHtml).toHaveBeenCalledWith('<small>1.2.3.4</small>')\n75|    })\n76|\n77|    it('should not set Last-Login IP if none is present in JWT', () => {\n78|        localStorage.setItem('token', 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYXRhIjp7fX0.bVBhvll6IaeR3aUdoOeyR8YZe2S2DfhGAxTGfd9enLw')",
+      "subagent_a": {
+        "draft_label": "Noise",
+        "confidence": "high",
+        "source_to_sink_summary": "last-login-ip.component.spec.ts is a unit test. Line 72 stores a fixture JWT in localStorage so the spec can assert that the component renders a last-login IP. The token is test data and is not a production credential.",
+        "code_snippet": "66|        localStorage.setItem('token', 'definitelyInvalidJWT')\n67|        component.ngOnInit()\n68|        expect(console.log).toHaveBeenCalled()\n69|    })\n70|\n71|    it('should set Last-Login IP from JWT as trusted HTML', () => {\n72|        localStorage.setItem('token', 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYXRhIjp7Imxhc3RMb2dpbklwIjoiMS4yLjMuNCJ9fQ.RAkmdqwNypuOxv3SDjPO4xMKvd1CddKvDFYDBfUt3bg')\n73|        component.ngOnInit()\n74|        expect(sanitizer.bypassSecurityTrustHtml).toHaveBeenCalledWith('<small>1.2.3.4</small>')\n75|    })\n76|\n77|    it('should not set Last-Login IP if none is present in JWT', () => {\n78|        localStorage.setItem('token', 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYXRhIjp7fX0.bVBhvll6IaeR3aUdoOeyR8YZe2S2DfhGAxTGfd9enLw')"
+      },
+      "subagent_b": {
+        "draft_label": "Noise",
+        "confidence": "high",
+        "source_to_sink_summary": "The JWT on line 72 is a fixture inside a Vitest spec that calls ngOnInit and expects the last-login IP 1.2.3.4. It is test-only data in a .spec.ts file and is not a production signing key.",
+        "code_snippet": "    it('should log JWT parsing error to console', () => {\n        console.log = vi.fn()\n        localStorage.setItem('token', 'definitelyInvalidJWT')\n        component.ngOnInit()\n        expect(console.log).toHaveBeenCalled()\n    })\n\n    it('should set Last-Login IP from JWT as trusted HTML', () => {\n        localStorage.setItem('token', 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYXRhIjp7Imxhc3RMb2dpbklwIjoiMS4yLjMuNCJ9fQ.RAkmdqwNypuOxv3SDjPO4xMKvd1CddKvDFYDBfUt3bg')\n        component.ngOnInit()\n        expect(sanitizer.bypassSecurityTrustHtml).toHaveBeenCalledWith('<small>1.2.3.4</small>')\n    })"
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "juice-shop-039",
+      "file": "infrastructure/terraform/networking.tf",
+      "line": 18,
+      "cwe": "CWE-1220",
+      "ruleId": "terraform.aws.security.aws-subnet-has-public-ip-address.aws-subnet-has-public-ip-address",
+      "code_snippet": "12|    Name        = \"${var.project_name}-vpc\"\n13|    Project     = var.project_name\n14|    Environment = var.environment\n15|  }\n16|}\n17|\n18|resource \"aws_subnet\" \"public\" {\n19|  count                   = length(var.public_subnet_cidrs)\n20|  vpc_id                  = aws_vpc.main.id\n21|  cidr_block              = var.public_subnet_cidrs[count.index]\n22|  availability_zone       = data.aws_availability_zones.available.names[count.index]\n23|  map_public_ip_on_launch = true\n24|",
+      "subagent_a": {
+        "draft_label": "Info",
+        "confidence": "medium",
+        "source_to_sink_summary": "aws_subnet.public starts at line 18 and sets map_public_ip_on_launch = true. The subnet is the intended public tier: it is associated with a route table that sends 0.0.0.0/0 to the internet gateway. Auto-assigned public addresses are a real exposure property of that design, and there is no separate injection path in this resource.",
+        "code_snippet": "12|    Name        = \"${var.project_name}-vpc\"\n13|    Project     = var.project_name\n14|    Environment = var.environment\n15|  }\n16|}\n17|\n18|resource \"aws_subnet\" \"public\" {\n19|  count                   = length(var.public_subnet_cidrs)\n20|  vpc_id                  = aws_vpc.main.id\n21|  cidr_block              = var.public_subnet_cidrs[count.index]\n22|  availability_zone       = data.aws_availability_zones.available.names[count.index]\n23|  map_public_ip_on_launch = true\n24|"
+      },
+      "subagent_b": {
+        "draft_label": "Info",
+        "confidence": "high",
+        "source_to_sink_summary": "The public subnet sets map_public_ip_on_launch = true so instances launched there receive public addresses. The ECS security group allows port 3000 only from the load-balancer group. This is expected for the public subnet that hosts the ALB, and it is a placement choice rather than an exploit path.",
+        "code_snippet": "resource \"aws_subnet\" \"public\" {\n  count                   = length(var.public_subnet_cidrs)\n  vpc_id                  = aws_vpc.main.id\n  cidr_block              = var.public_subnet_cidrs[count.index]\n  availability_zone       = data.aws_availability_zones.available.names[count.index]\n  map_public_ip_on_launch = true\n\n  tags = {\n    Name        = \"${var.project_name}-public-${count.index}\"\n    Project     = var.project_name\n    Environment = var.environment\n  }\n}"
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "juice-shop-040",
+      "file": "lib/codingChallenges.ts",
+      "line": 79,
+      "cwe": "CWE-1333",
+      "ruleId": "javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp",
+      "code_snippet": "73|  if (lines.length === 1) lines = snippet.split('\\r')\n74|  const vulnLines = []\n75|  const neutralLines = []\n76|  for (let i = 0; i < lines.length; i++) {\n77|    if (new RegExp(`vuln-code-snippet vuln-line.*${challengeKey}`).exec(lines[i]) != null) {\n78|      vulnLines.push(i + 1)\n79|    } else if (new RegExp(`vuln-code-snippet neutral-line.*${challengeKey}`).exec(lines[i]) != null) {\n80|      neutralLines.push(i + 1)\n81|    }\n82|  }\n83|  snippet = snippet.replace(/\\s?[/#]{0,2} vuln-code-snippet vuln-line.*/g, '')\n84|  snippet = snippet.replace(/\\s?[/#]{0,2} vuln-code-snippet neutral-line.*/g, '')\n85|  return { challengeKey, snippet, vulnLines, neutralLines }",
+      "subagent_a": {
+        "draft_label": "FP",
+        "confidence": "high",
+        "source_to_sink_summary": "getCodingChallengeFromFileContent builds new RegExp('vuln-code-snippet neutral-line.*' + challengeKey) while scanning the repository's own source. challengeKey is captured from vuln-code-snippet start comments in those files by findFilesWithCodeChallenges. It is not taken from a request, so an external attacker does not control the pattern.",
+        "code_snippet": "73|  if (lines.length === 1) lines = snippet.split('\\r')\n74|  const vulnLines = []\n75|  const neutralLines = []\n76|  for (let i = 0; i < lines.length; i++) {\n77|    if (new RegExp(`vuln-code-snippet vuln-line.*${challengeKey}`).exec(lines[i]) != null) {\n78|      vulnLines.push(i + 1)\n79|    } else if (new RegExp(`vuln-code-snippet neutral-line.*${challengeKey}`).exec(lines[i]) != null) {\n80|      neutralLines.push(i + 1)\n81|    }\n82|  }\n83|  snippet = snippet.replace(/\\s?[/#]{0,2} vuln-code-snippet vuln-line.*/g, '')\n84|  snippet = snippet.replace(/\\s?[/#]{0,2} vuln-code-snippet neutral-line.*/g, '')\n85|  return { challengeKey, snippet, vulnLines, neutralLines }"
+      },
+      "subagent_b": {
+        "draft_label": "FP",
+        "confidence": "high",
+        "source_to_sink_summary": "getCodingChallengeFromFileContent builds a RegExp from challengeKey, and that key is captured from vuln-code-snippet markers inside repository files during getCodeChallenges. serveCodeSnippet only looks up the already-built map by req.params.challenge and does not pass the parameter into new RegExp. The pattern is not request-controlled.",
+        "code_snippet": "  const vulnLines = []\n  const neutralLines = []\n  for (let i = 0; i < lines.length; i++) {\n    if (new RegExp(`vuln-code-snippet vuln-line.*${challengeKey}`).exec(lines[i]) != null) {\n      vulnLines.push(i + 1)\n    } else if (new RegExp(`vuln-code-snippet neutral-line.*${challengeKey}`).exec(lines[i]) != null) {\n      neutralLines.push(i + 1)\n    }\n  }\n  snippet = snippet.replace(/\\s?[/#]{0,2} vuln-code-snippet vuln-line.*/g, '')\n  snippet = snippet.replace(/\\s?[/#]{0,2} vuln-code-snippet neutral-line.*/g, '')\n  return { challengeKey, snippet, vulnLines, neutralLines }"
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "juice-shop-041",
+      "file": ".github/workflows/ci.yml",
+      "line": 198,
+      "cwe": "CWE-1357",
+      "ruleId": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+      "code_snippet": "192|          name: server-test-lcov\n193|      - name: \"Download API test coverage data\"\n194|        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c #v8.0.1\n195|        with:\n196|          name: api-test-lcov\n197|      - name: \"Publish coverage to Coveralls\"\n198|        uses: coverallsapp/github-action@v2\n199|        with:\n200|          github-token: ${{ secrets.GITHUB_TOKEN }}\n201|          files: frontend-lcov.info server-lcov.info api-lcov.info\n202|  custom-config-test:\n203|    runs-on: ubuntu-latest\n204|    steps:",
+      "subagent_a": {
+        "draft_label": "Info",
+        "confidence": "high",
+        "source_to_sink_summary": "Publish coverage to Coveralls uses coverallsapp/github-action@v2, a floating major tag. Neighboring steps in this workflow pin actions/checkout and actions/download-artifact to commit SHAs. The unpinned tag is a supply-chain note, and the with: inputs here are the workflow token and fixed coverage filenames.",
+        "code_snippet": "192|          name: server-test-lcov\n193|      - name: \"Download API test coverage data\"\n194|        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c #v8.0.1\n195|        with:\n196|          name: api-test-lcov\n197|      - name: \"Publish coverage to Coveralls\"\n198|        uses: coverallsapp/github-action@v2\n199|        with:\n200|          github-token: ${{ secrets.GITHUB_TOKEN }}\n201|          files: frontend-lcov.info server-lcov.info api-lcov.info\n202|  custom-config-test:\n203|    runs-on: ubuntu-latest\n204|    steps:"
+      },
+      "subagent_b": {
+        "draft_label": "Info",
+        "confidence": "high",
+        "source_to_sink_summary": "Coverage upload uses coverallsapp/github-action@v2 while neighboring checkout and download-artifact steps are SHA-pinned. The tag is movable. The with: inputs are the GitHub token and fixed lcov filenames, not an injection sink.",
+        "code_snippet": "        with:\n          name: server-test-lcov\n      - name: \"Download API test coverage data\"\n        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c #v8.0.1\n        with:\n          name: api-test-lcov\n      - name: \"Publish coverage to Coveralls\"\n        uses: coverallsapp/github-action@v2\n        with:\n          github-token: ${{ secrets.GITHUB_TOKEN }}\n          files: frontend-lcov.info server-lcov.info api-lcov.info\n  custom-config-test:\n    runs-on: ubuntu-latest\n    steps:"
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "juice-shop-042",
+      "file": "data/static/codefixes/iacLeakedKeyChallenge_3_correct.tf",
+      "line": 121,
+      "cwe": "CWE-326",
+      "ruleId": "terraform.aws.security.aws-elb-access-logs-not-enabled.aws-elb-access-logs-not-enabled",
+      "code_snippet": "115|    Name        = \"${var.project_name}-ecs-sg\"\n116|    Project     = var.project_name\n117|    Environment = var.environment\n118|  }\n119|}\n120|\n121|resource \"aws_lb\" \"juice_shop\" {\n122|  name               = \"${var.project_name}-alb\"\n123|  internal           = false\n124|  load_balancer_type = \"application\"\n125|  security_groups    = [aws_security_group.alb.id]\n126|  subnets            = aws_subnet.public[*].id\n127|",
+      "subagent_a": {
+        "draft_label": "Noise",
+        "confidence": "high",
+        "source_to_sink_summary": "iacLeakedKeyChallenge_3_correct.tf is the static corrected-challenge fixture under data/static/codefixes. aws_lb.juice_shop at line 121 still has no access_logs block. The file is not the Terraform that the application applies.",
+        "code_snippet": "115|    Name        = \"${var.project_name}-ecs-sg\"\n116|    Project     = var.project_name\n117|    Environment = var.environment\n118|  }\n119|}\n120|\n121|resource \"aws_lb\" \"juice_shop\" {\n122|  name               = \"${var.project_name}-alb\"\n123|  internal           = false\n124|  load_balancer_type = \"application\"\n125|  security_groups    = [aws_security_group.alb.id]\n126|  subnets            = aws_subnet.public[*].id\n127|"
+      },
+      "subagent_b": {
+        "draft_label": "Info",
+        "confidence": "high",
+        "source_to_sink_summary": "The corrected key-handling snippet still declares aws_lb.juice_shop without an access_logs block. The intended fix in this file changes the private key source and leaves logging unset. Missing access logs remain a detective-control gap.",
+        "code_snippet": "}\n\nresource \"aws_lb\" \"juice_shop\" {\n  name               = \"${var.project_name}-alb\"\n  internal           = false\n  load_balancer_type = \"application\"\n  security_groups    = [aws_security_group.alb.id]\n  subnets            = aws_subnet.public[*].id\n\n  tags = {\n    Project     = var.project_name\n    Environment = var.environment\n  }\n}"
+      },
+      "agreement_status": "DISAGREE \u2014 PRIORITY HUMAN REVIEW",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "juice-shop-043",
+      "file": "data/static/codefixes/iacLeakedKeyChallenge_3_correct.tf",
+      "line": 17,
+      "cwe": "CWE-1220",
+      "ruleId": "terraform.aws.security.aws-subnet-has-public-ip-address.aws-subnet-has-public-ip-address",
+      "code_snippet": "11|    Name        = \"${var.project_name}-vpc\"\n12|    Project     = var.project_name\n13|    Environment = var.environment\n14|  }\n15|}\n16|\n17|resource \"aws_subnet\" \"public\" {\n18|  count                   = length(var.public_subnet_cidrs)\n19|  vpc_id                  = aws_vpc.main.id\n20|  cidr_block              = var.public_subnet_cidrs[count.index]\n21|  availability_zone       = data.aws_availability_zones.available.names[count.index]\n22|  map_public_ip_on_launch = true\n23|",
+      "subagent_a": {
+        "draft_label": "Noise",
+        "confidence": "high",
+        "source_to_sink_summary": "iacLeakedKeyChallenge_3_correct.tf is a static codefix fixture. The aws_subnet.public resource that begins at line 17 still sets map_public_ip_on_launch = true. The file is challenge text and is not applied.",
+        "code_snippet": "11|    Name        = \"${var.project_name}-vpc\"\n12|    Project     = var.project_name\n13|    Environment = var.environment\n14|  }\n15|}\n16|\n17|resource \"aws_subnet\" \"public\" {\n18|  count                   = length(var.public_subnet_cidrs)\n19|  vpc_id                  = aws_vpc.main.id\n20|  cidr_block              = var.public_subnet_cidrs[count.index]\n21|  availability_zone       = data.aws_availability_zones.available.names[count.index]\n22|  map_public_ip_on_launch = true\n23|"
+      },
+      "subagent_b": {
+        "draft_label": "Info",
+        "confidence": "high",
+        "source_to_sink_summary": "The corrected challenge file still sets map_public_ip_on_launch = true on aws_subnet.public. That matches the public-subnet design used to place the load balancer. It is a network-exposure hardening note, and the key fix in this file does not address it.",
+        "code_snippet": "resource \"aws_subnet\" \"public\" {\n  count                   = length(var.public_subnet_cidrs)\n  vpc_id                  = aws_vpc.main.id\n  cidr_block              = var.public_subnet_cidrs[count.index]\n  availability_zone       = data.aws_availability_zones.available.names[count.index]\n  map_public_ip_on_launch = true\n\n  tags = {\n    Name        = \"${var.project_name}-public-${count.index}\"\n    Project     = var.project_name\n    Environment = var.environment\n  }\n}"
+      },
+      "agreement_status": "DISAGREE \u2014 PRIORITY HUMAN REVIEW",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "juice-shop-044",
+      "file": "routes/userProfile.ts",
+      "line": 65,
+      "cwe": "CWE-95",
+      "ruleId": "javascript.lang.security.audit.code-string-concat.code-string-concat",
+      "code_snippet": "59|        req.app.locals.abused_ssti_bug = true\n60|        const code = username?.substring(2, username.length - 1)\n61|        try {\n62|          if (!code) {\n63|            throw new Error('Username is null')\n64|          }\n65|          username = eval(code) // eslint-disable-line no-eval\n66|        } catch (err) {\n67|          username = '\\\\' + username\n68|        }\n69|      } else {\n70|        username = '\\\\' + username\n71|      }",
+      "subagent_a": {
+        "draft_label": "TP",
+        "confidence": "high",
+        "source_to_sink_summary": "When the stored username matches #{...}, getUserProfile sets code to username.substring(2, username.length - 1) and evals it at line 65. The username is application data written from the profile update, and the substring is not escaped or restricted to a safe expression language. eval then runs that string in the server process.",
+        "code_snippet": "59|        req.app.locals.abused_ssti_bug = true\n60|        const code = username?.substring(2, username.length - 1)\n61|        try {\n62|          if (!code) {\n63|            throw new Error('Username is null')\n64|          }\n65|          username = eval(code) // eslint-disable-line no-eval\n66|        } catch (err) {\n67|          username = '\\\\' + username\n68|        }\n69|      } else {\n70|        username = '\\\\' + username\n71|      }"
+      },
+      "subagent_b": {
+        "draft_label": "TP",
+        "confidence": "high",
+        "source_to_sink_summary": "Line 60 takes the inside of a #{...} username and line 65 evaluates that slice. The username comes from the authenticated user's database row and is later substituted into the profile template. There is no allowlist between the profile field and eval.",
+        "code_snippet": "    if (utils.isChallengeEnabled(challenges.usernameXssChallenge)) {\n      if (username?.match(/#{(.*)}/) !== null) {\n        req.app.locals.abused_ssti_bug = true\n        const code = username?.substring(2, username.length - 1)\n        try {\n          if (!code) {\n            throw new Error('Username is null')\n          }\n          username = eval(code) // eslint-disable-line no-eval\n        } catch (err) {\n          username = '\\\\' + username\n        }\n      } else {\n        username = '\\\\' + username\n      }"
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "juice-shop-045",
+      "file": ".github/workflows/update-challenges-www-legacy.yml",
+      "line": 27,
+      "cwe": "CWE-78",
+      "ruleId": "yaml.github-actions.security.run-shell-injection.run-shell-injection",
+      "code_snippet": "21|        ref: master\n22|    - name: Check out juice-shop source\n23|      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 #v7.0.1\n24|      with:\n25|        path: juice-shop\n26|    - name: Update challenges.yml\n27|      run: |\n28|        if [ \"${{ github.ref_name }}\" = \"master\" ]; then\n29|          DEST_FILE=\"_data/challenges.yml\"\n30|        else\n31|          DEST_FILE=\"_data/challenges_dev.yml\"\n32|        fi\n33|        rm -f $DEST_FILE",
+      "subagent_a": {
+        "draft_label": "TP",
+        "confidence": "medium",
+        "source_to_sink_summary": "The Update challenges.yml step writes if [ \"${{ github.ref_name }}\" = \"master\" ] directly in the run script. workflow_dispatch can run on a branch whose name contains shell metacharacters. Actions expands the expression before the shell parses the script, and the value is not assigned through env.",
+        "code_snippet": "21|        ref: master\n22|    - name: Check out juice-shop source\n23|      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 #v7.0.1\n24|      with:\n25|        path: juice-shop\n26|    - name: Update challenges.yml\n27|      run: |\n28|        if [ \"${{ github.ref_name }}\" = \"master\" ]; then\n29|          DEST_FILE=\"_data/challenges.yml\"\n30|        else\n31|          DEST_FILE=\"_data/challenges_dev.yml\"\n32|        fi\n33|        rm -f $DEST_FILE"
+      },
+      "subagent_b": {
+        "draft_label": "Info",
+        "confidence": "medium",
+        "source_to_sink_summary": "The challenges.yml step embeds ${{ github.ref_name }} in a shell conditional. Push events are limited to master and develop, so the expanded value is one of those branch names. workflow_dispatch executes the workflow from the chosen commit, which a writer can edit directly.",
+        "code_snippet": "        token: ${{ secrets.BOT_TOKEN }}\n        repository: OWASP/www-project-juice-shop\n        ref: master\n    - name: Check out juice-shop source\n      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 #v7.0.1\n      with:\n        path: juice-shop\n    - name: Update challenges.yml\n      run: |\n        if [ \"${{ github.ref_name }}\" = \"master\" ]; then\n          DEST_FILE=\"_data/challenges.yml\"\n        else\n          DEST_FILE=\"_data/challenges_dev.yml\"\n        fi\n        rm -f $DEST_FILE"
+      },
+      "agreement_status": "DISAGREE \u2014 PRIORITY HUMAN REVIEW",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "juice-shop-046",
+      "file": "terraform/networking.tf",
+      "line": 18,
+      "cwe": "CWE-1220",
+      "ruleId": "terraform.aws.security.aws-subnet-has-public-ip-address.aws-subnet-has-public-ip-address",
+      "code_snippet": "12|    Name        = \"${var.project_name}-vpc\"\n13|    Project     = var.project_name\n14|    Environment = var.environment\n15|  }\n16|}\n17|\n18|resource \"aws_subnet\" \"public\" {\n19|  count                   = length(var.public_subnet_cidrs)\n20|  vpc_id                  = aws_vpc.main.id\n21|  cidr_block              = var.public_subnet_cidrs[count.index]\n22|  availability_zone       = data.aws_availability_zones.available.names[count.index]\n23|  map_public_ip_on_launch = true\n24|",
+      "subagent_a": {
+        "draft_label": "Info",
+        "confidence": "medium",
+        "source_to_sink_summary": "terraform/networking.tf starts aws_subnet.public at line 18 and sets map_public_ip_on_launch = true. The subnet is explicitly the public tier with a default route to the internet gateway. The flag is a real network exposure setting of that design, and the block has no injection sink.",
+        "code_snippet": "12|    Name        = \"${var.project_name}-vpc\"\n13|    Project     = var.project_name\n14|    Environment = var.environment\n15|  }\n16|}\n17|\n18|resource \"aws_subnet\" \"public\" {\n19|  count                   = length(var.public_subnet_cidrs)\n20|  vpc_id                  = aws_vpc.main.id\n21|  cidr_block              = var.public_subnet_cidrs[count.index]\n22|  availability_zone       = data.aws_availability_zones.available.names[count.index]\n23|  map_public_ip_on_launch = true\n24|"
+      },
+      "subagent_b": {
+        "draft_label": "Info",
+        "confidence": "high",
+        "source_to_sink_summary": "terraform/networking.tf line 23 sets map_public_ip_on_launch = true on the public subnet resource that begins at line 18. The subnet is the public tier for the load balancer, and task ingress is limited to the ALB security group. This is a public-subnet default, not a traced exploit.",
+        "code_snippet": "resource \"aws_subnet\" \"public\" {\n  count                   = length(var.public_subnet_cidrs)\n  vpc_id                  = aws_vpc.main.id\n  cidr_block              = var.public_subnet_cidrs[count.index]\n  availability_zone       = data.aws_availability_zones.available.names[count.index]\n  map_public_ip_on_launch = true\n\n  tags = {\n    Name        = \"${var.project_name}-public-${count.index}\"\n    Project     = var.project_name\n    Environment = var.environment\n  }\n}"
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "juice-shop-047",
+      "file": "routes/keyServer.ts",
+      "line": 14,
+      "cwe": "CWE-73",
+      "ruleId": "javascript.express.security.audit.express-res-sendfile.express-res-sendfile",
+      "code_snippet": "8|\n9|export function serveKeyFiles () {\n10|  return ({ params }: Request, res: Response, next: NextFunction) => {\n11|    const file = params.file\n12|\n13|    if (!file.includes('/')) {\n14|      res.sendFile(path.resolve('encryptionkeys/', file))\n15|    } else {\n16|      res.status(403)\n17|      next(new Error('File names cannot contain forward slashes!'))\n18|    }\n19|  }\n20|}",
+      "subagent_a": {
+        "draft_label": "TP",
+        "confidence": "high",
+        "source_to_sink_summary": "serveKeyFiles passes params.file from /encryptionkeys/:file to res.sendFile(path.resolve('encryptionkeys/', file)) after only rejecting a slash. There is no authentication, no path.basename, and no check that the resolved path stays inside encryptionkeys. Combined with the directory listing on that folder, a client can download the private key material stored there.",
+        "code_snippet": "8|\n9|export function serveKeyFiles () {\n10|  return ({ params }: Request, res: Response, next: NextFunction) => {\n11|    const file = params.file\n12|\n13|    if (!file.includes('/')) {\n14|      res.sendFile(path.resolve('encryptionkeys/', file))\n15|    } else {\n16|      res.status(403)\n17|      next(new Error('File names cannot contain forward slashes!'))\n18|    }\n19|  }\n20|}"
+      },
+      "subagent_b": {
+        "draft_label": "TP",
+        "confidence": "high",
+        "source_to_sink_summary": "serveKeyFiles sends params.file from /encryptionkeys/:file through res.sendFile(path.resolve('encryptionkeys/', file)) and only rejects a forward slash. The directory holds JWT key material, and server.ts lists it without authentication. A caller who knows or lists the filename downloads that key file.",
+        "code_snippet": "export function serveKeyFiles () {\n  return ({ params }: Request, res: Response, next: NextFunction) => {\n    const file = params.file\n\n    if (!file.includes('/')) {\n      res.sendFile(path.resolve('encryptionkeys/', file))\n    } else {\n      res.status(403)\n      next(new Error('File names cannot contain forward slashes!'))\n    }\n  }\n}"
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "juice-shop-048",
+      "file": "frontend/src/app/app.guard.spec.ts",
+      "line": 46,
+      "cwe": "CWE-321",
+      "ruleId": "generic.secrets.security.detected-jwt-token.detected-jwt-token",
+      "code_snippet": "40|        expect(guard.canActivate()).toBe(false)\n41|    })\n42|\n43|    it('returns payload from decoding a valid JWT', () => {\n44|        const guard = TestBed.inject(LoginGuard)\n45|\n46|        localStorage.setItem('token', 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c')\n47|        expect(guard.tokenDecode()).toEqual({\n48|            sub: '1234567890',\n49|            name: 'John Doe',\n50|            iat: 1516239022\n51|        })\n52|    })",
+      "subagent_a": {
+        "draft_label": "Noise",
+        "confidence": "high",
+        "source_to_sink_summary": "app.guard.spec.ts is a unit test. Line 46 stores the well-known sample JWT (subject 1234567890, name John Doe) so tokenDecode can be asserted. The token is fixture data in a spec and is not a server secret.",
+        "code_snippet": "40|        expect(guard.canActivate()).toBe(false)\n41|    })\n42|\n43|    it('returns payload from decoding a valid JWT', () => {\n44|        const guard = TestBed.inject(LoginGuard)\n45|\n46|        localStorage.setItem('token', 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c')\n47|        expect(guard.tokenDecode()).toEqual({\n48|            sub: '1234567890',\n49|            name: 'John Doe',\n50|            iat: 1516239022\n51|        })\n52|    })"
+      },
+      "subagent_b": {
+        "draft_label": "Noise",
+        "confidence": "high",
+        "source_to_sink_summary": "Line 46 stores the public jwt.io sample token in localStorage inside app.guard.spec.ts and expects tokenDecode to return the John Doe payload. The file is a unit spec, and the token is fixture data.",
+        "code_snippet": "    it('returns payload from decoding a valid JWT', () => {\n        const guard = TestBed.inject(LoginGuard)\n\n        localStorage.setItem('token', 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c')\n        expect(guard.tokenDecode()).toEqual({\n            sub: '1234567890',\n            name: 'John Doe',\n            iat: 1516239022\n        })\n    })"
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "juice-shop-049",
+      "file": ".github/workflows/update-challenges-www.yml",
+      "line": 46,
+      "cwe": "CWE-78",
+      "ruleId": "yaml.github-actions.security.run-shell-injection.run-shell-injection",
+      "code_snippet": "40|        else\n41|          DEST_FILE=\"_data/tags_dev.yml\"\n42|        fi\n43|        rm -f $DEST_FILE\n44|        cp juice-shop/data/static/tags.yml $DEST_FILE\n45|    - name: Update snippets\n46|      run: |\n47|        if [ \"${{ github.ref_name }}\" = \"master\" ]; then\n48|          DEST_FILE=\"_data/snippets.json\"\n49|        else\n50|          DEST_FILE=\"_data/snippets_dev.json\"\n51|        fi\n52|        rm -f $DEST_FILE",
+      "subagent_a": {
+        "draft_label": "TP",
+        "confidence": "medium",
+        "source_to_sink_summary": "The Update snippets step in update-challenges-www.yml interpolates ${{ github.ref_name }} into the shell that picks DEST_FILE. The workflow runs on workflow_dispatch as well as pushes to master and develop. A branch name with shell metacharacters is expanded into the script before bash parses it.",
+        "code_snippet": "40|        else\n41|          DEST_FILE=\"_data/tags_dev.yml\"\n42|        fi\n43|        rm -f $DEST_FILE\n44|        cp juice-shop/data/static/tags.yml $DEST_FILE\n45|    - name: Update snippets\n46|      run: |\n47|        if [ \"${{ github.ref_name }}\" = \"master\" ]; then\n48|          DEST_FILE=\"_data/snippets.json\"\n49|        else\n50|          DEST_FILE=\"_data/snippets_dev.json\"\n51|        fi\n52|        rm -f $DEST_FILE"
+      },
+      "subagent_b": {
+        "draft_label": "Info",
+        "confidence": "medium",
+        "source_to_sink_summary": "The snippets job inserts github.ref_name into the shell script that chooses the destination JSON file. Triggers are push to master or develop and workflow_dispatch. The push filter fixes ref_name to those branch names, and a dispatched branch already supplies its own workflow file.",
+        "code_snippet": "    - name: Update snippets\n      run: |\n        if [ \"${{ github.ref_name }}\" = \"master\" ]; then\n          DEST_FILE=\"_data/snippets.json\"\n        else\n          DEST_FILE=\"_data/snippets_dev.json\"\n        fi\n        rm -f $DEST_FILE\n        CHALLENGES=$(ls juice-shop/data/static/codefixes/*.info.yml | xargs -n 1 basename | sed 's/\\.info\\.yml//' | jq -R . | jq -s -c '{\"challenges\": .}')\n        echo $CHALLENGES > $DEST_FILE"
+      },
+      "agreement_status": "DISAGREE \u2014 PRIORITY HUMAN REVIEW",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "juice-shop-050",
+      "file": ".github/workflows/update-challenges-www.yml",
+      "line": 28,
+      "cwe": "CWE-78",
+      "ruleId": "yaml.github-actions.security.run-shell-injection.run-shell-injection",
+      "code_snippet": "22|        ref: master\n23|    - name: Check out juice-shop source\n24|      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 #v7.0.1\n25|      with:\n26|        path: juice-shop\n27|    - name: Update challenges.yml\n28|      run: |\n29|        if [ \"${{ github.ref_name }}\" = \"master\" ]; then\n30|          DEST_FILE=\"_data/challenges.yml\"\n31|        else\n32|          DEST_FILE=\"_data/challenges_dev.yml\"\n33|        fi\n34|        rm -f $DEST_FILE",
+      "subagent_a": {
+        "draft_label": "TP",
+        "confidence": "medium",
+        "source_to_sink_summary": "The Update challenges.yml step interpolates ${{ github.ref_name }} into if [ \"${{ github.ref_name }}\" = \"master\" ]. That expansion happens in the run script rather than through an environment variable. workflow_dispatch is enabled, so the ref name is not limited to the two push branches.",
+        "code_snippet": "22|        ref: master\n23|    - name: Check out juice-shop source\n24|      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 #v7.0.1\n25|      with:\n26|        path: juice-shop\n27|    - name: Update challenges.yml\n28|      run: |\n29|        if [ \"${{ github.ref_name }}\" = \"master\" ]; then\n30|          DEST_FILE=\"_data/challenges.yml\"\n31|        else\n32|          DEST_FILE=\"_data/challenges_dev.yml\"\n33|        fi\n34|        rm -f $DEST_FILE"
+      },
+      "subagent_b": {
+        "draft_label": "Info",
+        "confidence": "medium",
+        "source_to_sink_summary": "Update challenges.yml interpolates github.ref_name into a quoted shell test on line 29. On the push trigger the name can only be master or develop. The same workflow_dispatch limitation applies as on the snippets step: the actor who selects an arbitrary ref controls that ref's workflow.",
+        "code_snippet": "        ref: master\n    - name: Check out juice-shop source\n      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 #v7.0.1\n      with:\n        path: juice-shop\n    - name: Update challenges.yml\n      run: |\n        if [ \"${{ github.ref_name }}\" = \"master\" ]; then\n          DEST_FILE=\"_data/challenges.yml\"\n        else\n          DEST_FILE=\"_data/challenges_dev.yml\"\n        fi\n        rm -f $DEST_FILE\n        cp juice-shop/data/static/challenges.yml $DEST_FILE\n    - name: Update tags.yml"
+      },
+      "agreement_status": "DISAGREE \u2014 PRIORITY HUMAN REVIEW",
+      "matthew_label": "",
+      "frederico_label": ""
+    }
+  ]
+}

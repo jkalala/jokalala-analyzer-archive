@@ -1,0 +1,1 @@
+critical bundles/extensions/xss/src/main/java/org/apache/sling/xss/impl/XSSAPIImpl.java:65 CWE-611 finding

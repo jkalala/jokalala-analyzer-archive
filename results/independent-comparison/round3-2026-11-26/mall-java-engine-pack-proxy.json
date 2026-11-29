@@ -1,0 +1,38 @@
+{
+  "engine": "runJavaFlow + analyzeJavaProject (per-dir)",
+  "mallRoot": "C:\\Users\\joaqu\\jokalala\\sprint-p2-wt\\benchmarks\\independent-comparison\\round3-2026-11-26\\mall",
+  "files": 519,
+  "totalFindings": 2,
+  "hist": {
+    "CWE-338": 2
+  },
+  "triage": {
+    "labelFile": "C:\\Users\\joaqu\\Downloads\\jokalala-tests (2)\\round2\\triage-app3\\sheet_labeled.csv",
+    "labeled": 0,
+    "tp": 0,
+    "low": 0,
+    "fp": 0,
+    "unlabeled": 2,
+    "precTp": null,
+    "precTpLow": null
+  },
+  "findings": [
+    {
+      "file": "mall-portal/src/main/java/com/macro/mall/portal/service/impl/UmsMemberCouponServiceImpl.java",
+      "base": "UmsMemberCouponServiceImpl.java",
+      "line": 91,
+      "cwe": "CWE-338",
+      "message": "",
+      "src": "flow"
+    },
+    {
+      "file": "mall-portal/src/main/java/com/macro/mall/portal/service/impl/UmsMemberServiceImpl.java",
+      "base": "UmsMemberServiceImpl.java",
+      "line": 113,
+      "cwe": "CWE-338",
+      "message": "",
+      "src": "flow"
+    }
+  ],
+  "labeledRows": []
+}

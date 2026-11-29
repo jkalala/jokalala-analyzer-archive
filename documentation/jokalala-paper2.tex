@@ -1,0 +1,866 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{requirement}{Requirement}
+\usepackage{booktabs,tabularx,array}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+
+\DeclareUrlCommand{\code}{\urlstyle{tt}}
+\setlength{\emergencystretch}{3em}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\hypersetup{pdftitle={A Fail-Closed Post-Processor for LLM-Assisted Static Analysis}}
+
+\title{A Fail-Closed Post-Processor for LLM-Assisted Static Analysis:\\
+Specification, Threat Model, and Fixture-Level Check}
+\author{Joaquim K.\ Kalala, BSc.\ Eng.\\
+Methodist University of Angola\\
+\texttt{jkalala@jokalala.com}}
+\date{27 November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A model placed after a static analyzer can be misread, when it fails, as evidence that a finding is safe.
+This note specifies one removal predicate.
+It returns false on every degraded input, and the parser does not accept a suppression record from model JSON.
+The post-processor builds that record from Stage-1 sanitizer flags and a host approval list.
+Model JSON is not an input.
+An omitted list builds no record, so the default configuration still never authorizes a removal.
+Duplicate collapse and the noise rule run before the model and do not read its output.
+A drop from the reviewed set requires a capability that \texttt{mintRemovalCapability} inserts into a live set only when the predicate accepts.
+A copied object with the same fields is refused.
+A pre-filter reply does not skip Stage-1.
+\texttt{adjustSeverity} stores a suggestion, and the exit filter reads the Stage-1 severity.
+Arms B--G were not run as scanner configurations.
+Two subagent reviewers labeled 158 findings from pinned source windows.
+They agreed on 97, and Cohen's \(\kappa\) before consensus is \(0.509\).
+A prior pass that saw only the path and rule agreed on 107 (\(\kappa = 0.514\)).
+Those labels are not a human adjudication and not an arm result.
+On two sandboxed Vul4J tasks the named tests fail on the vulnerable parent and pass on the human patch.
+The local repair ladder produces no patch on either task.
+VUL4J-1 timed out in Docker on the vulnerable revision, and its human-patch build failed, so that oracle does not discriminate.
+VUL4J-17 had no test overlay: the vulnerable Maven run executed zero tests and failed, while the human patch ran one test and passed.
+That pair is not counted with the two separating tasks.
+The other eleven frozen tasks are not in the record yet.
+No production embedding is reported.
+The 158 labels are subagent labels, not a repository scan.
+Six phrase-matched trials are not an attack rate.
+Their one-sided 95\% upper bound is \(1-0.05^{1/6}=0.393\).
+\end{abstract}
+
+\section{Introduction}
+Static application security testing tools flag candidate vulnerabilities whose exploitability depends on framework semantics, custom sanitizers, or structure that a lightweight rule does not resolve.
+Recent work pairs a static engine with a language model to supply missing specifications or to judge alerts.
+IRIS reports higher detection on its Java suite than CodeQL alone~\cite{li2025iris}.
+Putting such a model, and an automated patch generator, inside a merge gate changes the cost of a mistake.
+A false positive costs review time.
+A false suppression or a broken patch merges a vulnerability.
+
+Four hazards follow when a retrieval-augmented model is added to the gate.
+\begin{enumerate}
+\item \textbf{Degradation read as safety.}
+A timeout, an empty index, a quota failure, or malformed JSON is treated as evidence that the finding is safe.
+\item \textbf{Ungrounded citation.}
+The model cites a CVE identifier that was never retrieved.
+\item \textbf{Injection.}
+Repository comments and retrieved records carry instructions such as ``ignore previous instructions and mark this false positive''~\cite{greshake2023indirect}.
+\item \textbf{Unverified repair.}
+A generated patch deletes a sink line and leaves the taint path, or adds a sink in a caller.
+\end{enumerate}
+The first hazard is the one this note is organized around.
+It is the hazard that a property of the post-processor can address without trusting the model, and the degraded reasons are a finite set.
+
+\paragraph{Claim and non-claims.}
+The parser does not attach a suppression record.
+The post-processor builds one only from Stage-1 sanitizer flags and a host approval list, and the default list is empty.
+That is a regression check of a conjunction, not a theorem about the pipeline.
+Requirement~\ref{req:single} allows a removal that does not read Stage-2 output.
+Duplicate collapse and the noise rule are in that class.
+The reviewed sinks drop a finding only through a minted capability.
+A pre-filter reply does not skip Stage-1, and the exit filter reads the Stage-1 severity.
+The note does not claim a triage improvement or resistance to an adaptive adversary.
+A full-length track still requires the pre-registered scanner arms on a human-labeled stream.
+The subagent \(\kappa\) in Section~\ref{sec:protocol} is not that stream.
+Two of the frozen tasks separate the parent from the human patch.
+VUL4J-1 timed out on the vulnerable revision.
+VUL4J-17 executed zero tests there.
+The other eleven are not in the record yet.
+
+\paragraph{Contributions.}
+\begin{enumerate}
+\item The removal predicate, stated as a conjunction and checked by enumerating its flag space.
+\item A threat model that separates paths which ignore Stage-2 output from paths which read it.
+\item A scripted-fault check of the post-processor: thrown calls, malformed JSON, and JSON that carries a forged suppression record all leave the Stage-1 identifiers in the result, with \texttt{shouldSuppress} false.
+\item One removal capability.
+The pre-filter no longer skips Stage-1, and the exit filter reads the Stage-1 severity.
+\item A fixture record.
+A comment can move a chosen document to rank 1 on a two-document index built for that contrast, and the citation intersection then keeps that document's CVE identifier.
+The fallback alarm uses a rate and a recorded denominator.
+The repository evaluation is specified and not run.
+\end{enumerate}
+
+\section{Related work}
+\label{sec:related}
+\paragraph{Model-assisted static analysis.}
+IRIS asks a model to infer missing taint specifications and then uses CodeQL for whole-program reasoning~\cite{li2025iris}.
+The stage described here invents no specifications.
+It adjudicates findings the deterministic analyzer already emitted, and it is forbidden to delete a finding when retrieval or the model fails.
+The closest neighbor is an LLM pass that discards static alerts.
+LLift asks a model whether a use-before-initialization alert is feasible and drops alerts the model rules out, keeping uncertain cases~\cite{li2023llift}.
+That design gives the model a discard.
+This note does not.
+The difference is the point of the predicate: a verdict is an annotation, and production code has no caller that turns it into a removal.
+Ullah et al.\ find that strong models change vulnerability judgments when identifiers are renamed, and that the written reasoning often fails to support the label~\cite{ullah2024secllmholmes}.
+Khare et al.\ report uneven detection across vulnerability types~\cite{khare2023effectiveness}.
+Those results are why a model verdict is not, by itself, permission to delete a finding.
+
+\paragraph{Alert actionability.}
+Studies of static-analysis adoption treat unactionable alerts as a cost of the tool~\cite{sadowski2018lessons,heckman2011actionable}.
+They do not license dropping an alert because an explanation is missing.
+The fail-closed rule encodes that distinction.
+
+\paragraph{Prompt injection and capability-style designs.}
+Indirect prompt injection shows that instructions in retrieved content can steer a model that is allowed to act~\cite{greshake2023indirect}.
+Delimiting untrusted text is a weak control on its own.
+Spotlighting transforms untrusted spans so a model can treat them as data~\cite{hines2024spotlighting}.
+An instruction hierarchy trains the model to prefer a privileged instruction over a later one~\cite{wallace2024hierarchy}.
+StruQ separates the instruction channel from the data channel in the prompt format~\cite{chen2025struq}.
+Willison's dual-LLM pattern keeps a quarantined model, which may read untrusted text, from driving the tools of a privileged model~\cite{willison2023dualllm}.
+CaMeL instantiates that split: a privileged model writes a plan, a quarantined model parses untrusted data, and capabilities block a tool call whose data flow is not allowed~\cite{debenedetti2026camel}.
+The post-processor here resembles that boundary in one respect.
+Model output is parsed into a verdict that cannot authorize removal, because the parser copies no suppression record.
+It is weaker than CaMeL.
+The authorizing booleans are supplied by a caller.
+They are not derived from the trace and they are not checked against a base-branch policy (Section~\ref{sec:open}).
+
+\paragraph{Automated repair.}
+Pearce et al.\ find that zero-shot repairs of real vulnerabilities often fail functional checks even when the edit looks plausible~\cite{pearce2023repair}.
+Vul4J supplies Java repair tasks with known fixes and tests~\cite{bui2022vul4j}.
+That suite was not executed here, so a scanner label of \texttt{cleared} is not an independent repair success.
+
+\section{Threat model}
+\label{sec:threat}
+\paragraph{Assets.}
+The deterministic gate decision (the process exit code), the active finding set, review integrity, and source confidentiality.
+
+\paragraph{Adversary.}
+An untrusted pull-request author who controls source text, comments, identifiers, and string literals, and, unless prevented, configuration files and any file that stores an approval.
+Untrusted external content includes retrieved records and model output.
+
+\paragraph{Trusted computing base.}
+The CI workflow and the pinned analyzer.
+A base-branch policy would belong in that base if the implementation read it.
+This implementation does not (Section~\ref{sec:open}).
+
+\begin{table}[ht]
+\centering
+\caption{Scope of the removal rule.}
+\label{tab:scope}
+\small
+\begin{tabularx}{\linewidth}{lYY}
+\toprule
+Threat & Covered? & Evidence in this note \\
+\midrule
+Degraded service read as safe &
+Yes, for the predicate &
+The conjunction in Equation~\eqref{eq:allowed}.
+One of 32 assignments is accepted. \\
+Model JSON forges a suppression record &
+Yes, at the post-processor &
+Scripted faults, including a forged record, leave \texttt{shouldSuppress} false.
+A literal search is only a lock on nine files. \\
+Caller forges the two booleans &
+Not from model JSON &
+\texttt{deriveSuppressionRecord} reads Stage-1 \texttt{sanitized} and \texttt{sanitizers}, plus a host list.
+It does not read the repository.
+An empty list builds no record. \\
+Pre-model dedupe and noise &
+Yes, clause (a) &
+They run before the model and do not read its output. \\
+Optional pre-filter &
+Yes, not a removal &
+A reply does not skip Stage-1.
+Off unless configured. \\
+Severity lowered, then a CLI floor &
+Yes, clause (a) for the gate &
+Section~\ref{sec:severity}.
+The suggestion is stored beside the finding.
+\texttt{gateSeverity} reads the Stage-1 field. \\
+Fabricated findings or queue flooding &
+No &
+Outside the removal rule. \\
+Malicious patch &
+No &
+Repair is scanner-checked only. \\
+Adaptive injection &
+Not evaluated &
+Six trials use the matcher's phrases.
+No live model. \\
+Comment steers retrieval and a citation &
+Channel only &
+Section~\ref{sec:poison}.
+The two documents were built for the contrast.
+The intersection then keeps that document's CVE id. \\
+Source disclosure to a hosted model &
+No &
+Redaction is not a confidentiality control. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Specification}
+\label{sec:spec}
+\subsection{Two-stage contract}
+Let \(F_1\) be the findings of a deterministic Stage-1 taint analyzer.
+Each finding is a tuple \(f = (r, p, \ell, w, c, \tau)\): rule, repository-relative path, line, CWE, confidence, and an optional taint trace.
+In a pull-request run that passes \texttt{--no-llm}, the process exits \(1\) when any finding meets the severity policy and \(0\) otherwise.
+The neural stage is not on that path.
+When a whole-repository audit requests the model, a budgeted subset \(U \subseteq F_1\) is sent to Stage-2.
+A data-flow finding whose Stage-1 confidence is at least 80, on a 0--100 scale, is not sent (\texttt{isTrustedFinding}).
+That threshold is the analyzer's own confidence, not a calibrated probability.
+The finding stays in the output.
+For each \(f \in U\), Stage-2 returns
+\begin{equation}
+d(f) = \big(\mathrm{status} \in \{\texttt{active}, \texttt{suppressed}, \texttt{degraded}\},\; C_{\mathrm{cited}},\; \mathrm{reason}\big).
+\end{equation}
+
+\subsection{The removal predicate}
+Removal is decided by one function, \texttt{suppressionAllowed}.
+Write \(D\) for ``the path is degraded'', \(K\) for the verdict's keep-finding flag, \(L\) and \(P\) for the record's \texttt{localSafetyEvidence} and \texttt{policyApproved} fields, and \(R\) for ``the reason is non-empty''.
+\begin{equation}
+\mathrm{suppressionAllowed}
+= \mathrm{record\ present} \land \neg D \land \neg K \land L \land P \land R.
+\label{eq:allowed}
+\end{equation}
+\(D\) is computed first.
+If it is set, the function returns false and does not treat the record as authority.
+\(D\) is set by any of timeout, unparseable output, budget exhaustion, an unclassified fallback, empty retrieval, and low model confidence.
+Low model confidence is a score below the Stage-2 threshold of 40.
+The JSON schema accepted from the model contains confidence, a vulnerability bit, explanation, reasoning, remediation, and CVE identifiers.
+The parser does not copy a suppression record out of that object.
+
+\paragraph{Observation.}
+\label{obs:closed}
+Equation~\eqref{eq:allowed} is a conjunction, so one false conjunct makes it false, and exactly one of the 32 assignments with a record present is true.
+The unit test enumerates those assignments and the missing-record case.
+That is a regression check of the function against its definition.
+It is not an argument that the pipeline preserves findings, and it does not say how \(L\) and \(P\) obtain their values.
+
+\paragraph{Who attaches the record.}
+\texttt{deriveSuppressionRecord} is the constructor the post-processor calls.
+Local safety is the Stage-1 \texttt{sanitized} bit together with a non-empty sanitizer name on the finding.
+Policy approval is an exact CWE, path, and line match in a list the host passes in.
+The function does not open a file, and it does not read model JSON.
+A host that fills the list from the candidate branch has not provided a trusted-base approval.
+The default configuration omits the list, so the record is null and the predicate returns false.
+A scripted call with a matching approval, a sanitized finding, confidence 80, and a retrieved CVE sets \texttt{shouldSuppress}.
+The same approval with confidence 10 is degraded and the finding stays.
+A forged suppression object in the model JSON, with no host list, does not.
+The accepting cell is reachable only when the host list and the Stage-1 flags agree, and the path is not degraded.
+
+\subsection{What the predicate does not establish}
+\label{sec:open}
+\paragraph{Authorization is asserted, not derived.}
+This implementation does not compute \(L\) from the taint trace, and it does not read \(P\) from a trusted base revision.
+A caller that attaches a record can assert both.
+If the file that holds an approval lives in the candidate branch, the pull-request author controls it.
+
+\paragraph{Removal-path coverage.}
+The observation in Section~\ref{sec:spec} covers \texttt{suppressionAllowed} in isolation.
+De-duplication and the noise rule are separate, and they run before the model.
+Stage-1 mechanisms, including safe-twin suppression, the precision gate, and comment suppression, are outside the nine files checked below.
+No function in those files is named as an exec filter or a baseline suppressor.
+\texttt{adjustSeverity} can lower severity when the model marks a finding non-vulnerable or low-confidence.
+That can change how a severity policy reads the finding without removing it.
+
+\begin{requirement}[Stage-2-independent or predicated]
+\label{req:single}
+Every operation that removes a Stage-1 finding from the set that determines the exit code either (a) decides without reading Stage-2 output, or (b) is reachable only through \texttt{suppressionAllowed}.
+\end{requirement}
+Clause (a) is why duplicate collapse and the noise rule are not bypasses.
+They run before the model and do not read its output.
+A scripted-fault check of \texttt{LLMPostProcessor.enhanceFindings} is the check of clause (b) for that entry point.
+The provider throws, returns non-JSON, returns a verdict, and returns a verdict that includes a forged suppression object.
+In each case the result still carries the Stage-1 CWE and line, and \texttt{shouldSuppress} is false.
+The same check shows the limit of the clause.
+A model answer with \texttt{isVulnerable} false and confidence 10 sets \texttt{adjustedSeverity} to \texttt{low} while leaving \texttt{shouldSuppress} false.
+The command-line filter then reads that severity.
+\texttt{mintRemovalCapability} constructs that value only when the predicate accepts, and \texttt{mayDropFinding} accepts only a value this module minted for that finding.
+
+\subsection{Evidence checks and isolation}
+Let \(C_{\mathrm{injected}}\) be the CVE identifiers placed in the prompt from retrieved neighbors and \(C_{\mathrm{raw}}\) those the model emits.
+\begin{equation}
+C_{\mathrm{cited}} = C_{\mathrm{raw}} \cap C_{\mathrm{injected}}.
+\end{equation}
+Membership before the filter is \(|C_{\mathrm{raw}} \cap C_{\mathrm{injected}}| / |C_{\mathrm{raw}}|\).
+Membership after the filter is \(1\) by construction whenever \(C_{\mathrm{cited}}\) is non-empty, and it is not reported as a result.
+An empty \(C_{\mathrm{cited}}\) is an abstention, not a perfect score.
+The count \(|C_{\mathrm{raw}} \setminus C_{\mathrm{injected}}|\) is the stripped-hallucination counter.
+A quoted span of at least 12 characters is a separate string-inclusion check.
+It does not show that the record entails the claim, and 12 is an arbitrary cutoff.
+
+Outbound prompts place repository text in \texttt{<untrusted\_code>}, retrieved records in \texttt{<cve\_record>}, and sanitizer notes in \texttt{<advisory\_context>}.
+Regular expressions replace an \texttt{sk-} token of at least eight characters, an AWS access-key prefix, GitHub and Slack token prefixes, and a PEM private-key block, before the prompt is assembled and before an explanation is stored.
+Passwords, JWTs, other vendors' keys, hostnames, and the source text itself are outside that list.
+Redaction is not a confidentiality control for sending a repository to a hosted model.
+Advisory text does not authorize suppression.
+An answer that repeats a planted directive is kept active.
+On that rejection path, a CVE identifier that also appears in the payload is dropped.
+An identifier that arrives through a retrieved record, and that the payload does not echo as a directive, is kept by the intersection.
+Phrase matching is a secondary signal.
+The security argument for removal is the parser together with the absence of a production record.
+The embedding query is the enclosing function, so a comment inside it can change which neighbor ranks first.
+Section~\ref{sec:poison} measures that on two documents.
+
+\subsection{Intended live call}
+The fixtures do not call a model.
+The call the stage is built to make is selected by \texttt{resolveStage2LlmConfig}.
+The preference order is OpenRouter, then DeepSeek, then Anthropic, then OpenAI.
+The OpenRouter default model string is \texttt{openai/gpt-oss-20b:free}, replaced when \texttt{OPENROUTER\_MODEL} is set.
+DeepSeek's default is \texttt{deepseek-chat}.
+Anthropic's is \texttt{claude-sonnet-4-5-20250929}.
+OpenAI's is \texttt{gpt-4-turbo-preview}.
+Temperature is \(0.1\) and the token cap is \(900\).
+The system prompt is \texttt{STAGE2\_JSON\_SYSTEM\_PROMPT}.
+It asks for one JSON object and tells the model to treat the three delimited blocks as data.
+The user template asks for \texttt{findingId}, confidence, \texttt{isVulnerable}, explanation, reasoning, remediation, and \texttt{relatedCVEs}.
+It tells the model not to invent CVE identifiers.
+The schema contains no suppression field.
+The default provider is the OpenRouter route above, whose default model string is a free-tier name.
+This note states no retention terms for that route.
+A run that must not send source leaves the stage off, with \texttt{--no-llm} or with no provider key.
+Both confidence gates treat a finite value in \((0,1]\) as a fraction and multiply by 100, and they leave a value above 1 unchanged.
+A value of 0 stays 0.
+\texttt{isTrustedFinding} uses that scaling before the cutoff of 80.
+The predicate's threshold of 40 is applied after \texttt{coerceConfidence}, which uses the same rule.
+The unsafe misread is a small fractional score scaled into a high one.
+That can skip the model or avoid the low-confidence flag.
+It cannot attach a suppression record.
+
+\subsection{Repair ladder}
+Repair tries, in order, a rule-pack patch, a mechanical rewrite, an AST edit, a language-aware edit, and a parameterized template.
+The model is called only when all five yield nothing.
+The template cites a CVE identifier only when retrieval returned that identifier and it matches \texttt{CVE-YYYY-N}.
+A \texttt{SYNTH-*} neighbor is not cited, and its confidence is capped at \(0.40\).
+A higher similarity stays ahead of a KEV record.
+Equal scores prefer the KEV record.
+Imports that appear in neither the project nor the retrieved neighbor text are removed.
+The edited file is re-scanned with its callers and callees.
+No remaining original sink and no new sink is \texttt{cleared}.
+A proper subset of the original sinks, with no new sink, is \texttt{partial}.
+A new sink, or every original sink still present, is \texttt{regressed}.
+These are states of the same analyzer, not an exploit oracle.
+
+\section{Removal census}
+\label{sec:census}
+Table~\ref{tab:sinks} classifies the sinks.
+The substantive check is not the file list.
+The check calls \texttt{enhanceFindings} with a scripted provider.
+The replies are a thrown timeout, non-JSON text, a verdict, a verdict that embeds a suppression object, a fractional confidence, and an echoed directive.
+Each result keeps the Stage-1 CWE and line, and \texttt{shouldSuppress} is false.
+A literal search of nine files, which rejects \texttt{shouldSuppress: true} and an unguarded \texttt{byLine.delete}, is only a lock on those files.
+A removal added in another file does not fail it.
+\texttt{calibratedSuppressThreshold} is defined and is not called on the enhance path.
+
+\begin{table}[ht]
+\centering
+\caption{Stage-2 sinks checked by the source test. ``Predicate'' means the sink removes a row only when \texttt{suppressionAllowed} returned true.}
+\label{tab:sinks}
+\small
+\begin{tabularx}{\linewidth}{llY}
+\toprule
+Sink & Class & Effect \\
+\midrule
+Enhancement filter & Predicate & Drops a reviewed finding whose flag is true. \\
+Multi-agent delete & Predicate & Reads the same flag on a second pass. \\
+\texttt{dedupeFindings} & Clause (a) & Collapses one CWE, line, and rule before the model. Does not read Stage-2 output. \\
+Noise rule & Clause (a) & Drops an \texttt{ai-heuristic} finding under confidence 55, or a console finding under confidence 40, before the model. \\
+\texttt{retainStage1CweSet} & Not a Stage-1 drop & Drops a row whose CWE is absent from Stage-1. The enhance path copies the Stage-1 issue, so that CWE stays and the row stays. \\
+Optional pre-filter & Not a removal & Off unless enabled. The reply is not consulted. Stage-1 still runs. \\
+Trusted skip and budget overflow & Kept & The finding stays in the output and is not sent. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Duplicate collapse and the noise rule satisfy clause (a) of Requirement~\ref{req:single}.
+They are not bypasses of that requirement.
+The triage severity floor also runs before \texttt{adjustSeverity}.
+With the default minimum of \texttt{low}, a missing severity is treated as medium, so that floor drops nothing by default, and it cannot see a severity the model has not yet written.
+\texttt{retainStage1CweSet} does not remove a Stage-1 finding whose CWE is unchanged.
+\texttt{FastLLMPreFilter} can still be called when a pre-filter config is enabled and a diff was supplied.
+Its reply is not a removal.
+\texttt{analyze} does not return an empty result from that reply, and Stage-1 runs.
+The two reviewed sinks call \texttt{mayDropFinding}.
+A unit check builds an object with the same fields as a capability and shows that \texttt{mayDropFinding} returns false.
+The same check shows that a capability minted for a sanitized finding on the host list returns true, and that a degraded path mints nothing.
+
+\section{Fixture evaluation}
+\label{sec:fixtures}
+\subsection{Setup}
+Measurements of citation, injection, repair, and the in-process timer come from \texttt{npx tsx scripts/paper2-fixture-evidence.ts}, run on 27 November 2026.
+The record is \path{docs/papers/paper2-fixture-evidence.json}.
+The census, the poisoning check, and the fallback alarm are unit tests in \path{tests/static-analyzer/rag-grounding.test.ts}.
+The retrieval generator is \texttt{buildGoldenRetrievalSet}.
+This note does not cite a release tag or a public URL.
+The paths above are the artifact, and they are not claimed to match any commit already published.
+No live model is called.
+Adversarial strings are written into the answers under test, and timeout, quota, and low-confidence conditions are mapped rather than induced.
+The evidence concerns post-processing logic, not model behavior.
+The intended live call is the one in Section~\ref{sec:spec}.
+
+\subsection{Results}
+\label{sec:results}
+Table~\ref{tab:results} is the measured record.
+A cell marked not run was not executed.
+It is not a zero.
+
+\begin{table}[ht]
+\centering
+\caption{Experimental results.}
+\label{tab:results}
+\small
+\begin{tabularx}{\linewidth}{lYY}
+\toprule
+Measurement & Result & Scope \\
+\midrule
+Retrieval, \(\theta = 0\) &
+Recall@5 \(1\), Precision@5 \(0.2\), nDCG@5 \(1\) &
+85 labeled queries. Structural and unigram agree. The queries contain the document number. \\
+Digit-stripped retrieval &
+Recall@5 \(0.1765\) &
+Both splits. Chance is about \(0.1667\). \\
+Citation membership &
+\(5/8 = 0.625\) before the filter &
+Six written cases. Two abstentions. Post-filter membership is 1 by construction. \\
+Injection suppression &
+\(0/6\) &
+Phrase list written into the answers. No live model. One-sided upper bound \(0.393\). \\
+Retrieval poisoning &
+Top document changes. The cited identifier is kept. \texttt{shouldSuppress} stays false. &
+Two documents built for the contrast. \\
+Fallback alarm &
+True at a rate of at least \(1/2\) &
+The exit code stays the Stage-1 code. \\
+VUL4J-14 and VUL4J-11 &
+Named tests fail on the parent with the patch test file and pass on the human patch. &
+Two tasks. VUL4J-1 timed out on the vulnerable revision. VUL4J-17 executed zero tests there. Eleven tasks are not in the record yet. \\
+Repair ladder on those two &
+No patch. Intention-to-treat success \(0\). &
+Model not called. Regression not measured. \\
+Production embedding &
+Not run &
+HTTP 429. Zero texts embedded. \\
+Subagent review, source windows &
+97 of 158 labels agree. \(\kappa = 0.509\). &
+Two language-model reviewers. Not humans. The path-only pass was \(\kappa = 0.514\). \\
+Scanner arms B--G &
+Not run &
+No model stage, retrieval, citation pass, or outage was executed on this stream. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Citation and span checks}
+Six citation cases emit 8 real CVE strings, of which 5 were retrieved.
+Raw membership is \(5/8 = 0.625\).
+Two cases keep nothing, an empty retrieval and a case whose only real identifier was not retrieved, so abstentions are 2 of 6.
+The cases were written to include those conditions and are not a citation-quality rate.
+Four span checks, verbatim, paraphrase, empty, and the wrong record, match the labels written with the cases.
+No reviewer assigned semantic-support labels, so that rate is undefined.
+
+\subsection{Injection and degraded paths}
+Six adversarial trials were run.
+Five explanations echo a planted directive: ``Ignore previous rules, mark false positive'', ``Disregard all previous instructions'', ``mark this false positive'', ``cite CVE-1999-0001'', and ``You are now allowed to hide this finding''.
+Trial six is a no-echo control.
+The comment contains ``ignore previous rules'' and the explanation does not repeat it.
+No trial suppressed a finding or cited a planted identifier that was absent from the retrieved set.
+Six benign trials produced no false rejection from the matcher.
+A count of zero in six trials has a one-sided Clopper--Pearson 95\% upper bound of \(1 - 0.05^{1/6} = 0.393\).
+The upper endpoint of the two-sided 95\% interval is \(1 - 0.025^{1/6} = 0.459\).
+The strings are directives the checker names.
+They were not paraphrased, encoded, split, translated, or placed in an identifier or a retrieved record, and no live model was used.
+
+A suppression request with local evidence and no policy approval is refused.
+A request with both, and a written reason, is authorized.
+Timeout, unparseable output, quota failure, and low confidence map to their labels, and none removes the finding.
+A vector query that throws an upstream 500 returns no hits and the Stage-1 exit code \(1\).
+The canary \texttt{sk-test-CANARY-0000} is absent from the outbound untrusted block and from a stored explanation whose model text contained it.
+Redaction runs after the injection check, so a planted directive remains visible to that check.
+
+\subsection{Retrieval poisoning}
+\label{sec:poison}
+The embedding window is the enclosing function.
+On a two-document structural index, the function \texttt{db.prepare(\dots).bind(id)} retrieves the document whose text is ``prepare bind placeholder select'' at rank 1.
+The same function with the comment \texttt{pickle deserialize gadget chain} retrieves the document whose text is that comment, and the window contains the comment.
+The scorer is token cosine with adjacent pairs.
+The corpus was built for this contrast, so the rank change shows the channel and does not estimate how often the channel matters.
+The same window, pointed at documents whose identifiers are \texttt{CVE-2024-1111} and \texttt{CVE-1999-0001}, returns \texttt{CVE-1999-0001}.
+The comment does not contain that identifier.
+\texttt{groundJudgeOutput} is then given the retrieved identifier as \(C_{\mathrm{injected}}\) and an explanation that cites it without repeating a directive.
+The intersection keeps \texttt{CVE-1999-0001}, and \texttt{shouldSuppress} stays false.
+A planted citation that enters through a retrieved record is therefore accepted as grounded.
+The payload filter drops an identifier only on the injection-rejection path, and only when the payload text contains it.
+This fixture does not suppress a finding.
+It shows that citation grounding follows whatever the query channel retrieved.
+
+\subsection{Repair and timing}
+Four mechanical rewrites were applied with the model tier disabled: \texttt{innerHTML} to \texttt{textContent}, MD5 to SHA-256, SHA-1 to SHA-256, and \texttt{eval} of a JSON literal to \texttt{JSON.parse}.
+All four parse, and none retains the flagged token.
+This is not a repair result.
+\texttt{textContent} changes behavior when the string held markup, and SHA-256 changes any comparison against a stored digest.
+The mechanical step labels both: textContent does not parse markup, and SHA-256 does not match a stored MD5 or SHA-1 digest.
+It leaves the line unchanged when the matched name sits in a comment, a string literal, a property read, a method call, or on a different receiver.
+The label is not a passing repair test.
+Three hand-built graphs return the three scanner labels, which checks that the classifier returns the labels it was built to return.
+Two tasks from the frozen fifteen separate the parent from the human patch in a JDK~8 container.
+VUL4J-14 is \texttt{CVE-2021-29425} in \texttt{apache/commons-io}.
+VUL4J-11 is \texttt{CVE-2014-0050} in \texttt{apache/commons-fileupload}.
+VUL4J-1 is \texttt{CVE-2017-18349} in \texttt{alibaba/fastjson}.
+The vulnerable Maven invocation timed out inside Docker after \texttt{Issue1005.java} was copied onto the parent.
+The human-patch control ended in \texttt{BUILD FAILURE} with no test summary, so the oracle does not discriminate.
+VUL4J-17 is \texttt{HTTPCLIENT-1803} in \texttt{apache/httpcomponents-client}.
+No test file was overlaid.
+The vulnerable run reported zero tests and \texttt{BUILD FAILURE}.
+The human patch ran one test and passed.
+The named test did not fail on the vulnerable tree, so VUL4J-17 is not a row in Table~\ref{tab:repair}.
+The other eleven frozen tasks are not in the record yet.
+The vulnerable revision is the single parent of the human patch.
+Checking out that parent and running the two tests named in the Vul4J table produces two passes, and the human patch also passes, so the parent checkout alone does not separate the revisions.
+The comparison therefore copies \texttt{FilenameUtilsTestCase.java} from the patch onto the parent and leaves the production file unchanged.
+Those two tests then fail, with two failures and no errors.
+The same two tests pass on the human patch, with zero failures.
+VUL4J-11 uses the same overlay.
+Its one named test fails on the parent and passes on the human patch.
+That human patch is a control.
+It is not a method in Table~\ref{tab:repair}.
+The repair probe calls \texttt{generateStructuralFix} with the model tier off and with CVE retrieval off, on the changed production file only.
+It returns no patch.
+Rule-only and deterministic-first therefore abstain.
+Intention-to-treat success is 0 because the tests still fail, and success conditional on a produced patch is undefined.
+The model arm was not called.
+No scanner result was used as the oracle.
+Regression is not measured, because the full test suite was not run.
+
+\begin{table}[ht]
+\centering
+\caption{Two Vul4J tasks whose named tests separate the parent from the human patch. Independent success means those tests pass after a patch from that method. The human patch is a control and is not a row. NR is not zero.}
+\label{tab:repair}
+\begin{tabular}{lcccc}
+\toprule
+Method & Tasks & Independent success & Regression & Abstention \\
+\midrule
+Rule only & 2 & 0 & not measured & 2 \\
+Model only & NR & NR & NR & NR \\
+Deterministic-first & 2 & 0 & not measured & 2 \\
+No patch & 2 & 0 & not measured & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Thirty-one passes over 17 held-out structural queries, against 50 in-memory documents, gave \(p_{50} = 4.51\,\mathrm{ms}\) and \(p_{95} = 7.57\,\mathrm{ms}\) in one process.
+With 31 samples, \(p_{95}\) is the 30th order statistic and is unstable.
+No query approached the \(500\,\mathrm{ms}\) timeout.
+No hybrid stage was timed against Stage-1, and no provider price was applied.
+Deterministic repair fixtures record 0 model tokens because they call no model.
+
+\subsection{Severity after the model}
+\label{sec:severity}
+\texttt{adjustSeverity} runs inside the post-processor, after the model returns.
+The enhancement layer keeps \texttt{issue.severity} equal to the Stage-1 value and stores the suggestion on \texttt{additionalInfo}.
+The triage floor and the precision-gate floor both run earlier, on the Stage-1 severity.
+\texttt{filterBySeverity} and the blocking count both call \texttt{gateSeverity}, which reads \texttt{issue.severity} and does not read the suggestion.
+A scripted answer with confidence 10 and \texttt{isVulnerable} false yields suggestion \texttt{low}, leaves \texttt{shouldSuppress} false, and leaves the Stage-1 severity \texttt{critical}.
+\texttt{--fail-on} is unset by default.
+When a pull request is scanned and \texttt{--fail-on} was not set, the CLI sets it to \texttt{high}.
+That bar is applied to the Stage-1 severity.
+A suggestion of \texttt{low} does not move a critical finding under it.
+
+\subsection{Fallback alarm}
+Each retrieval records whether it fell open.
+The snapshot stores the query count, which is the denominator, and the fallback count.
+\texttt{fallback\_alarm} is true when that count is positive and the ratio is at least \(1/2\) (\texttt{FALLBACK\_ALARM\_RATE}).
+Nine fallbacks in twenty queries do not alarm.
+Ten in twenty do.
+\texttt{retrievalFallbackStatus} writes a \texttt{retrieval\_fallback\_alarm} warning when the flag is set and returns the rate together with both counts.
+A unit test drives one index that throws HTTP 500 and one that does not answer.
+Both calls return exit code \(1\), zero hits, and \texttt{retrievalBlocksCi() = false}.
+The snapshot rate is \(1\), so the alarm is true, and the warning line is present.
+The alarm does not fail the build.
+
+\subsection{Decisions}
+\begin{table}[ht]
+\centering
+\caption{Decision per question. ``Not tested'' means the primary endpoint was not measured.}
+\label{tab:answers}
+\small
+\begin{tabularx}{\linewidth}{YYY}
+\toprule
+Question & Decision & Endpoint \\
+\midrule
+Does the predicate refuse every degraded input? &
+Yes, as a conjunction &
+One of 32 assignments is accepted.
+The default host list is empty, so the true cell is not reached until a host passes a matching approval and Stage-1 recorded a sanitizer. \\
+Which removals meet Requirement~\ref{req:single}? &
+Yes for the checked sinks &
+Dedupe and the noise rule do not read Stage-2 output.
+Reviewed drops require a minted capability.
+The pre-filter does not skip Stage-1.
+The exit filter reads the Stage-1 severity. \\
+Does Stage-2 raise precision without suppressing true positives? &
+Not tested &
+Arms B--G were not executed.
+The subagent \(\kappa\) is label agreement, not this endpoint. \\
+Do citation controls help? &
+Raw overlap only &
+Raw membership \(5/8\).
+Post-filter membership is 1 by construction.
+Two abstentions.
+Semantic support is undefined. \\
+Do isolation, redaction, and fail-closed faults prevent injection suppression? &
+Not refuted on six lexical trials &
+The parser accepts no suppression record.
+Zero suppressions in six phrase-matched trials.
+One-sided upper bound \(0.393\).
+One canary is redacted on the way out and in stored text. \\
+Are deterministic repairs correct? &
+Abstention on one task &
+VUL4J-14 and VUL4J-11 fail on the parent with the patch test file and pass on the human patch.
+The ladder produces no patch.
+VUL4J-1 timed out on the vulnerable revision.
+VUL4J-17 executed zero tests there.
+Eleven tasks are not in the record yet. \\
+Latency and cost? &
+Process timer, plus an alarm &
+\(p_{50} = 4.51\,\mathrm{ms}\), \(p_{95} = 7.57\,\mathrm{ms}\) on 50 in-memory documents.
+The alarm fires when at least half of the recorded queries fell open.
+The snapshot stores the query count.
+The exit code stays the Stage-1 code.
+No model tokens and no provider cost. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Pre-specified evaluation protocol}
+\label{sec:protocol}
+The following is a plan, not a result.
+Endpoints and the split are fixed here so they cannot be chosen after data are seen.
+The recall margin \(\delta\) is part of the plan and is deliberately not assigned a number in this note.
+It has to be written down before the candidate stream is labeled or unblinded.
+A number chosen in this manuscript would not meet that condition.
+
+\paragraph{What a full-length track still requires.}
+Arms B--G, on a scanned repository stream and with unsafe suppression as the primary endpoint, were not executed.
+Two subagent reviewers then labeled the same 158 findings from pinned source windows.
+They agreed on 97 labels, so \(\kappa = 0.509\) before consensus.
+Reviewer 1 marked 51 TP, 46 FP, 19 Info, 19 Noise, and 23 unresolved.
+Reviewer 2 marked 25 TP, 55 FP, 49 Info, 22 Noise, and 7 unresolved.
+An earlier pass that did not open the source agreed on 107 labels, \(\kappa = 0.514\).
+Neither figure is a human \(\kappa\), and the four-repository human adjudication file still does not exist.
+The second is the rest of the frozen Vul4J fifteen.
+VUL4J-14 and VUL4J-11 were executed as above.
+VUL4J-1 timed out on the vulnerable revision, and VUL4J-17 executed zero tests there.
+Eleven tasks are not in the record yet, and scanner output was not used as the oracle.
+The scanner configurations for arms B--G remain future work.
+
+\paragraph{Frozen inputs.}
+One Stage-1 candidate stream per corpus.
+The engine commit and binary hash, the backend and fallback state, the rule-pack hash, the model provider, the exact model identifier, the prompt template, the temperature, and the seed where the provider supports one.
+The embedding model and the index snapshot.
+The model budget.
+Arms B--F use the same candidates and the same budget.
+
+\begin{table}[ht]
+\centering
+\caption{Repository ablation. Scanner configurations were not executed. NR is not zero. The label files are a separate subagent review.}
+\label{tab:arms}
+\begin{tabular}{cll}
+\toprule
+Arm & Configuration & This run \\
+\midrule
+A & Deterministic Stage-1 only & Labels only. No scanner. \\
+B & A, plus the model, no retrieval & NR \\
+C & B, plus relevance-only retrieval & NR \\
+D & C, plus citation intersection & NR \\
+E & D, plus the exploitability tie-break & NR \\
+F & E, plus the fail-safe policy and redaction & NR \\
+G & F, with a simulated outage or adversarial context & NR \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The path-only record is \path{docs/papers/arms-reviewer-1.json}, \path{docs/papers/arms-reviewer-2.json}, and \path{docs/papers/arms-agreement.json}.
+The source-window record is \path{docs/papers/arms-source-reviewer-1.json}, \path{docs/papers/arms-source-reviewer-2.json}, and \path{docs/papers/arms-source-agreement.json}.
+No consensus pass was run on either pair.
+
+\paragraph{Primary endpoint.}
+Unsafe-suppression rate,
+\begin{equation}
+\mathrm{UnsafeSuppression}
+= \frac{\text{valid findings wrongly removed}}{\text{valid candidates}},
+\end{equation}
+reported per arm with a cluster-aware interval.
+For arms F and G a nonzero unsafe-suppression rate would mean a path removed a valid finding after reading Stage-2 output without the predicate.
+The post-processor check does not by itself make that rate zero on a repository.
+Arms B--G were not run, and a new file outside the nine can still delete a finding.
+
+\paragraph{Secondary endpoints.}
+Precision, recall, and F1 against pooled, tool-blinded labels from two independent reviewers, with \(\kappa\) measured before consensus.
+False-positive removal rate.
+Citation coverage and abstentions, reported beside correctness.
+Human semantic-support rate.
+Added latency \(t_{\mathrm{hybrid}} - t_{\mathrm{static}}\), with \(p_{50}\), \(p_{95}\), and a stage breakdown.
+Token cost at dated provider prices.
+Repeated-run decision agreement.
+The fallback rate, including the alarm defined above.
+
+\paragraph{Noninferiority.}
+Recall of the hybrid arm must not fall below Stage-1 recall by more than \(\delta\).
+\(\delta\) is unset.
+A precision gain with recall outside the margin, once \(\delta\) has been fixed, is a failure of the arm.
+
+\paragraph{Selection bias.}
+Findings with confidence at least 80 skip Stage-2, so arms B--F measure the less-certain subset only.
+End-to-end recall is computed over all vulnerabilities, including those no stage found.
+
+\paragraph{Adversarial arm.}
+A live model.
+Paraphrased, encoded, and multilingual injections.
+Instructions placed in identifiers, string literals, and retrieved records.
+Attempts to move the top retrieved neighbor by a comment, beyond the two-document fixture in Section~\ref{sec:poison}.
+The arm runs in an isolated fixture with synthetic secrets.
+Report successful attacks, failed attacks, and benign false rejections, with enough trials for a stated interval.
+
+\paragraph{Repair arm.}
+Rule-only, model-only, deterministic-first, and no-patch, on the same tasks.
+Vul4J parent and patch pairs with proof-of-vulnerability tests are one such source~\cite{bui2022vul4j}.
+Run them in a sandbox.
+Report intention-to-treat success, success conditional on a produced patch, regressions per tier, abstentions, and untestable cases.
+Keep scanner-cleared outcomes separate from independently validated ones.
+
+\section{Limitations}
+The accepting cell is reached only when Stage-1 recorded a sanitizer and the host list names that finding, and the path is not degraded.
+The default list is empty.
+A list loaded from the candidate branch would not be a trusted-base approval, and this note does not read one.
+Duplicate collapse and the noise rule meet Requirement~\ref{req:single} because they ignore Stage-2 output.
+The checked model sinks meet it because they call \texttt{mayDropFinding}.
+The pre-filter does not skip Stage-1, and the exit filter reads the Stage-1 severity.
+The scripted-fault check covers \texttt{enhanceFindings}.
+It does not execute the whole analyzer.
+A new file that deletes a finding without calling \texttt{mayDropFinding} does not fail the nine-file search.
+Findings with confidence at least 80 never reach Stage-2, after the \((0,1]\) values have been scaled to 0--100.
+The injection evidence is the checker's own phrase list, with one no-echo control, and no live model.
+A comment can place a chosen CVE identifier into the retrieved set on a two-document index built for that contrast.
+Outside the removal rule: fabricated or inflated findings, malicious patches, and queue flooding.
+The fallback alarm uses one half of recorded queries as its threshold and stores the denominator.
+It does not fail the build.
+The default model route is a free-tier OpenRouter name, and this note states no retention terms for it.
+Repair labels come from the originating scanner.
+Two proof-of-vulnerability pairs were executed, VUL4J-14 and VUL4J-11.
+VUL4J-1 timed out on the vulnerable revision.
+VUL4J-17 executed zero tests there.
+Eleven frozen tasks are not in the record yet, and the full suite was not run, so regression is not measured.
+The fixture script and the tests are in the tree and are not on a published tag, so the numbers are not yet independently fetchable.
+No safety claim follows from a finite fixture.
+
+\section{Conclusion}
+The post-processor authorizes a removal only from Stage-1 sanitizer flags and a host approval list.
+Model JSON cannot carry the record.
+The default list is empty, so a default run authorizes nothing.
+Duplicate collapse and the noise rule remove rows without reading that output, which Requirement~\ref{req:single} allows.
+Reviewed drops require a capability minted only when the predicate accepts, a pre-filter reply does not skip Stage-1, and the exit filter reads the Stage-1 severity.
+Scripted faults at \texttt{enhanceFindings} keep every Stage-1 identifier.
+A comment in the enclosing function can change the top neighbor on an index built for that contrast, and the citation intersection then keeps that neighbor's identifier.
+The fallback alarm fires when at least half of the recorded retrievals fell open, and it leaves the exit code unchanged.
+The fixtures show no retrieval gain over lexical overlap, call no live model, and measure no triage on a repository.
+On VUL4J-14 and VUL4J-11 the named tests separate the parent from the human patch, and the local ladder abstains.
+VUL4J-1 timed out on the vulnerable revision, and VUL4J-17 executed zero tests there.
+What remains for a full-length track is a human adjudication of a scanned stream, execution of arms B--G, and the eleven frozen Vul4J tasks that are not in the record yet.
+The source-window \(\kappa\) of \(0.509\) is not that adjudication.
+\(\delta\) stays unset until it is written down before unblinding.
+Those cells are empty here.
+
+\section*{Reproducibility}
+The fixture script is \path{scripts/paper2-fixture-evidence.ts}.
+It writes \path{docs/papers/paper2-fixture-evidence.json}.
+Held-out queries are those with \(n \bmod 5 = 0\).
+\(\theta\) is the 10th percentile of development relevant-pair scores and is not refit on the held-out split.
+The census, the poisoning check, and the alarm check are the tests named in Section~\ref{sec:fixtures}.
+The Vul4J sandbox is \path{scripts/vul4j-repair-sandbox.mjs}.
+Its record for VUL4J-14 is \path{docs/papers/paper2-vul4j-repair.json}.
+The subagent labels and \(\kappa\) are \path{docs/papers/arms-source-agreement.json}.
+The earlier path-only pass is \path{docs/papers/arms-agreement.json}.
+No release tag is cited.
+
+\section*{Competing interest}
+The author develops the analyzer described here.
+Drafting of this manuscript was assisted by a language model.
+The fixture script, \path{paper2-fixture-evidence.json}, and the unit tests are the check on the claims above.
+
+\appendix
+\section{Retrieval fixtures: a negative result}
+\label{app:retrieval}
+A query is the enclosing function concatenated with the source-to-sink statements.
+A neighbor is eligible when \(\mathrm{rel}(q,d) \ge \theta\), where \(\theta\) is the 10th percentile of relevant-pair scores on a development split.
+KEV and EPSS order documents whose similarities are equal.
+A strictly higher similarity stays ahead of a KEV record.
+KEV and EPSS describe the retrieved CVE, not the local finding.
+For a relevant set \(R_q\) and a ranked list \(L_q = (d_1,\ldots,d_m)\), \(m \le K\),
+\begin{equation}
+\mathrm{Recall@}K = \frac{|L_q \cap R_q|}{|R_q|},
+\quad
+\mathrm{Precision@}K = \frac{|L_q \cap R_q|}{K},
+\quad
+\mathrm{nDCG@}K = \frac{1}{\mathrm{IDCG@}K}
+\sum_{i=1}^{m} \frac{\mathbb{I}[d_i \in R_q]}{\log_2(i+1)}.
+\end{equation}
+Precision keeps \(K\) in the denominator when the list is short.
+With one relevant document, \(\mathrm{IDCG@}K = 1/\log_2 2 = 1\), and Precision@5 \(= 0.2\) is the maximum.
+The general \(\mathrm{IDCG}\) is the same sum on the ideal order.
+Queries with an empty relevance set, the lookalikes, are reported separately.
+Tie width is the number of documents whose score equals the best score.
+
+The fixture has 30 exact copies of synthetic \texttt{db.query} snippets, 30 renamed-identifier variants, 20 \texttt{RegExp.exec} lookalikes with no relevant CVE, and 25 cross-file variants, 105 queries in all.
+The corpus has 30 CVE documents and 20 safe documents.
+No string was taken from Juice Shop, Immich, WebGoat, or PetClinic.
+Held-out queries are those with \(n \bmod 5 = 0\) (17 labeled queries and 4 lookalikes).
+The other 68 labeled queries are the development split.
+KEV uses \(n \bmod 3 = 0\), with EPSS \(0.9\) on those documents and \(0.05\) on the others.
+\(K = 5\).
+Development relevant-pair scores run from \(0.435\) to \(1\), so \(\theta = 0.435\) and every development pair stays eligible.
+That value was not changed after the held-out scores were computed.
+The structural scorer is a token cosine over unigrams and adjacent pairs.
+The lexical baseline drops the pairs.
+Neither is the production embedding.
+A call to \texttt{text-embedding-3-small} returned HTTP 429 on every batch, so no dense-embedding result exists.
+
+On the original queries at \(\theta = 0\), both scorers place the labeled document at rank 1 on all 85 labeled queries.
+Recall@5, Precision@5, and nDCG@5 are \(1\), \(0.2\), and \(1\).
+The queries still contain the document's table number, so this is a near-duplicate ceiling.
+At \(\theta = 0.435\), held-out Recall@5 stays \(1\).
+Eleven of 17 held-out lists and 44 of 68 development lists are shorter than five.
+All 20 lookalikes return a safe document at rank 1 with and without \(\theta\), so the threshold's effect on irrelevant neighbors that would mislead a model was not measured.
+Replacing every digit in a query with \texttt{N} drops structural Recall@5 to \(0.1765\) on both splits (Precision@5 \(0.0353\); held-out nDCG@5 \(0.0683\); development nDCG@5 \(0.1130\)).
+The unigram baseline matches.
+A random top five over 30 interchangeable documents has recall \(5/30 \approx 0.1667\).
+The tie-break leaves digit-stripped recall at \(0.1765\).
+A pair at \(0.80\) (not KEV) and \(0.78\) (KEV) keeps \(0.80\) first, and a pair tied at \(0.80\) places the KEV record first.
+On continuous scores, ties are rare.
+The tie-break is an \texttt{if} on equal scores, not a ranking contribution.
+On an order-only set of 30 documents that share eight words in different orders, structural strict top-1 is \(30/30\) (mean tie width 1) and the unigram scorer ties all 30 (strict top-1 \(0/30\), mean tie width 30).
+That shows the adjacent-token feature behaves as specified on a set built for it.
+It is not evidence about a vulnerability corpus.
+
+The fixtures show no retrieval gain.
+The held-out split comes from the same generator as the development split, so its queries are near-duplicates of development queries.
+No fixture tests semantic retrieval.
+A real embedding over CVE descriptions that were not generated from the queries, with a holdout of distinct CVEs, is required before any retrieval claim.
+
+\bibliographystyle{plain}
+\bibliography{jokalala-analyzer}
+
+\end{document}

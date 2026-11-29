@@ -1,0 +1,387 @@
+{
+  "id": "jokalala.sophisticated",
+  "name": "Jokalala Sophisticated JS/TS Sinks",
+  "version": "1.2.1",
+  "description": "Surface patterns for SSRF, NoSQL, SSTI, JWT confusion, XXE, mass assignment, CRLF, weak crypto, vm RCE, GraphQL depth — aligned with fixtures/js/sophisticated",
+  "author": "Jokalala",
+  "license": "MIT",
+  "rules": [
+    {
+      "id": "js-ssrf-fetch-var",
+      "cweId": "CWE-918",
+      "name": "fetch/axios with destination-shaped variable URL",
+      "category": "ssrf",
+      "severity": "high",
+      "languages": ["javascript", "typescript"],
+      "patterns": [
+        {
+          "type": "regex",
+          "value": "\\bfetch\\s*\\(\\s*(?:url|target|targetUrl|remoteUrl|webhookUrl|callbackUrl|hookUrl|notifyUrl|redirectUrl|proxyUrl|forwardUrl|destinationUrl|requestUrl)\\s*[,)]",
+          "flags": "gi"
+        },
+        {
+          "type": "regex",
+          "value": "axios\\.(?:get|post|put|delete|patch|head)\\s*\\(\\s*(?:url|target|targetUrl|remoteUrl|webhookUrl|callbackUrl|hookUrl|notifyUrl|redirectUrl|proxyUrl|forwardUrl|destinationUrl|requestUrl)\\s*[,)]",
+          "flags": "gi"
+        },
+        {
+          "type": "pattern-not",
+          "pattern": {
+            "type": "regex",
+            "value": "process\\.env\\.\\w+",
+            "flags": "g"
+          }
+        },
+        {
+          "type": "pattern-not",
+          "pattern": {
+            "type": "regex",
+            "value": "['\\\"`]https?://(?:localhost|127\\.0\\.0\\.1)",
+            "flags": "i"
+          }
+        },
+        {
+          "type": "pattern-not",
+          "pattern": {
+            "type": "regex",
+            "value": "fetch\\s*\\(\\s*['\\\"`]/(?!/)",
+            "flags": "g"
+          }
+        }
+      ],
+      "message": "Server-side request with a destination-shaped variable URL may enable SSRF when user input reaches the host",
+      "recommendation": "Allowlist hosts/schemes; block private IP ranges; never pass request-derived URLs directly to fetch/axios"
+    },
+    {
+      "id": "js-ssrf-user-controlled-url",
+      "cweId": "CWE-918",
+      "name": "User-controlled URL in outbound HTTP request",
+      "category": "ssrf",
+      "severity": "critical",
+      "languages": ["javascript", "typescript"],
+      "patterns": [
+        {
+          "type": "pattern-either",
+          "patterns": [
+            {
+              "type": "regex",
+              "value": "(?:fetch|axios\\.(?:get|post|put|delete))\\s*\\(\\s*req\\.(?:body|query|params)",
+              "flags": "gi"
+            },
+            {
+              "type": "regex",
+              "value": "(?:fetch|axios\\.(?:get|post|put|delete))\\s*\\(\\s*request\\.(?:body|query|params)",
+              "flags": "gi"
+            },
+            {
+              "type": "regex",
+              "value": "(?:fetch|axios\\.(?:get|post))\\s*\\(\\s*(?:webhook|callback|hook|notify|redirect|target|remote|proxy|forward|destination)[Uu]rl",
+              "flags": "g"
+            },
+            {
+              "type": "regex",
+              "value": "(?:fetch|axios\\.(?:get|post))\\s*\\(\\s*req\\.(?:body|query)\\.[\\w$]*(?:url|webhook|callback|redirect|target)",
+              "flags": "gi"
+            },
+            {
+              "type": "regex",
+              "value": "https?\\.(?:get|request)\\s*\\(\\s*\\{[^}]*(?:host|hostname)\\s*:",
+              "flags": "gi"
+            }
+          ]
+        }
+      ],
+      "message": "User-controlled destination used in server-side HTTP request — SSRF risk",
+      "recommendation": "Allowlist domains, block RFC1918/link-local IPs, disable redirects, and reject user-supplied schemes"
+    },
+    {
+      "id": "js-ssrf-env-base-user-path",
+      "cweId": "CWE-918",
+      "name": "User path/query on env-configured base URL",
+      "category": "ssrf",
+      "severity": "medium",
+      "languages": ["javascript", "typescript"],
+      "patterns": [
+        {
+          "type": "pattern-either",
+          "patterns": [
+            {
+              "type": "regex",
+              "value": "(?:fetch|axios\\.(?:get|post))\\s*\\(\\s*`[^`]*\\$\\{process\\.env\\.[^`]*\\}[^`]*\\$\\{(?:req\\.|request\\.)",
+              "flags": "gi"
+            },
+            {
+              "type": "regex",
+              "value": "(?:fetch|axios\\.(?:get|post))\\s*\\([^)]*\\+\\s*(?:req\\.|request\\.)",
+              "flags": "gi"
+            },
+            {
+              "type": "regex",
+              "value": "process\\.env\\.\\w+[\\s\\S]{0,200}(?:req\\.|request\\.)\\.(?:query|params|body)",
+              "flags": "gi"
+            }
+          ]
+        },
+        {
+          "type": "pattern-not",
+          "pattern": {
+            "type": "regex",
+            "value": "sanitize(?:Path|Url|URL)|validate(?:Url|URL|Host)|isAllowed(?:Host|Url|URL)",
+            "flags": "i"
+          }
+        }
+      ],
+      "message": "User-controlled path or query appended to env-configured base URL without validation",
+      "recommendation": "Allowlist path segments, reject .. and //, validate before fetch; prefer new URL(path, base) over string concat"
+    },
+    {
+      "id": "js-nosql-where-interp",
+      "cweId": "CWE-943",
+      "name": "MongoDB $where with interpolation",
+      "category": "injection",
+      "severity": "critical",
+      "languages": ["javascript", "typescript"],
+      "patterns": [
+        {
+          "type": "regex",
+          "value": "\\$where\\s*:\\s*[`'\\\"][\\s\\S]{0,120}\\$\\{",
+          "flags": "gim"
+        },
+        {
+          "type": "regex",
+          "value": "password\\s*:\\s*body\\.password",
+          "flags": "g"
+        }
+      ],
+      "message": "NoSQL operator / $where injection risk",
+      "recommendation": "Never pass raw objects or $where expressions from clients"
+    },
+    {
+      "id": "js-ssti-engine-compile",
+      "cweId": "CWE-1336",
+      "name": "Template engine compile of variable",
+      "category": "injection",
+      "severity": "critical",
+      "languages": ["javascript", "typescript"],
+      "patterns": [
+        {
+          "type": "regex",
+          "value": "(?:ejs|pug|Handlebars|handlebars)\\.(?:render|compile)\\s*\\(\\s*[A-Za-z_$][\\w$]*",
+          "flags": "g"
+        }
+      ],
+      "message": "Compiling a variable as template source enables SSTI",
+      "recommendation": "Use static templates; pass data as locals only"
+    },
+    {
+      "id": "js-jwt-alg-none",
+      "cweId": "CWE-347",
+      "name": "JWT algorithms include none or mixed HS/RS",
+      "category": "cryptography",
+      "severity": "high",
+      "languages": ["javascript", "typescript"],
+      "patterns": [
+        {
+          "type": "regex",
+          "value": "algorithms\\s*:\\s*\\[[^\\]]*none",
+          "flags": "gi"
+        },
+        {
+          "type": "regex",
+          "value": "algorithms\\s*:\\s*\\[[^\\]]*HS256[^\\]]*RS256",
+          "flags": "gi"
+        },
+        {
+          "type": "regex",
+          "value": "(?:jsonwebtoken|jwt)\\.decode\\s*\\(",
+          "flags": "g"
+        },
+        {
+          "type": "regex",
+          "value": "(?:jsonwebtoken|jwt)\\.verify\\s*\\(\\s*[A-Za-z_$][\\w$]*\\s*,\\s*[A-Za-z_$][\\w$]*\\s*\\)",
+          "flags": "g"
+        }
+      ],
+      "message": "JWT verification accepts unsafe algorithms or skips verify",
+      "recommendation": "Pin algorithms; never use jwt.decode for auth"
+    },
+    {
+      "id": "js-xxe-noent",
+      "cweId": "CWE-611",
+      "name": "libxmljs noent enabled",
+      "category": "xxe",
+      "severity": "critical",
+      "languages": ["javascript", "typescript"],
+      "patterns": [
+        {
+          "type": "regex",
+          "value": "noent\\s*:\\s*true",
+          "flags": "g"
+        }
+      ],
+      "message": "XML parser expands external entities (XXE)",
+      "recommendation": "Set noent: false and disable DTD loading"
+    },
+    {
+      "id": "js-header-crlf",
+      "cweId": "CWE-113",
+      "name": "Header concatenation",
+      "category": "injection",
+      "severity": "high",
+      "languages": ["javascript", "typescript"],
+      "patterns": [
+        {
+          "type": "regex",
+          "value": "setHeader\\s*\\(\\s*['\\\"]Set-Cookie['\\\"]\\s*,\\s*[^)]*\\+",
+          "flags": "g"
+        },
+        {
+          "type": "regex",
+          "value": "Content-Disposition['\\\"]\\s*,\\s*[^)]*\\+",
+          "flags": "g"
+        }
+      ],
+      "message": "Concatenating into HTTP headers risks CRLF injection",
+      "recommendation": "Reject CR/LF; use safe cookie helpers"
+    },
+    {
+      "id": "js-mass-assign-spread",
+      "cweId": "CWE-915",
+      "name": "Spread input into update",
+      "category": "authorization",
+      "severity": "high",
+      "languages": ["javascript", "typescript"],
+      "patterns": [
+        {
+          "type": "regex",
+          "value": "\\.(?:update|create|insert|upsert|values)\\s*\\([\\s\\S]{0,120}\\.\\.\\.(?:input|body|data|payload|req\\.body)",
+          "flags": "gim"
+        }
+      ],
+      "message": "Mass assignment via object spread into privileged update",
+      "recommendation": "Allowlist fields before persistence"
+    },
+    {
+      "id": "js-math-random-token",
+      "cweId": "CWE-338",
+      "name": "Math.random for security token",
+      "category": "cryptography",
+      "severity": "medium",
+      "languages": ["javascript", "typescript"],
+      "patterns": [
+        {
+          "type": "regex",
+          "value": "Math\\.random\\s*\\(\\s*\\)\\s*\\.toString\\s*\\(",
+          "flags": "g"
+        },
+        {
+          "type": "regex",
+          "value": "Math\\.floor\\s*\\(\\s*Math\\.random\\s*\\(",
+          "flags": "g"
+        },
+        {
+          "type": "regex",
+          "value": "createHash\\s*\\(\\s*['\\\"]md5['\\\"]",
+          "flags": "gi"
+        }
+      ],
+      "message": "Weak RNG or hash used for security-sensitive values",
+      "recommendation": "Use crypto.randomBytes / argon2/bcrypt; never Math.random for tokens"
+    },
+    {
+      "id": "js-vm-sandbox-escape",
+      "cweId": "CWE-95",
+      "name": "Node vm dynamic code execution",
+      "category": "injection",
+      "severity": "critical",
+      "languages": ["javascript", "typescript"],
+      "patterns": [
+        {
+          "type": "regex",
+          "value": "vm\\.(?:runInContext|runInNewContext|runInThisContext)\\s*\\(",
+          "flags": "g"
+        },
+        {
+          "type": "regex",
+          "value": "(?:new\\s+)?vm\\.Script\\s*\\(",
+          "flags": "g"
+        }
+      ],
+      "message": "Node vm APIs execute untrusted code and can escape sandboxes",
+      "recommendation": "Do not run user strings in vm; use isolated workers with no require/process"
+    },
+    {
+      "id": "js-graphql-no-depth-limit",
+      "cweId": "CWE-770",
+      "name": "GraphQL without depth/complexity limits",
+      "category": "availability",
+      "severity": "high",
+      "languages": ["javascript", "typescript"],
+      "patterns": [
+        {
+          "type": "regex",
+          "value": "graphql\\s*\\(\\s*\\{[\\s\\S]{0,160}source\\s*:\\s*(?:query|req\\.|body\\.|userQuery|input|source)\\b",
+          "flags": "gim"
+        },
+        {
+          "type": "regex",
+          "value": "validationRules\\s*:\\s*\\[\\s*\\]",
+          "flags": "g"
+        }
+      ],
+      "message": "GraphQL execution without depth/complexity limits enables resource exhaustion",
+      "recommendation": "Add graphql-depth-limit and complexity analysis to validationRules"
+    },
+    {
+      "id": "js-nosql-raw-body-query",
+      "cweId": "CWE-943",
+      "name": "Mongo find with raw request body",
+      "category": "injection",
+      "severity": "critical",
+      "languages": ["javascript", "typescript"],
+      "patterns": [
+        {
+          "type": "regex",
+          "value": "\\.(?:find|findOne|updateOne|deleteMany)\\s*\\(\\s*req\\.(?:body|query)\\s*\\)",
+          "flags": "g"
+        }
+      ],
+      "message": "Passing req.body into Mongo queries enables operator injection",
+      "recommendation": "Allowlist fields; coerce primitives with typeof === 'string'"
+    },
+    {
+      "id": "js-hmac-timing-compare",
+      "cweId": "CWE-208",
+      "name": "HMAC digest compared with ===",
+      "category": "cryptography",
+      "severity": "medium",
+      "languages": ["javascript", "typescript"],
+      "patterns": [
+        {
+          "type": "regex",
+          "value": "createHmac\\s*\\([\\s\\S]{0,500}?\\.digest\\s*\\([^)]*\\)\\s*===?",
+          "flags": "gim"
+        }
+      ],
+      "message": "Non-constant-time HMAC compare enables timing attacks",
+      "recommendation": "Use crypto.timingSafeEqual on Buffers"
+    },
+    {
+      "id": "js-cookie-crlf",
+      "cweId": "CWE-113",
+      "name": "Cookie value concatenation",
+      "category": "injection",
+      "severity": "high",
+      "languages": ["javascript", "typescript"],
+      "patterns": [
+        {
+          "type": "regex",
+          "value": "res\\.cookie\\s*\\(\\s*[^,]+,\\s*[^)]*\\+",
+          "flags": "g"
+        }
+      ],
+      "message": "Concatenating into cookie values risks CRLF / response splitting",
+      "recommendation": "Reject CR/LF; use signed cookie helpers"
+    }
+  ]
+}

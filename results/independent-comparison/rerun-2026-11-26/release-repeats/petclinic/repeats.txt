@@ -1,0 +1,25 @@
+﻿started_utc=2026-11-26T08:49:00.8439451Z
+binary=c:\Users\joaqu\jokalala\sprint-p2-wt\cli-rust\target\release\jokalala.exe
+version=jokalala 0.2.21
+repo=c:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\petclinic
+commit=500158f732419217507c7656904b8e6aa1bcc0d6
+argv=scan . --precision high --no-llm --output sarif --output-file <run-N.sarif>
+cache=file cache not flushed; cold and warm are not separated
+memory=peak WorkingSet64 of the jokalala process, sampled every 250 ms
+run=1 exit= wall_s=181.11 peak_working_set_mb=16.27
+run=2 exit= wall_s=181.039 peak_working_set_mb=16.2
+run=3 exit= wall_s=198.373 peak_working_set_mb=16.19
+run=4 exit= wall_s=172.72 peak_working_set_mb=16.2
+run=5 exit= wall_s=145.169 peak_working_set_mb=15.42
+run=6 exit= wall_s=152.401 peak_working_set_mb=15.6
+run=7 exit= wall_s=159.912 peak_working_set_mb=16.02
+note=process exit code was not stored; WaitForExit was added to the script after these seven runs
+sorted_wall_s=145.169 152.401 159.912 172.72 181.039 181.11 198.373
+median_wall_s=172.72
+nearest_rank_p95_wall_s=198.373
+spread_wall_s=53.204
+sorted_peak_working_set_mb=15.42 15.6 16.02 16.19 16.2 16.2 16.27
+median_peak_working_set_mb=16.19
+max_peak_working_set_mb=16.27
+percentile_rule=nearest rank, ceil(0.95*7)=7, so the 95th percentile of these seven samples is the largest sample
+repos_not_repeated=juice-shop immich webgoat

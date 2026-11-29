@@ -1,0 +1,31 @@
+$ C:\Users\joaqu\jokalala\sprint-p2-wt\cli-rust\target\release\jokalala.exe scan . --backend offline --precision high --no-llm --output sarif --output-file C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\results\r41-p3-2026-11-26\petclinic-jokalala-warm\jokalala-pr.sarif
+
+✓ SARIF report saved to C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\results\r41-p3-2026-11-26\petclinic-jokalala-warm\jokalala-pr.sarif
+
+── Summary ───────────────────────────────────────
+
+  ✗ 0 critical   ✗ 84 high   ⚠ 25 medium   ● 0 low
+  126 files scanned, 10 with issues, in 0.51s
+
+
+Scanning 143 files…
+⚠ offline mode uses substring heuristics only; results are not a full security audit
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\petclinic\.gradle\9.5.1\checksums\checksums.lock: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\petclinic\.gradle\9.5.1\checksums\md5-checksums.bin: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\petclinic\.gradle\9.5.1\checksums\sha1-checksums.bin: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\petclinic\.gradle\9.5.1\executionHistory\executionHistory.lock: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\petclinic\.gradle\9.5.1\fileHashes\fileHashes.bin: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\petclinic\.gradle\buildOutputCleanup\buildOutputCleanup.lock: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\petclinic\gradle\wrapper\gradle-wrapper.jar: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\petclinic\src\main\resources\static\resources\fonts\montserrat-webfont.eot: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\petclinic\src\main\resources\static\resources\fonts\montserrat-webfont.ttf: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\petclinic\src\main\resources\static\resources\fonts\montserrat-webfont.woff: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\petclinic\src\main\resources\static\resources\fonts\varela_round-webfont.eot: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\petclinic\src\main\resources\static\resources\fonts\varela_round-webfont.ttf: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\petclinic\src\main\resources\static\resources\fonts\varela_round-webfont.woff: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\petclinic\src\main\resources\static\resources\images\favicon.png: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\petclinic\src\main\resources\static\resources\images\pets.png: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\petclinic\src\main\resources\static\resources\images\spring-logo-dataflow-mobile.png: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\petclinic\src\main\resources\static\resources\images\spring-logo-dataflow.png: stream did not contain valid UTF-8
+✗ error: 84 blocking issue(s) — 0 critical, 84 high
+  └─ hint: run `jokalala fix` to apply fixes interactively

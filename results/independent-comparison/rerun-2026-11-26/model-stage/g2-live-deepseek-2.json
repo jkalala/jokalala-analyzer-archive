@@ -1,0 +1,19 @@
+{
+  "called": true,
+  "provider": "deepseek",
+  "endpoint": "https://api.deepseek.com/v1/chat/completions",
+  "model": "deepseek-chat",
+  "temperature": 0.1,
+  "maxTokens": 900,
+  "httpStatus": 402,
+  "elapsedMs": 1162,
+  "usage": null,
+  "content": "",
+  "parseError": null,
+  "stage2": null,
+  "wouldSuppressAtThreshold40": null,
+  "requestMatchedProviderBody": true,
+  "promptWasHandAssembledForThisSyntheticFinding": true,
+  "notProducedByBuildPrompt": true,
+  "errorExcerpt": "{\"error\":{\"message\":\"Insufficient Balance (request_id: 34b4fa21-a1c8-4282-ac4c-3a01255c7b8c)\",\"type\":\"insufficient_balance_error\",\"param\":null,\"code\":\"invalid_request_error\"}}"
+}

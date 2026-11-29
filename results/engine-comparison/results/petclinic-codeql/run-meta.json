@@ -1,0 +1,41 @@
+{
+  "target": "petclinic",
+  "role": "precision",
+  "language": "java",
+  "commit": "500158f732419217507c7656904b8e6aa1bcc0d6",
+  "diffBase": null,
+  "notes": [],
+  "runs": [
+    {
+      "engine": "codeql-db-pr",
+      "seconds": 2687.32,
+      "exitCode": 0,
+      "argv": [
+        "codeql",
+        "database",
+        "create",
+        "C:\\Users\\joaqu\\jokalala\\sprint-p2-wt\\benchmarks\\engine-comparison\\results\\petclinic-codeql\\codeql-db-pr",
+        "--language=java",
+        "--overwrite",
+        "--source-root",
+        ".",
+        "--command",
+        "mvnw.cmd -DskipTests -q package"
+      ]
+    },
+    {
+      "engine": "codeql-pr",
+      "seconds": 564.28,
+      "exitCode": 0,
+      "argv": [
+        "codeql",
+        "database",
+        "analyze",
+        "C:\\Users\\joaqu\\jokalala\\sprint-p2-wt\\benchmarks\\engine-comparison\\results\\petclinic-codeql\\codeql-db-pr",
+        "codeql/java-queries:codeql-suites/java-security-extended.qls",
+        "--format=sarif-latest",
+        "--output=C:\\Users\\joaqu\\jokalala\\sprint-p2-wt\\benchmarks\\engine-comparison\\results\\petclinic-codeql\\codeql-pr.sarif"
+      ]
+    }
+  ]
+}

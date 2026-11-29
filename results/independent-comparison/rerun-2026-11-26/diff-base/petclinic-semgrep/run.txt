@@ -1,0 +1,10 @@
+﻿date=2026-11-26
+semgrep=C:\Users\joaqu\AppData\Local\Programs\Python\Python313\Scripts\semgrep.exe
+version=1.173.0
+repo=c:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\petclinic
+HEAD=500158f732419217507c7656904b8e6aa1bcc0d6
+baseline=0d064b04958da7715a9138459bafbde3bd10949d
+argv=semgrep scan --config p/default --baseline-commit 0d064b04958da7715a9138459bafbde3bd10949d --metrics=off --sarif --sarif-output semgrep.sarif
+wallSeconds=14.307
+exit=2
+metrics=off

@@ -1,0 +1,37 @@
+$ semgrep scan --config p/default --metrics=off --sarif --output C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\results\petclinic\semgrep-pr.sarif .
+
+
+               
+               
+┌─────────────┐
+│ Scan Status │
+└─────────────┘
+  Scanning 102 files tracked by git with 1074 Code rules:
+                                                                                
+  Language      Rules   Files          Origin      Rules                        
+ ─────────────────────────────        ───────────────────                       
+  <multilang>      61     102          Community    1074                        
+  java            118      30                                                   
+  html              1      12                                                   
+  yaml             35       8                                                   
+  bash              4       2                                                   
+  dockerfile        6       1                                                   
+  json              4       1                                                   
+                                                                                
+                
+                
+┌──────────────┐
+│ Scan Summary │
+└──────────────┘
+✅ Scan completed successfully.
+ • Findings: 16 (16 blocking)
+ • Rules run: 225
+ • Targets scanned: 102
+ • Parsed lines: ~99.9%
+ • Scan skipped: 
+   ◦ Files matching .semgrepignore patterns: 21
+ • Scan was limited to files tracked by git
+ • For a detailed list of skipped files and lines, run semgrep with the --verbose flag
+Ran 225 rules on 102 files: 16 findings.
+
+A new version of Semgrep is available. See https://semgrep.dev/docs/upgrading

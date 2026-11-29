@@ -1,0 +1,7 @@
+✓ SARIF report saved to c:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\independent-comparison\rerun-2026-11-26\release-repeats\petclinic\run-5.sarif
+
+── Summary ───────────────────────────────────────
+
+  ✗ 2 critical   ✗ 3 high   ⚠ 0 medium   ● 0 low
+  132 files scanned, 4 with issues, in 144.75s
+

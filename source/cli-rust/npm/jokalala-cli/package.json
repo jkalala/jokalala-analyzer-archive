@@ -1,0 +1,50 @@
+{
+  "name": "jokalala-cli",
+  "version": "0.2.21",
+  "description": "Jokalala Static Code Analyzer - Enterprise-grade security scanning CLI",
+  "keywords": [
+    "security",
+    "static-analysis",
+    "vulnerability",
+    "scanner",
+    "cli",
+    "sast",
+    "code-analysis"
+  ],
+  "author": "Jokalala Tecnologias",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jkalala/jokalala.git",
+    "directory": "cli-rust"
+  },
+  "homepage": "https://jokalala.com",
+  "bugs": {
+    "url": "https://github.com/jkalala/jokalala/issues"
+  },
+  "bin": {
+    "jokalala": "bin/jokalala"
+  },
+  "files": [
+    "bin",
+    "scripts",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "postinstall": "node scripts/postinstall.js"
+  },
+  "optionalDependencies": {
+    "@jokalala-cli/cli-win32-x64": "0.2.21",
+    "@jokalala-cli/cli-darwin-x64": "0.2.21",
+    "@jokalala-cli/cli-darwin-arm64": "0.2.21",
+    "@jokalala-cli/cli-linux-x64": "0.2.21",
+    "@jokalala-cli/cli-linux-arm64": "0.2.21"
+  }
+}

@@ -1,0 +1,154 @@
+$ C:\Users\joaqu\jokalala\sprint-p2-wt\cli-rust\target\release\jokalala.exe scan . --backend offline --precision high --no-llm --output sarif --output-file C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\results\r41-p3-2026-11-26\webgoat\jokalala-pr.sarif
+
+✓ SARIF report saved to C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\results\r41-p3-2026-11-26\webgoat\jokalala-pr.sarif
+
+── Summary ───────────────────────────────────────
+
+  ✗ 3 critical   ✗ 183 high   ⚠ 43 medium   ● 0 low
+  1240 files scanned, 87 with issues, in 37.13s
+
+
+Scanning 1380 files…
+⚠ offline mode uses substring heuristics only; results are not a full security audit
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\.mvn\wrapper\maven-wrapper.jar: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\docs\images\webgoat.png: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\goatkeystore.pkcs12: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\lessons\authbypass\images\firefox-proxy-config.png: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\lessons\authbypass\images\paypal-2fa-bypass.png: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\lessons\challenges\challenge7\git.zip: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\lessons\challenges\images\avatar1.png: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\lessons\challenges\images\boss.jpg: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\lessons\challenges\images\challenge1-small.png: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\lessons\challenges\images\challenge1.png: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\lessons\challenges\images\challenge2-small.png: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\lessons\challenges\images\challenge2.png: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\lessons\challenges\images\challenge3-small.png: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\lessons\challenges\images\challenge3.png: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\lessons\challenges\images\challenge4-small.png: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\lessons\challenges\images\challenge4.png: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\lessons\challenges\images\challenge5-small.png: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\lessons\challenges\images\challenge5.png: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\lessons\challenges\images\hi-five-cat.jpg: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\lessons\challenges\images\user1.png: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\lessons\challenges\images\user2.png: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\lessons\challenges\images\user3.png: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\lessons\challenges\images\webgoat2.png: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\lessons\chromedevtools\images\ChromeDev_Console_Clear.jpg: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\lessons\chromedevtools\images\ChromeDev_Console_Ex.jpg: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\lessons\chromedevtools\images\ChromeDev_Elements.jpg: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\lessons\chromedevtools\images\ChromeDev_Elements_CSS.jpg: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\lessons\chromedevtools\images\ChromeDev_Network.jpg: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\lessons\chromedevtools\images\ChromeDev_Sources.jpg: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\lessons\clientsidefiltering\images\lesson1_header.jpg: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\lessons\clientsidefiltering\images\lesson1_workspace.jpg: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\lessons\clientsidefiltering\images\samsung-black.jpg: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\lessons\clientsidefiltering\images\samsung-grey.jpg: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\lessons\clientsidefiltering\lessonSolutions\en\ClientSideFiltering_files\clientside_firebug.jpg: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\lessons\csrf\images\login-csrf.png: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\lessons\htmltampering\images\samsung.jpg: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\lessons\httpbasics\images\untrusted-ssl.png: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\lessons\httpproxies\images\breakpoint.png: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\lessons\httpproxies\images\breakpoint2.png: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\lessons\httpproxies\images\burp-context-menu.png: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\lessons\httpproxies\images\burp-load-project-settings.png: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\lessons\httpproxies\images\burp-proxy-history.png: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\lessons\httpproxies\images\burp-repeater.png: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\lessons\httpproxies\images\burp-save-project-settings.png: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\lessons\httpproxies\images\burp-send-to-repeater.png: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\lessons\httpproxies\images\burpfilter-updated.png: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\lessons\httpproxies\images\burpintercept-updated.png: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\lessons\httpproxies\images\burpintercepted-updated.png: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\lessons\httpproxies\images\burpproxy-updated.png: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\lessons\httpproxies\images\burpproxyscope.png: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\lessons\httpproxies\images\burptarget.png: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\lessons\httpproxies\images\chrome-manual-proxy-win.png: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\lessons\httpproxies\images\chrome-manual-proxy.png: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\lessons\httpproxies\images\firefox-proxy-config.png: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\lessons\httpproxies\images\firefoxsettingscerts.png: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\lessons\httpproxies\images\importcerts.png: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\lessons\httpproxies\images\newlocalhost.png: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\lessons\httpproxies\images\proxy-intercept-button.png: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\lessons\httpproxies\images\proxy-intercept-details.png: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\lessons\httpproxies\images\rootca.png: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\lessons\httpproxies\images\savecerts.png: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\lessons\httpproxies\images\zap-exclude.png: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\lessons\httpproxies\images\zap-history.png: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\lessons\httpproxies\images\zap-start.png: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\lessons\httpproxies\images\zap_edit_and_resend.png: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\lessons\httpproxies\images\zap_edit_and_response.png: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\lessons\httpproxies\images\zap_edit_and_send.png: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\lessons\httpproxies\images\zap_exclude.png: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\lessons\httpproxies\images\zap_exclude_url.png: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\lessons\jwt\images\challenge1-small.png: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\lessons\jwt\images\challenge2-small.png: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\lessons\jwt\images\challenge3-small.png: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\lessons\jwt\images\challenge4-small.png: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\lessons\jwt\images\challenge5-small.png: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\lessons\jwt\images\jerry.png: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\lessons\jwt\images\jwt_diagram.png: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\lessons\jwt\images\jwt_token.png: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\lessons\jwt\images\product-icon.png: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\lessons\jwt\images\tom.png: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\lessons\lessontemplate\images\firefox-proxy-config.png: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\lessons\lessontemplate\video\sample-video.m4v: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\lessons\passwordreset\images\reset1.png: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\lessons\passwordreset\images\reset2.png: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\lessons\passwordreset\images\slack1.png: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\lessons\passwordreset\images\slack2.png: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\lessons\pathtraversal\images\account.png: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\lessons\pathtraversal\images\cats\1.jpg: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\lessons\pathtraversal\images\cats\10.jpg: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\lessons\pathtraversal\images\cats\2.jpg: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\lessons\pathtraversal\images\cats\3.jpg: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\lessons\pathtraversal\images\cats\4.jpg: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\lessons\pathtraversal\images\cats\5.jpg: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\lessons\pathtraversal\images\cats\6.jpg: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\lessons\pathtraversal\images\cats\7.jpg: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\lessons\pathtraversal\images\cats\8.jpg: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\lessons\pathtraversal\images\cats\9.jpg: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\lessons\ssrf\images\cat.jpg: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\lessons\ssrf\images\jerry.png: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\lessons\ssrf\images\tom.png: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\lessons\vulnerablecomponents\images\OWASP-2013-A9.png: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\lessons\vulnerablecomponents\images\OWASP-Dep-Check.png: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\lessons\vulnerablecomponents\images\Old-Components.png: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\lessons\vulnerablecomponents\images\OpenSourceGrowing2023.png: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\lessons\vulnerablecomponents\images\Risk-of-Old-Components.png: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\lessons\vulnerablecomponents\images\WebGoat-Vulns.png: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\lessons\webgoatintroduction\images\mailbox.png: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\lessons\webgoatintroduction\images\menuheader.png: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\lessons\webgoatintroduction\images\wg_logo.png: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\lessons\webwolfintroduction\images\files.png: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\lessons\webwolfintroduction\images\requests.png: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\lessons\webwolfintroduction\images\wolf-enabled.png: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\lessons\xss\images\Reflected-XSS.png: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\lessons\xss\images\Stored-XSS.png: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\lessons\xss\images\avatar1.png: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\lessons\xxe\images\avatar1.png: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\lessons\xxe\images\cat.jpg: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\lessons\xxe\images\etc_password.png: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\lessons\xxe\images\sonar-issue-xxe.png: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\lessons\xxe\images\sonar-issues.png: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\lessons\xxe\images\wolf-enabled.png: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\lessons\xxe\images\xxe-parser-java.png: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\lessons\xxe\images\xxe-parser.png: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\lessons\xxe\images\xxe-suggested-fix.png: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\webgoat\static\css\img\appseceu-17.png: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\webgoat\static\css\img\favicon.ico: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\webgoat\static\css\img\logo.png: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\webgoat\static\css\img\logoBG.jpg: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\webgoat\static\css\img\owasp_logo.jpg: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\webgoat\static\css\img\webBg.png: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\webgoat\static\fonts\FontAwesome.otf: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\webgoat\static\fonts\fontawesome-webfont.eot: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\webgoat\static\fonts\fontawesome-webfont.ttf: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\webgoat\static\fonts\fontawesome-webfont.woff: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\webgoat\static\plugins\bootstrap\fonts\glyphicons-halflings-regular.eot: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\webgoat\static\plugins\bootstrap\fonts\glyphicons-halflings-regular.ttf: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\webgoat\static\plugins\bootstrap\fonts\glyphicons-halflings-regular.woff: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\webwolf\static\css\fonts\bootstrap-icons.woff: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\webwolf\static\css\fonts\bootstrap-icons.woff2: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\webwolf\static\css\img\webwolf.ico: stream did not contain valid UTF-8
+Warning: Failed to read C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\resources\webwolf\static\images\wolf.png: stream did not contain valid UTF-8
+✗ error: 186 blocking issue(s) — 3 critical, 183 high
+  └─ hint: run `jokalala fix` to apply fixes interactively

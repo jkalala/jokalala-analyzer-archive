@@ -1,0 +1,393 @@
+{
+  "git_head": "500158f732419217507c7656904b8e6aa1bcc0d6",
+  "input_sha256": {
+    "petclinic.zip": "6a26ba53c265bc22cebec5c8f353d686525320c30c1b20173ff26f8c3546f354",
+    "adjudication-sample(3).json": "0f5983c143dc63cebc11b4857edfd42e71709ada0095fc03fa3f2ad956f2f132"
+  },
+  "findings": [
+    {
+      "index": 1,
+      "file": ".devcontainer/Dockerfile",
+      "line": 10,
+      "ruleId": "dockerfile.security.no-sudo-in-dockerfile.no-sudo-in-dockerfile",
+      "cwe": "CWE-250",
+      "label": "Info",
+      "reason": "Build-time sudo creates and changes ownership of development cache directories; no runtime privilege escalation established.",
+      "confidence": "high",
+      "source_excerpt": [
+        {
+          "line": 9,
+          "text": "ARG JAVA_VERSION=17.0.7-ms"
+        },
+        {
+          "line": 10,
+          "text": "RUN sudo mkdir /home/$USER/.m2 /home/$USER/.gradle && sudo chown $USER:$USER /home/$USER/.m2 /home/$USER/.gradle"
+        },
+        {
+          "line": 11,
+          "text": "RUN bash -lc '. /usr/local/sdkman/bin/sdkman-init.sh && sdk install java $JAVA_VERSION && sdk use java $JAVA_VERSION'"
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "file": ".github/workflows/deploy-and-test-cluster.yml",
+      "line": 18,
+      "ruleId": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+      "cwe": "CWE-1357",
+      "label": "TP",
+      "reason": "Workflow uses a mutable version tag rather than an immutable commit SHA; confirmed supply-chain configuration weakness under prior benchmark rubric.",
+      "confidence": "high",
+      "source_excerpt": [
+        {
+          "line": 17,
+          "text": "      - name: Check out the repository"
+        },
+        {
+          "line": 18,
+          "text": "        uses: actions/checkout@v2"
+        },
+        {
+          "line": 19,
+          "text": ""
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "file": ".github/workflows/deploy-and-test-cluster.yml",
+      "line": 21,
+      "ruleId": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+      "cwe": "CWE-1357",
+      "label": "TP",
+      "reason": "Workflow uses a mutable version tag rather than an immutable commit SHA; confirmed supply-chain configuration weakness under prior benchmark rubric.",
+      "confidence": "high",
+      "source_excerpt": [
+        {
+          "line": 20,
+          "text": "      - name: Create k8s Kind Cluster"
+        },
+        {
+          "line": 21,
+          "text": "        uses: helm/kind-action@v1"
+        },
+        {
+          "line": 22,
+          "text": ""
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "file": ".github/workflows/gradle-build.yml",
+      "line": 21,
+      "ruleId": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+      "cwe": "CWE-1357",
+      "label": "TP",
+      "reason": "Workflow uses a mutable version tag rather than an immutable commit SHA; confirmed supply-chain configuration weakness under prior benchmark rubric.",
+      "confidence": "high",
+      "source_excerpt": [
+        {
+          "line": 20,
+          "text": "    steps:"
+        },
+        {
+          "line": 21,
+          "text": "      - uses: actions/checkout@v4"
+        },
+        {
+          "line": 22,
+          "text": "      - name: Set up JDK ${{matrix.java}}"
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "file": ".github/workflows/gradle-build.yml",
+      "line": 23,
+      "ruleId": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+      "cwe": "CWE-1357",
+      "label": "TP",
+      "reason": "Workflow uses a mutable version tag rather than an immutable commit SHA; confirmed supply-chain configuration weakness under prior benchmark rubric.",
+      "confidence": "high",
+      "source_excerpt": [
+        {
+          "line": 22,
+          "text": "      - name: Set up JDK ${{matrix.java}}"
+        },
+        {
+          "line": 23,
+          "text": "        uses: actions/setup-java@v4"
+        },
+        {
+          "line": 24,
+          "text": "        with:"
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "file": ".github/workflows/gradle-build.yml",
+      "line": 29,
+      "ruleId": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+      "cwe": "CWE-1357",
+      "label": "TP",
+      "reason": "Workflow uses a mutable version tag rather than an immutable commit SHA; confirmed supply-chain configuration weakness under prior benchmark rubric.",
+      "confidence": "high",
+      "source_excerpt": [
+        {
+          "line": 28,
+          "text": "      - name: Setup Gradle"
+        },
+        {
+          "line": 29,
+          "text": "        uses: gradle/actions/setup-gradle@v4"
+        },
+        {
+          "line": 30,
+          "text": "      - name: Build with Gradle"
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "file": ".github/workflows/maven-build.yml",
+      "line": 21,
+      "ruleId": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+      "cwe": "CWE-1357",
+      "label": "TP",
+      "reason": "Workflow uses a mutable version tag rather than an immutable commit SHA; confirmed supply-chain configuration weakness under prior benchmark rubric.",
+      "confidence": "high",
+      "source_excerpt": [
+        {
+          "line": 20,
+          "text": "    steps:"
+        },
+        {
+          "line": 21,
+          "text": "      - uses: actions/checkout@v4"
+        },
+        {
+          "line": 22,
+          "text": "      - name: Set up JDK ${{matrix.java}}"
+        }
+      ]
+    },
+    {
+      "index": 8,
+      "file": ".github/workflows/maven-build.yml",
+      "line": 23,
+      "ruleId": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+      "cwe": "CWE-1357",
+      "label": "TP",
+      "reason": "Workflow uses a mutable version tag rather than an immutable commit SHA; confirmed supply-chain configuration weakness under prior benchmark rubric.",
+      "confidence": "high",
+      "source_excerpt": [
+        {
+          "line": 22,
+          "text": "      - name: Set up JDK ${{matrix.java}}"
+        },
+        {
+          "line": 23,
+          "text": "        uses: actions/setup-java@v4"
+        },
+        {
+          "line": 24,
+          "text": "        with:"
+        }
+      ]
+    },
+    {
+      "index": 9,
+      "file": "k8s/db.yml",
+      "line": 42,
+      "ruleId": "yaml.kubernetes.security.run-as-non-root.run-as-non-root",
+      "cwe": "CWE-250",
+      "label": "Info",
+      "reason": "No explicit runAsNonRoot constraint at pod or container level; actual runtime UID depends on image and admission policy. Hardening finding.",
+      "confidence": "high",
+      "source_excerpt": [
+        {
+          "line": 41,
+          "text": "        app: demo-db"
+        },
+        {
+          "line": 42,
+          "text": "    spec:"
+        },
+        {
+          "line": 43,
+          "text": "      containers:"
+        }
+      ]
+    },
+    {
+      "index": 10,
+      "file": "k8s/db.yml",
+      "line": 45,
+      "ruleId": "yaml.kubernetes.security.allow-privilege-escalation-no-securitycontext.allow-privilege-escalation-no-securitycontext",
+      "cwe": "CWE-732",
+      "label": "Info",
+      "reason": "No explicit allowPrivilegeEscalation: false; actual escalation path not established. Hardening finding.",
+      "confidence": "high",
+      "source_excerpt": [
+        {
+          "line": 44,
+          "text": "        - image: postgres:18.4"
+        },
+        {
+          "line": 45,
+          "text": "          name: postgresql"
+        },
+        {
+          "line": 46,
+          "text": "          env:"
+        }
+      ]
+    },
+    {
+      "index": 11,
+      "file": "k8s/petclinic.yml",
+      "line": 30,
+      "ruleId": "yaml.kubernetes.security.run-as-non-root.run-as-non-root",
+      "cwe": "CWE-250",
+      "label": "Info",
+      "reason": "No explicit runAsNonRoot constraint at pod or container level; actual runtime UID depends on image and admission policy. Hardening finding.",
+      "confidence": "high",
+      "source_excerpt": [
+        {
+          "line": 29,
+          "text": "        app: petclinic"
+        },
+        {
+          "line": 30,
+          "text": "    spec:"
+        },
+        {
+          "line": 31,
+          "text": "      containers:"
+        }
+      ]
+    },
+    {
+      "index": 12,
+      "file": "k8s/petclinic.yml",
+      "line": 32,
+      "ruleId": "yaml.kubernetes.security.allow-privilege-escalation-no-securitycontext.allow-privilege-escalation-no-securitycontext",
+      "cwe": "CWE-732",
+      "label": "Info",
+      "reason": "No explicit allowPrivilegeEscalation: false; actual escalation path not established. Hardening finding.",
+      "confidence": "high",
+      "source_excerpt": [
+        {
+          "line": 31,
+          "text": "      containers:"
+        },
+        {
+          "line": 32,
+          "text": "        - name: workload"
+        },
+        {
+          "line": 33,
+          "text": "          image: dsyer/petclinic"
+        }
+      ]
+    },
+    {
+      "index": 13,
+      "file": "src/main/resources/application.properties",
+      "line": 21,
+      "ruleId": "java.spring.security.audit.spring-actuator-fully-enabled.spring-actuator-fully-enabled",
+      "cwe": "CWE-200",
+      "label": "TP",
+      "reason": "Actuator starter is present and wildcard web exposure is explicitly configured; no Spring Security starter in Maven or Gradle. Confirmed broad management exposure under default configuration; actual sensitive endpoint availability depends on runtime defaults.",
+      "confidence": "medium",
+      "source_excerpt": [
+        {
+          "line": 20,
+          "text": "# Don't do this in production, only for development and testing"
+        },
+        {
+          "line": 21,
+          "text": "management.endpoints.web.exposure.include=*"
+        },
+        {
+          "line": 22,
+          "text": ""
+        }
+      ]
+    },
+    {
+      "index": 14,
+      "file": "src/main/resources/templates/owners/createOrUpdateOwnerForm.html",
+      "line": 8,
+      "ruleId": "python.django.security.django-no-csrf-token.django-no-csrf-token",
+      "cwe": "CWE-352",
+      "label": "",
+      "reason": "Thymeleaf POST form and corresponding state-changing Spring MVC handler exist; no Spring Security starter found. Django-specific rule is mismatched, but absence of token alone does not establish CSRF impact without ambient credentials or a defined trust boundary. Leave unresolved.",
+      "confidence": "unresolved",
+      "source_excerpt": [
+        {
+          "line": 7,
+          "text": "  <h2 th:text=\"#{owner}\">Owner</h2>"
+        },
+        {
+          "line": 8,
+          "text": "  <form th:object=\"${owner}\" class=\"form-horizontal\" id=\"add-owner-form\" method=\"post\">"
+        },
+        {
+          "line": 9,
+          "text": "    <div class=\"form-group has-feedback\">"
+        }
+      ]
+    },
+    {
+      "index": 15,
+      "file": "src/main/resources/templates/pets/createOrUpdatePetForm.html",
+      "line": 11,
+      "ruleId": "python.django.security.django-no-csrf-token.django-no-csrf-token",
+      "cwe": "CWE-352",
+      "label": "",
+      "reason": "Thymeleaf POST form and corresponding state-changing Spring MVC handler exist; no Spring Security starter found. Django-specific rule is mismatched, but absence of token alone does not establish CSRF impact without ambient credentials or a defined trust boundary. Leave unresolved.",
+      "confidence": "unresolved",
+      "source_excerpt": [
+        {
+          "line": 10,
+          "text": "  </h2>"
+        },
+        {
+          "line": 11,
+          "text": "  <form th:object=\"${pet}\" class=\"form-horizontal\" method=\"post\">"
+        },
+        {
+          "line": 12,
+          "text": "    <input type=\"hidden\" name=\"id\" th:value=\"*{id}\" />"
+        }
+      ]
+    },
+    {
+      "index": 16,
+      "file": "src/main/resources/templates/pets/createOrUpdateVisitForm.html",
+      "line": 30,
+      "ruleId": "python.django.security.django-no-csrf-token.django-no-csrf-token",
+      "cwe": "CWE-352",
+      "label": "",
+      "reason": "Thymeleaf POST form and corresponding state-changing Spring MVC handler exist; no Spring Security starter found. Django-specific rule is mismatched, but absence of token alone does not establish CSRF impact without ambient credentials or a defined trust boundary. Leave unresolved.",
+      "confidence": "unresolved",
+      "source_excerpt": [
+        {
+          "line": 29,
+          "text": ""
+        },
+        {
+          "line": 30,
+          "text": "  <form th:object=\"${visit}\" class=\"form-horizontal\" method=\"post\">"
+        },
+        {
+          "line": 31,
+          "text": "    <div class=\"form-group has-feedback\">"
+        }
+      ]
+    }
+  ]
+}

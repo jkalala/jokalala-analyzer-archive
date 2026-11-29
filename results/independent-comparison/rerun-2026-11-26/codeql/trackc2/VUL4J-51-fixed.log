@@ -1,0 +1,790 @@
+﻿# VUL4J-51-fixed
+files=4
+create_exit=0 create_s=412.31
+analyze_exit=0 analyze_s=234.24
+command_create: codeql database create db-VUL4J-51-fixed --language=java --source-root <staged 4 files from VUL4J-51/fixed> --build-mode=none --overwrite
+command_analyze: codeql database analyze db-VUL4J-51-fixed codeql/java-queries:codeql-suites/java-security-extended.qls --format=sarif-latest --output=VUL4J-51-fixed.sarif --threads=0
+
+--- create ---
+codeql.exe : Initializing database at c:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\independent-comparison\rerun-2026
+-11-26\codeql\trackc2\db-VUL4J-51-fixed.
+At C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\independent-comparison\rerun-2026-11-26\codeql\run-trackc.ps1:49 
+char:18
++ ... createLog = & $codeql database create $db --language=java --source-ro ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Initializing da...VUL4J-51-fixed.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Running build command: []
+Running command in C:\Users\joaqu\AppData\Local\Temp\jok-trackc-codeql\VUL4J-51-fixed: 
+[C:\Users\joaqu\AppData\Local\codeql-2.27.5\codeql\java\tools\autobuild.cmd]
+[2026-11-26 08:29:42] [build-stdout] [2026-11-26 08:29:42] Extracting Java with build-mode=none.
+[2026-11-26 08:29:43] [build-stdout] [2026-11-26 08:29:43] No usable build tool found. Neither JDK version recommendation nor precise dependency recommendations will be available.
+[2026-11-26 08:29:43] [build-stdout] [2026-11-26 08:29:43] Found no Java toolchains in a toolchains file, inspecting environment variables...
+[2026-11-26 08:29:43] [build-stdout] [2026-11-26 08:29:43] No specific JDK inferred from the project being analysed; using the java on the PATH
+[2026-11-26 08:29:46] [build-stdout] [2026-11-26 08:29:46] [autobuild] Scanning for files in C:\Users\joaqu\AppData\Local\Temp\jok-trackc-codeql\VUL4J-51-fixed...
+[2026-11-26 08:29:47] [build-stdout] [2026-11-26 08:29:47] [autobuild] C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\independent-comparison\rerun-2026-11-26\codeql\trackc2\db-VUL4J-51-fixed: Indexing files in in C:\Users\joaqu\AppData\Local\Temp\jok-trackc-codeql\VUL4J-51-fixed...
+[2026-11-26 08:29:47] [build-stdout] [2026-11-26 08:29:47] [autobuild] Running command in C:\Users\joaqu\AppData\Local\Temp\jok-trackc-codeql\VUL4J-51-fixed: [C:\Users\joaqu\AppData\Local\codeql-2.27.5\codeql\java\tools\index-files.cmd, C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\independent-comparison\rerun-2026-11-26\codeql\trackc2\db-VUL4J-51-fixed\working\files-to-index1195431931998110896.list]
+[2026-11-26 08:30:25] [build-stdout] [2026-11-26 08:30:25] [autobuild] [2026-11-26 08:30:25] [build-stderr] nov. 26, 2026 8:30:24 DA MANH? org.apache.http.client.protocol.ResponseProcessCookies processCookies
+[2026-11-26 08:30:25] [build-stdout] [2026-11-26 08:30:25] [autobuild] [2026-11-26 08:30:25] [build-stderr] WARNING: Invalid cookie header: "set-cookie: __cf_bm=3CMX9Ut6_ZLaM6s3Xt5sXIEBK5c.1JftetxyWb7GmjE-1795678226.2456293-1.0.1.1-aRZQk4LE6oYs_A5MByJo2t1OhiM_TVa3DMEej7_YEp039MNTa1vdhK.qCAWiLL7bawj1H2C9LesjeMssWytgi5ZoXcXppPZzLtJYhRfq2OGnAdyVNopwLwsMq6kSd1o3; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=repo.maven.apache.org; Expires=Thu, 26 Nov 2026 08:00:26 GMT". Invalid 'expires' attribute: Thu, 26 Nov 2026 08:00:26 GMT
+[2026-11-26 08:30:26] [build-stdout] [2026-11-26 08:30:26] [autobuild] [2026-11-26 08:30:26] [build-stderr] nov. 26, 2026 8:30:26 DA MANH? org.apache.http.client.protocol.ResponseProcessCookies processCookies
+[2026-11-26 08:30:26] [build-stdout] [2026-11-26 08:30:26] [autobuild] [2026-11-26 08:30:26] [build-stderr] WARNING: Invalid cookie header: "set-cookie: __cf_bm=tKPy9i9Nq3nJ7kkuI1YTuawSZC3OvPPJ80tSHtYzYxQ-1795678227.2458029-1.0.1.1-ngj0YqQg3Zt.Omb.GJITXmTax.1mhVOdAgOA7xhKjPfYwetVbZjGcHw_8Rr9evRZtTX0b.KUIcQzcxuHp9doH4el7nmo3znIjzhGEf2zMGfzkRIutib1eZ6KMEAV_dry; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=repo.maven.apache.org; Expires=Thu, 26 Nov 2026 08:00:28 GMT". Invalid 'expires' attribute: Thu, 26 Nov 2026 08:00:28 GMT
+[2026-11-26 08:30:26] [build-stdout] [2026-11-26 08:30:26] [autobuild] [2026-11-26 08:30:26] [build-stderr] nov. 26, 2026 8:30:26 DA MANH? org.apache.http.client.protocol.ResponseProcessCookies processCookies
+[2026-11-26 08:30:26] [build-stdout] [2026-11-26 08:30:26] [autobuild] [2026-11-26 08:30:26] [build-stderr] WARNING: Invalid cookie header: "set-cookie: __cf_bm=4uVlbjihs2rxvPyH7VHOdjLtyDjMayI74GcV92_.SS0-1795678228.3412406-1.0.1.1-GgHfQQrnUiOArjr8qy9nUHGOMoIRBB.oPcc1vyn9ifBAWnU.CPoRXBTN0EEVZls937d0zZE6_CSN36.Z1Cxwx.bdAEEqYUQzQwEktH6kF9K7DzaWWBdnNyu4EBwiyoof; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=repo.maven.apache.org; Expires=Thu, 26 Nov 2026 08:00:28 GMT". Invalid 'expires' attribute: Thu, 26 Nov 2026 08:00:28 GMT
+[2026-11-26 08:30:27] [build-stdout] [2026-11-26 08:30:27] [autobuild] [2026-11-26 08:30:27] [build-stderr] nov. 26, 2026 8:30:27 DA MANH? org.apache.http.client.protocol.ResponseProcessCookies processCookies
+[2026-11-26 08:30:27] [build-stdout] [2026-11-26 08:30:27] [autobuild] [2026-11-26 08:30:27] [build-stderr] WARNING: Invalid cookie header: "set-cookie: __cf_bm=.R21UIhtQbPABhVi8fp4bsppr.NNE55Yi35UOqXq9D0-1795678228.8973885-1.0.1.1-ZLHSZFflaYSfsoz3iZ8mofvSop5ZV8ZGtguuXNsFJbDqVWH4CeMSv1iDz4YB7WsIS1UgXP_49tpvmqI4vBwPCRhcc55Ome8vXOD4Zf6FotvKgQIeZ7PpIVZRWdEQHj.X; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=repo.maven.apache.org; Expires=Thu, 26 Nov 2026 08:00:29 GMT". Invalid 'expires' attribute: Thu, 26 Nov 2026 08:00:29 GMT
+[2026-11-26 08:30:29] [build-stdout] [2026-11-26 08:30:29] [autobuild] [2026-11-26 08:30:29] [build-stderr] nov. 26, 2026 8:30:29 DA MANH? org.apache.http.client.protocol.ResponseProcessCookies processCookies
+[2026-11-26 08:30:29] [build-stdout] [2026-11-26 08:30:29] [autobuild] [2026-11-26 08:30:29] [build-stderr] WARNING: Invalid cookie header: "set-cookie: __cf_bm=OqsN.INMOe9iat1jjqKKkgQSRmvSDHbL2nhiQrwGWGk-1795678230.7007742-1.0.1.1-n36yDxBg5YDfvqDASP2OpXcNpbx_Y.Qgt8wuYqDyfzpt.Zhitg9zxsuN7RXl1zOdy2Jvmq9.1sgwW8ArTRojmHLUuiK0jQ3RvBkwR0UKhZOh1U6hf0_ZGVQ0J46cu_MC; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=repo.maven.apache.org; Expires=Thu, 26 Nov 2026 08:00:31 GMT". Invalid 'expires' attribute: Thu, 26 Nov 2026 08:00:31 GMT
+[2026-11-26 08:30:31] [build-stdout] [2026-11-26 08:30:31] [autobuild] [2026-11-26 08:30:31] [build-stderr] nov. 26, 2026 8:30:31 DA MANH? org.apache.http.client.protocol.ResponseProcessCookies processCookies
+[2026-11-26 08:30:31] [build-stdout] [2026-11-26 08:30:31] [autobuild] [2026-11-26 08:30:31] [build-stderr] WARNING: Invalid cookie header: "set-cookie: __cf_bm=DNuQmtPrGe7uB6i3Y6RBJG7W5qphf9ppRv86IjrnvVs-1795678232.9084108-1.0.1.1-iFphSOkOviot4lV_xfwkwEnlTf6LHd88CUaLBp6KXZMBABTGC37y6B0bxDNDgzczfayG3.yaOoPofeh7z.nFCfuxjoQqTl.952Lm6jxHgLiTHtzjcHm3BRRpr3pJEO4v; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=repo.maven.apache.org; Expires=Thu, 26 Nov 2026 08:00:33 GMT". Invalid 'expires' attribute: Thu, 26 Nov 2026 08:00:33 GMT
+[2026-11-26 08:30:34] [build-stdout] [2026-11-26 08:30:34] [autobuild] [2026-11-26 08:30:34] [build-stderr] nov. 26, 2026 8:30:34 DA MANH? org.apache.http.client.protocol.ResponseProcessCookies processCookies
+[2026-11-26 08:30:34] [build-stdout] [2026-11-26 08:30:34] [autobuild] [2026-11-26 08:30:34] [build-stderr] WARNING: Invalid cookie header: "set-cookie: __cf_bm=hHmaWBAs2XxUx7HZ4k13ddKEoHMj.P9b8epQu44H2eM-1795678236.5611248-1.0.1.1-RCohWBdv985_lZmquZJV3bgaTva_5R4alYRgWM4kFVNgEpdjezGha4HeAt6Gv_IZI94U8PpTdH76lKbAY74FHl49uErQj24fo32FwzkLshDBR5CjmuqEGdRdWV2.KIx_; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=repo.maven.apache.org; Expires=Thu, 26 Nov 2026 08:00:36 GMT". Invalid 'expires' attribute: Thu, 26 Nov 2026 08:00:36 GMT
+[2026-11-26 08:30:36] [build-stdout] [2026-11-26 08:30:36] [autobuild] [2026-11-26 08:30:36] [build-stderr] nov. 26, 2026 8:30:36 DA MANH? org.apache.http.client.protocol.ResponseProcessCookies processCookies
+[2026-11-26 08:30:36] [build-stdout] [2026-11-26 08:30:36] [autobuild] [2026-11-26 08:30:36] [build-stderr] WARNING: Invalid cookie header: "set-cookie: __cf_bm=ciixuvxl9Vl8dDnccxohl2odWjBGJlfHSb.wMnPgTvk-1795678237.8311288-1.0.1.1-8GhGW9F84xbb9Ndb2sdsexxMsgRqjVyJpGPC1NPMEaJBF6R_vKYOlFUmjjuu3UuGrTpSZEH2S1bHPsjc7oeexadjqOncfJ9LeDT_SoOP.tXq1txoXJUZsgSq4E9_ZRaL; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=repo.maven.apache.org; Expires=Thu, 26 Nov 2026 08:00:37 GMT". Invalid 'expires' attribute: Thu, 26 Nov 2026 08:00:37 GMT
+[2026-11-26 08:30:37] [build-stdout] [2026-11-26 08:30:37] [autobuild] [2026-11-26 08:30:37] [build-stderr] nov. 26, 2026 8:30:37 DA MANH? org.apache.http.client.protocol.ResponseProcessCookies processCookies
+[2026-11-26 08:30:37] [build-stdout] [2026-11-26 08:30:37] [autobuild] [2026-11-26 08:30:37] [build-stderr] WARNING: Invalid cookie header: "set-cookie: __cf_bm=KmW0DVuHWOR9tq7cTiNVueDPbF6XRdnfFO7XaAM66QE-1795678239.0718775-1.0.1.1-2dYRooSxQ6QOQG4d3G3wsvfqMBvcDRR4PVPV8ztfFdV5HUmgTFfiUJDuhoCoYrncoPXBf0Yyni3nfmqddZQXMD1v6tDoG92QlTwqx1CXS6CJ_9sKK9hNFCxiOM0h7Tkx; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=repo.maven.apache.org; Expires=Thu, 26 Nov 2026 08:00:39 GMT". Invalid 'expires' attribute: Thu, 26 Nov 2026 08:00:39 GMT
+[2026-11-26 08:30:37] [build-stdout] [2026-11-26 08:30:37] [autobuild] [2026-11-26 08:30:37] [build-stderr] nov. 26, 2026 8:30:37 DA MANH? org.apache.http.client.protocol.ResponseProcessCookies processCookies
+[2026-11-26 08:30:37] [build-stdout] [2026-11-26 08:30:37] [autobuild] [2026-11-26 08:30:37] [build-stderr] WARNING: Invalid cookie header: "set-cookie: __cf_bm=yXq5ZGgcPUo_Lyja08RqTfud2hXG8_pfnoFhOcr.zJo-1795678239.208208-1.0.1.1-Ph2Q3ZXKjaypshNa1p4ZoISsTfMYUJOwSwP.Msl32DX2w2.ltr5QPj1hk4GEKnrL1MHVV_dy2JKmgwjEWyO4o9m9XTKUUVp3uTsRa3cft2JsF_7acXZBMfgV8WRUevEO; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=repo.maven.apache.org; Expires=Thu, 26 Nov 2026 08:00:39 GMT". Invalid 'expires' attribute: Thu, 26 Nov 2026 08:00:39 GMT
+[2026-11-26 08:30:39] [build-stdout] [2026-11-26 08:30:39] [autobuild] [2026-11-26 08:30:39] [build-stderr] nov. 26, 2026 8:30:39 DA MANH? org.apache.http.client.protocol.ResponseProcessCookies processCookies
+[2026-11-26 08:30:39] [build-stdout] [2026-11-26 08:30:39] [autobuild] [2026-11-26 08:30:39] [build-stderr] WARNING: Invalid cookie header: "set-cookie: __cf_bm=py8Lv0NR7EEj.Oizesj5HhHArC6MlAHJMm5SBNTsFjc-1795678240.508339-1.0.1.1-S5i8Z0hhvx_cDnxRujknAdYnR1e8seV6VjR_XKnI8XpxIFbbtiMMwBaIjYRQST1e1eAZmyjdLHqCnXTDvNpRRzLvAREbHE4eFASLoM.bLzzRuSBnlZfFWhtTxBiZXih9; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=repo.maven.apache.org; Expires=Thu, 26 Nov 2026 08:00:40 GMT". Invalid 'expires' attribute: Thu, 26 Nov 2026 08:00:40 GMT
+[2026-11-26 08:30:39] [build-stdout] [2026-11-26 08:30:39] [autobuild] [2026-11-26 08:30:39] [build-stderr] nov. 26, 2026 8:30:39 DA MANH? org.apache.http.client.protocol.ResponseProcessCookies processCookies
+[2026-11-26 08:30:39] [build-stdout] [2026-11-26 08:30:39] [autobuild] [2026-11-26 08:30:39] [build-stderr] WARNING: Invalid cookie header: "set-cookie: __cf_bm=Yv_aUI6KLm5ncfWVr1wSHsVskPBMvyPvFHELK50dT1A-1795678241.0588496-1.0.1.1-BvETej2dpaGWLDYneHUOVguH3mpvUpahDDBvDTdRbP10ui7aKQtPifHiA.PMVYB01SYzaitOSrNpMnqPohRv6stjAAikdpG1oCG3UAQS5KLZ2_3kKefktYQ3lQJywIaI; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=repo.maven.apache.org; Expires=Thu, 26 Nov 2026 08:00:41 GMT". Invalid 'expires' attribute: Thu, 26 Nov 2026 08:00:41 GMT
+[2026-11-26 08:30:40] [build-stdout] [2026-11-26 08:30:40] [autobuild] [2026-11-26 08:30:40] [build-stderr] nov. 26, 2026 8:30:40 DA MANH? org.apache.http.client.protocol.ResponseProcessCookies processCookies
+[2026-11-26 08:30:40] [build-stdout] [2026-11-26 08:30:40] [autobuild] [2026-11-26 08:30:40] [build-stderr] WARNING: Invalid cookie header: "set-cookie: __cf_bm=lcjCLPbk.EEuvnjZ_OSk0ZBgi_eNaixhcgX_LSoYf8M-1795678241.9077015-1.0.1.1-aLd5QN4LPTjwq8nyQVYQmuHKVKqitACzWjC8hK_NLz3HBPSpAm2NpudrB0P65nE6M0ArNeRXyjXiaXHgApkm41JemNdFUu8S8kfIV21bU4U_crBkBbhuXoCqrc0msabh; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=repo.maven.apache.org; Expires=Thu, 26 Nov 2026 08:00:41 GMT". Invalid 'expires' attribute: Thu, 26 Nov 2026 08:00:41 GMT
+[2026-11-26 08:30:40] [build-stdout] [2026-11-26 08:30:40] [autobuild] [2026-11-26 08:30:40] [build-stderr] nov. 26, 2026 8:30:40 DA MANH? org.apache.http.client.protocol.ResponseProcessCookies processCookies
+[2026-11-26 08:30:40] [build-stdout] [2026-11-26 08:30:40] [autobuild] [2026-11-26 08:30:40] [build-stderr] WARNING: Invalid cookie header: "set-cookie: __cf_bm=puvwY0_tn2bMVO5HT0gZ9YT.oM4JOM5nkc8WBCWncqY-1795678242.2743955-1.0.1.1-mmdCNTrHo73We9OZoEgJXVe48WfGJb4meMJlJ6fgIjg9QJeTCj2mHilOwD.2GeRnkMIh4AOKuHRpTOJYwjMO3K.VcilhC57c4pNaLwWr7rgLwsMIn5KfoI0Kqz1_Cw22; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=repo.maven.apache.org; Expires=Thu, 26 Nov 2026 08:00:42 GMT". Invalid 'expires' attribute: Thu, 26 Nov 2026 08:00:42 GMT
+[2026-11-26 08:30:40] [build-stdout] [2026-11-26 08:30:40] [autobuild] [2026-11-26 08:30:40] [build-stderr] nov. 26, 2026 8:30:40 DA MANH? org.apache.http.client.protocol.ResponseProcessCookies processCookies
+[2026-11-26 08:30:40] [build-stdout] [2026-11-26 08:30:40] [autobuild] [2026-11-26 08:30:40] [build-stderr] WARNING: Invalid cookie header: "set-cookie: __cf_bm=O0wY6jVQekxqivCXfLSGZfqHhAECgC4NXbZPaYddMC0-1795678242.3128576-1.0.1.1-O7.dFRq2kunC6VzKDptncgHhorUSREN8SfuIP8yWsA_KfCTjulKyPE5fw7XT0w4OfeYPMcyXUxj2qpQClAKaSbtg7uLeMJi07LJLPqiRX30KW1ZNHgpW5JmUbTbnDbaA; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=repo.maven.apache.org; Expires=Thu, 26 Nov 2026 08:00:42 GMT". Invalid 'expires' attribute: Thu, 26 Nov 2026 08:00:42 GMT
+[2026-11-26 08:30:42] [build-stdout] [2026-11-26 08:30:42] [autobuild] [2026-11-26 08:30:42] [build-stderr] nov. 26, 2026 8:30:42 DA MANH? org.apache.http.client.protocol.ResponseProcessCookies processCookies
+[2026-11-26 08:30:42] [build-stdout] [2026-11-26 08:30:42] [autobuild] [2026-11-26 08:30:42] [build-stderr] WARNING: Invalid cookie header: "set-cookie: __cf_bm=4XO1koHqAZ66tRKgvIVAQSH6cHpcxEQFLCRoUaCM_Og-1795678243.9907966-1.0.1.1-nzvzjcmd5iv.5dbb8_az.GBON65GERZQfACkc_O2RHoHMNu_6rjXzhQ7rRAb3rPE3yTft6uwOi5Jn5_g7QmXFj.Fr0cE6d0.AdcpNsb8I.ArahfdINBLzd2YFBsFiiMZ; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=repo.maven.apache.org; Expires=Thu, 26 Nov 2026 08:00:44 GMT". Invalid 'expires' attribute: Thu, 26 Nov 2026 08:00:44 GMT
+[2026-11-26 08:30:43] [build-stdout] [2026-11-26 08:30:43] [autobuild] [2026-11-26 08:30:43] [build-stderr] nov. 26, 2026 8:30:43 DA MANH? org.apache.http.client.protocol.ResponseProcessCookies processCookies
+[2026-11-26 08:30:43] [build-stdout] [2026-11-26 08:30:43] [autobuild] [2026-11-26 08:30:43] [build-stderr] WARNING: Invalid cookie header: "set-cookie: __cf_bm=mzkXb8SXbfU8.EORCFv0wQKHYw2DgoCPdhewNA7qM8U-1795678244.8469317-1.0.1.1-g9UYGaP2r8RA2K_p47OyXK4UTJxlo4XDMXs216_TdasjuF4hYge5wrJMtLN735BU7FxFhtD8q0bB2KgCr8_vVgS9kBIqs91lzpRih_kjqIfh8_6.wVY8c4dcunQSg8hw; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=repo.maven.apache.org; Expires=Thu, 26 Nov 2026 08:00:44 GMT". Invalid 'expires' attribute: Thu, 26 Nov 2026 08:00:44 GMT
+[2026-11-26 08:30:43] [build-stdout] [2026-11-26 08:30:43] [autobuild] [2026-11-26 08:30:43] [build-stderr] nov. 26, 2026 8:30:43 DA MANH? org.apache.http.client.protocol.ResponseProcessCookies processCookies
+[2026-11-26 08:30:43] [build-stdout] [2026-11-26 08:30:43] [autobuild] [2026-11-26 08:30:43] [build-stderr] WARNING: Invalid cookie header: "set-cookie: __cf_bm=wK4IjvQoh8YAzvKpcSpBw7MuOc.G8K0Pjurpo6sGGxc-1795678245.0277472-1.0.1.1-FZU0laOtsYxBOSmkpe.PY721QEcevSDum.W1re.oBgqXHxgn.dJwOl03NPqu5F5MF2uVJRrwRdb6K02j25amAO94Of_velbWlZRERHPlIIzCK2c9nZEDYWeOMrxVowPA; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=repo.maven.apache.org; Expires=Thu, 26 Nov 2026 08:00:45 GMT". Invalid 'expires' attribute: Thu, 26 Nov 2026 08:00:45 GMT
+[2026-11-26 08:30:43] [build-stdout] [2026-11-26 08:30:43] [autobuild] [2026-11-26 08:30:43] [build-stderr] nov. 26, 2026 8:30:43 DA MANH? org.apache.http.client.protocol.ResponseProcessCookies processCookies
+[2026-11-26 08:30:43] [build-stdout] [2026-11-26 08:30:43] [autobuild] [2026-11-26 08:30:43] [build-stderr] WARNING: Invalid cookie header: "set-cookie: __cf_bm=ufByH3jIVqXFDiFtvGLAaM4Ko8RWI_9xhrnxz._hWJc-1795678244.9831111-1.0.1.1-1x7hZKG_WiYUApN3sUwFUgcOIXGbuuvlxIcMLhtUD1hhjjkxmxyB3QTyWqxefYttREJlfaYt1Sze4bunY_FfHUZteueUfKxjQsCO3k7KOOCatOOLZ_ukxRBMOaBsFcLt; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=repo.maven.apache.org; Expires=Thu, 26 Nov 2026 08:00:45 GMT". Invalid 'expires' attribute: Thu, 26 Nov 2026 08:00:45 GMT
+[2026-11-26 08:30:43] [build-stdout] [2026-11-26 08:30:43] [autobuild] [2026-11-26 08:30:43] [build-stderr] nov. 26, 2026 8:30:43 DA MANH? org.apache.http.client.protocol.ResponseProcessCookies processCookies
+[2026-11-26 08:30:43] [build-stdout] [2026-11-26 08:30:43] [autobuild] [2026-11-26 08:30:43] [build-stderr] WARNING: Invalid cookie header: "set-cookie: __cf_bm=.5r9.FmRTQyMQtlKtWTR4TduPuvTDMP7.cneu6JEDgo-1795678245.184966-1.0.1.1-9xURCW9jv2USE1fZZcV7vDGQZ46h5kX95SAmGzA2tYM59DB2KnOEFTgpC1mblKjC5g_.ywj9lRLEEH9hMMCLJBcr1PPGgGiiOIBmL1e5D9O4Rept_fS_.04brDveR7.k; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=repo.maven.apache.org; Expires=Thu, 26 Nov 2026 08:00:45 GMT". Invalid 'expires' attribute: Thu, 26 Nov 2026 08:00:45 GMT
+[2026-11-26 08:30:44] [build-stdout] [2026-11-26 08:30:44] [autobuild] [2026-11-26 08:30:44] [build-stderr] nov. 26, 2026 8:30:44 DA MANH? org.apache.http.client.protocol.ResponseProcessCookies processCookies
+[2026-11-26 08:30:44] [build-stdout] [2026-11-26 08:30:44] [autobuild] [2026-11-26 08:30:44] [build-stderr] WARNING: Invalid cookie header: "set-cookie: __cf_bm=6sEb_WwN7ev1uuvsVaFcP1p4YP3U76tLvcAw3agVIHg-1795678245.8419712-1.0.1.1-5jsPtL8Uox1.KyrKTrWdYige.BknH.sIxWP89lmBg0z6DPpbx4dGNhX2AaStDp93MkVqguM5Po.RSVgvK9mDNorpjz9UM4Nvl35pCJRU9VlnJPmvjFSVlf3.9Txy_dlg; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=repo.maven.apache.org; Expires=Thu, 26 Nov 2026 08:00:45 GMT". Invalid 'expires' attribute: Thu, 26 Nov 2026 08:00:45 GMT
+[2026-11-26 08:30:44] [build-stdout] [2026-11-26 08:30:44] [autobuild] [2026-11-26 08:30:44] [build-stderr] nov. 26, 2026 8:30:44 DA MANH? org.apache.http.client.protocol.ResponseProcessCookies processCookies
+[2026-11-26 08:30:44] [build-stdout] [2026-11-26 08:30:44] [autobuild] [2026-11-26 08:30:44] [build-stderr] WARNING: Invalid cookie header: "set-cookie: __cf_bm=C6bXnWbvUe4FrbH5VSaFJ32jiDCmCpDp1QtbBT.fUYo-1795678246.0054045-1.0.1.1-WIE_ymxyIxxIPAiAnSKdgvvhWubQUaoBwNO_iVBPXwa2E42VFzLpOIMfFuOtJ0obHjbO7O7RK6SKWeRtoY_xhaWDXyjG9DcHp35vCHbM.AGW7Lps.6s8D3QPROymQBOk; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=repo.maven.apache.org; Expires=Thu, 26 Nov 2026 08:00:46 GMT". Invalid 'expires' attribute: Thu, 26 Nov 2026 08:00:46 GMT
+[2026-11-26 08:30:44] [build-stdout] [2026-11-26 08:30:44] [autobuild] [2026-11-26 08:30:44] [build-stderr] nov. 26, 2026 8:30:44 DA MANH? org.apache.http.client.protocol.ResponseProcessCookies processCookies
+[2026-11-26 08:30:44] [build-stdout] [2026-11-26 08:30:44] [autobuild] [2026-11-26 08:30:44] [build-stderr] WARNING: Invalid cookie header: "set-cookie: __cf_bm=cwqhajRxXnIGoavaOzlZjywiTJcNKW0Tn5I.qm0mYd8-1795678246.1870828-1.0.1.1-J7xk5NxYtJB6_wxf5mj9jehrFy9FJJmW8rEJjxqvxKknWmTA_Ksw0nWlIoZgiwGePyHhhJ97J86NySyl8YNXVEHzZQP5tH_HMv5ZB3unDA9yxkK5AgArzcUibcRiVDfq; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=repo.maven.apache.org; Expires=Thu, 26 Nov 2026 08:00:46 GMT". Invalid 'expires' attribute: Thu, 26 Nov 2026 08:00:46 GMT
+[2026-11-26 08:30:46] [build-stdout] [2026-11-26 08:30:46] [autobuild] [2026-11-26 08:30:46] [build-stderr] nov. 26, 2026 8:30:46 DA MANH? org.apache.http.client.protocol.ResponseProcessCookies processCookies
+[2026-11-26 08:30:46] [build-stdout] [2026-11-26 08:30:46] [autobuild] [2026-11-26 08:30:46] [build-stderr] WARNING: Invalid cookie header: "set-cookie: __cf_bm=.iwekM.nhwRKD3_LD_kie3k_s5Pyza4vw6HA3EAJmw8-1795678248.4513845-1.0.1.1-QKc581QlTc1nohxs.S_0u9o_Wvc2.Yz9rKMZxOiv3PkCBOzSHmwg3khvkqTGcIklWd9fRa6LQMONso7yLL2hge83iux0GgiK_25YC2R6poTMM6kyq.o6bTqG0JRwBL.a; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=repo.maven.apache.org; Expires=Thu, 26 Nov 2026 08:00:48 GMT". Invalid 'expires' attribute: Thu, 26 Nov 2026 08:00:48 GMT
+[2026-11-26 08:30:47] [build-stdout] [2026-11-26 08:30:47] [autobuild] [2026-11-26 08:30:47] [build-stderr] nov. 26, 2026 8:30:47 DA MANH? org.apache.http.client.protocol.ResponseProcessCookies processCookies
+[2026-11-26 08:30:47] [build-stdout] [2026-11-26 08:30:47] [autobuild] [2026-11-26 08:30:47] [build-stderr] WARNING: Invalid cookie header: "set-cookie: __cf_bm=vN_u6X.nWEgsFX2lY4Ium7iexG54M0P1s_2pelCKsQw-1795678249.250377-1.0.1.1-4OraNkOvkL6WMykfNTCU.K5eYXyNMSowb00Hmxd9ouroxLLnRm8sYubnLRqKjasqprFLURf846bPvSSxLVhvzY0sG7f4H2Wmqd6u0AfRxcNjOmdbla9jxx0TyjS2SFrz; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=repo.maven.apache.org; Expires=Thu, 26 Nov 2026 08:00:49 GMT". Invalid 'expires' attribute: Thu, 26 Nov 2026 08:00:49 GMT
+[2026-11-26 08:30:47] [build-stdout] [2026-11-26 08:30:47] [autobuild] [2026-11-26 08:30:47] [build-stderr] nov. 26, 2026 8:30:47 DA MANH? org.apache.http.client.protocol.ResponseProcessCookies processCookies
+[2026-11-26 08:30:47] [build-stdout] [2026-11-26 08:30:47] [autobuild] [2026-11-26 08:30:47] [build-stderr] WARNING: Invalid cookie header: "set-cookie: __cf_bm=p6mQJ_SdON7oIGRJPLUKVEti0sFrsPJTWjwXN0hADVE-1795678249.6616533-1.0.1.1-LS_BxcgrsDl0Bgksly3jVeCUT0jcdiEUEa_DpSHimA0aWjmDtk1vi.bTJ6wJ7eAUbB5pzqEoNGGMuQoCmEVYkFsCdMi93vaMmjsBLYg2NUy01KCstuxLbh9vAm.t.Y9P; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=repo.maven.apache.org; Expires=Thu, 26 Nov 2026 08:00:49 GMT". Invalid 'expires' attribute: Thu, 26 Nov 2026 08:00:49 GMT
+[2026-11-26 08:30:48] [build-stdout] [2026-11-26 08:30:48] [autobuild] [2026-11-26 08:30:48] [build-stderr] nov. 26, 2026 8:30:48 DA MANH? org.apache.http.client.protocol.ResponseProcessCookies processCookies
+[2026-11-26 08:30:48] [build-stdout] [2026-11-26 08:30:48] [autobuild] [2026-11-26 08:30:48] [build-stderr] WARNING: Invalid cookie header: "set-cookie: __cf_bm=0vxKvIh5Ez1zP0hsLuNlZRz7LHNHH6Ii3NQ1Umj_4mU-1795678249.8244452-1.0.1.1-wk1guuYcT3kdcvU4vlPkabV8ObL3U5BJ0gBCSJv.URK4qmwx3AIRTNqaCz80sjMwQtl5oIO1sJWpjVfDcf7HcXe62.s26__XUyIAQv.iLceBEq8dQybz.PZCeXIGjGcC; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=repo.maven.apache.org; Expires=Thu, 26 Nov 2026 08:00:49 GMT". Invalid 'expires' attribute: Thu, 26 Nov 2026 08:00:49 GMT
+[2026-11-26 08:30:48] [build-stdout] [2026-11-26 08:30:48] [autobuild] [2026-11-26 08:30:48] [build-stderr] nov. 26, 2026 8:30:48 DA MANH? org.apache.http.client.protocol.ResponseProcessCookies processCookies
+[2026-11-26 08:30:48] [build-stdout] [2026-11-26 08:30:48] [autobuild] [2026-11-26 08:30:48] [build-stderr] WARNING: Invalid cookie header: "set-cookie: __cf_bm=o9rMwywRakxHOmKB7RuZ5WXz9eTqTfubApEhcXeXWDE-1795678250.3452682-1.0.1.1-Qrupmu6LoVdhr8eKshLloN4xiyLq92P.cJWtK70p2pzCGuEcEj10B0BokPwFfaMT8fzo7VQ5IRjT2MR7cLkC6js213YRvGdjuw5dfYbwhoUaWHtpzX1ebS.CUAuB.jl2; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=repo.maven.apache.org; Expires=Thu, 26 Nov 2026 08:00:50 GMT". Invalid 'expires' attribute: Thu, 26 Nov 2026 08:00:50 GMT
+[2026-11-26 08:30:49] [build-stdout] [2026-11-26 08:30:49] [autobuild] [2026-11-26 08:30:49] [build-stderr] nov. 26, 2026 8:30:49 DA MANH? org.apache.http.client.protocol.ResponseProcessCookies processCookies
+[2026-11-26 08:30:49] [build-stdout] [2026-11-26 08:30:49] [autobuild] [2026-11-26 08:30:49] [build-stderr] WARNING: Invalid cookie header: "set-cookie: __cf_bm=ywvI2udroQAzJlpsR6sSPqK8754cj549nTrUtqRRTfM-1795678250.7190173-1.0.1.1-gN_a7h5nzl0Nvw9D7T4BEEk8YYIiXgFBzyBvUrcBMHUcFLJQTgtXTlcoQX9RtB1j4ru2SHEFNPKX56c3X8Ru.0xsg9RnmCw7vNaITo8DMLzOWTT5yMAc1YSQYTJx1HK3; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=repo.maven.apache.org; Expires=Thu, 26 Nov 2026 08:00:51 GMT". Invalid 'expires' attribute: Thu, 26 Nov 2026 08:00:51 GMT
+[2026-11-26 08:30:49] [build-stdout] [2026-11-26 08:30:49] [autobuild] [2026-11-26 08:30:49] [build-stderr] nov. 26, 2026 8:30:49 DA MANH? org.apache.http.client.protocol.ResponseProcessCookies processCookies
+[2026-11-26 08:30:49] [build-stdout] [2026-11-26 08:30:49] [autobuild] [2026-11-26 08:30:49] [build-stderr] WARNING: Invalid cookie header: "set-cookie: __cf_bm=FseJ94CXBTM6RxZLLAU80QaCw6ZygnMH3i9nNoGffaU-1795678251.3655994-1.0.1.1-9nophkk0hUwdMVBWb25FCQpDWMIKT_HkXBlKDRDtrXYY1Fzl0_4EE3v3vj99wlpBryTlzGDjtTFbUxPASyuQ.0zupf.Q6ze8rtwlyzqnXdlJ2B4ZBBV12jmF8VJGutc_; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=repo.maven.apache.org; Expires=Thu, 26 Nov 2026 08:00:51 GMT". Invalid 'expires' attribute: Thu, 26 Nov 2026 08:00:51 GMT
+[2026-11-26 08:30:49] [build-stdout] [2026-11-26 08:30:49] [autobuild] [2026-11-26 08:30:49] [build-stderr] nov. 26, 2026 8:30:49 DA MANH? org.apache.http.client.protocol.ResponseProcessCookies processCookies
+[2026-11-26 08:30:49] [build-stdout] [2026-11-26 08:30:49] [autobuild] [2026-11-26 08:30:49] [build-stderr] WARNING: Invalid cookie header: "set-cookie: __cf_bm=TxhOQ26GKECVnoLdab0Px4KgKEBfmOPU6HC4Elz6I0o-1795678251.6405764-1.0.1.1-bIg_YHPFd_PKfcux9tBkkD5f7n2OAkJR1jo70FZYVpByN.9u.iI0Zjr7U8CSSBvjz.RGxmrvsEbJSuWVIL.sqKbnT6YU12iXKijes0Zj3RoX7nS8Pv31cPSulBBfb_6s; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=repo.maven.apache.org; Expires=Thu, 26 Nov 2026 08:00:51 GMT". Invalid 'expires' attribute: Thu, 26 Nov 2026 08:00:51 GMT
+[2026-11-26 08:30:50] [build-stdout] [2026-11-26 08:30:50] [autobuild] [2026-11-26 08:30:50] [build-stderr] nov. 26, 2026 8:30:50 DA MANH? org.apache.http.client.protocol.ResponseProcessCookies processCookies
+[2026-11-26 08:30:50] [build-stdout] [2026-11-26 08:30:50] [autobuild] [2026-11-26 08:30:50] [build-stderr] WARNING: Invalid cookie header: "set-cookie: __cf_bm=Ko7.WIbOUxcqu7WmsScu5T6McSxX4PsWnoXYvtYIkUU-1795678251.6176622-1.0.1.1-cmnChxRZiPIYJXhwKJLLmhWi_bnr7L8B97NWem4AgZK1owzo.FzV1XT8iMzFIYWUaJO1TEoyNKOygpetkznHqIJ.KctDmOZPCdN1_looqaAogLXohzHbVzpX9nG_CWpX; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=repo.maven.apache.org; Expires=Thu, 26 Nov 2026 08:00:51 GMT". Invalid 'expires' attribute: Thu, 26 Nov 2026 08:00:51 GMT
+[2026-11-26 08:30:50] [build-stdout] [2026-11-26 08:30:50] [autobuild] [2026-11-26 08:30:50] [build-stderr] nov. 26, 2026 8:30:50 DA MANH? org.apache.http.client.protocol.ResponseProcessCookies processCookies
+[2026-11-26 08:30:50] [build-stdout] [2026-11-26 08:30:50] [autobuild] [2026-11-26 08:30:50] [build-stderr] WARNING: Invalid cookie header: "set-cookie: __cf_bm=ryDHWRUiJJQvEROGEQ9SKuuc3DM6Uy.BeoGz2vN_arU-1795678252.219896-1.0.1.1-NwMLQcqerCvANcSk6TH7nmr_e6CediZNAMMpXtkQ.Lw1VVITmb3ze68MROKqjRP_oj_Zx8lUM4Y2.Tp3OVM_rwsC8TaJuMZWwecIItkJ3SbuP8VhXG.0UlkXQd00SgYY; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=repo.maven.apache.org; Expires=Thu, 26 Nov 2026 08:00:52 GMT". Invalid 'expires' attribute: Thu, 26 Nov 2026 08:00:52 GMT
+[2026-11-26 08:30:50] [build-stdout] [2026-11-26 08:30:50] [autobuild] [2026-11-26 08:30:50] [build-stderr] nov. 26, 2026 8:30:50 DA MANH? org.apache.http.client.protocol.ResponseProcessCookies processCookies
+[2026-11-26 08:30:50] [build-stdout] [2026-11-26 08:30:50] [autobuild] [2026-11-26 08:30:50] [build-stderr] WARNING: Invalid cookie header: "set-cookie: __cf_bm=Fkp3ZJIU1JGeuFdn1f3Spe8RMBTzMPb59Y8B56EDT8g-1795678252.4408126-1.0.1.1-TPsVE_5jzV.0LRkBuvYE6KcyDUA1WO0mlWQsK859qrNvn0o0DxYsM8aMzrHA5mOXCOYUPI4wsvDar6T9UuaLmCg3aoGZ2mc1nez.dWZZ5XeXxo1P5H3AokrUxRlaWB39; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=repo.maven.apache.org; Expires=Thu, 26 Nov 2026 08:00:52 GMT". Invalid 'expires' attribute: Thu, 26 Nov 2026 08:00:52 GMT
+[2026-11-26 08:30:50] [build-stdout] [2026-11-26 08:30:50] [autobuild] [2026-11-26 08:30:50] [build-stderr] nov. 26, 2026 8:30:50 DA MANH? org.apache.http.client.protocol.ResponseProcessCookies processCookies
+[2026-11-26 08:30:50] [build-stdout] [2026-11-26 08:30:50] [autobuild] [2026-11-26 08:30:50] [build-stderr] WARNING: Invalid cookie header: "set-cookie: __cf_bm=qOZBl7qS57EFxROdl_dctDBBkw2tYVHnhFsqX.z7Kdk-1795678252.5108151-1.0.1.1-K0llZaIJfXA5Kzwg5yWsKBTR2o_TwUoiYg9LUd9RdcymTlrUdxc.quL6U2hsKkxEQIuQiX2amkwQywcZEhQN4gD9Tk9gevlwzXB3BnacJP1gk0SIRla_xsVLHTCwBewS; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=repo.maven.apache.org; Expires=Thu, 26 Nov 2026 08:00:52 GMT". Invalid 'expires' attribute: Thu, 26 Nov 2026 08:00:52 GMT
+[2026-11-26 08:30:51] [build-stdout] [2026-11-26 08:30:51] [autobuild] [2026-11-26 08:30:51] [build-stderr] nov. 26, 2026 8:30:51 DA MANH? org.apache.http.client.protocol.ResponseProcessCookies processCookies
+[2026-11-26 08:30:51] [build-stdout] [2026-11-26 08:30:51] [autobuild] [2026-11-26 08:30:51] [build-stderr] WARNING: Invalid cookie header: "set-cookie: __cf_bm=0it0wz2KQky.d2CvV9pAbjTzNbDzRlWecT9acjLwWTk-1795678253.011885-1.0.1.1-vsjxkx6_F_1X7WIk5ojzHKzcZzq5UZbLm80hbUFLT0u.HSLEoPyNIOcEzLHqfO5DK2fqtFssG376XMIZ8iGNGUBE5JANAUj1mZ5SJJthclF7TAe6Ru5YD4jRpOc2d6Ks; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=repo.maven.apache.org; Expires=Thu, 26 Nov 2026 08:00:53 GMT". Invalid 'expires' attribute: Thu, 26 Nov 2026 08:00:53 GMT
+[2026-11-26 08:30:52] [build-stdout] [2026-11-26 08:30:52] [autobuild] [2026-11-26 08:30:52] [build-stderr] nov. 26, 2026 8:30:52 DA MANH? org.apache.http.client.protocol.ResponseProcessCookies processCookies
+[2026-11-26 08:30:52] [build-stdout] [2026-11-26 08:30:52] [autobuild] [2026-11-26 08:30:52] [build-stderr] WARNING: Invalid cookie header: "set-cookie: __cf_bm=2zJUB6xU_T588IAvqJbNALmx_aUkoHVSjk5cYu06Yeo-1795678253.938992-1.0.1.1-PnLdbjTe__N1fh0Zs4JJXe8G9O2SmqMO9xkRvaX2tzmm.hBKiLZWVqeEg7YfscrJH.YBHa4kTrcGPDuxCWf6H0d4nVFr1MWadcr8m5G6C0tB9I0fp4ZiKiuoN04OdX8c; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=repo.maven.apache.org; Expires=Thu, 26 Nov 2026 08:00:53 GMT". Invalid 'expires' attribute: Thu, 26 Nov 2026 08:00:53 GMT
+[2026-11-26 08:30:52] [build-stdout] [2026-11-26 08:30:52] [autobuild] [2026-11-26 08:30:52] [build-stderr] nov. 26, 2026 8:30:52 DA MANH? org.apache.http.client.protocol.ResponseProcessCookies processCookies
+[2026-11-26 08:30:52] [build-stdout] [2026-11-26 08:30:52] [autobuild] [2026-11-26 08:30:52] [build-stderr] WARNING: Invalid cookie header: "set-cookie: __cf_bm=A_ye8ce28CIwfuGc1sbbmgcRSPdBs0ysXCvcZWTaumM-1795678254.1372461-1.0.1.1-serWuc9F0BnpGxBc9zw2RLRMdfOaU9hEWQTFfmhUfseLFfq5Wr0N_fsx0AMohm4z6iia0FNqvwLSrF.ILiVIgVpDPm.4KtR5bj6FzSDjG7kK4UWY2RlzOgYcKcO_B63S; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=repo.maven.apache.org; Expires=Thu, 26 Nov 2026 08:00:54 GMT". Invalid 'expires' attribute: Thu, 26 Nov 2026 08:00:54 GMT
+[2026-11-26 08:30:52] [build-stdout] [2026-11-26 08:30:52] [autobuild] [2026-11-26 08:30:52] [build-stderr] nov. 26, 2026 8:30:52 DA MANH? org.apache.http.client.protocol.ResponseProcessCookies processCookies
+[2026-11-26 08:30:52] [build-stdout] [2026-11-26 08:30:52] [autobuild] [2026-11-26 08:30:52] [build-stderr] WARNING: Invalid cookie header: "set-cookie: __cf_bm=JQu6_o3p4Ee9dMYJgooMWMjUz5Cp2wQrDj2g84XcuDs-1795678254.3666763-1.0.1.1-cq5R0d3bM8Qf1idXYsyYP0oN1yqRUjh4Vj7GfNfYt8.xz3YGW8zyqWN9i9eFvaRmyCPFB4VeOx.ViD9mY6b9G64QHjXOfuD9U8rEgYoFC9iwbz_z831BHyJP6_AGb7lh; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=repo.maven.apache.org; Expires=Thu, 26 Nov 2026 08:00:54 GMT". Invalid 'expires' attribute: Thu, 26 Nov 2026 08:00:54 GMT
+[2026-11-26 08:30:52] [build-stdout] [2026-11-26 08:30:52] [autobuild] [2026-11-26 08:30:52] [build-stderr] nov. 26, 2026 8:30:52 DA MANH? org.apache.http.client.protocol.ResponseProcessCookies processCookies
+[2026-11-26 08:30:52] [build-stdout] [2026-11-26 08:30:52] [autobuild] [2026-11-26 08:30:52] [build-stderr] WARNING: Invalid cookie header: "set-cookie: __cf_bm=vXaQ6vabJWhLj97GrIAR8y1_bzI2mKHaV_sNyT.E2ek-1795678254.106948-1.0.1.1-9K3gOHa2g8fV9krTx0Gu5SVi3aoP1xLtgNAHCoQ4OHp25q0EXbYLX5doOx17fgYn18_ngQMjZB2f6WCJHu0V1tifrYsfhhTBoyQfoiDH9tVrdfcBTN7ddCmZ..yuDLWs; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=repo.maven.apache.org; Expires=Thu, 26 Nov 2026 08:00:54 GMT". Invalid 'expires' attribute: Thu, 26 Nov 2026 08:00:54 GMT
+[2026-11-26 08:30:52] [build-stdout] [2026-11-26 08:30:52] [autobuild] [2026-11-26 08:30:52] [build-stderr] nov. 26, 2026 8:30:52 DA MANH? org.apache.http.client.protocol.ResponseProcessCookies processCookies
+[2026-11-26 08:30:52] [build-stdout] [2026-11-26 08:30:52] [autobuild] [2026-11-26 08:30:52] [build-stderr] WARNING: Invalid cookie header: "set-cookie: __cf_bm=BYgds79PMciKZdYLCfmg6NLzAbEunZxvNFkF6am3krs-1795678254.3663952-1.0.1.1-Z2wik4sFXzfe.s5RcBe3gqNMCO.Ym8MODqyIhOOHf_zFMxMKx2CTVVTtRb5CpPNgP9a9XM6mA4j7SlxOMVB_aNdpzHS84ph27G8EU1hglIfccczaniYneBNzJTtK6lMY; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=repo.maven.apache.org; Expires=Thu, 26 Nov 2026 08:00:54 GMT". Invalid 'expires' attribute: Thu, 26 Nov 2026 08:00:54 GMT
+[2026-11-26 08:30:52] [build-stdout] [2026-11-26 08:30:52] [autobuild] [2026-11-26 08:30:52] [build-stderr] nov. 26, 2026 8:30:52 DA MANH? org.apache.http.client.protocol.ResponseProcessCookies processCookies
+[2026-11-26 08:30:52] [build-stdout] [2026-11-26 08:30:52] [autobuild] [2026-11-26 08:30:52] [build-stderr] WARNING: Invalid cookie header: "set-cookie: __cf_bm=sHpvbJiaCBo1bVhmbTOaoyjpr4UcwmE9os9NS85jx5M-1795678254.5719683-1.0.1.1-O2o7bG74D_QJ.XoT..e24uKJxa11QJaS479Y9MeLRPSkE7DK2rBsXBoF7NY4FP3m0M9qVbavjsnSB8RqFwdRr65RHiHNOqpmXVkyWOclQGgT8TJ9v2YLi6vztz9w3JOh; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=repo.maven.apache.org; Expires=Thu, 26 Nov 2026 08:00:54 GMT". Invalid 'expires' attribute: Thu, 26 Nov 2026 08:00:54 GMT
+[2026-11-26 08:30:53] [build-stdout] [2026-11-26 08:30:53] [autobuild] [2026-11-26 08:30:53] [build-stderr] nov. 26, 2026 8:30:53 DA MANH? org.apache.http.client.protocol.ResponseProcessCookies processCookies
+[2026-11-26 08:30:53] [build-stdout] [2026-11-26 08:30:53] [autobuild] [2026-11-26 08:30:53] [build-stderr] WARNING: Invalid cookie header: "set-cookie: __cf_bm=PXkFLuA3Un69j_2UJuGlbaMFG8eOU8LUXoD.pdEXquY-1795678254.7440267-1.0.1.1-qF6brr2cgSxM31dtjI1YsJ_Tl78L0i9lFF6xcFHbd0FsuJWPhZj.mFBRG9N3j7YcmN5nwF87ssp86_JCcxNV2cliKLQw4WQ0vuxgKXXlRafl2RBQSHlchS9GPCXZR3Ck; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=repo.maven.apache.org; Expires=Thu, 26 Nov 2026 08:00:54 GMT". Invalid 'expires' attribute: Thu, 26 Nov 2026 08:00:54 GMT
+[2026-11-26 08:30:53] [build-stdout] [2026-11-26 08:30:53] [autobuild] [2026-11-26 08:30:53] [build-stderr] nov. 26, 2026 8:30:53 DA MANH? org.apache.http.client.protocol.ResponseProcessCookies processCookies
+[2026-11-26 08:30:53] [build-stdout] [2026-11-26 08:30:53] [autobuild] [2026-11-26 08:30:53] [build-stderr] WARNING: Invalid cookie header: "set-cookie: __cf_bm=KEg3owNPyqXZIUPy4ZqjwMSlkeld7JeAFYs1LZx3HWo-1795678254.3227277-1.0.1.1-PBBsT7N3NdoEtwfZVhn9QmS47IHxHwOAh4gBwe7cQCWFWVMuuKq5W7G2xQFJyqmgVIxqZfT9BzOcS6KAbpaAUzRicTElpGvPeTjjE50T4SGpRFMSM7yFElw7jyRqJqGp; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=repo.maven.apache.org; Expires=Thu, 26 Nov 2026 08:00:54 GMT". Invalid 'expires' attribute: Thu, 26 Nov 2026 08:00:54 GMT
+[2026-11-26 08:30:53] [build-stdout] [2026-11-26 08:30:53] [autobuild] [2026-11-26 08:30:53] [build-stderr] nov. 26, 2026 8:30:53 DA MANH? org.apache.http.client.protocol.ResponseProcessCookies processCookies
+[2026-11-26 08:30:53] [build-stdout] [2026-11-26 08:30:53] [autobuild] [2026-11-26 08:30:53] [build-stderr] WARNING: Invalid cookie header: "set-cookie: __cf_bm=ktp5UnukgV6ufyDLThUYNwyrTpOPySdlWLhpck6OHyo-1795678254.9174356-1.0.1.1-_JxCX1ho25GUEF1J4N_ipUhftgG0xH5wPSDHo.2XCNheoNbzFEDLxW_MT9rFDoM4frQj3D91uvMiS4PygbEalTcsrwO1Ie._ZwAOF8aE1Y6x.LTpK2H7dOUQxOCiortP; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=repo.maven.apache.org; Expires=Thu, 26 Nov 2026 08:00:55 GMT". Invalid 'expires' attribute: Thu, 26 Nov 2026 08:00:55 GMT
+[2026-11-26 08:30:54] [build-stdout] [2026-11-26 08:30:54] [autobuild] [2026-11-26 08:30:54] [build-stderr] nov. 26, 2026 8:30:54 DA MANH? org.apache.http.client.protocol.ResponseProcessCookies processCookies
+[2026-11-26 08:30:54] [build-stdout] [2026-11-26 08:30:54] [autobuild] [2026-11-26 08:30:54] [build-stderr] WARNING: Invalid cookie header: "set-cookie: __cf_bm=4CFPsWDi.qBlOihClG1mC6utWUk5XcHFS2gd82YVQUc-1795678256.2710655-1.0.1.1-K6syX2QIkuOJEgA6oPTYm4ji4e_CLWxM_jxE_TJXpaVcADP1Ylx_r9XMZ54brfD5sPxr67dEJnNFilmcsRVkj0lpK_Ivr1aVz5in0If1RSLKanerGZERxkkJSFbpCSFC; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=repo.maven.apache.org; Expires=Thu, 26 Nov 2026 08:00:56 GMT". Invalid 'expires' attribute: Thu, 26 Nov 2026 08:00:56 GMT
+[2026-11-26 08:30:57] [build-stdout] [2026-11-26 08:30:57] [autobuild] [2026-11-26 08:30:57] [build-stderr] nov. 26, 2026 8:30:57 DA MANH? org.apache.http.client.protocol.ResponseProcessCookies processCookies
+[2026-11-26 08:30:57] [build-stdout] [2026-11-26 08:30:57] [autobuild] [2026-11-26 08:30:57] [build-stderr] WARNING: Invalid cookie header: "set-cookie: __cf_bm=cZMt8mWwSoygXQ6x72bDIoIB.3GEJlBkdGcg8X0m4Lg-1795678259.1715028-1.0.1.1-FojrF7LQa59Dd.bNDOQ43lm6Ftf.0hjwV065rLY5g_usONkoj7.PC6M7oTzU5jnDAgxO2jMqocDiS8FQKB6hf.tGDBL3UylBcg599uQ2CTzmf.vKkMfQ3wtkZ03elSAy; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=repo.maven.apache.org; Expires=Thu, 26 Nov 2026 08:00:59 GMT". Invalid 'expires' attribute: Thu, 26 Nov 2026 08:00:59 GMT
+[2026-11-26 08:30:57] [build-stdout] [2026-11-26 08:30:57] [autobuild] [2026-11-26 08:30:57] [build-stderr] nov. 26, 2026 8:30:57 DA MANH? org.apache.http.client.protocol.ResponseProcessCookies processCookies
+[2026-11-26 08:30:57] [build-stdout] [2026-11-26 08:30:57] [autobuild] [2026-11-26 08:30:57] [build-stderr] WARNING: Invalid cookie header: "set-cookie: __cf_bm=OlCMyKjpbET.6gepUaE9obxW4DSjhcOb7pOqNladDIM-1795678259.3687239-1.0.1.1-vDXWhS9s2pmPjSRLCI8cLUxlQgTFHrukRp_Er0NHz9k1pkAMpee18uznQB.Q_val86CFUzUO6Fzkk6KXZWHXzFgvBEokvS4n5LPDvxc6Aq0QY5a8kCXb5rrbfVpuGvNG; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=repo.maven.apache.org; Expires=Thu, 26 Nov 2026 08:00:59 GMT". Invalid 'expires' attribute: Thu, 26 Nov 2026 08:00:59 GMT
+[2026-11-26 08:30:59] [build-stdout] [2026-11-26 08:30:59] [autobuild] [2026-11-26 08:30:59] [build-stderr] nov. 26, 2026 8:30:59 DA MANH? org.apache.http.client.protocol.ResponseProcessCookies processCookies
+[2026-11-26 08:30:59] [build-stdout] [2026-11-26 08:30:59] [autobuild] [2026-11-26 08:30:59] [build-stderr] WARNING: Invalid cookie header: "set-cookie: __cf_bm=mnDTysZHHU3Dkq6Thw2HW8LKKgHdO7p2d_IjMZ_55xU-1795678259.8705723-1.0.1.1-lSFs99_grpqaVcsHf_hka3Cd9TDQgIPqh_YwbXK8dsdV4Y2C.dH31IP4XFW6SF34QeQQk7w9SKlcHGIw7woGccdc0Q0tJ8ejob9p9PYgXdo3rUS9vqlHpqVHSoFlK4qe; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=repo.maven.apache.org; Expires=Thu, 26 Nov 2026 08:01:00 GMT". Invalid 'expires' attribute: Thu, 26 Nov 2026 08:01:00 GMT
+[2026-11-26 08:30:59] [build-stdout] [2026-11-26 08:30:59] [autobuild] [2026-11-26 08:30:59] [build-stderr] nov. 26, 2026 8:30:59 DA MANH? org.apache.http.client.protocol.ResponseProcessCookies processCookies
+[2026-11-26 08:30:59] [build-stdout] [2026-11-26 08:30:59] [autobuild] [2026-11-26 08:30:59] [build-stderr] WARNING: Invalid cookie header: "set-cookie: __cf_bm=0HIFN_cf6cLMWR9iqkM1NIsPbWym_TBMM6MXTLIzpys-1795678261.0006878-1.0.1.1-7XOqPdrc9OdlhronfDnZG51vwn012_n6sPVwwhXT_pwVbEZZLXX.n0Zs3JSUJJ0xgmyTdfzKkjO31XBbslr2SNQ2vX0zT.pu_36GHG9QD8J9_iW5_q.t2ER8tbBSo9uj; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=repo.maven.apache.org; Expires=Thu, 26 Nov 2026 08:01:01 GMT". Invalid 'expires' attribute: Thu, 26 Nov 2026 08:01:01 GMT
+[2026-11-26 08:30:59] [build-stdout] [2026-11-26 08:30:59] [autobuild] [2026-11-26 08:30:59] [build-stderr] nov. 26, 2026 8:30:59 DA MANH? org.apache.http.client.protocol.ResponseProcessCookies processCookies
+[2026-11-26 08:30:59] [build-stdout] [2026-11-26 08:30:59] [autobuild] [2026-11-26 08:30:59] [build-stderr] WARNING: Invalid cookie header: "set-cookie: __cf_bm=SWixpkH_7KFI53tvElK8jbY6bX2zRfzKVOAnKLOd6Cw-1795678261.1415503-1.0.1.1-8vmqzsU9XkKP.kuEQyK_OryJh8o.ba.iHrSX8I1goDT2p8DodUOt.mKvPkjdNBAKlxKg5T69PleF50uqIeImrp7MdmjAsAYBjmk2TN.fS66rOQYdYTtcXUKAbarGBCHD; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=repo.maven.apache.org; Expires=Thu, 26 Nov 2026 08:01:01 GMT". Invalid 'expires' attribute: Thu, 26 Nov 2026 08:01:01 GMT
+[2026-11-26 08:30:59] [build-stdout] [2026-11-26 08:30:59] [autobuild] [2026-11-26 08:30:59] [build-stderr] nov. 26, 2026 8:30:59 DA MANH? org.apache.http.client.protocol.ResponseProcessCookies processCookies
+[2026-11-26 08:30:59] [build-stdout] [2026-11-26 08:30:59] [autobuild] [2026-11-26 08:30:59] [build-stderr] WARNING: Invalid cookie header: "set-cookie: __cf_bm=b2unmImEzwFTNQ2ukaaK9KoLoqMsTC.Wx55aFXQENEo-1795678261.1410973-1.0.1.1-joJzzkk7W_KTnn3uX60RisseqE4lCUiyGtLtU9q8WS1gJNOiD2ghEiHDtXv4TlNB8MNNoSoe4EosT5QuV9tzlGxkTW8dq2i4CqdSvNTLOjarlStmPKTik8DC3j.6EbFr; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=repo.maven.apache.org; Expires=Thu, 26 Nov 2026 08:01:01 GMT". Invalid 'expires' attribute: Thu, 26 Nov 2026 08:01:01 GMT
+[2026-11-26 08:30:59] [build-stdout] [2026-11-26 08:30:59] [autobuild] [2026-11-26 08:30:59] [build-stderr] nov. 26, 2026 8:30:59 DA MANH? org.apache.http.client.protocol.ResponseProcessCookies processCookies
+[2026-11-26 08:30:59] [build-stdout] [2026-11-26 08:30:59] [autobuild] [2026-11-26 08:30:59] [build-stderr] WARNING: Invalid cookie header: "set-cookie: __cf_bm=rGW2zvLZ_NqOUV5W.EP_QWb1XxMTu4xHnIFfwLYKBhM-1795678261.139446-1.0.1.1-za9PbR81Ub0cDMJX.dtHYCpfMqr.8I5eRhF3FUTxWWRVWSrhsN9ugG2H62JRd4nQWnoiDSgUfnaaJG6Vqjrc.JW7.ZV5RwlPKsXpXPY9h5_yNXbLbuwF1rezLY8esy8S; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=repo.maven.apache.org; Expires=Thu, 26 Nov 2026 08:01:01 GMT". Invalid 'expires' attribute: Thu, 26 Nov 2026 08:01:01 GMT
+[2026-11-26 08:31:00] [build-stdout] [2026-11-26 08:31:00] [autobuild] [2026-11-26 08:31:00] [build-stderr] nov. 26, 2026 8:31:00 DA MANH? org.apache.http.client.protocol.ResponseProcessCookies processCookies
+[2026-11-26 08:31:00] [build-stdout] [2026-11-26 08:31:00] [autobuild] [2026-11-26 08:31:00] [build-stderr] WARNING: Invalid cookie header: "set-cookie: __cf_bm=qyWCLJoVXK7UYbY6QQX3wFTTGJ5FwlojOutZVA5D9z0-1795678262.060191-1.0.1.1-fMkYjeuN2_.Ig2uwaLhNWojaVrBovjOmTJOg3quTde4Hn9n969aVCbAlQyWuM_vn98LJPLDwYJ7SH5hC7NL0_ei3uOYuhB84mmTvZH46Wg96CSGYeMHKI4oTmif9ivWq; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=repo.maven.apache.org; Expires=Thu, 26 Nov 2026 08:01:02 GMT". Invalid 'expires' attribute: Thu, 26 Nov 2026 08:01:02 GMT
+[2026-11-26 08:31:01] [build-stdout] [2026-11-26 08:31:01] [autobuild] [2026-11-26 08:31:01] [build-stderr] nov. 26, 2026 8:31:01 DA MANH? org.apache.http.client.protocol.ResponseProcessCookies processCookies
+[2026-11-26 08:31:01] [build-stdout] [2026-11-26 08:31:01] [autobuild] [2026-11-26 08:31:01] [build-stderr] WARNING: Invalid cookie header: "set-cookie: __cf_bm=zCcCElPC1LxnHpHILwcOL9k6merocTdDQ9i_6XGg18w-1795678262.5363517-1.0.1.1-0VwKhluEBP0KTX_sVp2WdBPMNql.AERgvmWFGhZaByjLMuwkb5OcZW5qQ_v129zvw95XXzb7Bq.V.K7hU1BK_1ah_NV6z9kgL70b9NuiRE68Si7rgLReIWPijcNzKzw5; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=repo.maven.apache.org; Expires=Thu, 26 Nov 2026 08:01:02 GMT". Invalid 'expires' attribute: Thu, 26 Nov 2026 08:01:02 GMT
+[2026-11-26 08:31:01] [build-stdout] [2026-11-26 08:31:01] [autobuild] [2026-11-26 08:31:01] [build-stderr] nov. 26, 2026 8:31:01 DA MANH? org.apache.http.client.protocol.ResponseProcessCookies processCookies
+[2026-11-26 08:31:01] [build-stdout] [2026-11-26 08:31:01] [autobuild] [2026-11-26 08:31:01] [build-stderr] WARNING: Invalid cookie header: "set-cookie: __cf_bm=nq9bTP4x2.NfhkPChwtQne1fo1SIcTJbhfjF6QREw8w-1795678262.695327-1.0.1.1-9hlzgagf1x.JBcSST4PR7AGh_r_QX0AUFQpQLO1YFQmWJIDdL4WNeYpq9gcLxUuN9_ELehBaNjnvKE6QNYVkv3wx9iCfnVJbNoWsNJG9dj9_Fis6p5QyufYf5qzoZ_qD; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=repo.maven.apache.org; Expires=Thu, 26 Nov 2026 08:01:03 GMT". Invalid 'expires' attribute: Thu, 26 Nov 2026 08:01:03 GMT
+[2026-11-26 08:31:01] [build-stdout] [2026-11-26 08:31:01] [autobuild] [2026-11-26 08:31:01] [build-stderr] nov. 26, 2026 8:31:01 DA MANH? org.apache.http.client.protocol.ResponseProcessCookies processCookies
+[2026-11-26 08:31:01] [build-stdout] [2026-11-26 08:31:01] [autobuild] [2026-11-26 08:31:01] [build-stderr] WARNING: Invalid cookie header: "set-cookie: __cf_bm=4DT7bfrzg55plYRTHB8j0a0hlHilRBcxqUy9TfsN64o-1795678262.6959834-1.0.1.1-0RQYMz.WunvoA3_JxWLBk7O3SGdSyj7oZJ9.qjWwdRiYRgMUZfhRYdawO67Y6nFqHtjbabDWgmW.Tog0ZYivwZQ6e1kD_vdsvijqTYEhf2PljCGAGxlbDyv.kr3OWrQY; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=repo.maven.apache.org; Expires=Thu, 26 Nov 2026 08:01:03 GMT". Invalid 'expires' attribute: Thu, 26 Nov 2026 08:01:03 GMT
+[2026-11-26 08:31:03] [build-stdout] [2026-11-26 08:31:03] [autobuild] [2026-11-26 08:31:03] [build-stderr] nov. 26, 2026 8:31:03 DA MANH? org.apache.http.client.protocol.ResponseProcessCookies processCookies
+[2026-11-26 08:31:03] [build-stdout] [2026-11-26 08:31:03] [autobuild] [2026-11-26 08:31:03] [build-stderr] WARNING: Invalid cookie header: "set-cookie: __cf_bm=ZkayFVAqwByZv9mkcXoVf3i_rOawgMDpLMG.FQfYj14-1795678264.750599-1.0.1.1-iYHbMZKQk3fHlFQSDpg4h9AoOYCP00NI4cGmj.05cK.GXGSUYK.wY6NUbCW.EopsvHPNp6nvUAar4vP6g3XKo4NqXABbRHAud27P9z8CABA1.Od6fEiWknmmgM4C5lBy; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=repo.maven.apache.org; Expires=Thu, 26 Nov 2026 08:01:04 GMT". Invalid 'expires' attribute: Thu, 26 Nov 2026 08:01:04 GMT
+[2026-11-26 08:31:03] [build-stdout] [2026-11-26 08:31:03] [autobuild] [2026-11-26 08:31:03] [build-stderr] nov. 26, 2026 8:31:03 DA MANH? org.apache.http.client.protocol.ResponseProcessCookies processCookies
+[2026-11-26 08:31:03] [build-stdout] [2026-11-26 08:31:03] [autobuild] [2026-11-26 08:31:03] [build-stderr] WARNING: Invalid cookie header: "set-cookie: __cf_bm=Q55uvF2eiazoIjNFLz3Bm7dIhRGEgFY9tNXjaecAjvo-1795678265.370324-1.0.1.1-GtC1JeFpp2mbqCvNJgurgu8cY7IaoPV._0ET9LLNw7sdYBkZA3bybyijphXqt2ljU945D8a_S_eUVsgX3.Qz6SyFOSJKVWRyD_xyMB4r.o0pDzIsURFgFVDb2Yes.Vfi; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=repo.maven.apache.org; Expires=Thu, 26 Nov 2026 08:01:05 GMT". Invalid 'expires' attribute: Thu, 26 Nov 2026 08:01:05 GMT
+[2026-11-26 08:31:03] [build-stdout] [2026-11-26 08:31:03] [autobuild] [2026-11-26 08:31:03] [build-stderr] nov. 26, 2026 8:31:03 DA MANH? org.apache.http.client.protocol.ResponseProcessCookies processCookies
+[2026-11-26 08:31:03] [build-stdout] [2026-11-26 08:31:03] [autobuild] [2026-11-26 08:31:03] [build-stderr] WARNING: Invalid cookie header: "set-cookie: __cf_bm=Lcwv0RGCOOngLlpyE1bKSKWzc1nh9nAmvezJjt0E25Q-1795678265.4484496-1.0.1.1-oOLI93Fefj5PD_bzlhu0uJzNkY5B82W4HTDrvdBPZ_8MjdppfnWF_i.7NJZGBVE1uvstRXX9jUZ0P8kkTTHPE4IW9FrHy2Za2ZRluanT0rZC1nohaW4jpUnvdAilpGPX; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=repo.maven.apache.org; Expires=Thu, 26 Nov 2026 08:01:05 GMT". Invalid 'expires' attribute: Thu, 26 Nov 2026 08:01:05 GMT
+[2026-11-26 08:31:04] [build-stdout] [2026-11-26 08:31:04] [autobuild] [2026-11-26 08:31:04] [build-stderr] nov. 26, 2026 8:31:04 DA MANH? org.apache.http.client.protocol.ResponseProcessCookies processCookies
+[2026-11-26 08:31:04] [build-stdout] [2026-11-26 08:31:04] [autobuild] [2026-11-26 08:31:04] [build-stderr] WARNING: Invalid cookie header: "set-cookie: __cf_bm=NMS6IJu2fdm81AAk31ADp4IuNuNk0HCBdzXF6ISKqeU-1795678266.169407-1.0.1.1-_rTWSpBbn7nXOGi8GXhmPGkjkwb7x0AL5o90XJTDpAmJPNzvMyQv2SMH_rgewZSgN.8jwyxSdzUGwFYkFioyWU7LQBvsuMFNl23uP_nH5.0Ner0K5RrAHvPsGcuszaWs; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=repo.maven.apache.org; Expires=Thu, 26 Nov 2026 08:01:06 GMT". Invalid 'expires' attribute: Thu, 26 Nov 2026 08:01:06 GMT
+[2026-11-26 08:31:06] [build-stdout] [2026-11-26 08:31:06] [autobuild] [2026-11-26 08:31:06] [build-stderr] nov. 26, 2026 8:31:06 DA MANH? org.apache.http.client.protocol.ResponseProcessCookies processCookies
+[2026-11-26 08:31:06] [build-stdout] [2026-11-26 08:31:06] [autobuild] [2026-11-26 08:31:06] [build-stderr] WARNING: Invalid cookie header: "set-cookie: __cf_bm=QSe4lewgaYXE6ed1Yz.SGC0yy_M2MkY8OWEErL_YFSo-1795678267.9193335-1.0.1.1-.sdoVdPClbenWV4ZKV3hzgYwRLw.C9eW37xdwVN7MEbw5B.A0srmPkGbBAF7SSpIbSMkcWvmiDGMW0LNTh9wSqTR1ex67W0CrtQfyqd9_.Bz5axw_UaFwjcBNLlGjcmU; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=repo.maven.apache.org; Expires=Thu, 26 Nov 2026 08:01:07 GMT". Invalid 'expires' attribute: Thu, 26 Nov 2026 08:01:07 GMT
+[2026-11-26 08:31:06] [build-stdout] [2026-11-26 08:31:06] [autobuild] [2026-11-26 08:31:06] [build-stderr] nov. 26, 2026 8:31:06 DA MANH? org.apache.http.client.protocol.ResponseProcessCookies processCookies
+[2026-11-26 08:31:06] [build-stdout] [2026-11-26 08:31:06] [autobuild] [2026-11-26 08:31:06] [build-stderr] WARNING: Invalid cookie header: "set-cookie: __cf_bm=HRaQvdbIwy.kzC6LkMOlFkFNJZc1DGDxbBLUievVlHw-1795678268.0791075-1.0.1.1-iTEQf4Mt8WPr9BhhzC_YBwbQ223ioxBTuAoY9VSw5wIHhP0DO4fzTjXDrP_DARNql09rVZYto3IUARHG3ZOar8fwC1_ssBahA38xv6MpkHZ5_tbUQ1F5qRr54LuLZ9Q2; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=repo.maven.apache.org; Expires=Thu, 26 Nov 2026 08:01:08 GMT". Invalid 'expires' attribute: Thu, 26 Nov 2026 08:01:08 GMT
+[2026-11-26 08:31:06] [build-stdout] [2026-11-26 08:31:06] [autobuild] [2026-11-26 08:31:06] [build-stderr] nov. 26, 2026 8:31:06 DA MANH? org.apache.http.client.protocol.ResponseProcessCookies processCookies
+[2026-11-26 08:31:06] [build-stdout] [2026-11-26 08:31:06] [autobuild] [2026-11-26 08:31:06] [build-stderr] WARNING: Invalid cookie header: "set-cookie: __cf_bm=umRh2u2Nvzd08En47L2d2JulDd7Zb4FPsoyXRMwCxag-1795678268.3062565-1.0.1.1-3Ftykkxm0FuSI8oLIAg.nR3sN3drOIC7AoRS1sWxQh54f7JZB5eSqfUudEZBJ1KDuHRhJ59tDG8cf3hHvJDZYfqdzfPJDe8c8Hod_V3fjTRAarnP9LqxRDvmBKPwuBqL; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=repo.maven.apache.org; Expires=Thu, 26 Nov 2026 08:01:08 GMT". Invalid 'expires' attribute: Thu, 26 Nov 2026 08:01:08 GMT
+[2026-11-26 08:31:11] [build-stdout] [2026-11-26 08:31:11] [autobuild] [2026-11-26 08:31:11] [build-stderr] nov. 26, 2026 8:31:11 DA MANH? org.apache.http.client.protocol.ResponseProcessCookies processCookies
+[2026-11-26 08:31:11] [build-stdout] [2026-11-26 08:31:11] [autobuild] [2026-11-26 08:31:11] [build-stderr] WARNING: Invalid cookie header: "set-cookie: __cf_bm=2PDjW2iVyRvJNMvCU169ypXUPQbNLmb0caBWIpH0fBw-1795678273.418457-1.0.1.1-SGX_Kag45JBBjGWi2MM1239oSToOasWA9On0sjpDPvCw9Vx25YR0yX0TRHm.Sl9z5hlvkNXaNsJWjesn12RXKY2opK8fONbyG1AkleTujaUO3jOftmkNXjCrmRQoQIUt; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=repo.maven.apache.org; Expires=Thu, 26 Nov 2026 08:01:13 GMT". Invalid 'expires' attribute: Thu, 26 Nov 2026 08:01:13 GMT
+[2026-11-26 08:31:11] [build-stdout] [2026-11-26 08:31:11] [autobuild] [2026-11-26 08:31:11] [build-stderr] nov. 26, 2026 8:31:11 DA MANH? org.apache.http.client.protocol.ResponseProcessCookies processCookies
+[2026-11-26 08:31:11] [build-stdout] [2026-11-26 08:31:11] [autobuild] [2026-11-26 08:31:11] [build-stderr] WARNING: Invalid cookie header: "set-cookie: __cf_bm=BAot1zzzFvUOL2A0yzhTU3QCl0FKWeF0EXfcceZo2b0-1795678273.5481405-1.0.1.1-pMn2H3tkmaTCJjmRcnwvAjEHV03rLZbyJMHQ5cnxaXVMObcqGBx8D1HdnXC15lhqeiC.Bn_OEgPvYQyj7OL.wdor7.p7ka5isPKVoFsKOiHBHC11483MLMj0f7v7z6jk; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=repo.maven.apache.org; Expires=Thu, 26 Nov 2026 08:01:13 GMT". Invalid 'expires' attribute: Thu, 26 Nov 2026 08:01:13 GMT
+[2026-11-26 08:31:12] [build-stdout] [2026-11-26 08:31:12] [autobuild] [2026-11-26 08:31:12] [build-stderr] nov. 26, 2026 8:31:12 DA MANH? org.apache.http.client.protocol.ResponseProcessCookies processCookies
+[2026-11-26 08:31:12] [build-stdout] [2026-11-26 08:31:12] [autobuild] [2026-11-26 08:31:12] [build-stderr] WARNING: Invalid cookie header: "set-cookie: __cf_bm=1zH8cMdcS_.1B2ML7qZk0w.DMv.E88vYdZr_jyt3Oi0-1795678273.7411268-1.0.1.1-NBZ_PJlqGhx8s6BgbQ6knHu7xO9GXCHi0RxtNGyKgqbrfiyPnxZ7njHMvmUW.6LqPVTddWy2dmLogoLeqYgtkOLAdnTtutCnLrlKO4DSEOVhtE83vQAEXAZobRDfc34M; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=repo.maven.apache.org; Expires=Thu, 26 Nov 2026 08:01:14 GMT". Invalid 'expires' attribute: Thu, 26 Nov 2026 08:01:14 GMT
+[2026-11-26 08:31:15] [build-stdout] [2026-11-26 08:31:15] [autobuild] [2026-11-26 08:31:15] [build-stderr] nov. 26, 2026 8:31:15 DA MANH? org.apache.http.client.protocol.ResponseProcessCookies processCookies
+[2026-11-26 08:31:15] [build-stdout] [2026-11-26 08:31:15] [autobuild] [2026-11-26 08:31:15] [build-stderr] WARNING: Invalid cookie header: "set-cookie: __cf_bm=HbBX3dYkEbF3IljQKj3u33fU5wVawG7s59I40I6E4XM-1795678276.868994-1.0.1.1-zkzJK4gdB7ZUdhoVXrxzKuUSTGI4j8ib8UHjB2NlIxOaeesXijQj6XIUrCQLcKOap3hDOcoTE91pRrrdA6i.o9KZkUnclTf1BwiI0XMDMoEDD.3Hk3H0wXUdvFQy3wKl; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=repo.maven.apache.org; Expires=Thu, 26 Nov 2026 08:01:16 GMT". Invalid 'expires' attribute: Thu, 26 Nov 2026 08:01:16 GMT
+[2026-11-26 08:31:15] [build-stdout] [2026-11-26 08:31:15] [autobuild] [2026-11-26 08:31:15] [build-stderr] nov. 26, 2026 8:31:15 DA MANH? org.apache.http.client.protocol.ResponseProcessCookies processCookies
+[2026-11-26 08:31:15] [build-stdout] [2026-11-26 08:31:15] [autobuild] [2026-11-26 08:31:15] [build-stderr] WARNING: Invalid cookie header: "set-cookie: __cf_bm=XZhSs15cdw3qGXURN9kQ9nVlPT4BP1C5VrYeLUsQ4_0-1795678277.4478164-1.0.1.1-2S2F0HV0knGVzEQZb_RZKwZDu_JrM8B7GAb60FIyNF.jlegWmmajZ9P00qUVuIO8TcVlNcahRz2IET1OPsNf4ON7ZPIVOLrIsTP6PytiVFj5It51eemOWYixJ7uJ3f3r; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=repo.maven.apache.org; Expires=Thu, 26 Nov 2026 08:01:17 GMT". Invalid 'expires' attribute: Thu, 26 Nov 2026 08:01:17 GMT
+[2026-11-26 08:31:17] [build-stdout] [2026-11-26 08:31:17] [autobuild] [2026-11-26 08:31:17] [build-stderr] nov. 26, 2026 8:31:17 DA MANH? org.apache.http.client.protocol.ResponseProcessCookies processCookies
+[2026-11-26 08:31:17] [build-stdout] [2026-11-26 08:31:17] [autobuild] [2026-11-26 08:31:17] [build-stderr] WARNING: Invalid cookie header: "set-cookie: __cf_bm=qy7tMh.xeoPdElZsLnXP3J5JETUffznzcCPq2pU0e.Y-1795678279.3100846-1.0.1.1-Lt2hpU4HDD7UVqEuCKFWpzElsqrn4Tnwh5NNWvFOnyxo6Ox_NuwVMzUJPeMzf7ABJzLw7LAKQbwUZXAXrUXiILtlFkzK5MpApzoAWiYQQ3QoFCXLueQwVeHJD3t2UIu2; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=repo.maven.apache.org; Expires=Thu, 26 Nov 2026 08:01:19 GMT". Invalid 'expires' attribute: Thu, 26 Nov 2026 08:01:19 GMT
+[2026-11-26 08:31:18] [build-stdout] [2026-11-26 08:31:18] [autobuild] [2026-11-26 08:31:18] [build-stderr] nov. 26, 2026 8:31:18 DA MANH? org.apache.http.client.protocol.ResponseProcessCookies processCookies
+[2026-11-26 08:31:18] [build-stdout] [2026-11-26 08:31:18] [autobuild] [2026-11-26 08:31:18] [build-stderr] WARNING: Invalid cookie header: "set-cookie: __cf_bm=HwHhDnbXdDvEZv_LZOOehhaV4pkKBQZHNj_yXNqMhfA-1795678279.8118398-1.0.1.1-OoOd1rDea_QvZppDeeJ.Y.OQ9DqMMTIXRlpsyg4o_z_.O5sc1XlgEVVlbCA3UywajLemyGWnPgcLu7pZAkN7jqEKriwDn5GDNxQpqJLksuELTZlXBqK3kblWt7fEOhK6; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=repo.maven.apache.org; Expires=Thu, 26 Nov 2026 08:01:19 GMT". Invalid 'expires' attribute: Thu, 26 Nov 2026 08:01:19 GMT
+[2026-11-26 08:31:18] [build-stdout] [2026-11-26 08:31:18] [autobuild] [2026-11-26 08:31:18] [build-stderr] nov. 26, 2026 8:31:18 DA MANH? org.apache.http.client.protocol.ResponseProcessCookies processCookies
+[2026-11-26 08:31:18] [build-stdout] [2026-11-26 08:31:18] [autobuild] [2026-11-26 08:31:18] [build-stderr] WARNING: Invalid cookie header: "set-cookie: __cf_bm=xF2XflRldo.3o.U0M2vg8pSFy_rhcADXwjVZNR_fz4U-1795678279.9606185-1.0.1.1-CUrDEbOfmmeF0YulQB.mJUY4n7qKIrnoT13E72q9cdjB.YWor2QzYpCrnz4sDn0wGbLepBX1B6zmV2WfODMBeNWm0mk_RkXgZjaghyUe32.td3MciIT7YmJKxeAQXkFM; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=repo.maven.apache.org; Expires=Thu, 26 Nov 2026 08:01:19 GMT". Invalid 'expires' attribute: Thu, 26 Nov 2026 08:01:19 GMT
+[2026-11-26 08:31:19] [build-stdout] [2026-11-26 08:31:19] [autobuild] [2026-11-26 08:31:19] [build-stderr] nov. 26, 2026 8:31:19 DA MANH? org.apache.http.client.protocol.ResponseProcessCookies processCookies
+[2026-11-26 08:31:19] [build-stdout] [2026-11-26 08:31:19] [autobuild] [2026-11-26 08:31:19] [build-stderr] WARNING: Invalid cookie header: "set-cookie: __cf_bm=.z7fWmrMC_2hqu9kycS642wI5s5as5fyLvlMeX4bIjk-1795678280.5236406-1.0.1.1-rlFD1H7Ivk5u7s9siXx0p.M2P71eOtLm1vIFiQEdnp8dqNGolRuHMppHqL5eMyi2.FB6fgfzqsXvcmD5Dz9l2LJoMjX9BAC0CXge1o8N50KZFt518so0FwOUEV41p3jb; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=repo.maven.apache.org; Expires=Thu, 26 Nov 2026 08:01:20 GMT". Invalid 'expires' attribute: Thu, 26 Nov 2026 08:01:20 GMT
+[2026-11-26 08:31:20] [build-stdout] [2026-11-26 08:31:20] [autobuild] [2026-11-26 08:31:20] [build-stderr] nov. 26, 2026 8:31:20 DA MANH? org.apache.http.client.protocol.ResponseProcessCookies processCookies
+[2026-11-26 08:31:20] [build-stdout] [2026-11-26 08:31:20] [autobuild] [2026-11-26 08:31:20] [build-stderr] WARNING: Invalid cookie header: "set-cookie: __cf_bm=Y.OTGcTjVR3CzjM1qVexPL1wD8v8QIFG.0cUZ_OFf0U-1795678281.519875-1.0.1.1-3HjctCEDJdLHLNPKrzKuZeAW8bmZcIb7XdyXdd3mcbdgtoj_un_W1NtMtEhr6oNvagX89OI.GNS3tT4HozsrR0UeFl4P5z9hakiZ6gZ_Hpf1lDqaxQnxdTDsifAJzjx_; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=repo.maven.apache.org; Expires=Thu, 26 Nov 2026 08:01:21 GMT". Invalid 'expires' attribute: Thu, 26 Nov 2026 08:01:21 GMT
+[2026-11-26 08:31:20] [build-stdout] [2026-11-26 08:31:20] [autobuild] [2026-11-26 08:31:20] [build-stderr] nov. 26, 2026 8:31:20 DA MANH? org.apache.http.client.protocol.ResponseProcessCookies processCookies
+[2026-11-26 08:31:20] [build-stdout] [2026-11-26 08:31:20] [autobuild] [2026-11-26 08:31:20] [build-stderr] WARNING: Invalid cookie header: "set-cookie: __cf_bm=XhnpEBW4gbjcI6TmpNi02FQCC39.wuc1VZpUpYLXCCw-1795678282.2895083-1.0.1.1-T9vhkvCmPwiJ8jXBf1Pznx9QEV5D9tkYZox8YrT7vvUcPNy6GO2JsDa_Y06l3FqBEmVUka8SiqaJ_fTAqBpOAGHBz1cgRzTG3XWFUpq2r9wmSlm6fCtG57168ftIBW10; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=repo.maven.apache.org; Expires=Thu, 26 Nov 2026 08:01:22 GMT". Invalid 'expires' attribute: Thu, 26 Nov 2026 08:01:22 GMT
+[2026-11-26 08:31:20] [build-stdout] [2026-11-26 08:31:20] [autobuild] [2026-11-26 08:31:20] [build-stderr] nov. 26, 2026 8:31:20 DA MANH? org.apache.http.client.protocol.ResponseProcessCookies processCookies
+[2026-11-26 08:31:20] [build-stdout] [2026-11-26 08:31:20] [autobuild] [2026-11-26 08:31:20] [build-stderr] WARNING: Invalid cookie header: "set-cookie: __cf_bm=jILU_JMT1N1CUpvifg16d9IRSfNuwigOutpYNBBnGMo-1795678282.2479434-1.0.1.1-9UHTasbUAv2hxkNqMWUlQ1eDtsX4KNw19acaRLXlbnSXR7VtS80DaL10rHfJB5Cxb6sS6NXKiWXxPiMBNZY5n3WW7xwRua8k_FQL1AX3hLhEl6D1TmjmK2byetHwcnvA; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=repo.maven.apache.org; Expires=Thu, 26 Nov 2026 08:01:22 GMT". Invalid 'expires' attribute: Thu, 26 Nov 2026 08:01:22 GMT
+[2026-11-26 08:31:24] [build-stdout] [2026-11-26 08:31:24] [autobuild] [2026-11-26 08:31:24] [build-stderr] nov. 26, 2026 8:31:24 DA MANH? org.apache.http.client.protocol.ResponseProcessCookies processCookies
+[2026-11-26 08:31:24] [build-stdout] [2026-11-26 08:31:24] [autobuild] [2026-11-26 08:31:24] [build-stderr] WARNING: Invalid cookie header: "set-cookie: __cf_bm=WvrWLdy82.XkutLJK_6D8EggXOnrwSW19FTuPMo9yf0-1795678286.0529838-1.0.1.1-zJ0YM9JkRPFteYDx4BZ5hepAU4511EymmwTiHrJ_OOnHtNS82NE3Qxp58EEooA4ZD7FNM0cmU.2rHJyeoJucDgzePikDUn4IANYW4ENwLEgJx1Bd.pz_JtKHYlkPf1Um; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=repo.maven.apache.org; Expires=Thu, 26 Nov 2026 08:01:26 GMT". Invalid 'expires' attribute: Thu, 26 Nov 2026 08:01:26 GMT
+[2026-11-26 08:31:25] [build-stdout] [2026-11-26 08:31:25] [autobuild] [2026-11-26 08:31:25] [build-stderr] nov. 26, 2026 8:31:25 DA MANH? org.apache.http.client.protocol.ResponseProcessCookies processCookies
+[2026-11-26 08:31:25] [build-stdout] [2026-11-26 08:31:25] [autobuild] [2026-11-26 08:31:25] [build-stderr] WARNING: Invalid cookie header: "set-cookie: __cf_bm=EFN_Baln1khs73EW4qxcsvxhCDjIXW7j6ywB5iybnfc-1795678286.9392111-1.0.1.1-jtwMdA2Iqmq9lORK1FnqSEzIyprv970aK.GwxAm77_2g0ghXBmWJc4BKEPXsyioQ4efasxQ6FW4nmQA5zgJ.cQwXNHMOH.m_P2TUM4E5C4vfhHMR1U_ibQNP9C1ZVTW5; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=repo.maven.apache.org; Expires=Thu, 26 Nov 2026 08:01:26 GMT". Invalid 'expires' attribute: Thu, 26 Nov 2026 08:01:26 GMT
+[2026-11-26 08:31:25] [build-stdout] [2026-11-26 08:31:25] [autobuild] [2026-11-26 08:31:25] [build-stderr] nov. 26, 2026 8:31:25 DA MANH? org.apache.http.client.protocol.ResponseProcessCookies processCookies
+[2026-11-26 08:31:25] [build-stdout] [2026-11-26 08:31:25] [autobuild] [2026-11-26 08:31:25] [build-stderr] WARNING: Invalid cookie header: "set-cookie: __cf_bm=awaQHT6ioJB3FzSsZDRtQDi5JW2_Zx3DMUXWXkcr.Ow-1795678287.2234356-1.0.1.1-uUCVCxFYk18cYZAsvv_.Fj1fk9aFqClF53cmWp.c0MEuXeBt4K5hq_uZEPfjs5lobMM5OZVf.sveg906bDwgmYlHPJSwU5wXNiYjCuEMy_YvYt4.xCi_NywgTR96Bp7i; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=repo.maven.apache.org; Expires=Thu, 26 Nov 2026 08:01:27 GMT". Invalid 'expires' attribute: Thu, 26 Nov 2026 08:01:27 GMT
+[2026-11-26 08:31:25] [build-stdout] [2026-11-26 08:31:25] [autobuild] [2026-11-26 08:31:25] [build-stderr] nov. 26, 2026 8:31:25 DA MANH? org.apache.http.client.protocol.ResponseProcessCookies processCookies
+[2026-11-26 08:31:25] [build-stdout] [2026-11-26 08:31:25] [autobuild] [2026-11-26 08:31:25] [build-stderr] WARNING: Invalid cookie header: "set-cookie: __cf_bm=w867HEzSn.YbCmvW31yNj07TZYhaSC846IwsslNxGlU-1795678287.2654693-1.0.1.1-YO1VYbC4hHeCpC1RWECnAmfr20_6rxh_vYGVy4iShusS6aM2kWILsh8crGMRc0e3XeKHK.X7KSATG95gUgVEK03WMKC173ps.Sg.eVUzMdU94lEQLn1jsuH6QVVFW67O; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=repo.maven.apache.org; Expires=Thu, 26 Nov 2026 08:01:27 GMT". Invalid 'expires' attribute: Thu, 26 Nov 2026 08:01:27 GMT
+[2026-11-26 08:31:25] [build-stdout] [2026-11-26 08:31:25] [autobuild] [2026-11-26 08:31:25] [build-stderr] nov. 26, 2026 8:31:25 DA MANH? org.apache.http.client.protocol.ResponseProcessCookies processCookies
+[2026-11-26 08:31:25] [build-stdout] [2026-11-26 08:31:25] [autobuild] [2026-11-26 08:31:25] [build-stderr] WARNING: Invalid cookie header: "set-cookie: __cf_bm=opMX3Fvq6BsRaWjI9.y5GQc0VIvLpqB59122RsyjTQU-1795678287.2931468-1.0.1.1-GUaHWJyeaHB3COiRa3bhKNC24EnJhQYL.ZZHSTbWQEy9psZQIvxTTUvKtzIbvtXojPohSE.a3NFufdcp9orZ83YwEbp7_w9arg.v021zrHEax4oHciRVMHVjDY_YYXqT; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=repo.maven.apache.org; Expires=Thu, 26 Nov 2026 08:01:27 GMT". Invalid 'expires' attribute: Thu, 26 Nov 2026 08:01:27 GMT
+[2026-11-26 08:32:16] [build-stdout] [2026-11-26 08:32:16] [autobuild] [2026-11-26 08:32:16] [build-stderr] nov. 26, 2026 8:32:16 DA MANH? org.apache.http.client.protocol.ResponseProcessCookies processCookies
+[2026-11-26 08:32:16] [build-stdout] [2026-11-26 08:32:16] [autobuild] [2026-11-26 08:32:16] [build-stderr] WARNING: Invalid cookie header: "set-cookie: __cf_bm=_3m_C6QNpqOXTFElTYjQgy.oYgIn87GRgknfv2udF7w-1795678338.039299-1.0.1.1-c8bmpZUVTnLYJheMLoseoQJOmexmdU.0uuWJIs4pU0zRGiKMVMRS2M7mZVZE8xXG3zOAQTqRh6vhFNldmxr82yYsIYL4xubJOfEyTkTPgr3QFDd.YuPtUD9ufHX.7puT; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=repo.maven.apache.org; Expires=Thu, 26 Nov 2026 08:02:18 GMT". Invalid 'expires' attribute: Thu, 26 Nov 2026 08:02:18 GMT
+[2026-11-26 08:32:16] [build-stdout] [2026-11-26 08:32:16] [autobuild] [2026-11-26 08:32:16] [build-stderr] nov. 26, 2026 8:32:16 DA MANH? org.apache.http.client.protocol.ResponseProcessCookies processCookies
+[2026-11-26 08:32:16] [build-stdout] [2026-11-26 08:32:16] [autobuild] [2026-11-26 08:32:16] [build-stderr] WARNING: Invalid cookie header: "set-cookie: __cf_bm=G1YlxyU4PWspzZTVv4ulDsu.bczDN5Nc1FysLb2XRR8-1795678338.242022-1.0.1.1-f.EgJh30c66GF7SpO4uKRf_fjVrfLgpMNwmq3UP7uabHEZFl_nOgdgBmT84G_LVfWXl318lUEp70U7Q70Da9rTMpC3HParE43xOchEA30hvvO7mx9J4KLLm4VLF3_j5K; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=repo.maven.apache.org; Expires=Thu, 26 Nov 2026 08:02:18 GMT". Invalid 'expires' attribute: Thu, 26 Nov 2026 08:02:18 GMT
+[2026-11-26 08:32:18] [build-stdout] [2026-11-26 08:32:18] [autobuild] [2026-11-26 08:32:18] [build-stderr] nov. 26, 2026 8:32:18 DA MANH? org.apache.http.client.protocol.ResponseProcessCookies processCookies
+[2026-11-26 08:32:18] [build-stdout] [2026-11-26 08:32:18] [autobuild] [2026-11-26 08:32:18] [build-stderr] WARNING: Invalid cookie header: "set-cookie: __cf_bm=jcDD9u5t8rUCMUkI77lmep4P8HVpbZ1w0Kb8_Wjbc4I-1795678340.684834-1.0.1.1-IGacUbHB4dyuL65Rx9oSUO7d_Y6y1fk6EAKSkWK_bw0zJujKWQhYz_WYYFUpGfPCs1iI.MZp90WWFpKXHiXq2KA7RPA8XP2Ai9keYTWZdX0b3AOwHJ6k2XL0GCRzYr8.; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=repo.maven.apache.org; Expires=Thu, 26 Nov 2026 08:02:20 GMT". Invalid 'expires' attribute: Thu, 26 Nov 2026 08:02:20 GMT
+[2026-11-26 08:32:19] [build-stdout] [2026-11-26 08:32:19] [autobuild] [2026-11-26 08:32:19] [build-stderr] nov. 26, 2026 8:32:19 DA MANH? org.apache.http.client.protocol.ResponseProcessCookies processCookies
+[2026-11-26 08:32:19] [build-stdout] [2026-11-26 08:32:19] [autobuild] [2026-11-26 08:32:19] [build-stderr] WARNING: Invalid cookie header: "set-cookie: __cf_bm=aaksXtwTn7zyWwPpqsWrMzty1NSJ6wWdAVrIGmcbRP8-1795678341.177249-1.0.1.1-BxE4x2Lz2rVbF54OEwu5HtfaOplmIbHEGre0V4ZDcDs3KV8OsiPXmEzFlXt9YD9mH4R4tZcQKK.MwWi7yvsx_67KfLO2XBFvNbmqiJjo3RhHNcMuXMf7XInQrgKICND7; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=repo.maven.apache.org; Expires=Thu, 26 Nov 2026 08:02:21 GMT". Invalid 'expires' attribute: Thu, 26 Nov 2026 08:02:21 GMT
+[2026-11-26 08:32:20] [build-stdout] [2026-11-26 08:32:20] [autobuild] [2026-11-26 08:32:20] [build-stderr] nov. 26, 2026 8:32:20 DA MANH? org.apache.http.client.protocol.ResponseProcessCookies processCookies
+[2026-11-26 08:32:20] [build-stdout] [2026-11-26 08:32:20] [autobuild] [2026-11-26 08:32:20] [build-stderr] WARNING: Invalid cookie header: "set-cookie: __cf_bm=1q5y0poZC7S4iXB4kFYAwnpZl6qSQRPj4B2718oaz4Q-1795678341.5443542-1.0.1.1-q.4XXB8gaKRvPQz1BFQrWqDr.HT3FiDy0OPd8gb8ab_4lAopeaTcH2FJ_189LSLEGmOqYxnZVauJAzD37jskHfg2Z6pOb7wj52.oW6LTQfPDjWSQr8yohFprAartPEDL; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=repo.maven.apache.org; Expires=Thu, 26 Nov 2026 08:02:21 GMT". Invalid 'expires' attribute: Thu, 26 Nov 2026 08:02:21 GMT
+[2026-11-26 08:32:30] [build-stdout] [2026-11-26 08:32:30] [autobuild] [2026-11-26 08:32:30] [build-stderr] nov. 26, 2026 8:32:30 DA MANH? org.apache.http.client.protocol.ResponseProcessCookies processCookies
+[2026-11-26 08:32:30] [build-stdout] [2026-11-26 08:32:30] [autobuild] [2026-11-26 08:32:30] [build-stderr] WARNING: Invalid cookie header: "set-cookie: __cf_bm=VcL_gTJcSeLOzwYnVpl3.3q0XjXZMWD9fwABhMPurfA-1795678351.875734-1.0.1.1-pIjFl_hA6I0jCrtwuevaup0LrsN874QALMU8xGnqpWM0cYJEEMSVngAgbSOsdBpc.hT58KClRYx.yZ7h97Q3O8P1LX20.4uxex8MrV0MhvFlYWroy78dYFDOQUhnTrY6; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=repo.maven.apache.org; Expires=Thu, 26 Nov 2026 08:02:31 GMT". Invalid 'expires' attribute: Thu, 26 Nov 2026 08:02:31 GMT
+[2026-11-26 08:32:31] [build-stdout] [2026-11-26 08:32:31] [autobuild] [2026-11-26 08:32:31] [build-stderr] nov. 26, 2026 8:32:31 DA MANH? org.apache.http.client.protocol.ResponseProcessCookies processCookies
+[2026-11-26 08:32:31] [build-stdout] [2026-11-26 08:32:31] [autobuild] [2026-11-26 08:32:31] [build-stderr] WARNING: Invalid cookie header: "set-cookie: __cf_bm=eday4ac89hGutzJBWeZH0fc_rrDnDgA_qO0BNGY5J2M-1795678352.944546-1.0.1.1-yuZ9EmMDsKcM0wS7KWV57tYrmOnxPr6vF71bjzqIgLC1_QsRjOppECtf6mM_wmOGO3Qr2j3P9DMOTODp7KyxzruUGmkCJ9Jy3yr6bQNGWnEl1HM4g3bcc2ys5g6t5aL2; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=repo.maven.apache.org; Expires=Thu, 26 Nov 2026 08:02:33 GMT". Invalid 'expires' attribute: Thu, 26 Nov 2026 08:02:33 GMT
+[2026-11-26 08:32:31] [build-stdout] [2026-11-26 08:32:31] [autobuild] [2026-11-26 08:32:31] [build-stderr] nov. 26, 2026 8:32:31 DA MANH? org.apache.http.client.protocol.ResponseProcessCookies processCookies
+[2026-11-26 08:32:31] [build-stdout] [2026-11-26 08:32:31] [autobuild] [2026-11-26 08:32:31] [build-stderr] WARNING: Invalid cookie header: "set-cookie: __cf_bm=Q3M65Upgg3ed9yKwrZpCz8PttZLdiZoN97IkgPp9g.4-1795678353.1315725-1.0.1.1-OXI0GKS88hSPYClb63SzxjV8flF4opjEQXmNkIGbHNnLmBz0hfseFNphR1Z_W5TDw3iIsDfI_2DDy9Plt_OF4Nuq4lPeQQHu5fZosx_a4iNjSuWNDIee2cydzLARwEQ_; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=repo.maven.apache.org; Expires=Thu, 26 Nov 2026 08:02:33 GMT". Invalid 'expires' attribute: Thu, 26 Nov 2026 08:02:33 GMT
+[2026-11-26 08:32:34] [build-stdout] [2026-11-26 08:32:34] [autobuild] [2026-11-26 08:32:34] [build-stderr] nov. 26, 2026 8:32:34 DA MANH? org.apache.http.client.protocol.ResponseProcessCookies processCookies
+[2026-11-26 08:32:34] [build-stdout] [2026-11-26 08:32:34] [autobuild] [2026-11-26 08:32:34] [build-stderr] WARNING: Invalid cookie header: "set-cookie: __cf_bm=5wvCh_5YkxMPxpYXifqdctEd8KLK7xIt_yftRFXc4LE-1795678356.4740124-1.0.1.1-dDi10u2hjyQDMnnHAc6fvrmnv6AneYtX2XeUfD9.twjVIY3s_p23M3jSSM3h.p5x7QHqUGppiUYvky1HuHltURoBefurVBuMNgZkihjWV66hAG5qgmLpW_ynKCaOcv5H; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=repo.maven.apache.org; Expires=Thu, 26 Nov 2026 08:02:36 GMT". Invalid 'expires' attribute: Thu, 26 Nov 2026 08:02:36 GMT
+[2026-11-26 08:32:46] [build-stdout] [2026-11-26 08:32:46] [autobuild] [2026-11-26 08:32:46] [build-stderr] nov. 26, 2026 8:32:46 DA MANH? org.apache.http.client.protocol.ResponseProcessCookies processCookies
+[2026-11-26 08:32:46] [build-stdout] [2026-11-26 08:32:46] [autobuild] [2026-11-26 08:32:46] [build-stderr] WARNING: Invalid cookie header: "set-cookie: __cf_bm=b1d3c9lxOf6D0gpwn5UQwJ96YEwTtTUgfu4P9h2kU9k-1795678368.5632195-1.0.1.1-.vprHrPSj.WBr2InXu70uPJSWIsMPnttvcncwOK1x9GSQ392FNN1efK8UZd.uYv5rZ1fStnYECDDHmU2uevwKLmgE4hjRYC.dMOXe66Oe6jn.leT._CuGf43JACwpG8m; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=repo.maven.apache.org; Expires=Thu, 26 Nov 2026 08:02:48 GMT". Invalid 'expires' attribute: Thu, 26 Nov 2026 08:02:48 GMT
+[2026-11-26 08:32:52] [build-stdout] [2026-11-26 08:32:52] [autobuild] [2026-11-26 08:32:52] [build-stderr] nov. 26, 2026 8:32:52 DA MANH? org.apache.http.client.protocol.ResponseProcessCookies processCookies
+[2026-11-26 08:32:52] [build-stdout] [2026-11-26 08:32:52] [autobuild] [2026-11-26 08:32:52] [build-stderr] WARNING: Invalid cookie header: "set-cookie: __cf_bm=EcsAjZEuoBiNLYrVxLKzI0xUIs.6PQaF_luhjBFH7Uk-1795678373.7339168-1.0.1.1-IGCiWusstXfm_LGZm51.CnSZHQXpmQABUOVJoQpaaXIE0qmPSHDVthOOtb_24cYzveQjGt_uw3Ur6Y3_5zHCs9pAVUnhFjBgUEoNvAZF_RUaFHkpYQgBNFN7NKndlI.L; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=repo.maven.apache.org; Expires=Thu, 26 Nov 2026 08:02:54 GMT". Invalid 'expires' attribute: Thu, 26 Nov 2026 08:02:54 GMT
+[2026-11-26 08:32:52] [build-stdout] [2026-11-26 08:32:52] [autobuild] [2026-11-26 08:32:52] [build-stderr] nov. 26, 2026 8:32:52 DA MANH? org.apache.http.client.protocol.ResponseProcessCookies processCookies
+[2026-11-26 08:32:52] [build-stdout] [2026-11-26 08:32:52] [autobuild] [2026-11-26 08:32:52] [build-stderr] WARNING: Invalid cookie header: "set-cookie: __cf_bm=EvoHqzmsfZrWTQtCCs0o57MtwL1SOM4JJIeuIj3ovAI-1795678374.6645474-1.0.1.1-HIYqZ8mtHxt3lDVrjGgZKjq_F7tBJ3DgxQXoOZaExm8P_BdKSw297z8je4b9aWmExZ8Uy_IzgQ5sDwuGVspm_q0foMkFSZezgcB.9Ey_NmiJqNlbQHjrq2GTTedmvGBy; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=repo.maven.apache.org; Expires=Thu, 26 Nov 2026 08:02:54 GMT". Invalid 'expires' attribute: Thu, 26 Nov 2026 08:02:54 GMT
+[2026-11-26 08:32:53] [build-stdout] [2026-11-26 08:32:53] [autobuild] [2026-11-26 08:32:53] [build-stderr] nov. 26, 2026 8:32:53 DA MANH? org.apache.http.client.protocol.ResponseProcessCookies processCookies
+[2026-11-26 08:32:53] [build-stdout] [2026-11-26 08:32:53] [autobuild] [2026-11-26 08:32:53] [build-stderr] WARNING: Invalid cookie header: "set-cookie: __cf_bm=GAByVVsCaCgnbE.r1QLXRr9fAofqaE7vGA2daNOlTTY-1795678375.003236-1.0.1.1-uteCx_e87f5wdX5DheaEWs_Goa8O2l8gJESl6vU4dC5svHrE6LAr5jG8E6sobVlb78cNDYxZ_SIN1okebMAhjr6gOXbjFOiuhk1be4Gq0SRDO.1I8b_._X85Ri0AjZB1; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=repo.maven.apache.org; Expires=Thu, 26 Nov 2026 08:02:55 GMT". Invalid 'expires' attribute: Thu, 26 Nov 2026 08:02:55 GMT
+[2026-11-26 08:32:54] [build-stdout] [2026-11-26 08:32:54] [autobuild] [2026-11-26 08:32:54] [build-stderr] nov. 26, 2026 8:32:54 DA MANH? org.apache.http.client.protocol.ResponseProcessCookies processCookies
+[2026-11-26 08:32:54] [build-stdout] [2026-11-26 08:32:54] [autobuild] [2026-11-26 08:32:54] [build-stderr] WARNING: Invalid cookie header: "set-cookie: __cf_bm=UxiMOutPPbfEAhjjsrvh5f02XASAgmblk.VysAA97Gw-1795678376.0728414-1.0.1.1-MCcmi9pZNVCpPNNdr0giobSwM5HoKMpK4d8xKuZWY1yEXcrdIItp7bKo9Vj3vVrA9KDsSPSUXyKXCWeJe.xhin0xVACdQmnq47SSiu.agCtGnQ62nvVtoI9LUPFFAu96; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=repo.maven.apache.org; Expires=Thu, 26 Nov 2026 08:02:56 GMT". Invalid 'expires' attribute: Thu, 26 Nov 2026 08:02:56 GMT
+[2026-11-26 08:32:55] [build-stdout] [2026-11-26 08:32:55] [autobuild] [2026-11-26 08:32:55] [build-stderr] nov. 26, 2026 8:32:55 DA MANH? org.apache.http.client.protocol.ResponseProcessCookies processCookies
+[2026-11-26 08:32:55] [build-stdout] [2026-11-26 08:32:55] [autobuild] [2026-11-26 08:32:55] [build-stderr] WARNING: Invalid cookie header: "set-cookie: __cf_bm=kBcQHno3g8RfDgie5WrOEI9cCC1eUTfLy8Fdi4hzABc-1795678376.771266-1.0.1.1-sl1NSKW4uCKCD7RlJZJN6F0GD.LhdDNETTk6ROKNzd6VRvaZftpilaKgDiBFtdGMJNKjFxwbLLSJJTpar7pPsVaTxDNgk4z30BOuRd6gjbANIL9XoBGlIPhqJxwP..lE; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=repo.maven.apache.org; Expires=Thu, 26 Nov 2026 08:02:56 GMT". Invalid 'expires' attribute: Thu, 26 Nov 2026 08:02:56 GMT
+[2026-11-26 08:32:55] [build-stdout] [2026-11-26 08:32:55] [autobuild] [2026-11-26 08:32:55] [build-stderr] nov. 26, 2026 8:32:55 DA MANH? org.apache.http.client.protocol.ResponseProcessCookies processCookies
+[2026-11-26 08:32:55] [build-stdout] [2026-11-26 08:32:55] [autobuild] [2026-11-26 08:32:55] [build-stderr] WARNING: Invalid cookie header: "set-cookie: __cf_bm=ikdyWYQmC9ay_5Tfq3BjtGjFKlvyf7u3AKOISCvVyPQ-1795678376.5906045-1.0.1.1-XULsJdCPr9ZaiZdW38JcdZ_6nRohHyRY8VHfPPe2hJxZh1X0NLsho0TjbJBQujHv2PUZEis0M8plc.Uv0kT13B36o3_fXse_TO5ePZNvsOW5bxxCs9IAQNA0x0z_4fF5; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=repo.maven.apache.org; Expires=Thu, 26 Nov 2026 08:02:56 GMT". Invalid 'expires' attribute: Thu, 26 Nov 2026 08:02:56 GMT
+[2026-11-26 08:33:01] [build-stdout] [2026-11-26 08:33:01] [autobuild] [2026-11-26 08:33:01] [build-stderr] nov. 26, 2026 8:33:01 DA MANH? org.apache.http.client.protocol.ResponseProcessCookies processCookies
+[2026-11-26 08:33:01] [build-stdout] [2026-11-26 08:33:01] [autobuild] [2026-11-26 08:33:01] [build-stderr] WARNING: Invalid cookie header: "set-cookie: __cf_bm=xWp8o4rzJKMseGSRWPVDxLEoQBi_hXkDY89cMDhKcTE-1795678383.3489685-1.0.1.1-O0E1iTUjw._Y2DMjp3Ilcj3_9M7rJ4WYSsGE4BmmiF8Dc1QpVa6rPnXcFAQwF6fI4IIjEYiYvbn5l7xjYIPoitvk2GuuPa4ERMPAqC59I7iAFWE..7B4u2wCLvlGVtW_; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=repo.maven.apache.org; Expires=Thu, 26 Nov 2026 08:03:03 GMT". Invalid 'expires' attribute: Thu, 26 Nov 2026 08:03:03 GMT
+[2026-11-26 08:33:16] [build-stdout] [2026-11-26 08:33:16] [autobuild] [2026-11-26 08:33:16] [build-stderr] nov. 26, 2026 8:33:16 DA MANH? org.apache.http.client.protocol.ResponseProcessCookies processCookies
+[2026-11-26 08:33:16] [build-stdout] [2026-11-26 08:33:16] [autobuild] [2026-11-26 08:33:16] [build-stderr] WARNING: Invalid cookie header: "set-cookie: __cf_bm=V0jhabi2FoZqBmUllxhvRVx4gD1I3b4uRRkGRTza0cA-1795678397.83812-1.0.1.1-8LZ1a502UnBlhie_tZNWWeDWNg7Q5EZ.zfv3O3nTg7iaq7WR8RNWLNlJrQmhMfSW9_Uwe1kXVtP1bYBqmkm8PlFY7NfE1iY2Qv3hJa2IdWUufiDSaqWpB1HdgO.TRb8F; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=repo.maven.apache.org; Expires=Thu, 26 Nov 2026 08:03:17 GMT". Invalid 'expires' attribute: Thu, 26 Nov 2026 08:03:17 GMT
+[2026-11-26 08:33:17] [build-stdout] [2026-11-26 08:33:17] [autobuild] [2026-11-26 08:33:17] [build-stderr] nov. 26, 2026 8:33:17 DA MANH? org.apache.http.client.protocol.ResponseProcessCookies processCookies
+[2026-11-26 08:33:17] [build-stdout] [2026-11-26 08:33:17] [autobuild] [2026-11-26 08:33:17] [build-stderr] WARNING: Invalid cookie header: "set-cookie: __cf_bm=YjJFwycustJaafWkVXl7OgAgjXTEIyjiV24.7ded7I8-1795678398.5540504-1.0.1.1-hNUCCFCw6FCNLRkntKQueEl5Wdu2jZ7g2AXZT2ul7XKTRuuplaXlCx4DQZHnS6cyFMQrN7sbzMxWvZ9hbEXQYcFxTB4Pk7G6Dj5.tEw0lgltx8zqP6d0Pzvorw8.IXZ9; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=repo.maven.apache.org; Expires=Thu, 26 Nov 2026 08:03:18 GMT". Invalid 'expires' attribute: Thu, 26 Nov 2026 08:03:18 GMT
+[2026-11-26 08:33:36] [build-stdout] [2026-11-26 08:33:36] [autobuild] [2026-11-26 08:33:36] [build-stderr] nov. 26, 2026 8:33:36 DA MANH? org.apache.http.client.protocol.ResponseProcessCookies processCookies
+[2026-11-26 08:33:36] [build-stdout] [2026-11-26 08:33:36] [autobuild] [2026-11-26 08:33:36] [build-stderr] WARNING: Invalid cookie header: "set-cookie: __cf_bm=XPEzm_uuU.c7b8UE9MR36UGpctoKW1IJLLcL1NWqE1U-1795678418.2439113-1.0.1.1-Wd5UZi7tUPq0wQcptG5VA1hncdnxZGFKaFbCvvXgwxetsprX29RVTwO01_NPJHTzgBHeJ2LV3_XtcE6_CF5WFwJdZrMCXAO3cWW61wXGSBo_VrXYFSzkX4LmawHZTrUm; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=repo.maven.apache.org; Expires=Thu, 26 Nov 2026 08:03:38 GMT". Invalid 'expires' attribute: Thu, 26 Nov 2026 08:03:38 GMT
+[2026-11-26 08:33:41] [build-stdout] [2026-11-26 08:33:41] [autobuild] [2026-11-26 08:33:41] [build-stderr] nov. 26, 2026 8:33:41 DA MANH? org.apache.http.client.protocol.ResponseProcessCookies processCookies
+[2026-11-26 08:33:41] [build-stdout] [2026-11-26 08:33:41] [autobuild] [2026-11-26 08:33:41] [build-stderr] WARNING: Invalid cookie header: "set-cookie: __cf_bm=F5jc4pWuGnQu6MF4ye1yoQ5k0VL2zMfHwDJKhOVeIys-1795678423.4077065-1.0.1.1-slKQeQb9cwHVGaPKilJ7sbr6LTTxVW.1kPxaa7At5Q1cJfxXsybq0SXefle.ncx35pS2h4j2VbO7lSq8zoXJtiFJBXLBnFzu2GEdjC4s9LCSb0dl0bsWy8Bg4TPUippj; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=repo.maven.apache.org; Expires=Thu, 26 Nov 2026 08:03:43 GMT". Invalid 'expires' attribute: Thu, 26 Nov 2026 08:03:43 GMT
+[2026-11-26 08:33:42] [build-stdout] [2026-11-26 08:33:42] [autobuild] [2026-11-26 08:33:42] [build-stderr] nov. 26, 2026 8:33:42 DA MANH? org.apache.http.client.protocol.ResponseProcessCookies processCookies
+[2026-11-26 08:33:42] [build-stdout] [2026-11-26 08:33:42] [autobuild] [2026-11-26 08:33:42] [build-stderr] WARNING: Invalid cookie header: "set-cookie: __cf_bm=4ZejYSm9TkFtzYJAOzRjYuBuLgqJFL0L1gT3UWs3XeA-1795678424.0984-1.0.1.1-WIHQXLlX5MLkjlY_r5ylGc3PDy1onLuS9PENTA7IGo74Cf9_FL3EYkZ2sxhICg9Dx5RVSo17uI9Y1aNfXVaZ1j2VAutn7XIGK0U3gcd44cb7d9uGzAeaNCcxBAinWtD0; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=repo.maven.apache.org; Expires=Thu, 26 Nov 2026 08:03:44 GMT". Invalid 'expires' attribute: Thu, 26 Nov 2026 08:03:44 GMT
+Finalizing database at c:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\independent-comparison\rerun-2026-11-26\codeql\t
+rackc2\db-VUL4J-51-fixed.
+Running pre-finalize script C:\Users\joaqu\AppData\Local\codeql-2.27.5\codeql\java\tools\pre-finalize.cmd in 
+C:\Users\joaqu\AppData\Local\Temp\jok-trackc-codeql\VUL4J-51-fixed.
+Running command in C:\Users\joaqu\AppData\Local\Temp\jok-trackc-codeql\VUL4J-51-fixed: 
+[C:\Users\joaqu\AppData\Local\codeql-2.27.5\codeql\java\tools\pre-finalize.cmd]
+[2026-11-26 08:34:10] [build-stderr] Scanning for files in C:\Users\joaqu\AppData\Local\Temp\jok-trackc-codeql\VUL4J-51-fixed...
+[2026-11-26 08:34:13] [build-stderr] Scanning for files in C:\Users\joaqu\AppData\Local\Temp\jok-trackc-codeql\VUL4J-51-fixed...
+Pre-finalize script C:\Users\joaqu\AppData\Local\codeql-2.27.5\codeql\java\tools\pre-finalize.cmd completed in 8624 ms.
+Running TRAP import for CodeQL database at c:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\independent-comparison\rerun
+-2026-11-26\codeql\trackc2\db-VUL4J-51-fixed...
+Importing TRAP files
+Merging relations
+Finished writing database (relations: 1.02 MiB; string pool: 4.78 MiB).
+TRAP import complete (1m50s).
+Finished zipping source archive (6.27 KiB).
+Successfully created database at c:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\independent-comparison\rerun-2026-11-2
+6\codeql\trackc2\db-VUL4J-51-fixed.
+
+--- analyze ---
+codeql.exe : Running queries.
+At C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\independent-comparison\rerun-2026-11-26\codeql\run-trackc.ps1:58 
+char:21
++ ... nalyzeLog = & $codeql database analyze $db $suite --format=sarif-late ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Running queries.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Resolving data extensions.
+Finished resolving data extensions.
+Merging data extensions.
+Finished merging data extensions.
+WARNING: Not caching stages during query-loading, since max heap size is only 1800 MB.
+[1/124] Loaded C:\Users\joaqu\.codeql\packages\codeql\java-queries\1.12.1\Likely Bugs\Arithmetic\InformationLoss.qlx.
+[2/124] Loaded 
+C:\Users\joaqu\.codeql\packages\codeql\java-queries\1.12.1\Security\CWE\CWE-094\InsecureBeanValidation.qlx.
+[3/124] Loaded C:\Users\joaqu\.codeql\packages\codeql\java-queries\1.12.1\Security\CWE\CWE-078\ExecTainted.qlx.
+[4/124] Loaded 
+C:\Users\joaqu\.codeql\packages\codeql\java-queries\1.12.1\Security\CWE\CWE-023\PartialPathTraversalFromRemote.qlx.
+[5/124] Loaded C:\Users\joaqu\.codeql\packages\codeql\java-queries\1.12.1\Security\CWE\CWE-094\GroovyInjection.qlx.
+[6/124] Loaded C:\Users\joaqu\.codeql\packages\codeql\java-queries\1.12.1\Security\CWE\CWE-022\ZipSlip.qlx.
+[7/124] Loaded C:\Users\joaqu\.codeql\packages\codeql\java-queries\1.12.1\Security\CWE\CWE-020\OverlyLargeRange.qlx.
+[8/124] Loaded C:\Users\joaqu\.codeql\packages\codeql\java-queries\1.12.1\Security\CWE\CWE-090\LdapInjection.qlx.
+[9/124] Loaded C:\Users\joaqu\.codeql\packages\codeql\java-queries\1.12.1\Security\CWE\CWE-022\TaintedPath.qlx.
+[10/124] Loaded C:\Users\joaqu\.codeql\packages\codeql\java-queries\1.12.1\Security\CWE\CWE-089\SqlTainted.qlx.
+[11/124] Loaded C:\Users\joaqu\.codeql\packages\codeql\java-queries\1.12.1\Security\CWE\CWE-074\XsltInjection.qlx.
+[12/124] Loaded C:\Users\joaqu\.codeql\packages\codeql\java-queries\1.12.1\Security\CWE\CWE-074\JndiInjection.qlx.
+[13/124] Loaded C:\Users\joaqu\.codeql\packages\codeql\java-queries\1.12.1\Security\CWE\CWE-079\XSS.qlx.
+[14/124] Loaded 
+C:\Users\joaqu\.codeql\packages\codeql\java-queries\1.12.1\Security\CWE\CWE-1104\MavenPomDependsOnBintray.qlx.
+[15/124] Loaded 
+C:\Users\joaqu\.codeql\packages\codeql\java-queries\1.12.1\Security\CWE\CWE-200\SpringBootActuators.qlx.
+[16/124] Loaded C:\Users\joaqu\.codeql\packages\codeql\java-queries\1.12.1\Security\CWE\CWE-200\SpringBootActuatorsConf
+ig\SpringBootActuatorsConfig.qlx.
+[17/124] Loaded 
+C:\Users\joaqu\.codeql\packages\codeql\java-queries\1.12.1\Security\CWE\CWE-113\NettyResponseSplitting.qlx.
+[18/124] Loaded C:\Users\joaqu\.codeql\packages\codeql\java-queries\1.12.1\Security\CWE\CWE-094\MvelInjection.qlx.
+[19/124] Loaded C:\Users\joaqu\.codeql\packages\codeql\java-queries\1.12.1\Security\CWE\CWE-094\TemplateInjection.qlx.
+[20/124] Loaded 
+C:\Users\joaqu\.codeql\packages\codeql\java-queries\1.12.1\Security\CWE\CWE-134\ExternallyControlledFormatString.qlx.
+[21/124] Loaded C:\Users\joaqu\.codeql\packages\codeql\java-queries\1.12.1\Security\CWE\CWE-113\ResponseSplitting.qlx.
+[22/124] Loaded 
+C:\Users\joaqu\.codeql\packages\codeql\java-queries\1.12.1\Security\CWE\CWE-287\AndroidInsecureLocalAuthentication.qlx.
+[23/124] Loaded C:\Users\joaqu\.codeql\packages\codeql\java-queries\1.12.1\Security\CWE\CWE-094\JexlInjection.qlx.
+[24/124] Loaded C:\Users\joaqu\.codeql\packages\codeql\java-queries\1.12.1\Security\CWE\CWE-094\SpelInjection.qlx.
+[25/124] Loaded 
+C:\Users\joaqu\.codeql\packages\codeql\java-queries\1.12.1\Security\CWE\CWE-312\AllowBackupAttributeEnabled.qlx.
+[26/124] Loaded 
+C:\Users\joaqu\.codeql\packages\codeql\java-queries\1.12.1\Security\CWE\CWE-1204\StaticInitializationVector.qlx.
+[27/124] Loaded C:\Users\joaqu\.codeql\packages\codeql\java-queries\1.12.1\Security\CWE\CWE-295\ImproperWebViewCertific
+ateValidation.qlx.
+[28/124] Loaded 
+C:\Users\joaqu\.codeql\packages\codeql\java-queries\1.12.1\Security\CWE\CWE-1004\SensitiveCookieNotHttpOnly.qlx.
+[29/124] Loaded 
+C:\Users\joaqu\.codeql\packages\codeql\java-queries\1.12.1\Security\CWE\CWE-338\JHipsterGeneratedPRNG.qlx.
+[30/124] Loaded C:\Users\joaqu\.codeql\packages\codeql\java-queries\1.12.1\Security\CWE\CWE-209\SensitiveDataExposureTh
+roughErrorMessage.qlx.
+[31/124] Loaded 
+C:\Users\joaqu\.codeql\packages\codeql\java-queries\1.12.1\Security\CWE\CWE-352\SpringCSRFProtection.qlx.
+[32/124] Loaded 
+C:\Users\joaqu\.codeql\packages\codeql\java-queries\1.12.1\Security\CWE\CWE-266\IntentUriPermissionManipulation.qlx.
+[33/124] Loaded C:\Users\joaqu\.codeql\packages\codeql\java-queries\1.12.1\Security\CWE\CWE-209\StackTraceExposure.qlx.
+[34/124] Loaded C:\Users\joaqu\.codeql\packages\codeql\java-queries\1.12.1\Security\CWE\CWE-470\FragmentInjectionInPref
+erenceActivity.qlx.
+[35/124] Loaded 
+C:\Users\joaqu\.codeql\packages\codeql\java-queries\1.12.1\Security\CWE\CWE-489\DebuggableAttributeEnabled.qlx.
+[36/124] Loaded 
+C:\Users\joaqu\.codeql\packages\codeql\java-queries\1.12.1\Security\CWE\CWE-295\InsecureTrustManager.qlx.
+[37/124] Loaded 
+C:\Users\joaqu\.codeql\packages\codeql\java-queries\1.12.1\Security\CWE\CWE-297\UnsafeHostnameVerification.qlx.
+[38/124] Loaded 
+C:\Users\joaqu\.codeql\packages\codeql\java-queries\1.12.1\Security\CWE\CWE-327\BrokenCryptoAlgorithm.qlx.
+[39/124] Loaded 
+C:\Users\joaqu\.codeql\packages\codeql\java-queries\1.12.1\Security\CWE\CWE-326\InsufficientKeySize.qlx.
+[40/124] Loaded 
+C:\Users\joaqu\.codeql\packages\codeql\java-queries\1.12.1\Security\CWE\CWE-347\MissingJWTSignatureCheck.qlx.
+[41/124] Loaded C:\Users\joaqu\.codeql\packages\codeql\java-queries\1.12.1\Security\CWE\CWE-330\InsecureRandomness.qlx.
+[42/124] Loaded C:\Users\joaqu\.codeql\packages\codeql\java-queries\1.12.1\Security\CWE\CWE-335\PredictableSeed.qlx.
+[43/124] Loaded 
+C:\Users\joaqu\.codeql\packages\codeql\java-queries\1.12.1\Security\CWE\CWE-312\CleartextStorageCookie.qlx.
+[44/124] Loaded 
+C:\Users\joaqu\.codeql\packages\codeql\java-queries\1.12.1\Security\CWE\CWE-441\UnsafeContentUriResolution.qlx.
+[45/124] Loaded C:\Users\joaqu\.codeql\packages\codeql\java-queries\1.12.1\Security\CWE\CWE-470\FragmentInjection.qlx.
+[46/124] Loaded 
+C:\Users\joaqu\.codeql\packages\codeql\java-queries\1.12.1\Security\CWE\CWE-489\WebviewDebuggingEnabled.qlx.
+[47/124] Loaded 
+C:\Users\joaqu\.codeql\packages\codeql\java-queries\1.12.1\Security\CWE\CWE-732\ReadingFromWorldWritableFile.qlx.
+[48/124] Loaded C:\Users\joaqu\.codeql\packages\codeql\java-queries\1.12.1\Security\CWE\CWE-552\UrlForward.qlx.
+[49/124] Loaded C:\Users\joaqu\.codeql\packages\codeql\java-queries\1.12.1\Security\CWE\CWE-614\InsecureCookie.qlx.
+[50/124] Loaded C:\Users\joaqu\.codeql\packages\codeql\java-queries\1.12.1\Security\CWE\CWE-522\InsecureLdapAuth.qlx.
+[51/124] Loaded C:\Users\joaqu\.codeql\packages\codeql\java-queries\1.12.1\Security\CWE\CWE-601\UrlRedirect.qlx.
+[52/124] Loaded C:\Users\joaqu\.codeql\packages\codeql\java-queries\1.12.1\Security\CWE\CWE-643\XPathInjection.qlx.
+[53/124] Loaded C:\Users\joaqu\.codeql\packages\codeql\java-queries\1.12.1\Security\CWE\CWE-681\NumericCastTainted.qlx.
+[54/124] Loaded 
+C:\Users\joaqu\.codeql\packages\codeql\java-queries\1.12.1\Security\CWE\CWE-829\InsecureDependencyResolution.qlx.
+[55/124] Loaded 
+C:\Users\joaqu\.codeql\packages\codeql\java-queries\1.12.1\Security\CWE\CWE-926\ImplicitlyExportedAndroidComponent.qlx.
+[56/124] Loaded C:\Users\joaqu\.codeql\packages\codeql\java-queries\1.12.1\Security\CWE\CWE-730\PolynomialReDoS.qlx.
+[57/124] Loaded C:\Users\joaqu\.codeql\packages\codeql\java-queries\1.12.1\Security\CWE\CWE-611\XXE.qlx.
+[58/124] Loaded C:\Users\joaqu\.codeql\packages\codeql\java-queries\1.12.1\Security\CWE\CWE-730\ReDoS.qlx.
+[59/124] Loaded C:\Users\joaqu\.codeql\packages\codeql\java-queries\1.12.1\Security\CWE\CWE-730\RegexInjection.qlx.
+[60/124] Loaded 
+C:\Users\joaqu\.codeql\packages\codeql\java-queries\1.12.1\Security\CWE\CWE-502\UnsafeDeserialization.qlx.
+[61/124] Loaded C:\Users\joaqu\.codeql\packages\codeql\java-queries\1.12.1\Likely Bugs\Concurrency\UnreleasedLock.qlx.
+[62/124] Loaded C:\Users\joaqu\.codeql\packages\codeql\java-queries\1.12.1\Security\CWE\CWE-780\RsaWithoutOaep.qlx.
+[63/124] Loaded 
+C:\Users\joaqu\.codeql\packages\codeql\java-queries\1.12.1\Security\CWE\CWE-807\TaintedPermissionsCheck.qlx.
+[64/124] Loaded C:\Users\joaqu\.codeql\packages\codeql\java-queries\1.12.1\Security\CWE\CWE-079\AndroidWebViewAddJavasc
+riptInterface.qlx.
+[65/124] Loaded 
+C:\Users\joaqu\.codeql\packages\codeql\java-queries\1.12.1\Security\CWE\CWE-927\ImplicitPendingIntents.qlx.
+[66/124] Loaded 
+C:\Users\joaqu\.codeql\packages\codeql\java-queries\1.12.1\Security\CWE\CWE-925\ImproperIntentVerification.qlx.
+[67/124] Loaded C:\Users\joaqu\.codeql\packages\codeql\java-queries\1.12.1\Security\CWE\CWE-079\AndroidWebViewSettingsE
+nabledJavaScript.qlx.
+[68/124] Loaded C:\Users\joaqu\.codeql\packages\codeql\java-queries\1.12.1\Security\CWE\CWE-917\OgnlInjection.qlx.
+[69/124] Loaded C:\Users\joaqu\.codeql\packages\codeql\java-queries\1.12.1\Security\CWE\CWE-918\RequestForgery.qlx.
+[70/124] Loaded C:\Users\joaqu\.codeql\packages\codeql\java-queries\1.12.1\Security\CWE\CWE-078\ExecRelative.qlx.
+[71/124] Loaded 
+C:\Users\joaqu\.codeql\packages\codeql\java-queries\1.12.1\Security\CWE\CWE-023\PartialPathTraversal.qlx.
+[72/124] Loaded 
+C:\Users\joaqu\.codeql\packages\codeql\java-queries\1.12.1\Security\CWE\CWE-940\AndroidIntentRedirection.qlx.
+[73/124] Loaded 
+C:\Users\joaqu\.codeql\packages\codeql\java-queries\1.12.1\Security\CWE\CWE-078\ExecTaintedEnvironment.qlx.
+[74/124] Loaded 
+C:\Users\joaqu\.codeql\packages\codeql\java-queries\1.12.1\Security\CWE\CWE-190\ComparisonWithWiderType.qlx.
+[75/124] Loaded C:\Users\joaqu\.codeql\packages\codeql\java-queries\1.12.1\Security\CWE\CWE-078\ExecUnescaped.qlx.
+[76/124] Loaded 
+C:\Users\joaqu\.codeql\packages\codeql\java-queries\1.12.1\Security\CWE\CWE-200\AndroidWebViewSettingsFileAccess.qlx.
+[77/124] Loaded C:\Users\joaqu\.codeql\packages\codeql\java-queries\1.12.1\Security\CWE\CWE-129\ImproperValidationOfArr
+ayConstruction.qlx.
+[78/124] Loaded C:\Users\joaqu\.codeql\packages\codeql\java-queries\1.12.1\Security\CWE\CWE-117\LogInjection.qlx.
+[79/124] Loaded 
+C:\Users\joaqu\.codeql\packages\codeql\java-queries\1.12.1\Security\CWE\CWE-129\ImproperValidationOfArrayIndex.qlx.
+[80/124] Loaded 
+C:\Users\joaqu\.codeql\packages\codeql\java-queries\1.12.1\Security\CWE\CWE-200\AndroidSensitiveNotifications.qlx.
+[81/124] Loaded C:\Users\joaqu\.codeql\packages\codeql\java-queries\1.12.1\Security\CWE\CWE-190\ArithmeticTainted.qlx.
+[82/124] Loaded 
+C:\Users\joaqu\.codeql\packages\codeql\java-queries\1.12.1\Security\CWE\CWE-094\ArbitraryApkInstallation.qlx.
+[83/124] Loaded C:\Users\joaqu\.codeql\packages\codeql\java-queries\1.12.1\Security\CWE\CWE-297\InsecureJavaMail.qlx.
+[84/124] Loaded 
+C:\Users\joaqu\.codeql\packages\codeql\java-queries\1.12.1\Security\CWE\CWE-190\ArithmeticUncontrolled.qlx.
+[85/124] Loaded C:\Users\joaqu\.codeql\packages\codeql\java-queries\1.12.1\Security\CWE\CWE-089\SqlConcatenated.qlx.
+[86/124] Loaded 
+C:\Users\joaqu\.codeql\packages\codeql\java-queries\1.12.1\Security\CWE\CWE-200\AndroidSensitiveTextField.qlx.
+[87/124] Loaded C:\Users\joaqu\.codeql\packages\codeql\java-queries\1.12.1\Security\CWE\CWE-200\AndroidWebViewSettingsA
+llowsContentAccess.qlx.
+[88/124] Loaded C:\Users\joaqu\.codeql\packages\codeql\java-queries\1.12.1\Security\CWE\CWE-367\TOCTOURace.qlx.
+[89/124] Loaded 
+C:\Users\joaqu\.codeql\packages\codeql\java-queries\1.12.1\Security\CWE\CWE-287\AndroidInsecureKeys.qlx.
+[90/124] Loaded C:\Users\joaqu\.codeql\packages\codeql\java-queries\1.12.1\Security\CWE\CWE-421\SocketAuthRace.qlx.
+[91/124] Loaded 
+C:\Users\joaqu\.codeql\packages\codeql\java-queries\1.12.1\Security\CWE\CWE-200\TempDirLocalInformationDisclosure.qlx.
+[92/124] Loaded 
+C:\Users\joaqu\.codeql\packages\codeql\java-queries\1.12.1\Security\CWE\CWE-295\AndroidMissingCertificatePinning.qlx.
+[93/124] Loaded C:\Users\joaqu\.codeql\packages\codeql\java-queries\1.12.1\Security\CWE\CWE-273\UnsafeCertTrust.qlx.
+[94/124] Loaded 
+C:\Users\joaqu\.codeql\packages\codeql\java-queries\1.12.1\Security\CWE\CWE-676\PotentiallyDangerousFunction.qlx.
+[95/124] Loaded 
+C:\Users\joaqu\.codeql\packages\codeql\java-queries\1.12.1\Security\CWE\CWE-312\CleartextStorageAndroidDatabase.qlx.
+[96/124] Loaded 
+C:\Users\joaqu\.codeql\packages\codeql\java-queries\1.12.1\Security\CWE\CWE-352\CsrfUnprotectedRequestType.qlx.
+[97/124] Loaded 
+C:\Users\joaqu\.codeql\packages\codeql\java-queries\1.12.1\Security\CWE\CWE-327\MaybeBrokenCryptoAlgorithm.qlx.
+[98/124] Loaded 
+C:\Users\joaqu\.codeql\packages\codeql\java-queries\1.12.1\Security\CWE\CWE-312\CleartextStorageAndroidFilesystem.qlx.
+[99/124] Loaded C:\Users\joaqu\.codeql\packages\codeql\java-queries\1.12.1\Security\CWE\CWE-926\ContentProviderIncomple
+tePermissions.qlx.
+[100/124] Loaded C:\Users\joaqu\.codeql\packages\codeql\java-queries\1.12.1\Diagnostics\ExtractionErrors.qlx.
+[101/124] Loaded 
+C:\Users\joaqu\.codeql\packages\codeql\java-queries\1.12.1\Security\CWE\CWE-312\CleartextStorageProperties.qlx.
+[102/124] Loaded C:\Users\joaqu\.codeql\packages\codeql\java-queries\1.12.1\Diagnostics\ExtractionWarnings.qlx.
+[103/124] Loaded 
+C:\Users\joaqu\.codeql\packages\codeql\java-queries\1.12.1\Security\CWE\CWE-312\CleartextStorageSharedPrefs.qlx.
+[104/124] Loaded C:\Users\joaqu\.codeql\packages\codeql\java-queries\1.12.1\Diagnostics\SuccessfullyExtractedFiles.qlx.
+[105/124] Loaded 
+C:\Users\joaqu\.codeql\packages\codeql\java-queries\1.12.1\Security\CWE\CWE-524\SensitiveKeyboardCache.qlx.
+[106/124] Loaded C:\Users\joaqu\.codeql\packages\codeql\java-queries\1.12.1\Metrics\Summaries\LinesOfCode.qlx.
+[107/124] Loaded C:\Users\joaqu\.codeql\packages\codeql\java-queries\1.12.1\Telemetry\DatabaseQualityDiagnostics.qlx.
+[108/124] Loaded 
+C:\Users\joaqu\.codeql\packages\codeql\java-queries\1.12.1\Security\CWE\CWE-501\TrustBoundaryViolation.qlx.
+[109/124] Loaded C:\Users\joaqu\.codeql\packages\codeql\java-queries\1.12.1\Security\CWE\CWE-835\InfiniteLoop.qlx.
+[110/124] Loaded C:\Users\joaqu\.codeql\packages\codeql\java-queries\1.12.1\Metrics\Summaries\LinesOfCodeJava.qlx.
+[111/124] Loaded C:\Users\joaqu\.codeql\packages\codeql\java-queries\1.12.1\Telemetry\ExtractorInformation.qlx.
+[112/124] Loaded C:\Users\joaqu\.codeql\packages\codeql\java-queries\1.12.1\Security\CWE\CWE-522\InsecureBasicAuth.qlx.
+[113/124] Loaded C:\Users\joaqu\.codeql\packages\codeql\java-queries\1.12.1\Metrics\Summaries\LinesOfCodeKotlin.qlx.
+[114/124] Loaded C:\Users\joaqu\.codeql\packages\codeql\java-queries\1.12.1\Telemetry\ExternalLibraryUsage.qlx.
+[115/124] Loaded C:\Users\joaqu\.codeql\packages\codeql\java-queries\1.12.1\Security\CWE\CWE-532\SensitiveInfoLog.qlx.
+[116/124] Loaded C:\Users\joaqu\.codeql\packages\codeql\java-queries\1.12.1\Security\CWE\CWE-807\ConditionalBypass.qlx.
+[117/124] Loaded 
+C:\Users\joaqu\.codeql\packages\codeql\java-queries\1.12.1\Security\CWE\CWE-749\UnsafeAndroidAccess.qlx.
+[118/124] Loaded 
+C:\Users\joaqu\.codeql\packages\codeql\java-queries\1.12.1\Security\CWE\CWE-927\SensitiveCommunication.qlx.
+[119/124] Loaded C:\Users\joaqu\.codeql\packages\codeql\java-queries\1.12.1\Telemetry\SupportedExternalTaint.qlx.
+[120/124] Loaded 
+C:\Users\joaqu\.codeql\packages\codeql\java-queries\1.12.1\Security\CWE\CWE-927\SensitiveResultReceiver.qlx.
+[121/124] Loaded C:\Users\joaqu\.codeql\packages\codeql\java-queries\1.12.1\Telemetry\SupportedExternalSources.qlx.
+[122/124] Loaded C:\Users\joaqu\.codeql\packages\codeql\java-queries\1.12.1\Telemetry\UnsupportedExternalAPIs.qlx.
+[123/124] Loaded C:\Users\joaqu\.codeql\packages\codeql\java-queries\1.12.1\Telemetry\SupportedExternalApis.qlx.
+[124/124] Loaded C:\Users\joaqu\.codeql\packages\codeql\java-queries\1.12.1\Telemetry\SupportedExternalSinks.qlx.
+Starting evaluation of codeql\java-queries\Diagnostics\ExtractionErrors.ql.
+Starting evaluation of codeql\java-queries\Likely Bugs\Arithmetic\InformationLoss.ql.
+Starting evaluation of codeql\java-queries\Likely Bugs\Concurrency\UnreleasedLock.ql.
+Starting evaluation of codeql\java-queries\Diagnostics\ExtractionWarnings.ql.
+Starting evaluation of codeql\java-queries\Diagnostics\SuccessfullyExtractedFiles.ql.
+Starting evaluation of codeql\java-queries\Metrics\Summaries\LinesOfCode.ql.
+Starting evaluation of codeql\java-queries\Security\CWE\CWE-020\OverlyLargeRange.ql.
+Starting evaluation of codeql\java-queries\Metrics\Summaries\LinesOfCodeJava.ql.
+Starting evaluation of codeql\java-queries\Metrics\Summaries\LinesOfCodeKotlin.ql.
+Starting evaluation of codeql\java-queries\Security\CWE\CWE-023\PartialPathTraversal.ql.
+Starting evaluation of codeql\java-queries\Security\CWE\CWE-022\TaintedPath.ql.
+Starting evaluation of codeql\java-queries\Security\CWE\CWE-022\ZipSlip.ql.
+Starting evaluation of codeql\java-queries\Security\CWE\CWE-074\XsltInjection.ql.
+Starting evaluation of codeql\java-queries\Security\CWE\CWE-078\ExecTaintedEnvironment.ql.
+Starting evaluation of codeql\java-queries\Security\CWE\CWE-078\ExecUnescaped.ql.
+Starting evaluation of codeql\java-queries\Security\CWE\CWE-079\AndroidWebViewAddJavascriptInterface.ql.
+Starting evaluation of codeql\java-queries\Security\CWE\CWE-079\AndroidWebViewSettingsEnabledJavaScript.ql.
+Starting evaluation of codeql\java-queries\Security\CWE\CWE-079\XSS.ql.
+Starting evaluation of codeql\java-queries\Security\CWE\CWE-089\SqlConcatenated.ql.
+Starting evaluation of codeql\java-queries\Security\CWE\CWE-078\ExecTainted.ql.
+Starting evaluation of codeql\java-queries\Security\CWE\CWE-074\JndiInjection.ql.
+Starting evaluation of codeql\java-queries\Security\CWE\CWE-078\ExecRelative.ql.
+Starting evaluation of codeql\java-queries\Security\CWE\CWE-023\PartialPathTraversalFromRemote.ql.
+Starting evaluation of codeql\java-queries\Security\CWE\CWE-089\SqlTainted.ql.
+Starting evaluation of codeql\java-queries\Security\CWE\CWE-090\LdapInjection.ql.
+Starting evaluation of codeql\java-queries\Security\CWE\CWE-094\ArbitraryApkInstallation.ql.
+Starting evaluation of codeql\java-queries\Security\CWE\CWE-094\GroovyInjection.ql.
+Starting evaluation of codeql\java-queries\Security\CWE\CWE-094\InsecureBeanValidation.ql.
+Starting evaluation of codeql\java-queries\Security\CWE\CWE-094\JexlInjection.ql.
+Starting evaluation of codeql\java-queries\Security\CWE\CWE-094\MvelInjection.ql.
+Starting evaluation of codeql\java-queries\Security\CWE\CWE-094\SpelInjection.ql.
+Starting evaluation of codeql\java-queries\Security\CWE\CWE-094\TemplateInjection.ql.
+Starting evaluation of codeql\java-queries\Security\CWE\CWE-1004\SensitiveCookieNotHttpOnly.ql.
+Starting evaluation of codeql\java-queries\Security\CWE\CWE-113\ResponseSplitting.ql.
+Starting evaluation of codeql\java-queries\Security\CWE\CWE-117\LogInjection.ql.
+Starting evaluation of codeql\java-queries\Security\CWE\CWE-1104\MavenPomDependsOnBintray.ql.
+Starting evaluation of codeql\java-queries\Security\CWE\CWE-113\NettyResponseSplitting.ql.
+Starting evaluation of codeql\java-queries\Security\CWE\CWE-1204\StaticInitializationVector.ql.
+Starting evaluation of codeql\java-queries\Security\CWE\CWE-129\ImproperValidationOfArrayConstruction.ql.
+[1/124 eval 3.3s] Evaluation done; writing results to codeql\java-queries\Diagnostics\ExtractionWarnings.bqrs.
+[2/124 eval 3.8s] Evaluation done; writing results to codeql\java-queries\Diagnostics\ExtractionErrors.bqrs.
+[3/124 eval 10s] Evaluation done; writing results to codeql\java-queries\Likely Bugs\Arithmetic\InformationLoss.bqrs.
+[4/124 eval 10s] Evaluation done; writing results to codeql\java-queries\Diagnostics\SuccessfullyExtractedFiles.bqrs.
+[5/124 eval 11.7s] Evaluation done; writing results to codeql\java-queries\Metrics\Summaries\LinesOfCodeKotlin.bqrs.
+[6/124 eval 13.4s] Evaluation done; writing results to codeql\java-queries\Metrics\Summaries\LinesOfCodeJava.bqrs.
+[7/124 eval 13.5s] Evaluation done; writing results to codeql\java-queries\Metrics\Summaries\LinesOfCode.bqrs.
+[8/124 eval 15.5s] Evaluation done; writing results to 
+codeql\java-queries\Security\CWE\CWE-079\AndroidWebViewAddJavascriptInterface.bqrs.
+[9/124 eval 15.5s] Evaluation done; writing results to 
+codeql\java-queries\Security\CWE\CWE-079\AndroidWebViewSettingsEnabledJavaScript.bqrs.
+[10/124 eval 16.5s] Evaluation done; writing results to 
+codeql\java-queries\Security\CWE\CWE-1104\MavenPomDependsOnBintray.bqrs.
+Starting evaluation of codeql\java-queries\Security\CWE\CWE-129\ImproperValidationOfArrayIndex.ql.
+Starting evaluation of codeql\java-queries\Security\CWE\CWE-134\ExternallyControlledFormatString.ql.
+Starting evaluation of codeql\java-queries\Security\CWE\CWE-190\ArithmeticTainted.ql.
+Starting evaluation of codeql\java-queries\Security\CWE\CWE-190\ArithmeticUncontrolled.ql.
+Starting evaluation of codeql\java-queries\Security\CWE\CWE-190\ComparisonWithWiderType.ql.
+Starting evaluation of codeql\java-queries\Security\CWE\CWE-200\AndroidSensitiveNotifications.ql.
+Starting evaluation of codeql\java-queries\Security\CWE\CWE-200\AndroidSensitiveTextField.ql.
+Starting evaluation of codeql\java-queries\Security\CWE\CWE-200\AndroidWebViewSettingsAllowsContentAccess.ql.
+[11/124 eval 205ms] Evaluation done; writing results to 
+codeql\java-queries\Security\CWE\CWE-190\ComparisonWithWiderType.bqrs.
+Starting evaluation of codeql\java-queries\Security\CWE\CWE-200\AndroidWebViewSettingsFileAccess.ql.
+Starting evaluation of codeql\java-queries\Security\CWE\CWE-200\SpringBootActuators.ql.
+Starting evaluation of codeql\java-queries\Security\CWE\CWE-200\SpringBootActuatorsConfig\SpringBootActuatorsConfig.ql.
+Starting evaluation of codeql\java-queries\Security\CWE\CWE-200\TempDirLocalInformationDisclosure.ql.
+Starting evaluation of codeql\java-queries\Security\CWE\CWE-209\SensitiveDataExposureThroughErrorMessage.ql.
+[12/124 eval 11ms] Evaluation done; writing results to 
+codeql\java-queries\Security\CWE\CWE-200\SpringBootActuatorsConfig\SpringBootActuatorsConfig.bqrs.
+[13/124 eval 451ms] Evaluation done; writing results to 
+codeql\java-queries\Security\CWE\CWE-200\AndroidWebViewSettingsFileAccess.bqrs.
+[14/124 eval 941ms] Evaluation done; writing results to 
+codeql\java-queries\Security\CWE\CWE-200\SpringBootActuators.bqrs.
+Starting evaluation of codeql\java-queries\Security\CWE\CWE-209\StackTraceExposure.ql.
+Starting evaluation of codeql\java-queries\Security\CWE\CWE-273\UnsafeCertTrust.ql.
+Starting evaluation of codeql\java-queries\Security\CWE\CWE-266\IntentUriPermissionManipulation.ql.
+Starting evaluation of codeql\java-queries\Security\CWE\CWE-287\AndroidInsecureKeys.ql.
+Starting evaluation of codeql\java-queries\Security\CWE\CWE-287\AndroidInsecureLocalAuthentication.ql.
+Starting evaluation of codeql\java-queries\Security\CWE\CWE-295\AndroidMissingCertificatePinning.ql.
+Starting evaluation of codeql\java-queries\Security\CWE\CWE-295\ImproperWebViewCertificateValidation.ql.
+Starting evaluation of codeql\java-queries\Security\CWE\CWE-295\InsecureTrustManager.ql.
+[15/124 eval 1.5s] Evaluation done; writing results to 
+codeql\java-queries\Security\CWE\CWE-287\AndroidInsecureLocalAuthentication.bqrs.
+Starting evaluation of codeql\java-queries\Security\CWE\CWE-297\InsecureJavaMail.ql.
+Starting evaluation of codeql\java-queries\Security\CWE\CWE-297\UnsafeHostnameVerification.ql.
+Starting evaluation of codeql\java-queries\Security\CWE\CWE-312\AllowBackupAttributeEnabled.ql.
+Starting evaluation of codeql\java-queries\Security\CWE\CWE-312\CleartextStorageAndroidDatabase.ql.
+[16/124 eval 2ms] Evaluation done; writing results to 
+codeql\java-queries\Security\CWE\CWE-312\AllowBackupAttributeEnabled.bqrs.
+Starting evaluation of codeql\java-queries\Security\CWE\CWE-312\CleartextStorageAndroidFilesystem.ql.
+Starting evaluation of codeql\java-queries\Security\CWE\CWE-312\CleartextStorageProperties.ql.
+Starting evaluation of codeql\java-queries\Security\CWE\CWE-312\CleartextStorageCookie.ql.
+Starting evaluation of codeql\java-queries\Security\CWE\CWE-312\CleartextStorageSharedPrefs.ql.
+[17/124 eval 102ms] Evaluation done; writing results to codeql\java-queries\Security\CWE\CWE-297\InsecureJavaMail.bqrs.
+Starting evaluation of codeql\java-queries\Security\CWE\CWE-326\InsufficientKeySize.ql.
+Starting evaluation of codeql\java-queries\Security\CWE\CWE-327\BrokenCryptoAlgorithm.ql.
+[18/124 eval 891ms] Evaluation done; writing results to 
+codeql\java-queries\Security\CWE\CWE-295\ImproperWebViewCertificateValidation.bqrs.
+Starting evaluation of codeql\java-queries\Security\CWE\CWE-327\MaybeBrokenCryptoAlgorithm.ql.
+Starting evaluation of codeql\java-queries\Security\CWE\CWE-330\InsecureRandomness.ql.
+Starting evaluation of codeql\java-queries\Security\CWE\CWE-335\PredictableSeed.ql.
+Starting evaluation of codeql\java-queries\Security\CWE\CWE-338\JHipsterGeneratedPRNG.ql.
+Starting evaluation of codeql\java-queries\Security\CWE\CWE-347\MissingJWTSignatureCheck.ql.
+Starting evaluation of codeql\java-queries\Security\CWE\CWE-352\CsrfUnprotectedRequestType.ql.
+Starting evaluation of codeql\java-queries\Security\CWE\CWE-352\SpringCSRFProtection.ql.
+Starting evaluation of codeql\java-queries\Security\CWE\CWE-367\TOCTOURace.ql.
+[19/124 eval 250ms] Evaluation done; writing results to codeql\java-queries\Security\CWE\CWE-367\TOCTOURace.bqrs.
+[20/124 eval 23.5s] Evaluation done; writing results to codeql\java-queries\Likely 
+Bugs\Concurrency\UnreleasedLock.bqrs.
+Starting evaluation of codeql\java-queries\Security\CWE\CWE-421\SocketAuthRace.ql.
+Starting evaluation of codeql\java-queries\Security\CWE\CWE-441\UnsafeContentUriResolution.ql.
+[21/124 eval 818ms] Evaluation done; writing results to 
+codeql\java-queries\Security\CWE\CWE-338\JHipsterGeneratedPRNG.bqrs.
+[22/124 eval 602ms] Evaluation done; writing results to 
+codeql\java-queries\Security\CWE\CWE-352\SpringCSRFProtection.bqrs.
+Starting evaluation of codeql\java-queries\Security\CWE\CWE-470\FragmentInjection.ql.
+Starting evaluation of codeql\java-queries\Security\CWE\CWE-470\FragmentInjectionInPreferenceActivity.ql.
+Starting evaluation of codeql\java-queries\Security\CWE\CWE-489\DebuggableAttributeEnabled.ql.
+Starting evaluation of codeql\java-queries\Security\CWE\CWE-489\WebviewDebuggingEnabled.ql.
+[23/124 eval 28ms] Evaluation done; writing results to 
+codeql\java-queries\Security\CWE\CWE-470\FragmentInjectionInPreferenceActivity.bqrs.
+[24/124 eval 51ms] Evaluation done; writing results to 
+codeql\java-queries\Security\CWE\CWE-489\DebuggableAttributeEnabled.bqrs.
+Starting evaluation of codeql\java-queries\Security\CWE\CWE-501\TrustBoundaryViolation.ql.
+Starting evaluation of codeql\java-queries\Security\CWE\CWE-502\UnsafeDeserialization.ql.
+[25/124 eval 27.9s] Evaluation done; writing results to 
+codeql\java-queries\Security\CWE\CWE-023\PartialPathTraversal.bqrs.
+[26/124 eval 27.9s] Evaluation done; writing results to codeql\java-queries\Security\CWE\CWE-022\ZipSlip.bqrs.
+[27/124 eval 28s] Evaluation done; writing results to 
+codeql\java-queries\Security\CWE\CWE-078\ExecTaintedEnvironment.bqrs.
+[28/124 eval 28.1s] Evaluation done; writing results to codeql\java-queries\Security\CWE\CWE-074\XsltInjection.bqrs.
+[29/124 eval 28.2s] Evaluation done; writing results to codeql\java-queries\Security\CWE\CWE-020\OverlyLargeRange.bqrs.
+[30/124 eval 28.2s] Evaluation done; writing results to codeql\java-queries\Security\CWE\CWE-074\JndiInjection.bqrs.
+[31/124 eval 28.3s] Evaluation done; writing results to 
+codeql\java-queries\Security\CWE\CWE-023\PartialPathTraversalFromRemote.bqrs.
+[32/124 eval 28.5s] Evaluation done; writing results to codeql\java-queries\Security\CWE\CWE-079\XSS.bqrs.
+[33/124 eval 28.7s] Evaluation done; writing results to codeql\java-queries\Security\CWE\CWE-022\TaintedPath.bqrs.
+[34/124 eval 28.7s] Evaluation done; writing results to codeql\java-queries\Security\CWE\CWE-078\ExecTainted.bqrs.
+[35/124 eval 28.8s] Evaluation done; writing results to codeql\java-queries\Security\CWE\CWE-078\ExecRelative.bqrs.
+[36/124 eval 28.8s] Evaluation done; writing results to codeql\java-queries\Security\CWE\CWE-090\LdapInjection.bqrs.
+[37/124 eval 28.8s] Evaluation done; writing results to codeql\java-queries\Security\CWE\CWE-078\ExecUnescaped.bqrs.
+[38/124 eval 28.8s] Evaluation done; writing results to codeql\java-queries\Security\CWE\CWE-094\GroovyInjection.bqrs.
+[39/124 eval 28.9s] Evaluation done; writing results to 
+codeql\java-queries\Security\CWE\CWE-094\ArbitraryApkInstallation.bqrs.
+[40/124 eval 28.9s] Evaluation done; writing results to codeql\java-queries\Security\CWE\CWE-094\JexlInjection.bqrs.
+[41/124 eval 29s] Evaluation done; writing results to codeql\java-queries\Security\CWE\CWE-094\MvelInjection.bqrs.
+[42/124 eval 29s] Evaluation done; writing results to codeql\java-queries\Security\CWE\CWE-094\SpelInjection.bqrs.
+[43/124 eval 29s] Evaluation done; writing results to 
+codeql\java-queries\Security\CWE\CWE-094\InsecureBeanValidation.bqrs.
+[44/124 eval 29s] Evaluation done; writing results to codeql\java-queries\Security\CWE\CWE-094\TemplateInjection.bqrs.
+[45/124 eval 29.1s] Evaluation done; writing results to 
+codeql\java-queries\Security\CWE\CWE-1004\SensitiveCookieNotHttpOnly.bqrs.
+[46/124 eval 29.1s] Evaluation done; writing results to 
+codeql\java-queries\Security\CWE\CWE-113\NettyResponseSplitting.bqrs.
+[47/124 eval 29.1s] Evaluation done; writing results to 
+codeql\java-queries\Security\CWE\CWE-113\ResponseSplitting.bqrs.
+[48/124 eval 29.1s] Evaluation done; writing results to 
+codeql\java-queries\Security\CWE\CWE-129\ImproperValidationOfArrayConstruction.bqrs.
+[49/124 eval 10.4s] Evaluation done; writing results to 
+codeql\java-queries\Security\CWE\CWE-209\StackTraceExposure.bqrs.
+[50/124 eval 29.2s] Evaluation done; writing results to codeql\java-queries\Security\CWE\CWE-117\LogInjection.bqrs.
+[51/124 eval 12s] Evaluation done; writing results to 
+codeql\java-queries\Security\CWE\CWE-200\AndroidWebViewSettingsAllowsContentAccess.bqrs.
+[52/124 eval 12.1s] Evaluation done; writing results to 
+codeql\java-queries\Security\CWE\CWE-200\AndroidSensitiveNotifications.bqrs.
+[53/124 eval 12.3s] Evaluation done; writing results to 
+codeql\java-queries\Security\CWE\CWE-129\ImproperValidationOfArrayIndex.bqrs.
+[54/124 eval 29.4s] Evaluation done; writing results to 
+codeql\java-queries\Security\CWE\CWE-1204\StaticInitializationVector.bqrs.
+[55/124 eval 11.6s] Evaluation done; writing results to 
+codeql\java-queries\Security\CWE\CWE-209\SensitiveDataExposureThroughErrorMessage.bqrs.
+[56/124 eval 10.6s] Evaluation done; writing results to 
+codeql\java-queries\Security\CWE\CWE-266\IntentUriPermissionManipulation.bqrs.
+Starting evaluation of codeql\java-queries\Security\CWE\CWE-522\InsecureBasicAuth.ql.
+Starting evaluation of codeql\java-queries\Security\CWE\CWE-522\InsecureLdapAuth.ql.
+Starting evaluation of codeql\java-queries\Security\CWE\CWE-524\SensitiveKeyboardCache.ql.
+[57/124 eval 9.1s] Evaluation done; writing results to 
+codeql\java-queries\Security\CWE\CWE-297\UnsafeHostnameVerification.bqrs.
+[58/124 eval 10.7s] Evaluation done; writing results to 
+codeql\java-queries\Security\CWE\CWE-287\AndroidInsecureKeys.bqrs.
+[59/124 eval 9.2s] Evaluation done; writing results to 
+codeql\java-queries\Security\CWE\CWE-295\AndroidMissingCertificatePinning.bqrs.
+[60/124 eval 10.7s] Evaluation done; writing results to codeql\java-queries\Security\CWE\CWE-273\UnsafeCertTrust.bqrs.
+[61/124 eval 9.1s] Evaluation done; writing results to 
+codeql\java-queries\Security\CWE\CWE-312\CleartextStorageAndroidFilesystem.bqrs.
+[62/124 eval 9.1s] Evaluation done; writing results to 
+codeql\java-queries\Security\CWE\CWE-312\CleartextStorageProperties.bqrs.
+[63/124 eval 9.1s] Evaluation done; writing results to 
+codeql\java-queries\Security\CWE\CWE-312\CleartextStorageAndroidDatabase.bqrs.
+[64/124 eval 9.1s] Evaluation done; writing results to 
+codeql\java-queries\Security\CWE\CWE-312\CleartextStorageSharedPrefs.bqrs.
+[65/124 eval 9.2s] Evaluation done; writing results to 
+codeql\java-queries\Security\CWE\CWE-312\CleartextStorageCookie.bqrs.
+[66/124 eval 7.1s] Evaluation done; writing results to codeql\java-queries\Security\CWE\CWE-335\PredictableSeed.bqrs.
+[67/124 eval 7.5s] Evaluation done; writing results to 
+codeql\java-queries\Security\CWE\CWE-327\MaybeBrokenCryptoAlgorithm.bqrs.
+[68/124 eval 9.2s] Evaluation done; writing results to 
+codeql\java-queries\Security\CWE\CWE-326\InsufficientKeySize.bqrs.
+[69/124 eval 6.2s] Evaluation done; writing results to 
+codeql\java-queries\Security\CWE\CWE-489\WebviewDebuggingEnabled.bqrs.
+Starting evaluation of codeql\java-queries\Security\CWE\CWE-532\SensitiveInfoLog.ql.
+Starting evaluation of codeql\java-queries\Security\CWE\CWE-552\UrlForward.ql.
+Starting evaluation of codeql\java-queries\Security\CWE\CWE-601\UrlRedirect.ql.
+Starting evaluation of codeql\java-queries\Security\CWE\CWE-611\XXE.ql.
+[70/124 eval 6.1s] Evaluation done; writing results to 
+codeql\java-queries\Security\CWE\CWE-501\TrustBoundaryViolation.bqrs.
+[71/124 eval 6.2s] Evaluation done; writing results to codeql\java-queries\Security\CWE\CWE-470\FragmentInjection.bqrs.
+[72/124 eval 12.6s] Evaluation done; writing results to 
+codeql\java-queries\Security\CWE\CWE-190\ArithmeticUncontrolled.bqrs.
+[73/124 eval 12.1s] Evaluation done; writing results to 
+codeql\java-queries\Security\CWE\CWE-200\TempDirLocalInformationDisclosure.bqrs.
+[74/124 eval 29.9s] Evaluation done; writing results to codeql\java-queries\Security\CWE\CWE-089\SqlConcatenated.bqrs.
+[75/124 eval 29.9s] Evaluation done; writing results to codeql\java-queries\Security\CWE\CWE-089\SqlTainted.bqrs.
+[76/124 eval 7s] Evaluation done; writing results to 
+codeql\java-queries\Security\CWE\CWE-352\CsrfUnprotectedRequestType.bqrs.
+[77/124 eval 9.5s] Evaluation done; writing results to 
+codeql\java-queries\Security\CWE\CWE-327\BrokenCryptoAlgorithm.bqrs.
+[78/124 eval 12.8s] Evaluation done; writing results to 
+codeql\java-queries\Security\CWE\CWE-134\ExternallyControlledFormatString.bqrs.
+[79/124 eval 9.8s] Evaluation done; writing results to 
+codeql\java-queries\Security\CWE\CWE-295\InsecureTrustManager.bqrs.
+[80/124 eval 13s] Evaluation done; writing results to 
+codeql\java-queries\Security\CWE\CWE-200\AndroidSensitiveTextField.bqrs.
+[81/124 eval 7.9s] Evaluation done; writing results to 
+codeql\java-queries\Security\CWE\CWE-330\InsecureRandomness.bqrs.
+[82/124 eval 6.8s] Evaluation done; writing results to 
+codeql\java-queries\Security\CWE\CWE-441\UnsafeContentUriResolution.bqrs.
+Starting evaluation of codeql\java-queries\Security\CWE\CWE-614\InsecureCookie.ql.
+[83/124 eval 7.6s] Evaluation done; writing results to 
+codeql\java-queries\Security\CWE\CWE-347\MissingJWTSignatureCheck.bqrs.
+Starting evaluation of codeql\java-queries\Security\CWE\CWE-643\XPathInjection.ql.
+Starting evaluation of codeql\java-queries\Security\CWE\CWE-676\PotentiallyDangerousFunction.ql.
+Starting evaluation of codeql\java-queries\Security\CWE\CWE-730\ReDoS.ql.
+Starting evaluation of codeql\java-queries\Security\CWE\CWE-681\NumericCastTainted.ql.
+Starting evaluation of codeql\java-queries\Security\CWE\CWE-730\PolynomialReDoS.ql.
+Starting evaluation of codeql\java-queries\Security\CWE\CWE-730\RegexInjection.ql.
+Starting evaluation of codeql\java-queries\Security\CWE\CWE-749\UnsafeAndroidAccess.ql.
+Starting evaluation of codeql\java-queries\Security\CWE\CWE-732\ReadingFromWorldWritableFile.ql.
+Starting evaluation of codeql\java-queries\Security\CWE\CWE-780\RsaWithoutOaep.ql.
+Starting evaluation of codeql\java-queries\Security\CWE\CWE-807\ConditionalBypass.ql.
+Starting evaluation of codeql\java-queries\Security\CWE\CWE-807\TaintedPermissionsCheck.ql.
+Starting evaluation of codeql\java-queries\Security\CWE\CWE-829\InsecureDependencyResolution.ql.
+Starting evaluation of codeql\java-queries\Security\CWE\CWE-917\OgnlInjection.ql.
+Starting evaluation of codeql\java-queries\Security\CWE\CWE-835\InfiniteLoop.ql.
+Starting evaluation of codeql\java-queries\Security\CWE\CWE-925\ImproperIntentVerification.ql.
+Starting evaluation of codeql\java-queries\Security\CWE\CWE-918\RequestForgery.ql.
+Starting evaluation of codeql\java-queries\Security\CWE\CWE-926\ContentProviderIncompletePermissions.ql.
+[84/124 eval 885ms] Evaluation done; writing results to 
+codeql\java-queries\Security\CWE\CWE-524\SensitiveKeyboardCache.bqrs.
+[85/124 eval 6.9s] Evaluation done; writing results to codeql\java-queries\Security\CWE\CWE-421\SocketAuthRace.bqrs.
+[86/124 eval 6.7s] Evaluation done; writing results to 
+codeql\java-queries\Security\CWE\CWE-502\UnsafeDeserialization.bqrs.
+[87/124 eval 651ms] Evaluation done; writing results to codeql\java-queries\Security\CWE\CWE-532\SensitiveInfoLog.bqrs.
+[88/124 eval 1s] Evaluation done; writing results to codeql\java-queries\Security\CWE\CWE-522\InsecureBasicAuth.bqrs.
+[89/124 eval 1s] Evaluation done; writing results to codeql\java-queries\Security\CWE\CWE-522\InsecureLdapAuth.bqrs.
+[90/124 eval 710ms] Evaluation done; writing results to codeql\java-queries\Security\CWE\CWE-611\XXE.bqrs.
+[91/124 eval 290ms] Evaluation done; writing results to 
+codeql\java-queries\Security\CWE\CWE-829\InsecureDependencyResolution.bqrs.
+[92/124 eval 327ms] Evaluation done; writing results to codeql\java-queries\Security\CWE\CWE-730\PolynomialReDoS.bqrs.
+[93/124 eval 387ms] Evaluation done; writing results to 
+codeql\java-queries\Security\CWE\CWE-926\ContentProviderIncompletePermissions.bqrs.
+[94/124 eval 433ms] Evaluation done; writing results to 
+codeql\java-queries\Security\CWE\CWE-925\ImproperIntentVerification.bqrs.
+[95/124 eval 513ms] Evaluation done; writing results to codeql\java-queries\Security\CWE\CWE-730\RegexInjection.bqrs.
+[96/124 eval 612ms] Evaluation done; writing results to codeql\java-queries\Security\CWE\CWE-614\InsecureCookie.bqrs.
+[97/124 eval 671ms] Evaluation done; writing results to codeql\java-queries\Security\CWE\CWE-730\ReDoS.bqrs.
+[98/124 eval 743ms] Evaluation done; writing results to 
+codeql\java-queries\Security\CWE\CWE-749\UnsafeAndroidAccess.bqrs.
+[99/124 eval 888ms] Evaluation done; writing results to 
+codeql\java-queries\Security\CWE\CWE-681\NumericCastTainted.bqrs.
+[100/124 eval 956ms] Evaluation done; writing results to 
+codeql\java-queries\Security\CWE\CWE-676\PotentiallyDangerousFunction.bqrs.
+[101/124 eval 1s] Evaluation done; writing results to codeql\java-queries\Security\CWE\CWE-780\RsaWithoutOaep.bqrs.
+[102/124 eval 1.1s] Evaluation done; writing results to 
+codeql\java-queries\Security\CWE\CWE-732\ReadingFromWorldWritableFile.bqrs.
+[103/124 eval 1.3s] Evaluation done; writing results to codeql\java-queries\Security\CWE\CWE-835\InfiniteLoop.bqrs.
+[104/124 eval 1.4s] Evaluation done; writing results to 
+codeql\java-queries\Security\CWE\CWE-807\ConditionalBypass.bqrs.
+Starting evaluation of codeql\java-queries\Security\CWE\CWE-926\ImplicitlyExportedAndroidComponent.ql.
+Starting evaluation of codeql\java-queries\Security\CWE\CWE-927\ImplicitPendingIntents.ql.
+Starting evaluation of codeql\java-queries\Security\CWE\CWE-927\SensitiveCommunication.ql.
+[105/124 eval 48ms] Evaluation done; writing results to 
+codeql\java-queries\Security\CWE\CWE-926\ImplicitlyExportedAndroidComponent.bqrs.
+[106/124 eval 88ms] Evaluation done; writing results to 
+codeql\java-queries\Security\CWE\CWE-927\ImplicitPendingIntents.bqrs.
+Starting evaluation of codeql\java-queries\Security\CWE\CWE-927\SensitiveResultReceiver.ql.
+[107/124 eval 166ms] Evaluation done; writing results to 
+codeql\java-queries\Security\CWE\CWE-927\SensitiveCommunication.bqrs.
+Starting evaluation of codeql\java-queries\Security\CWE\CWE-940\AndroidIntentRedirection.ql.
+Starting evaluation of codeql\java-queries\Telemetry\DatabaseQualityDiagnostics.ql.
+[108/124 eval 73ms] Evaluation done; writing results to 
+codeql\java-queries\Security\CWE\CWE-940\AndroidIntentRedirection.bqrs.
+Starting evaluation of codeql\java-queries\Telemetry\ExternalLibraryUsage.ql.
+Starting evaluation of codeql\java-queries\Telemetry\ExtractorInformation.ql.
+[109/124 eval 2s] Evaluation done; writing results to codeql\java-queries\Security\CWE\CWE-643\XPathInjection.bqrs.
+Starting evaluation of codeql\java-queries\Telemetry\SupportedExternalApis.ql.
+Starting evaluation of codeql\java-queries\Telemetry\SupportedExternalSinks.ql.
+Starting evaluation of codeql\java-queries\Telemetry\SupportedExternalSources.ql.
+[110/124 eval 355ms] Evaluation done; writing results to codeql\java-queries\Telemetry\ExtractorInformation.bqrs.
+Starting evaluation of codeql\java-queries\Telemetry\SupportedExternalTaint.ql.
+[111/124 eval 2.7s] Evaluation done; writing results to codeql\java-queries\Security\CWE\CWE-552\UrlForward.bqrs.
+Starting evaluation of codeql\java-queries\Telemetry\UnsupportedExternalAPIs.ql.
+[112/124 eval 785ms] Evaluation done; writing results to codeql\java-queries\Telemetry\ExternalLibraryUsage.bqrs.
+[113/124 eval 1.1s] Evaluation done; writing results to codeql\java-queries\Telemetry\DatabaseQualityDiagnostics.bqrs.
+[114/124 eval 16s] Evaluation done; writing results to codeql\java-queries\Security\CWE\CWE-190\ArithmeticTainted.bqrs.
+[115/124 eval 914ms] Evaluation done; writing results to codeql\java-queries\Telemetry\SupportedExternalSources.bqrs.
+[116/124 eval 3.5s] Evaluation done; writing results to codeql\java-queries\Security\CWE\CWE-601\UrlRedirect.bqrs.
+[117/124 eval 1.9s] Evaluation done; writing results to codeql\java-queries\Telemetry\SupportedExternalTaint.bqrs.
+[118/124 eval 4s] Evaluation done; writing results to 
+codeql\java-queries\Security\CWE\CWE-807\TaintedPermissionsCheck.bqrs.
+[119/124 eval 4.2s] Evaluation done; writing results to codeql\java-queries\Security\CWE\CWE-917\OgnlInjection.bqrs.
+[120/124 eval 2.1s] Evaluation done; writing results to codeql\java-queries\Telemetry\UnsupportedExternalAPIs.bqrs.
+[121/124 eval 2.3s] Evaluation done; writing results to codeql\java-queries\Telemetry\SupportedExternalApis.bqrs.
+[122/124 eval 2.4s] Evaluation done; writing results to codeql\java-queries\Telemetry\SupportedExternalSinks.bqrs.
+[123/124 eval 4.6s] Evaluation done; writing results to codeql\java-queries\Security\CWE\CWE-918\RequestForgery.bqrs.
+[124/124 eval 59.4s] Evaluation done; writing results to 
+codeql\java-queries\Security\CWE\CWE-927\SensitiveResultReceiver.bqrs.
+Shutting down query evaluator.
+Interpreting results.
+CodeQL scanned 4 out of 4 Java/Kotlin files in this invocation. Typically CodeQL is configured to analyze a single CodeQL language per invocation, so check other invocations to determine overall coverage information.
+Analysis produced the following diagnostic information:
+  - Java analysis found no usable build tool (1 result):
+    * Because no usable build tool (Gradle, Maven, etc) was found, build scripts could not be queried for guidance about the appropriate JDK version for the code being extracted, or precise dependency information. The default JDK will be used, and external dependencies will be inferred from the Java package names used.
+
+  - Java analysis used the system default JDK (1 result):
+    * Java analysis used the system default JDK.
+
+  - Java analysis with build-mode 'none' completed (1 result):
+    * Java analysis with build-mode 'none' completed.
+
+  - Low Java analysis quality (1 result):
+    * Scanning Java code completed successfully, but the scan encountered issues. This may be caused by problems identifying dependencies or use of generated source code. Some metrics of the database quality are: Percentage of calls with call target: 79 % (threshold 85 %). Percentage of expressions with known type: 92 % (threshold 85 %). Ideally these metrics should be above their thresholds. Addressing these issues is advisable to avoid false-positives or missing results. If they cannot be addressed, consider scanning Java using either the `autobuild` or `manual` [build modes](https://docs.github.com/en/code-security/code-scanning/creating-an-advanced-setup-for-code-scanning/codeql-code-scanning-for-compiled-languages#comparison-of-the-build-modes).
+
+  - Java was extracted with build-mode set to 'none' (1 result):
+    * Java was extracted with build-mode set to 'none'. This means that all Java source in the working directory will be scanned, with build tools such as Maven and Gradle only contributing information about external dependencies.
+
+

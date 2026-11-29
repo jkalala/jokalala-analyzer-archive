@@ -1,0 +1,515 @@
+{
+  "checkout_head": "c9f99228d9d56afb5f5ca7925376292f7fa44b13",
+  "input_sha256": "ed1d472db67d3145be74a9248a4a40aa6cca6b0e210ddff76ac5715aa51952c1",
+  "archive_sha256": "af40510993e7e88099704b8a75bbe42d9e62de4db41d613b05d261694e62f110",
+  "labeled_sha256": "d0754f33d713d0f5d44a9b8f1fce4ef0ccc06ddbb33114ad9b33b57c59ea91e2",
+  "review": "AI-assisted static source review; no runtime tests or independent human verification; HEAD metadata not proof of clean worktree",
+  "counts": {
+    "Info": 6,
+    "FP": 13,
+    "TP": 20,
+    "Noise": 11
+  },
+  "findings": [
+    {
+      "row": 1,
+      "file": ".github/workflows/ci.yml",
+      "line": 353,
+      "ruleId": "yaml.github-actions.security.gha-curl-pipe-shell.gha-curl-pipe-shell",
+      "cwe": "CWE-78",
+      "label": "Info",
+      "justification": "Remote installer piped to shell without integrity pin; supply-chain hardening, not demonstrated command injection.",
+      "confidence": "high"
+    },
+    {
+      "row": 2,
+      "file": "infrastructure/terraform/networking.tf",
+      "line": 160,
+      "ruleId": "terraform.aws.security.insecure-load-balancer-tls-version.insecure-load-balancer-tls-version",
+      "cwe": "CWE-326",
+      "label": "FP",
+      "justification": "HTTP listener has no TLS version; HTTPS listener at 183\u2013193 uses TLS 1.2/1.3. Cleartext HTTP is a separate weakness.",
+      "confidence": "high"
+    },
+    {
+      "row": 3,
+      "file": "routes/userProfile.ts",
+      "line": 65,
+      "ruleId": "javascript.browser.security.eval-detected.eval-detected",
+      "cwe": "CWE-95",
+      "label": "TP",
+      "justification": "Stored username is evaluated at 65 when challenge enabled; updateUserProfile.ts:38 persists request username.",
+      "confidence": "high"
+    },
+    {
+      "row": 4,
+      "file": "data/static/users.yml",
+      "line": 151,
+      "ruleId": "generic.secrets.security.detected-generic-secret.detected-generic-secret",
+      "cwe": "CWE-798",
+      "label": "TP",
+      "justification": "Static admin TOTP seed is imported into live user records (data/datacreator.ts:185\u2013201) and used by routes/2fa.ts:31.",
+      "confidence": "high"
+    },
+    {
+      "row": 5,
+      "file": ".github/workflows/codeql-analysis.yml",
+      "line": 36,
+      "ruleId": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+      "cwe": "CWE-1357",
+      "label": "TP",
+      "justification": "CodeQL analyze action uses mutable v3 tag rather than immutable commit; supply-chain rule matches.",
+      "confidence": "high"
+    },
+    {
+      "row": 6,
+      "file": "routes/fileServer.ts",
+      "line": 32,
+      "ruleId": "javascript.express.security.audit.express-res-sendfile.express-res-sendfile",
+      "cwe": "CWE-73",
+      "label": "TP",
+      "justification": "Request filename reaches sendFile; extension check precedes poison-null-byte truncation (25\u201332), allowing restricted file selection.",
+      "confidence": "high"
+    },
+    {
+      "row": 7,
+      "file": "data/static/codefixes/iacLeakedKeyChallenge_2.tf",
+      "line": 159,
+      "ruleId": "terraform.aws.security.insecure-load-balancer-tls-version.insecure-load-balancer-tls-version",
+      "cwe": "CWE-326",
+      "label": "Noise",
+      "justification": "Educational codefix fixture, not deployed listener; HTTP is not a TLS version.",
+      "confidence": "high"
+    },
+    {
+      "row": 8,
+      "file": "server.ts",
+      "line": 273,
+      "ruleId": "javascript.express.security.audit.express-check-directory-listing.express-check-directory-listing",
+      "cwe": "CWE-548",
+      "label": "TP",
+      "justification": "Public infrastructure directory index exposes deployment files; server.ts:273\u2013290.",
+      "confidence": "medium"
+    },
+    {
+      "row": 9,
+      "file": "routes/captcha.ts",
+      "line": 22,
+      "ruleId": "javascript.browser.security.eval-detected.eval-detected",
+      "cwe": "CWE-95",
+      "label": "FP",
+      "justification": "Expression built exclusively from generated numbers and fixed arithmetic operators; no external code input.",
+      "confidence": "high"
+    },
+    {
+      "row": 10,
+      "file": ".github/workflows/image_actions.yml",
+      "line": 42,
+      "ruleId": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+      "cwe": "CWE-1357",
+      "label": "TP",
+      "justification": "Third-party create-pull-request action uses mutable v8 tag.",
+      "confidence": "high"
+    },
+    {
+      "row": 11,
+      "file": "data/static/codefixes/iacLeakedKeyChallenge_1.tf",
+      "line": 121,
+      "ruleId": "terraform.aws.security.aws-elb-access-logs-not-enabled.aws-elb-access-logs-not-enabled",
+      "cwe": "CWE-326",
+      "label": "Noise",
+      "justification": "Educational Terraform fixture; missing access logs is also not CWE-326.",
+      "confidence": "high"
+    },
+    {
+      "row": 12,
+      "file": "infrastructure/terraform/networking.tf",
+      "line": 122,
+      "ruleId": "terraform.aws.security.aws-elb-access-logs-not-enabled.aws-elb-access-logs-not-enabled",
+      "cwe": "CWE-326",
+      "label": "Info",
+      "justification": "ALB resource 122\u2013133 lacks access_logs; valid audit hardening issue but not insufficient encryption strength.",
+      "confidence": "high"
+    },
+    {
+      "row": 13,
+      "file": "data/static/codefixes/restfulXssChallenge_2.ts",
+      "line": 48,
+      "ruleId": "javascript.audit.detect-replaceall-sanitization.detect-replaceall-sanitization",
+      "cwe": "CWE-79",
+      "label": "Noise",
+      "justification": "Educational alternative snippet; angle-bracket encoding is not evidence of exploitable XSS in a live sink.",
+      "confidence": "high"
+    },
+    {
+      "row": 14,
+      "file": "routes/login.ts",
+      "line": 34,
+      "ruleId": "javascript.sequelize.security.audit.sequelize-injection-express.express-sequelize-injection",
+      "cwe": "CWE-89",
+      "label": "TP",
+      "justification": "Request email interpolated directly into SQL query without parameterization.",
+      "confidence": "high"
+    },
+    {
+      "row": 15,
+      "file": "server.ts",
+      "line": 294,
+      "ruleId": "javascript.express.security.audit.express-check-directory-listing.express-check-directory-listing",
+      "cwe": "CWE-548",
+      "label": "TP",
+      "justification": "Public FTP index exposes filenames including confidential acquisitions document; explicit challenge annotation.",
+      "confidence": "high"
+    },
+    {
+      "row": 16,
+      "file": ".github/workflows/codeql-analysis.yml",
+      "line": 34,
+      "ruleId": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+      "cwe": "CWE-1357",
+      "label": "TP",
+      "justification": "CodeQL autobuild uses mutable v3 tag.",
+      "confidence": "high"
+    },
+    {
+      "row": 17,
+      "file": "routes/videoHandler.ts",
+      "line": 71,
+      "ruleId": "javascript.lang.security.audit.unknown-value-with-script-tag.unknown-value-with-script-tag",
+      "cwe": "CWE-79",
+      "label": "TP",
+      "justification": "Subtitle file content inserted unescaped into script element and sent as HTML; fileUpload.ts:27\u201346 provides challenge-gated file-write path.",
+      "confidence": "medium"
+    },
+    {
+      "row": 18,
+      "file": "terraform/networking.tf",
+      "line": 160,
+      "ruleId": "terraform.aws.security.insecure-load-balancer-tls-version.insecure-load-balancer-tls-version",
+      "cwe": "CWE-326",
+      "label": "FP",
+      "justification": "HTTP listener has no TLS version; HTTPS listener uses TLS 1.2/1.3. Separate cleartext issue.",
+      "confidence": "high"
+    },
+    {
+      "row": 19,
+      "file": "routes/search.ts",
+      "line": 23,
+      "ruleId": "javascript.sequelize.security.audit.sequelize-injection-express.express-sequelize-injection",
+      "cwe": "CWE-89",
+      "label": "TP",
+      "justification": "Request query q is length-limited but interpolated into SQL without parameterization.",
+      "confidence": "high"
+    },
+    {
+      "row": 20,
+      "file": "server.ts",
+      "line": 159,
+      "ruleId": "javascript.lang.security.audit.unsafe-formatstring.unsafe-formatstring",
+      "cwe": "CWE-134",
+      "label": "FP",
+      "justification": "Format string derives from fixed startup task names at server.ts:168\u2013170,801\u2013802, not external input.",
+      "confidence": "high"
+    },
+    {
+      "row": 21,
+      "file": "terraform/networking.tf",
+      "line": 122,
+      "ruleId": "terraform.aws.security.aws-elb-access-logs-not-enabled.aws-elb-access-logs-not-enabled",
+      "cwe": "CWE-326",
+      "label": "Info",
+      "justification": "ALB lacks access_logs; logging hardening rather than CWE-326.",
+      "confidence": "high"
+    },
+    {
+      "row": 22,
+      "file": "lib/utils.ts",
+      "line": 142,
+      "ruleId": "javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp",
+      "cwe": "CWE-1333",
+      "label": "FP",
+      "justification": "replaceInFile regex callers use fixed strings or literals (datacreator.ts:812; startup/customizeApplication.ts; startup/customizeEasterEgg.ts).",
+      "confidence": "high"
+    },
+    {
+      "row": 23,
+      "file": ".github/workflows/codeql-analysis.yml",
+      "line": 23,
+      "ruleId": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+      "cwe": "CWE-1357",
+      "label": "TP",
+      "justification": "CodeQL init action uses mutable v3 tag.",
+      "confidence": "high"
+    },
+    {
+      "row": 24,
+      "file": "views/promotionVideo.pug",
+      "line": 75,
+      "ruleId": "javascript.express.security.audit.xss.pug.explicit-unescape.template-explicit-unescape",
+      "cwe": "CWE-79",
+      "label": "FP",
+      "justification": "Reported line is a fixed JavaScript length comparison in Pug script block, not explicit template unescape; actual subtitle injection is elsewhere.",
+      "confidence": "high"
+    },
+    {
+      "row": 25,
+      "file": "routes/quarantineServer.ts",
+      "line": 14,
+      "ruleId": "javascript.express.security.audit.express-res-sendfile.express-res-sendfile",
+      "cwe": "CWE-73",
+      "label": "TP",
+      "justification": "Request filename only rejects forward slash before path.resolve; Windows backslash paths are not contained. Platform-dependent; arbitrary selection within quarantine also possible.",
+      "confidence": "medium"
+    },
+    {
+      "row": 26,
+      "file": "data/static/codefixes/iacLeakedKeyChallenge_1.tf",
+      "line": 17,
+      "ruleId": "terraform.aws.security.aws-subnet-has-public-ip-address.aws-subnet-has-public-ip-address",
+      "cwe": "CWE-1220",
+      "label": "Noise",
+      "justification": "Educational Terraform fixture, not live subnet.",
+      "confidence": "high"
+    },
+    {
+      "row": 27,
+      "file": "lib/antiCheat.ts",
+      "line": 202,
+      "ruleId": "javascript.lang.security.audit.path-traversal.path-join-resolve-traversal.path-join-resolve-traversal",
+      "cwe": "CWE-22",
+      "label": "FP",
+      "justification": "Path comes from fixed challengeSourceFiles mapping (53 onward,210\u2013217), not directly from submitted text.",
+      "confidence": "high"
+    },
+    {
+      "row": 28,
+      "file": "frontend/src/hacking-instructor/helpers/helpers.ts",
+      "line": 49,
+      "ruleId": "javascript.lang.security.audit.prototype-pollution.prototype-pollution-loop.prototype-pollution-loop",
+      "cwe": "CWE-915",
+      "label": "FP",
+      "justification": "Loop reads nested properties and assigns local variable; no write to object/prototype.",
+      "confidence": "high"
+    },
+    {
+      "row": 29,
+      "file": ".github/workflows/update-challenges-www-legacy.yml",
+      "line": 36,
+      "ruleId": "yaml.github-actions.security.run-shell-injection.run-shell-injection",
+      "cwe": "CWE-78",
+      "label": "FP",
+      "justification": "Workflow restricted to master/develop pushes or authorized manual dispatch in canonical repository; no demonstrated untrusted ref reaching shell. Manual dispatch trust assumption.",
+      "confidence": "medium"
+    },
+    {
+      "row": 30,
+      "file": "lib/insecurity.ts",
+      "line": 150,
+      "ruleId": "javascript.lang.security.audit.hardcoded-hmac-key.hardcoded-hmac-key",
+      "cwe": "CWE-798",
+      "label": "TP",
+      "justification": "HMAC uses source-embedded privateKey (lib/insecurity.ts:21); deluxe token generated and checked in same module.",
+      "confidence": "high"
+    },
+    {
+      "row": 31,
+      "file": ".github/workflows/image_actions.yml",
+      "line": 30,
+      "ruleId": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+      "cwe": "CWE-1357",
+      "label": "TP",
+      "justification": "Checkout action uses mutable v6 tag.",
+      "confidence": "high"
+    },
+    {
+      "row": 32,
+      "file": ".npmrc",
+      "line": 1,
+      "ruleId": "package_managers.npm.npm-missing-minimum-release-age.npm-missing-minimum-release-age",
+      "cwe": "CWE-829",
+      "label": "Info",
+      "justification": "No minimum release age configured; dependency hardening recommendation, not proof of untrusted package inclusion.",
+      "confidence": "high"
+    },
+    {
+      "row": 33,
+      "file": "data/static/codefixes/dbSchemaChallenge_3.ts",
+      "line": 11,
+      "ruleId": "javascript.sequelize.security.audit.sequelize-injection-express.express-sequelize-injection",
+      "cwe": "CWE-89",
+      "label": "Noise",
+      "justification": "Educational SQL codefix alternative, not executed route; no claim that blacklist is sufficient.",
+      "confidence": "high"
+    },
+    {
+      "row": 34,
+      "file": "data/static/codefixes/restfulXssChallenge_2.ts",
+      "line": 48,
+      "ruleId": "javascript.audit.detect-replaceall-sanitization.detect-replaceall-sanitization",
+      "cwe": "CWE-79",
+      "label": "Noise",
+      "justification": "Exact duplicate of row 13, same educational fixture; retained for schema fidelity.",
+      "confidence": "high"
+    },
+    {
+      "row": 35,
+      "file": "data/static/codefixes/iacLeakedKeyChallenge_1.tf",
+      "line": 159,
+      "ruleId": "terraform.aws.security.insecure-load-balancer-tls-version.insecure-load-balancer-tls-version",
+      "cwe": "CWE-326",
+      "label": "Noise",
+      "justification": "Educational Terraform fixture; HTTP listener is not a TLS version.",
+      "confidence": "high"
+    },
+    {
+      "row": 36,
+      "file": "lib/insecurity.ts",
+      "line": 42,
+      "ruleId": "javascript.lang.security.audit.hardcoded-hmac-key.hardcoded-hmac-key",
+      "cwe": "CWE-798",
+      "label": "TP",
+      "justification": "Literal HMAC key used for security-answer storage and reset verification (models/securityAnswer.ts:45; routes/resetPassword.ts:41).",
+      "confidence": "high"
+    },
+    {
+      "row": 37,
+      "file": "server.ts",
+      "line": 302,
+      "ruleId": "javascript.express.security.audit.express-check-directory-listing.express-check-directory-listing",
+      "cwe": "CWE-548",
+      "label": "TP",
+      "justification": "Public encryptionkeys directory index exposes key filenames; paired file serving at 303.",
+      "confidence": "medium"
+    },
+    {
+      "row": 38,
+      "file": "frontend/src/app/last-login-ip/last-login-ip.component.spec.ts",
+      "line": 72,
+      "ruleId": "generic.secrets.security.detected-jwt-token.detected-jwt-token",
+      "cwe": "CWE-321",
+      "label": "Noise",
+      "justification": "Unit-test JWT fixture, not a live credential or cryptographic key.",
+      "confidence": "high"
+    },
+    {
+      "row": 39,
+      "file": "infrastructure/terraform/networking.tf",
+      "line": 18,
+      "ruleId": "terraform.aws.security.aws-subnet-has-public-ip-address.aws-subnet-has-public-ip-address",
+      "cwe": "CWE-1220",
+      "label": "Info",
+      "justification": "Public subnet explicitly assigns public IPs; intended network tier, no demonstrated unintended exposure at this declaration.",
+      "confidence": "medium"
+    },
+    {
+      "row": 40,
+      "file": "lib/codingChallenges.ts",
+      "line": 79,
+      "ruleId": "javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp",
+      "cwe": "CWE-1333",
+      "label": "FP",
+      "justification": "Regex challenge key extracted from repository source annotations (codingChallenges.ts:51\u201356); no external regex input shown.",
+      "confidence": "high"
+    },
+    {
+      "row": 41,
+      "file": ".github/workflows/ci.yml",
+      "line": 198,
+      "ruleId": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+      "cwe": "CWE-1357",
+      "label": "TP",
+      "justification": "Coveralls action uses mutable v2 tag with GitHub token.",
+      "confidence": "high"
+    },
+    {
+      "row": 42,
+      "file": "data/static/codefixes/iacLeakedKeyChallenge_3_correct.tf",
+      "line": 121,
+      "ruleId": "terraform.aws.security.aws-elb-access-logs-not-enabled.aws-elb-access-logs-not-enabled",
+      "cwe": "CWE-326",
+      "label": "Noise",
+      "justification": "Educational Terraform codefix fixture; no deployed logging resource.",
+      "confidence": "high"
+    },
+    {
+      "row": 43,
+      "file": "data/static/codefixes/iacLeakedKeyChallenge_3_correct.tf",
+      "line": 17,
+      "ruleId": "terraform.aws.security.aws-subnet-has-public-ip-address.aws-subnet-has-public-ip-address",
+      "cwe": "CWE-1220",
+      "label": "Noise",
+      "justification": "Educational Terraform codefix fixture; no deployed subnet.",
+      "confidence": "high"
+    },
+    {
+      "row": 44,
+      "file": "routes/userProfile.ts",
+      "line": 65,
+      "ruleId": "javascript.lang.security.audit.code-string-concat.code-string-concat",
+      "cwe": "CWE-95",
+      "label": "TP",
+      "justification": "Same vulnerable eval sink as row 3 under distinct rule; preserve identical label for same join key.",
+      "confidence": "high"
+    },
+    {
+      "row": 45,
+      "file": ".github/workflows/update-challenges-www-legacy.yml",
+      "line": 27,
+      "ruleId": "yaml.github-actions.security.run-shell-injection.run-shell-injection",
+      "cwe": "CWE-78",
+      "label": "FP",
+      "justification": "Canonical repository workflow restricted to master/develop pushes or authorized manual dispatch; no demonstrated untrusted ref.",
+      "confidence": "medium"
+    },
+    {
+      "row": 46,
+      "file": "terraform/networking.tf",
+      "line": 18,
+      "ruleId": "terraform.aws.security.aws-subnet-has-public-ip-address.aws-subnet-has-public-ip-address",
+      "cwe": "CWE-1220",
+      "label": "Info",
+      "justification": "Public subnet explicitly assigns public IPs; intended tier, no demonstrated unintended exposure.",
+      "confidence": "medium"
+    },
+    {
+      "row": 47,
+      "file": "routes/keyServer.ts",
+      "line": 14,
+      "ruleId": "javascript.express.security.audit.express-res-sendfile.express-res-sendfile",
+      "cwe": "CWE-73",
+      "label": "TP",
+      "justification": "Request filename only rejects forward slash before path.resolve; Windows backslash paths not contained. Platform-dependent; arbitrary selection within key directory also possible.",
+      "confidence": "medium"
+    },
+    {
+      "row": 48,
+      "file": "frontend/src/app/app.guard.spec.ts",
+      "line": 46,
+      "ruleId": "generic.secrets.security.detected-jwt-token.detected-jwt-token",
+      "cwe": "CWE-321",
+      "label": "Noise",
+      "justification": "Unit-test JWT fixture, not a live credential or cryptographic key.",
+      "confidence": "high"
+    },
+    {
+      "row": 49,
+      "file": ".github/workflows/update-challenges-www.yml",
+      "line": 46,
+      "ruleId": "yaml.github-actions.security.run-shell-injection.run-shell-injection",
+      "cwe": "CWE-78",
+      "label": "FP",
+      "justification": "Canonical repository workflow restricted to master/develop pushes or authorized manual dispatch; no demonstrated untrusted ref.",
+      "confidence": "medium"
+    },
+    {
+      "row": 50,
+      "file": ".github/workflows/update-challenges-www.yml",
+      "line": 28,
+      "ruleId": "yaml.github-actions.security.run-shell-injection.run-shell-injection",
+      "cwe": "CWE-78",
+      "label": "FP",
+      "justification": "Canonical repository workflow restricted to master/develop pushes or authorized manual dispatch; no demonstrated untrusted ref.",
+      "confidence": "medium"
+    }
+  ]
+}

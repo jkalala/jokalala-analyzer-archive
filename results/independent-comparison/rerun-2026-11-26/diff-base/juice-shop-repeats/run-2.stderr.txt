@@ -1,0 +1,3 @@
+Scanning 1 files…
+✗ error: 1 blocking issue(s) — 0 critical, 1 high
+  └─ hint: run `jokalala fix` to apply fixes interactively

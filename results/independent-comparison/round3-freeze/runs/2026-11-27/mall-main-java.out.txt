@@ -1,0 +1,74 @@
+
+╭────────────────────────────────────────────────────────╮
+│ 🔍 Jokalala Security Scan • Standard                   │
+│ v0.2.21 • Local Analysis                               │
+╰────────────────────────────────────────────────────────╯
+
+  ⚙️  Configuration
+  ├─ Backend        Local (local analyzer service)
+  ├─ Language       Auto-detected (Java)
+  ├─ Concurrency    2 workers
+  ├─ Features       LLM ✗ • CVE ✓ • DFG ✓ • Quality ✗
+  ├─ Files          519
+  └─ Min severity   low
+
+  ⚡ Scanning 519 files...
+  ⚙ CVE ✓ · LLM ✗ · Cross-file ✓
+  ├─ Analyzing           ████████████████ 519/519 (916.3s)
+  ├─ CVE lookup          requested
+  ├─ LLM enhancement     skipped
+  └─ Cross-file          requested
+
+  ┌─ 🔴 Critical Issues (1) ───────────────────────────────┐
+
+  │  ❌ Deserialization of Untrusted Data • CWE-502 • Confidence: 70%
+  │     BaseRedisConfig.java:45:22
+  │
+  │      45 │ activateDefaultTyping(
+  │     ^
+  │
+  │     🔍 Rule Analysis:
+  │        Untrusted data deserialized without validation - may lead to Remote Code Execution (RCE)
+  │
+  │     🔧 Suggested Fix:
+  │        Never deserialize untrusted data. For Java, use ObjectInputFilter or avoid ObjectInputStream entirely. For Python, use yaml.safe_load() instead of yaml.load(). For PHP, avoid unserialize() with user input.
+  │
+  │     📚 References:
+  │        • CWE-502: See cwe.mitre.org
+  │
+  │     🎯 Impact: Security compromise risk
+  │     via: pattern
+  └────────────────────────────────────────────────────────┘
+
+  ┌─ 🟠 High Severity (4) ─────────────────────────────────┐
+  │ •  Hard-coded Credentials   model/UmsAdminExample.java:249
+  │ •  Hard-coded Credentials   model/UmsMemberExample.java:336
+  │ •  Use of Insufficiently R… impl/UmsMemberCouponServiceImpl.java:91
+  │ •  Use of Insufficiently R… impl/UmsMemberServiceImpl.java:113
+  └─ [+] Expand for details
+
+╭─ 📊 Summary ───────────────────────────────────────────╮
+│ Files scanned:     519 (5 with issues)                 │
+│ Findings:          5 total                             │
+│   ├─ Critical:     1  🔴                               │
+│   ├─ High:         4  🟠                               │
+│   ├─ Medium:       0  🟡                               │
+│   └─ Low:          0  🔵                               │
+│ Analysis time:     922.84s                             │
+│ Backend:           local analyzer service              │
+│ Status:            LLM · disabled                      │
+│ Fix coverage:      5/5 auto-fixable (100%)             │
+╰────────────────────────────────────────────────────────╯
+
+  ⚠️  1 critical vulnerabilities block deployment
+
+  Next steps:
+  🔧 jokalala fix . --auto --min-confidence 80
+     Apply high-confidence fixes automatically
+  📊 jokalala report --format html --include-fixes
+     Generate a shareable report for your team
+  🚀 jokalala pr --annotations --markdown
+     Post findings to a GitHub pull request
+  💬 jokalala fix --open-chat
+     Discuss first finding with AI assistant
+

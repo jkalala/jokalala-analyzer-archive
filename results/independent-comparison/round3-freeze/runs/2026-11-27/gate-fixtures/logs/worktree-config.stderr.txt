@@ -1,0 +1,4 @@
+Skipped 2 prose file(s); taint analysis does not run on Markdown
+Scanning 3 files…
+STAGE_MS startup=348 discovery=5 analyze_wall=1848 parse=2 dfg=2 taint=1 pattern=343 gate=5 diff=0 sarif=2
+✗ error: Parse coverage: 1 file(s) produced no data-flow graph: .jokalalarc.json

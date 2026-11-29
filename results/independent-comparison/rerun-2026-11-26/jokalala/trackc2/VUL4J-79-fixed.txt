@@ -1,0 +1,1 @@
+critical src/main/java/org/zeroturnaround/zip/Zips.java:683 CWE-22 finding

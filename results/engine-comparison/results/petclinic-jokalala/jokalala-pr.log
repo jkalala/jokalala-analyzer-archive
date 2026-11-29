@@ -1,0 +1,13 @@
+$ c:\Users\joaqu\jokalala\sprint-p2-wt\cli-rust\target\debug\jokalala.exe scan . --precision high --no-llm --output sarif --output-file C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\results\petclinic-jokalala\jokalala-pr.sarif
+
+✓ SARIF report saved to C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\results\petclinic-jokalala\jokalala-pr.sarif
+
+── Summary ───────────────────────────────────────
+
+  ✗ 2 critical   ✗ 3 high   ⚠ 0 medium   ● 0 low
+  132 files scanned, 4 with issues, in 185.69s
+
+
+Scanning 132 files…
+✗ error: 5 blocking issue(s) — 2 critical, 3 high
+  └─ hint: run `jokalala fix` to apply fixes interactively
