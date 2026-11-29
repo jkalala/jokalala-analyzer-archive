@@ -4,4 +4,6 @@ The commands that were written down are in `paper1-buildless-taint/protocol/REPR
 
 A third party cannot regenerate every paper table from this repository.
 
+Paper 2 names `scripts/paper2-fixture-evidence.ts`, `scripts/vul4j-repair-sandbox.mjs`, and `tests/static-analyzer/rag-grounding.test.ts`. Those files are under `paper2-fail-closed-postprocessor/`. The scripts import `../lib/services/...` from a monorepo root, and this archive does not have that layout. The archived analyzer snapshot does not contain the scripts.
+
 The four release files that produced the headline series, the offline bag, the gate fixture, and the volume table are not here. Rebuilding `paper1-buildless-taint/source/` does not rebuild them. Human labels are empty, so precision, recall, and F1 are not computed. `draft_kappa.py` scores draft words only. CodeQL database directories were not copied. No CSV export of the paper tables is in `paper1-buildless-taint/results/tables/`.

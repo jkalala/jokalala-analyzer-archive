@@ -1,0 +1,279 @@
+{
+  "sourceCsv": "benchmarks/independent-comparison/round3-2026-11-26/vul4j_dataset.csv",
+  "denominator": "15 of 15",
+  "selected": [
+    {
+      "vul_id": "VUL4J-1",
+      "cve_id": "CVE-2017-18349",
+      "cwe_id": "CWE-20",
+      "repo_slug": "alibaba/fastjson",
+      "human_patch": "https://github.com/alibaba/fastjson/commit/f5903fa56497c00ed0703ac875b511f9bd5f1d8e",
+      "patch_commit": "f5903fa56497c00ed0703ac875b511f9bd5f1d8e",
+      "patch_commit_hex_len": 40,
+      "vulnerable_commit": "e099de773d7138c0c2de8fbf3712a68cf32140fc",
+      "note": "The patch is a merge. The first parent is the vulnerable revision: the merge diff against it is ObjectArrayCodec.java and Issue1005.java. The second parent is the fix branch.",
+      "patch_url_owner_repo": "alibaba/fastjson",
+      "hash_match": "exact",
+      "fetch_exit": 0,
+      "parents": [
+        "e099de773d7138c0c2de8fbf3712a68cf32140fc",
+        "52b765f61de3df445e9b2260239fae39786af34e"
+      ],
+      "parent_count": 2
+    },
+    {
+      "vul_id": "VUL4J-2",
+      "cve_id": "CVE-2017-5662",
+      "cwe_id": "CWE-611",
+      "repo_slug": "apache/batik",
+      "human_patch": "https://github.com/apache/xmlgraphics-batik/commit/660ef628d637af636ea113243fe73f170ac43958",
+      "patch_commit": "660ef628d637af636ea113243fe73f170ac43958",
+      "patch_commit_hex_len": 40,
+      "vulnerable_commit": "efb98a96b9b64a557a1caf030e2c16c3902b9712",
+      "note": "Patch object id matches the CSV. vulnerable_commit is that commit's single parent. The CSV does not name the parent.",
+      "patch_url_owner_repo": "apache/xmlgraphics-batik",
+      "hash_match": "exact",
+      "fetch_exit": 0,
+      "parents": [
+        "efb98a96b9b64a557a1caf030e2c16c3902b9712"
+      ],
+      "parent_count": 1
+    },
+    {
+      "vul_id": "VUL4J-3",
+      "cve_id": "CVE-2015-0263",
+      "cwe_id": "Not Mapping",
+      "repo_slug": "apache/camel",
+      "human_patch": "https://github.com/apache/camel/commit/7d19340bcdb42f7aae584d9c5003ac4f7ddaee36",
+      "patch_commit": "7d19340bcdb42f7aae584d9c5003ac4f7ddaee36",
+      "patch_commit_hex_len": 40,
+      "vulnerable_commit": "1df559649a96a1ca0368373387e542f46e4820da",
+      "note": "Patch object id matches the CSV. vulnerable_commit is that commit's single parent. The CSV does not name the parent.",
+      "patch_url_owner_repo": "apache/camel",
+      "hash_match": "exact",
+      "fetch_exit": 0,
+      "parents": [
+        "1df559649a96a1ca0368373387e542f46e4820da"
+      ],
+      "parent_count": 1
+    },
+    {
+      "vul_id": "VUL4J-4",
+      "cve_id": "CVE-2015-0264",
+      "cwe_id": "Not Mapping",
+      "repo_slug": "apache/camel",
+      "human_patch": "https://github.com/apache/camel/commit/1df559649a96a1ca0368373387e542f46e4820da",
+      "patch_commit": "1df559649a96a1ca0368373387e542f46e4820da",
+      "patch_commit_hex_len": 40,
+      "vulnerable_commit": "504cf03deba0726754f05152f7d8606fb76a72b4",
+      "note": "Patch object id matches the CSV. vulnerable_commit is that commit's single parent. The CSV does not name the parent.",
+      "patch_url_owner_repo": "apache/camel",
+      "hash_match": "exact",
+      "fetch_exit": 0,
+      "parents": [
+        "504cf03deba0726754f05152f7d8606fb76a72b4"
+      ],
+      "parent_count": 1
+    },
+    {
+      "vul_id": "VUL4J-5",
+      "cve_id": "APACHE-COMMONS-001",
+      "cwe_id": "Not Mapping",
+      "repo_slug": "apache/commons-compress",
+      "human_patch": "https://github.com/apache/commons-compress/commit/a080293da69f3fe3d11d5214432e1469ee195870",
+      "patch_commit": "a080293da69f3fe3d11d5214432e1469ee195870",
+      "patch_commit_hex_len": 40,
+      "vulnerable_commit": "ba12419e6b73441a5a5c1e697ff32c9a9d28e855",
+      "note": "Patch object id matches the CSV. vulnerable_commit is that commit's single parent. The CSV does not name the parent.",
+      "patch_url_owner_repo": "apache/commons-compress",
+      "hash_match": "exact",
+      "fetch_exit": 0,
+      "parents": [
+        "ba12419e6b73441a5a5c1e697ff32c9a9d28e855"
+      ],
+      "parent_count": 1
+    },
+    {
+      "vul_id": "VUL4J-6",
+      "cve_id": "CVE-2018-1324",
+      "cwe_id": "CWE-835",
+      "repo_slug": "apache/commons-compress",
+      "human_patch": "https://github.com/apache/commons-compress/commit/2a2f1dc48e22a34ddb72321a4db211da91aa933b",
+      "patch_commit": "2a2f1dc48e22a34ddb72321a4db211da91aa933b",
+      "patch_commit_hex_len": 40,
+      "vulnerable_commit": "dcb0486fb4cb2b6592c04d6ec2edbd3f690df5f2",
+      "note": "Patch object id matches the CSV. vulnerable_commit is that commit's single parent. The CSV does not name the parent.",
+      "patch_url_owner_repo": "apache/commons-compress",
+      "hash_match": "exact",
+      "fetch_exit": 0,
+      "parents": [
+        "dcb0486fb4cb2b6592c04d6ec2edbd3f690df5f2"
+      ],
+      "parent_count": 1
+    },
+    {
+      "vul_id": "VUL4J-8",
+      "cve_id": "CVE-2019-12402",
+      "cwe_id": "CWE-835",
+      "repo_slug": "apache/commons-compress",
+      "human_patch": "https://github.com/apache/commons-compress/commit/4ad5d80a6272e007f64a6ac66829ca189a8093b9",
+      "patch_commit": "4ad5d80a6272e007f64a6ac66829ca189a8093b9",
+      "patch_commit_hex_len": 40,
+      "vulnerable_commit": "16a0c84e84b93cc8c107b7ff3080bd11317ab581",
+      "note": "Patch object id matches the CSV. vulnerable_commit is that commit's single parent. The CSV does not name the parent.",
+      "patch_url_owner_repo": "apache/commons-compress",
+      "hash_match": "exact",
+      "fetch_exit": 0,
+      "parents": [
+        "16a0c84e84b93cc8c107b7ff3080bd11317ab581"
+      ],
+      "parent_count": 1
+    },
+    {
+      "vul_id": "VUL4J-9",
+      "cve_id": "CVE-2020-1953",
+      "cwe_id": "Not Mapping",
+      "repo_slug": "apache/commons-configuration",
+      "human_patch": "https://github.com/apache/commons-configuration/commit/add7375cf37fd316d4838c6c56b054fc293b4641",
+      "patch_commit": "add7375cf37fd316d4838c6c56b054fc293b4641",
+      "patch_commit_hex_len": 40,
+      "vulnerable_commit": "342f3b3be52bbbb188ad2fe81bb19ad688012123",
+      "note": "Patch object id matches the CSV. vulnerable_commit is that commit's single parent. The CSV does not name the parent.",
+      "patch_url_owner_repo": "apache/commons-configuration",
+      "hash_match": "exact",
+      "fetch_exit": 0,
+      "parents": [
+        "342f3b3be52bbbb188ad2fe81bb19ad688012123"
+      ],
+      "parent_count": 1
+    },
+    {
+      "vul_id": "VUL4J-11",
+      "cve_id": "CVE-2014-0050",
+      "cwe_id": "CWE-264",
+      "repo_slug": "apache/commons-fileupload",
+      "human_patch": "https://github.com/apache/commons-fileupload/commit/c61ff05b3241cb14d989b67209e57aa71540417a",
+      "patch_commit": "c61ff05b3241cb14d989b67209e57aa71540417a",
+      "patch_commit_hex_len": 40,
+      "vulnerable_commit": "401ba23732e9ae96c3e4797eb624d357cb9ae2d0",
+      "note": "Patch object id matches the CSV. vulnerable_commit is that commit's single parent. The CSV does not name the parent.",
+      "patch_url_owner_repo": "apache/commons-fileupload",
+      "hash_match": "exact",
+      "fetch_exit": 0,
+      "parents": [
+        "401ba23732e9ae96c3e4797eb624d357cb9ae2d0"
+      ],
+      "parent_count": 1
+    },
+    {
+      "vul_id": "VUL4J-12",
+      "cve_id": "CVE-2018-17202",
+      "cwe_id": "CWE-835",
+      "repo_slug": "apache/commons-imaging",
+      "human_patch": "https://github.com/apache/commons-imaging/commit/6a79d35d6654d895d0a4b73b3a9282ec9aaeeb06",
+      "patch_commit": "6a79d35d6654d895d0a4b73b3a9282ec9aaeeb06",
+      "patch_commit_hex_len": 40,
+      "vulnerable_commit": "9519e44ebf045fdc84262327e076556806aec932",
+      "note": "Patch object id matches the CSV. vulnerable_commit is that commit's single parent. The CSV does not name the parent.",
+      "patch_url_owner_repo": "apache/commons-imaging",
+      "hash_match": "exact",
+      "fetch_exit": 0,
+      "parents": [
+        "9519e44ebf045fdc84262327e076556806aec932"
+      ],
+      "parent_count": 1
+    },
+    {
+      "vul_id": "VUL4J-14",
+      "cve_id": "CVE-2021-29425",
+      "cwe_id": "CWE-20",
+      "repo_slug": "apache/commons-io",
+      "human_patch": "https://github.com/apache/commons-io/commit/2736b6fe0b3fa22ec8e2b4184897ecadb021fc78",
+      "patch_commit": "2736b6fe0b3fa22ec8e2b4184897ecadb021fc78",
+      "patch_commit_hex_len": 40,
+      "vulnerable_commit": "7791a851c4a303f47743b156007fb19c6ed8ed81",
+      "note": "Patch object id matches the CSV. vulnerable_commit is that commit's single parent. The CSV does not name the parent.",
+      "patch_url_owner_repo": "apache/commons-io",
+      "hash_match": "exact",
+      "fetch_exit": 0,
+      "parents": [
+        "7791a851c4a303f47743b156007fb19c6ed8ed81"
+      ],
+      "parent_count": 1
+    },
+    {
+      "vul_id": "VUL4J-16",
+      "cve_id": "CVE-2015-5253",
+      "cwe_id": "CWE-264",
+      "repo_slug": "apache/cxf",
+      "human_patch": "https://github.com/apache/cxf/commit/845eccb6484b43ba02875c71e824db23ae4f20c0",
+      "patch_commit": "845eccb6484b43ba02875c71e824db23ae4f20c0",
+      "patch_commit_hex_len": 40,
+      "vulnerable_commit": "b32c5d0cbf61ae599c33e401679066d92b8e2024",
+      "note": "Patch object id matches the CSV. vulnerable_commit is that commit's single parent. The CSV does not name the parent.",
+      "patch_url_owner_repo": "apache/cxf",
+      "hash_match": "exact",
+      "fetch_exit": 0,
+      "parents": [
+        "b32c5d0cbf61ae599c33e401679066d92b8e2024"
+      ],
+      "parent_count": 1
+    },
+    {
+      "vul_id": "VUL4J-17",
+      "cve_id": "HTTPCLIENT-1803",
+      "cwe_id": "Not Mapping",
+      "repo_slug": "apache/httpcomponents-client",
+      "human_patch": "https://github.com/apache/httpcomponents-client/commit/0554271750599756d4946c0d7ba43d04b1a7b22",
+      "patch_commit": "0554271750599756d4946c0d7ba43d04b1a7b220",
+      "patch_commit_hex_len": 40,
+      "vulnerable_commit": "6e4759800fe8a82ee1e9f860c7b8f570dc503913",
+      "note": "The CSV hash is 39 characters. GitHub resolves it to the same id plus a trailing 0. The vulnerable revision is that commit's single parent.",
+      "patch_url_owner_repo": "apache/httpcomponents-client",
+      "hash_match": "github_api_prefix",
+      "fetch_exit": 0,
+      "parents": [
+        "6e4759800fe8a82ee1e9f860c7b8f570dc503913"
+      ],
+      "parent_count": 1
+    },
+    {
+      "vul_id": "VUL4J-18",
+      "cve_id": "CVE-2019-0225",
+      "cwe_id": "CWE-22",
+      "repo_slug": "apache/jspwiki",
+      "human_patch": "https://github.com/apache/jspwiki/commit/88d89d6523802c044cfcb7930cba40d8eeb21da2",
+      "patch_commit": "88d89d6523802c044cfcb7930cba40d8eeb21da2",
+      "patch_commit_hex_len": 40,
+      "vulnerable_commit": "f140a2a4371735ad24d04a1d78c6e1d9ceaed76f",
+      "note": "Patch object id matches the CSV. vulnerable_commit is that commit's single parent. The CSV does not name the parent.",
+      "patch_url_owner_repo": "apache/jspwiki",
+      "hash_match": "exact",
+      "fetch_exit": 0,
+      "parents": [
+        "f140a2a4371735ad24d04a1d78c6e1d9ceaed76f"
+      ],
+      "parent_count": 1
+    },
+    {
+      "vul_id": "VUL4J-19",
+      "cve_id": "PDFBOX-3341",
+      "cwe_id": "Not Mapping",
+      "repo_slug": "apache/pdfbox",
+      "human_patch": "https://github.com/bqcuong/vul4j/commit/c90825da4d28d7b1ae9b1484b9a010206be3dec5",
+      "patch_commit": "c90825da4d28d7b1ae9b1484b9a010206be3dec5",
+      "patch_commit_hex_len": 40,
+      "vulnerable_commit": "7fac6878513b110a3daae4e45d3b88f20eb74841",
+      "note": "Patch object id matches the CSV. vulnerable_commit is that commit's single parent. The CSV does not name the parent.",
+      "patch_url_owner_repo": "bqcuong/vul4j",
+      "hash_match": "exact",
+      "fetch_exit": 0,
+      "parents": [
+        "7fac6878513b110a3daae4e45d3b88f20eb74841"
+      ],
+      "parent_count": 1
+    }
+  ],
+  "missingFromCsv": [],
+  "fetch": "round3-freeze/vul4j-fetch-log.json"
+}

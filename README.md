@@ -21,6 +21,6 @@ This repository is not a source for a Paper 1 or Paper 2 number. No paper table 
 | Path | What is here |
 | --- | --- |
 | `paper1-buildless-taint/` | The Paper 1 source snapshot, the one release file still on disk, the corpora, the SARIF and logs, the empty label templates, and the scripts. |
-| `paper2-fail-closed-postprocessor/` | The Paper 2 JSON records that were on disk. The fixture script and the Vul4J sandbox script were not. |
+| `paper2-fail-closed-postprocessor/` | The Paper 2 JSON records, the two scripts from commit `94a86879`, and the two committed copies of `rag-grounding.test.ts`. |
 | `docs/REPRODUCTION.md` | Which commands exist, and which tables cannot be rebuilt. |
 | `common/` | No shared rule packs were copied. They are in the extension repository. |
