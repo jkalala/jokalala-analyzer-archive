@@ -1,0 +1,3 @@
+{"timestamp":"2026-11-26T23:23:20.5975226+01:00","source":{"id":"cli/file-coverage-baseline","name":"File coverage baseline telemetry"},"visibility":{"cliSummaryTable":false,"statusPage":false,"telemetry":true},"attributes":{"durationMilliseconds":1705}}
+{"timestamp":"2026-11-26T23:23:21.7372998+01:00","source":{"id":"cli/platform","name":"Platform"},"visibility":{"cliSummaryTable":false,"statusPage":false,"telemetry":true},"attributes":{"version":"10.0","arch":"amd64","name":"Windows 11"}}
+{"timestamp":"2026-11-26T23:23:21.755173+01:00","source":{"id":"cli/build-mode","name":"Database build mode"},"visibility":{"cliSummaryTable":false,"statusPage":false,"telemetry":true},"attributes":{"buildMode":"none"}}

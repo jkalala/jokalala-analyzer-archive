@@ -1,0 +1,13 @@
+---
+sourceLocationPrefix: C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\immich
+baselineLinesOfCode: 164679
+unicodeNewlines: true
+columnKind: utf16
+primaryLanguage: javascript
+creationMetadata:
+  sha: eb97880e569b7f614261efa62e2512a0bac50d71
+  cliVersion: 2.27.5
+  creationTime: 2026-11-26T22:04:23.234051500Z
+overlayBaseDatabase: false
+overlayDatabase: false
+finalised: true

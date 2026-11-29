@@ -17,4 +17,4 @@ Read `SOURCE.md` before treating any file here as the system that produced a pap
 | `scripts/` | The benchmark scripts that were on disk. |
 | `protocol/` | The 26 November index, the reproduce notes, and the exclusion list. |
 
-CodeQL database directories were not copied. The disk did not have room for a second copy.
+CodeQL database directories are in `results/codeql-databases/`. Three query logs larger than 95 MB were left on the measurement machine.

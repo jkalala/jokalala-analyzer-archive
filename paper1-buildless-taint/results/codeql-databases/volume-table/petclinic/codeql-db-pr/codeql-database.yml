@@ -1,0 +1,13 @@
+---
+sourceLocationPrefix: C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\petclinic
+baselineLinesOfCode: 2542
+unicodeNewlines: false
+columnKind: utf16
+primaryLanguage: java
+creationMetadata:
+  sha: 500158f732419217507c7656904b8e6aa1bcc0d6
+  cliVersion: 2.27.5
+  creationTime: 2026-11-25T10:09:57.198009700Z
+overlayBaseDatabase: false
+overlayDatabase: false
+finalised: true

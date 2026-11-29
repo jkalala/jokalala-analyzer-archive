@@ -1,0 +1,6 @@
+[2026-11-26 22:29:05] [javac-output-14772] C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\java\org\owasp\webgoat\webwolf\jwt\JWTToken.java:48: warning: @Builder will ignore the initializing expression entirely. If you want the initializing expression to serve as default, add @Builder.Default. If it is not supposed to be settable during building, make the field final.
+[2026-11-26 22:29:05] [javac-output-14772]   private boolean signatureValid = true;
+[2026-11-26 22:29:05] [javac-output-14772]                   ^
+[2026-11-26 22:29:05] [javac-output-14772] C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat\src\main\java\org\owasp\webgoat\container\mailbox\Email.java:32: warning: @Builder will ignore the initializing expression entirely. If you want the initializing expression to serve as default, add @Builder.Default. If it is not supposed to be settable during building, make the field final.
+[2026-11-26 22:29:05] [javac-output-14772]   @JsonIgnore private LocalDateTime time = LocalDateTime.now();
+[2026-11-26 22:29:05] [javac-output-14772]                                     ^

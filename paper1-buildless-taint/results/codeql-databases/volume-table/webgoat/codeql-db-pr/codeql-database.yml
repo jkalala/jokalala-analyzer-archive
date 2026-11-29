@@ -1,0 +1,46 @@
+---
+sourceLocationPrefix: C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat
+baselineLinesOfCode: 27301
+unicodeNewlines: false
+columnKind: utf16
+primaryLanguage: java
+inProgress:
+  primaryLanguage: java
+  installedExtractors:
+    actions:
+     - C:/Users/joaqu/codeql-tools/codeql/actions
+    cpp:
+     - C:/Users/joaqu/codeql-tools/codeql/cpp
+    csharp:
+     - C:/Users/joaqu/codeql-tools/codeql/csharp
+    csv:
+     - C:/Users/joaqu/codeql-tools/codeql/csv
+    go:
+     - C:/Users/joaqu/codeql-tools/codeql/go
+    html:
+     - C:/Users/joaqu/codeql-tools/codeql/html
+    java:
+     - C:/Users/joaqu/codeql-tools/codeql/java
+    javascript:
+     - C:/Users/joaqu/codeql-tools/codeql/javascript
+    properties:
+     - C:/Users/joaqu/codeql-tools/codeql/properties
+    python:
+     - C:/Users/joaqu/codeql-tools/codeql/python
+    ruby:
+     - C:/Users/joaqu/codeql-tools/codeql/ruby
+    rust:
+     - C:/Users/joaqu/codeql-tools/codeql/rust
+    swift:
+     - C:/Users/joaqu/codeql-tools/codeql/swift
+    xml:
+     - C:/Users/joaqu/codeql-tools/codeql/xml
+    yaml:
+     - C:/Users/joaqu/codeql-tools/codeql/yaml
+creationMetadata:
+  sha: 4e98f1cbbf896fdd06edcc9930515ebe0ade7c69
+  cliVersion: 2.27.5
+  creationTime: 2026-11-25T11:05:35.131290700Z
+overlayBaseDatabase: false
+overlayDatabase: false
+finalised: false

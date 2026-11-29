@@ -1,0 +1,41 @@
+[T 11:05:37 36624] Initializing tracer.
+[T 11:05:37 36624] Initializing tags.
+[T 11:05:37 36624] CodeQL CLI version 2.27.5
+[T 11:05:37 36624] Initializing tracer.
+[T 11:05:37 36624] Initializing tags.
+[T 11:05:37 36624] Allocated ID 0462986500008F10_0000000000000001 (parent )
+[T 11:05:37 36624] ==== Candidate to intercept: C:\Users\joaqu\codeql-tools\codeql\tools\win64\runner.exe (2232) ====
+[T 11:05:37 36624] Lua: === Intercepted call to c:\users\joaqu\codeql-tools\codeql\tools\win64\runner.exe ===
+[T 11:05:37 36624] Executing the following tracer actions:
+[T 11:05:37 36624] Tracer actions:
+[T 11:05:37 36624] pre_invocations(0)
+[T 11:05:37 36624] post_invocations(0)
+[T 11:05:37 36624] trace_languages(1): [java]
+[T 11:05:37 2232] Initializing tracer.
+[T 11:05:37 2232] Initializing tags.
+[T 11:05:37 2232] ID set to 0462986500008F10_0000000000000001 (parent root)
+[T 11:05:38 2232] Allocated ID 47CF1ADD000008B8_0000000000000001 (parent 0462986500008F10_0000000000000001)
+[T 11:05:38 2232] ==== Candidate to intercept: C:\Windows\System32\cmd.exe (31380) ====
+[T 11:05:38 2232] Lua: === Intercepted call to c:\windows\system32\cmd.exe ===
+[T 11:05:38 2232] Executing the following tracer actions:
+[T 11:05:38 2232] Tracer actions:
+[T 11:05:38 2232] pre_invocations(0)
+[T 11:05:38 2232] post_invocations(0)
+[T 11:05:38 2232] trace_languages(1): [java]
+[T 11:05:38 31380] Initializing tracer.
+[T 11:05:38 31380] Initializing tags.
+[T 11:05:38 31380] ID set to 47CF1ADD000008B8_0000000000000001 (parent 0462986500008F10_0000000000000001)
+[T 11:05:39 31380] Allocated ID A248F64E00007A94_0000000000000001 (parent 47CF1ADD000008B8_0000000000000001)
+[T 11:05:39 31380] ==== Candidate to intercept: C:\Program Files\Eclipse Adoptium\jdk-21.0.12.101-hotspot\bin\java.exe (36168) ====
+[T 11:05:39 31380] Lua: === Intercepted call to c:\program files\eclipse adoptium\jdk-21.0.12.101-hotspot\bin\java.exe ===
+[T 11:05:39 31380] Executing the following tracer actions:
+[T 11:05:39 31380] Tracer actions:
+[T 11:05:39 31380] pre_invocations(0)
+[T 11:05:39 31380] post_invocations(0)
+[T 11:05:39 31380] trace_languages(1): [java]
+[T 11:05:39 36168] Initializing tracer.
+[T 11:05:39 36168] Initializing tags.
+[T 11:05:39 36168] ID set to A248F64E00007A94_0000000000000001 (parent 47CF1ADD000008B8_0000000000000001)
+[T 11:05:40 36168] Passing through -javaagent:C:\Users\joaqu\codeql-tools\codeql\java\tools\codeql-java-agent.jar=ignore-project,java,kotlin to underlying JVM.
+[T 11:05:40 36168] Passing through -Xbootclasspath/a:C:\Users\joaqu\codeql-tools\codeql\java\tools\codeql-java-agent.jar to underlying JVM.
+[T 11:05:42 36168] Intercepted JVM creation with extra hidden args: ['-javaagent:C:\Users\joaqu\codeql-tools\codeql\java\tools\codeql-java-agent.jar=ignore-project,java,kotlin' '-Xbootclasspath/a:C:\Users\joaqu\codeql-tools\codeql\java\tools\codeql-java-agent.jar' ] (result: 1, 0).

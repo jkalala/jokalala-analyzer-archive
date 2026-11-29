@@ -8,4 +8,6 @@
 | `v1.3.0-juliet` | 10.5281/zenodo.24656875 | The Juliet slices and the `trackc2` Vul4J trees. |
 | `v1.4.0-layout` | 10.5281/zenodo.24657563 | The same files arranged under `paper1-buildless-taint/` and `paper2-fail-closed-postprocessor/`. |
 | `v1.5.0-paper2-scripts` | 10.5281/zenodo.24657759 | The Paper 2 scripts from commit `94a86879` and the two committed copies of `rag-grounding.test.ts`. |
-| `v1.6.0-citation` | 10.5281/zenodo.24657893 | The two paper sources cite `10.5281/zenodo.24644980`. | | |
+| `v1.6.0-citation` | 10.5281/zenodo.24657893 | The two paper sources cite `10.5281/zenodo.24644980`. |
+
+The CodeQL databases, except three query logs of 95 MB or larger, are later than `v1.6.0-citation`. Human labels are still absent. | | |

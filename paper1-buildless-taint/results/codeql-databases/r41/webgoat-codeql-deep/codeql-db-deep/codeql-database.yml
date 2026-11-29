@@ -1,0 +1,14 @@
+---
+sourceLocationPrefix: C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat
+baselineLinesOfCode: 27301
+unicodeNewlines: false
+columnKind: utf16
+primaryLanguage: java
+creationMetadata:
+  sha: 4e98f1cbbf896fdd06edcc9930515ebe0ade7c69
+  cliVersion: 2.27.5
+  creationTime: 2026-11-27T02:25:02.428588500Z
+buildMode: none
+overlayBaseDatabase: false
+overlayDatabase: false
+finalised: true

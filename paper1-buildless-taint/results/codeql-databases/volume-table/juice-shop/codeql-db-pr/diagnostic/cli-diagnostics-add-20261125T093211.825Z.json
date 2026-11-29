@@ -1,0 +1,2 @@
+{"timestamp":"2026-11-25T10:32:02.8789122+01:00","source":{"id":"cli/file-coverage-baseline","name":"File coverage baseline telemetry"},"visibility":{"cliSummaryTable":false,"statusPage":false,"telemetry":true},"attributes":{"durationMilliseconds":17396}}
+{"timestamp":"2026-11-25T10:32:11.330906+01:00","source":{"id":"cli/platform","name":"Platform"},"visibility":{"cliSummaryTable":false,"statusPage":false,"telemetry":true},"attributes":{"version":"10.0","name":"Windows 11","arch":"amd64"}}

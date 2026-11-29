@@ -1,0 +1,13 @@
+---
+sourceLocationPrefix: C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\juice-shop
+baselineLinesOfCode: 63102
+unicodeNewlines: true
+columnKind: utf16
+primaryLanguage: javascript
+creationMetadata:
+  sha: c9f99228d9d56afb5f5ca7925376292f7fa44b13
+  cliVersion: 2.27.5
+  creationTime: 2026-11-26T21:50:29.018852500Z
+overlayDatabase: false
+overlayBaseDatabase: false
+finalised: true
