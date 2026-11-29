@@ -1,0 +1,973 @@
+{
+  "target": "immich",
+  "commit": "eb97880e569b7f614261efa62e2512a0bac50d71",
+  "status": "Draft notes only. matthew_label and frederico_label are for human sign-off and are empty.",
+  "rows": [
+    {
+      "id": "immich-001",
+      "file": ".github/workflows/org-zizmor.yml",
+      "line": 16,
+      "cwe": "CWE-250",
+      "ruleId": "yaml.github-actions.security.secrets-inherit.secrets-inherit",
+      "code_snippet": "\non:\n  pull_request:\n  push:\n    branches: [main]\n\njobs:\n  zizmor:\n    name: Zizmor\n    uses: immich-app/devtools/.github/workflows/shared-zizmor.yml@main\n    permissions:\n      actions: read\n      contents: read\n      security-events: write\n    secrets: inherit",
+      "subagent_a": {
+        "draft_label": "Info",
+        "confidence": "high",
+        "source_to_sink_summary": "The zizmor job calls immich-app/devtools/.github/workflows/shared-zizmor.yml@main at line 11, and line 16 sets secrets: inherit with no secret-name allowlist. Every repository secret is therefore forwarded to a reusable workflow pinned only to a mutable @main ref. That is unnecessary privilege, but this file has no untrusted input that reads the secrets.",
+        "code_snippet": "\non:\n  pull_request:\n  push:\n    branches: [main]\n\njobs:\n  zizmor:\n    name: Zizmor\n    uses: immich-app/devtools/.github/workflows/shared-zizmor.yml@main\n    permissions:\n      actions: read\n      contents: read\n      security-events: write\n    secrets: inherit"
+      },
+      "subagent_b": {
+        "draft_label": "Info",
+        "confidence": "high",
+        "source_to_sink_summary": "The zizmor job calls immich-app/devtools/.github/workflows/shared-zizmor.yml at the mutable ref @main and sets secrets: inherit on line 16, so every repository secret is forwarded to that reusable workflow. The permissions block only lists actions: read, contents: read, and security-events: write, and there is no secret allow-list. This file has no step that reads or exfiltrates those secrets, so the line is excessive privilege rather than a demonstrated exploit.",
+        "code_snippet": "  pull_request:\n  push:\n    branches: [main]\n\njobs:\n  zizmor:\n    name: Zizmor\n    uses: immich-app/devtools/.github/workflows/shared-zizmor.yml@main\n    permissions:\n      actions: read\n      contents: read\n      security-events: write\n    secrets: inherit"
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "immich-002",
+      "file": "e2e/src/utils.ts",
+      "line": 105,
+      "cwe": "CWE-78",
+      "ruleId": "javascript.lang.security.detect-child-process.detect-child-process",
+      "code_snippet": "export const immichAdmin = (args: string[]) => dockerExec([`immich-admin ${args.join(' ')}`]);\nexport const specialCharStrings = [\"'\", '\"', ',', '{', '}', '*'];\nexport const TEN_TIMES = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];\n\nconst executeCommand = (command: string, args: string[], options?: { cwd?: string }) => {\n  let _resolve: (value: CommandResponse) => void;\n  const promise = new Promise<CommandResponse>((resolve) => (_resolve = resolve));\n  const child = spawn(command, args, { stdio: 'pipe', cwd: options?.cwd });\n\n  let stdout = '';\n  let stderr = '';\n\n  child.stdout.on('data', (data) => (stdout += data.toString()));\n  child.stderr.on('data', (data) => (stderr += data.toString()));\n  child.on('exit', (exitCode) => {",
+      "subagent_a": {
+        "draft_label": "Noise",
+        "confidence": "high",
+        "source_to_sink_summary": "executeCommand at line 105 calls spawn with a command and a separate args array, so this sink does not concatenate a shell string. Callers such as dockerExec at line 97 do join arguments into a bash -c script, but both live under e2e/. This is test-only helper code.",
+        "code_snippet": "export const immichAdmin = (args: string[]) => dockerExec([`immich-admin ${args.join(' ')}`]);\nexport const specialCharStrings = [\"'\", '\"', ',', '{', '}', '*'];\nexport const TEN_TIMES = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];\n\nconst executeCommand = (command: string, args: string[], options?: { cwd?: string }) => {\n  let _resolve: (value: CommandResponse) => void;\n  const promise = new Promise<CommandResponse>((resolve) => (_resolve = resolve));\n  const child = spawn(command, args, { stdio: 'pipe', cwd: options?.cwd });\n\n  let stdout = '';\n  let stderr = '';\n\n  child.stdout.on('data', (data) => (stdout += data.toString()));\n  child.stderr.on('data', (data) => (stderr += data.toString()));\n  child.on('exit', (exitCode) => {"
+      },
+      "subagent_b": {
+        "draft_label": "Noise",
+        "confidence": "high",
+        "source_to_sink_summary": "executeCommand at e2e/src/utils.ts line 105 uses spawn with an argument array, and the e2e helpers immichCli, dockerExec, and immichAdmin pass fixed binaries such as pnpm and docker. dockerExec joins its own arguments into one bash -c string, but every caller lives under e2e/. This is end-to-end harness code, not a production request path.",
+        "code_snippet": "export const specialCharStrings = [\"'\", '\"', ',', '{', '}', '*'];\nexport const TEN_TIMES = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];\n\nconst executeCommand = (command: string, args: string[], options?: { cwd?: string }) => {\n  let _resolve: (value: CommandResponse) => void;\n  const promise = new Promise<CommandResponse>((resolve) => (_resolve = resolve));\n  const child = spawn(command, args, { stdio: 'pipe', cwd: options?.cwd });\n\n  let stdout = '';\n  let stderr = '';\n\n  child.stdout.on('data', (data) => (stdout += data.toString()));\n  child.stderr.on('data', (data) => (stderr += data.toString()));"
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "immich-003",
+      "file": "e2e/vitest.config.ts",
+      "line": 9,
+      "cwe": "CWE-319",
+      "ruleId": "typescript.react.security.react-insecure-request.react-insecure-request",
+      "code_snippet": "\nconst skipDockerSetup = process.env.VITEST_DISABLE_DOCKER_SETUP === 'true';\n\n// skip `docker compose up` if `make e2e` was already run or if VITEST_DISABLE_DOCKER_SETUP is set\nconst globalSetup: string[] = [];\nif (!skipDockerSetup) {\n  try {\n    await fetch('http://127.0.0.1:2285/api/server/ping');\n  } catch {\n    globalSetup.push('src/docker-compose.ts');\n  }\n}\n\nexport default defineConfig({\n  test: {",
+      "subagent_a": {
+        "draft_label": "Noise",
+        "confidence": "high",
+        "source_to_sink_summary": "The e2e Vitest config at line 9 fetches the literal URL http://127.0.0.1:2285/api/server/ping to see whether docker setup can be skipped. The host is loopback and the request carries no credential. The file is e2e configuration, not production client code.",
+        "code_snippet": "\nconst skipDockerSetup = process.env.VITEST_DISABLE_DOCKER_SETUP === 'true';\n\n// skip `docker compose up` if `make e2e` was already run or if VITEST_DISABLE_DOCKER_SETUP is set\nconst globalSetup: string[] = [];\nif (!skipDockerSetup) {\n  try {\n    await fetch('http://127.0.0.1:2285/api/server/ping');\n  } catch {\n    globalSetup.push('src/docker-compose.ts');\n  }\n}\n\nexport default defineConfig({\n  test: {"
+      },
+      "subagent_b": {
+        "draft_label": "Noise",
+        "confidence": "high",
+        "source_to_sink_summary": "e2e/vitest.config.ts line 9 calls fetch on the literal http://127.0.0.1:2285/api/server/ping to see whether docker compose setup can be skipped. The URL is loopback, carries no credentials, and only feeds the e2e:server Vitest globalSetup list. The file is end-to-end test bootstrap.",
+        "code_snippet": "const skipDockerSetup = process.env.VITEST_DISABLE_DOCKER_SETUP === 'true';\n\n// skip `docker compose up` if `make e2e` was already run or if VITEST_DISABLE_DOCKER_SETUP is set\nconst globalSetup: string[] = [];\nif (!skipDockerSetup) {\n  try {\n    await fetch('http://127.0.0.1:2285/api/server/ping');\n  } catch {\n    globalSetup.push('src/docker-compose.ts');\n  }\n}\n\nexport default defineConfig({"
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "immich-004",
+      "file": "e2e/vitest.maintenance.config.ts",
+      "line": 9,
+      "cwe": "CWE-319",
+      "ruleId": "typescript.react.security.react-insecure-request.react-insecure-request",
+      "code_snippet": "\nconst skipDockerSetup = process.env.VITEST_DISABLE_DOCKER_SETUP === 'true';\n\n// skip `docker compose up` if `make e2e` was already run or if VITEST_DISABLE_DOCKER_SETUP is set\nconst globalSetup: string[] = [];\nif (!skipDockerSetup) {\n  try {\n    await fetch('http://127.0.0.1:2285/api/server/ping');\n  } catch {\n    globalSetup.push('src/docker-compose.ts');\n  }\n}\n\nexport default defineConfig({\n  test: {",
+      "subagent_a": {
+        "draft_label": "Noise",
+        "confidence": "high",
+        "source_to_sink_summary": "vitest.maintenance.config.ts line 9 performs the same loopback fetch of http://127.0.0.1:2285/api/server/ping before the maintenance e2e suite. The URL is a constant and the caller is e2e setup. No production traffic uses this request.",
+        "code_snippet": "\nconst skipDockerSetup = process.env.VITEST_DISABLE_DOCKER_SETUP === 'true';\n\n// skip `docker compose up` if `make e2e` was already run or if VITEST_DISABLE_DOCKER_SETUP is set\nconst globalSetup: string[] = [];\nif (!skipDockerSetup) {\n  try {\n    await fetch('http://127.0.0.1:2285/api/server/ping');\n  } catch {\n    globalSetup.push('src/docker-compose.ts');\n  }\n}\n\nexport default defineConfig({\n  test: {"
+      },
+      "subagent_b": {
+        "draft_label": "Noise",
+        "confidence": "high",
+        "source_to_sink_summary": "e2e/vitest.maintenance.config.ts line 9 performs the same loopback fetch of http://127.0.0.1:2285/api/server/ping before pushing src/docker-compose.ts into globalSetup. No host, token, or user input is interpolated into the URL. The file configures the e2e:maintenance Vitest project only.",
+        "code_snippet": "const skipDockerSetup = process.env.VITEST_DISABLE_DOCKER_SETUP === 'true';\n\n// skip `docker compose up` if `make e2e` was already run or if VITEST_DISABLE_DOCKER_SETUP is set\nconst globalSetup: string[] = [];\nif (!skipDockerSetup) {\n  try {\n    await fetch('http://127.0.0.1:2285/api/server/ping');\n  } catch {\n    globalSetup.push('src/docker-compose.ts');\n  }\n}\n\nexport default defineConfig({"
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "immich-005",
+      "file": "i18n/ar.json",
+      "line": 1316,
+      "cwe": "CWE-94",
+      "ruleId": "generic.unicode.security.bidi.contains-bidirectional-characters",
+      "code_snippet": "  \"logged_in_as\": \"\u062a\u0645 \u062a\u0633\u062c\u064a\u0644 \u0627\u0644\u062f\u062e\u0648\u0644 \u0628\u0627\u0633\u0645 {user}\",\n  \"logged_out_all_devices\": \"\u062a\u0645 \u062a\u0633\u062c\u064a\u0644 \u0627\u0644\u062e\u0631\u0648\u062c \u0645\u0646 \u062c\u0645\u064a\u0639 \u0627\u0644\u0623\u062c\u0647\u0632\u0629\",\n  \"logged_out_device\": \"\u062a\u0645 \u062a\u0633\u062c\u064a\u0644 \u0627\u0644\u062e\u0631\u0648\u062c \u0645\u0646 \u0627\u0644\u062c\u0647\u0627\u0632\",\n  \"login\": \"\u062a\u0633\u062c\u064a\u0644 \u0627\u0644\u062f\u062e\u0648\u0644\",\n  \"login_disabled\": \"\u062a\u0645 \u062a\u0639\u0637\u064a\u0644 \u062a\u0633\u062c\u064a\u0644 \u0627\u0644\u062f\u062e\u0648\u0644\",\n  \"login_form_api_exception\": \"\u0627\u0633\u062a\u062b\u0646\u0627\u0621 API. \u064a\u0631\u062c\u0649 \u0627\u0644\u062a\u062d\u0642\u0642 \u0645\u0646 \u0639\u0646\u0648\u0627\u0646 URL \u0627\u0644\u062e\u0627\u062f\u0645 \u0648\u0627\u0644\u0645\u062d\u0627\u0648\u0644\u0629 \u0645\u0631\u0629 \u0623\u062e\u0631\u0649.\",\n  \"login_form_email_hint\": \"yoursemail@email.com\",\n  \"login_form_endpoint_hint\": \"http://\u0627\u0644\u0645\u0646\u0641\u0630:\u0639\u0646\u0648\u0627\u0646\u202b-ip-\u0627\u0644\u062e\u0627\u062f\u0645\",\n  \"login_form_endpoint_url\": \"url \u0646\u0642\u0637\u0629 \u0646\u0647\u0627\u064a\u0629 \u0627\u0644\u062e\u0627\u062f\u0645\",\n  \"login_form_err_invalid_email\": \"\u0628\u0631\u064a\u062f \u0625\u0644\u0643\u062a\u0631\u0648\u0646\u064a \u062e\u0627\u0637\u0626\",\n  \"login_form_err_invalid_url\": \"URL \u063a\u064a\u0631 \u0635\u0627\u0644\u062d\",\n  \"login_form_err_leading_whitespace\": \"\u0642\u064a\u0627\u062f\u0629 \u0627\u0644\u0645\u0633\u0627\u062d\u0629 \u0627\u0644\u0628\u064a\u0636\u0627\u0621\",\n  \"login_form_err_trailing_whitespace\": \"\u0632\u0627\u0626\u062f\u0629 \u0628\u064a\u0636\u0627\u0621\",\n  \"login_form_failed_get_oauth_server_config\": \"\u062a\u0633\u062c\u064a\u0644 \u0627\u0644\u062e\u0637\u0623 \u0628\u0627\u0633\u062a\u062e\u062f\u0627\u0645 OAUTH \u060c \u062a\u062d\u0642\u0642 \u0645\u0646 \u0639\u0646\u0648\u0627\u0646 URL \u0644\u062e\u0627\u062f\u0645\",\n  \"login_form_failed_get_oauth_server_disable\": \"\u0645\u064a\u0632\u0629 OAuth \u063a\u064a\u0631 \u0645\u062a\u0648\u0641\u0631\u0629 \u0639\u0644\u0649 \u0647\u0630\u0627 \u0627\u0644\u062e\u0627\u062f\u0645\",",
+      "subagent_a": {
+        "draft_label": "FP",
+        "confidence": "high",
+        "source_to_sink_summary": "Line 1316 is the Arabic string login_form_endpoint_hint and contains U+202B RIGHT-TO-LEFT EMBEDDING inside the JSON value. The catalog is loaded as UI text; nothing at this line is eval'd or concatenated into code. The mark is mixed-direction locale data, so the code-injection finding is a false alarm.",
+        "code_snippet": "  \"logged_in_as\": \"\u062a\u0645 \u062a\u0633\u062c\u064a\u0644 \u0627\u0644\u062f\u062e\u0648\u0644 \u0628\u0627\u0633\u0645 {user}\",\n  \"logged_out_all_devices\": \"\u062a\u0645 \u062a\u0633\u062c\u064a\u0644 \u0627\u0644\u062e\u0631\u0648\u062c \u0645\u0646 \u062c\u0645\u064a\u0639 \u0627\u0644\u0623\u062c\u0647\u0632\u0629\",\n  \"logged_out_device\": \"\u062a\u0645 \u062a\u0633\u062c\u064a\u0644 \u0627\u0644\u062e\u0631\u0648\u062c \u0645\u0646 \u0627\u0644\u062c\u0647\u0627\u0632\",\n  \"login\": \"\u062a\u0633\u062c\u064a\u0644 \u0627\u0644\u062f\u062e\u0648\u0644\",\n  \"login_disabled\": \"\u062a\u0645 \u062a\u0639\u0637\u064a\u0644 \u062a\u0633\u062c\u064a\u0644 \u0627\u0644\u062f\u062e\u0648\u0644\",\n  \"login_form_api_exception\": \"\u0627\u0633\u062a\u062b\u0646\u0627\u0621 API. \u064a\u0631\u062c\u0649 \u0627\u0644\u062a\u062d\u0642\u0642 \u0645\u0646 \u0639\u0646\u0648\u0627\u0646 URL \u0627\u0644\u062e\u0627\u062f\u0645 \u0648\u0627\u0644\u0645\u062d\u0627\u0648\u0644\u0629 \u0645\u0631\u0629 \u0623\u062e\u0631\u0649.\",\n  \"login_form_email_hint\": \"yoursemail@email.com\",\n  \"login_form_endpoint_hint\": \"http://\u0627\u0644\u0645\u0646\u0641\u0630:\u0639\u0646\u0648\u0627\u0646\u202b-ip-\u0627\u0644\u062e\u0627\u062f\u0645\",\n  \"login_form_endpoint_url\": \"url \u0646\u0642\u0637\u0629 \u0646\u0647\u0627\u064a\u0629 \u0627\u0644\u062e\u0627\u062f\u0645\",\n  \"login_form_err_invalid_email\": \"\u0628\u0631\u064a\u062f \u0625\u0644\u0643\u062a\u0631\u0648\u0646\u064a \u062e\u0627\u0637\u0626\",\n  \"login_form_err_invalid_url\": \"URL \u063a\u064a\u0631 \u0635\u0627\u0644\u062d\",\n  \"login_form_err_leading_whitespace\": \"\u0642\u064a\u0627\u062f\u0629 \u0627\u0644\u0645\u0633\u0627\u062d\u0629 \u0627\u0644\u0628\u064a\u0636\u0627\u0621\",\n  \"login_form_err_trailing_whitespace\": \"\u0632\u0627\u0626\u062f\u0629 \u0628\u064a\u0636\u0627\u0621\",\n  \"login_form_failed_get_oauth_server_config\": \"\u062a\u0633\u062c\u064a\u0644 \u0627\u0644\u062e\u0637\u0623 \u0628\u0627\u0633\u062a\u062e\u062f\u0627\u0645 OAUTH \u060c \u062a\u062d\u0642\u0642 \u0645\u0646 \u0639\u0646\u0648\u0627\u0646 URL \u0644\u062e\u0627\u062f\u0645\",\n  \"login_form_failed_get_oauth_server_disable\": \"\u0645\u064a\u0632\u0629 OAuth \u063a\u064a\u0631 \u0645\u062a\u0648\u0641\u0631\u0629 \u0639\u0644\u0649 \u0647\u0630\u0627 \u0627\u0644\u062e\u0627\u062f\u0645\","
+      },
+      "subagent_b": {
+        "draft_label": "FP",
+        "confidence": "high",
+        "source_to_sink_summary": "Line 1316 of i18n/ar.json is the Arabic string login_form_endpoint_hint and contains U+202B (right-to-left embedding) inside a JSON value, beside a mixed Arabic and Latin URL hint. The catalog is loaded as translation data and is not evaluated as code. There is no interpreter on this line that would treat the mark as an injection.",
+        "code_snippet": "  \"logged_out_all_devices\": \"\u062a\u0645 \u062a\u0633\u062c\u064a\u0644 \u0627\u0644\u062e\u0631\u0648\u062c \u0645\u0646 \u062c\u0645\u064a\u0639 \u0627\u0644\u0623\u062c\u0647\u0632\u0629\",\n  \"logged_out_device\": \"\u062a\u0645 \u062a\u0633\u062c\u064a\u0644 \u0627\u0644\u062e\u0631\u0648\u062c \u0645\u0646 \u0627\u0644\u062c\u0647\u0627\u0632\",\n  \"login\": \"\u062a\u0633\u062c\u064a\u0644 \u0627\u0644\u062f\u062e\u0648\u0644\",\n  \"login_disabled\": \"\u062a\u0645 \u062a\u0639\u0637\u064a\u0644 \u062a\u0633\u062c\u064a\u0644 \u0627\u0644\u062f\u062e\u0648\u0644\",\n  \"login_form_api_exception\": \"\u0627\u0633\u062a\u062b\u0646\u0627\u0621 API. \u064a\u0631\u062c\u0649 \u0627\u0644\u062a\u062d\u0642\u0642 \u0645\u0646 \u0639\u0646\u0648\u0627\u0646 URL \u0627\u0644\u062e\u0627\u062f\u0645 \u0648\u0627\u0644\u0645\u062d\u0627\u0648\u0644\u0629 \u0645\u0631\u0629 \u0623\u062e\u0631\u0649.\",\n  \"login_form_email_hint\": \"yoursemail@email.com\",\n  \"login_form_endpoint_hint\": \"http://\u0627\u0644\u0645\u0646\u0641\u0630:\u0639\u0646\u0648\u0627\u0646\u202b-ip-\u0627\u0644\u062e\u0627\u062f\u0645\",\n  \"login_form_endpoint_url\": \"url \u0646\u0642\u0637\u0629 \u0646\u0647\u0627\u064a\u0629 \u0627\u0644\u062e\u0627\u062f\u0645\",\n  \"login_form_err_invalid_email\": \"\u0628\u0631\u064a\u062f \u0625\u0644\u0643\u062a\u0631\u0648\u0646\u064a \u062e\u0627\u0637\u0626\",\n  \"login_form_err_invalid_url\": \"URL \u063a\u064a\u0631 \u0635\u0627\u0644\u062d\",\n  \"login_form_err_leading_whitespace\": \"\u0642\u064a\u0627\u062f\u0629 \u0627\u0644\u0645\u0633\u0627\u062d\u0629 \u0627\u0644\u0628\u064a\u0636\u0627\u0621\",\n  \"login_form_err_trailing_whitespace\": \"\u0632\u0627\u0626\u062f\u0629 \u0628\u064a\u0636\u0627\u0621\",\n  \"login_form_failed_get_oauth_server_config\": \"\u062a\u0633\u062c\u064a\u0644 \u0627\u0644\u062e\u0637\u0623 \u0628\u0627\u0633\u062a\u062e\u062f\u0627\u0645 OAUTH \u060c \u062a\u062d\u0642\u0642 \u0645\u0646 \u0639\u0646\u0648\u0627\u0646 URL \u0644\u062e\u0627\u062f\u0645\","
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "immich-006",
+      "file": "i18n/ar.json",
+      "line": 1714,
+      "cwe": "CWE-94",
+      "ruleId": "generic.unicode.security.bidi.contains-bidirectional-characters",
+      "code_snippet": "  \"purchase_settings_server_activated\": \"\u064a\u062a\u0645 \u0625\u062f\u0627\u0631\u0629 \u0645\u0641\u062a\u0627\u062d \u0645\u0646\u062a\u062c \u0627\u0644\u062e\u0627\u062f\u0645 \u0645\u0646 \u0642\u0628\u0644 \u0645\u062f\u064a\u0631 \u0627\u0644\u0646\u0638\u0627\u0645\",\n  \"query_asset_id\": \"\u0627\u0633\u062a\u0639\u0644\u0627\u0645 \u0639\u0646 \u0645\u0639\u0631\u0641 \u0627\u0644\u0623\u0635\u0644\",\n  \"queue_status\": \"\u064a\u062a\u0645 \u0627\u0644\u0627\u0636\u0627\u0641\u0629 \u0627\u0644\u0649 \u0642\u0627\u0626\u0645\u0629 \u0627\u0646\u062a\u0638\u0627\u0631 \u0627\u0644\u0646\u0633\u062e \u0627\u0644\u0627\u062d\u062a\u064a\u0627\u0637\u064a {count}/{total}\",\n  \"rate_asset\": \"\u062a\u0642\u064a\u064a\u0645 \u0627\u0644\u0627\u0635\u0644\",\n  \"rating\": \"\u062a\u0642\u064a\u064a\u0645 \u0646\u062c\u0645\u064a\",\n  \"rating_clear\": \"\u0645\u0633\u062d \u0627\u0644\u062a\u0642\u064a\u064a\u0645\",\n  \"rating_count\": \"{count, plural, =0 {Unrated} one {# \u0646\u062c\u0645\u0629} other {# \u0646\u062c\u0648\u0645}}\",\n  \"rating_description\": \"\u202b\u200c\u0627\u0639\u0631\u0636 \u062a\u0642\u064a\u064a\u0645 EXIF \u0641\u064a \u0644\u0648\u062d\u0629 \u0627\u0644\u0645\u0639\u0644\u0648\u0645\u0627\u062a\",\n  \"reaction_options\": \"\u062e\u064a\u0627\u0631\u0627\u062a \u0631\u062f \u0627\u0644\u0641\u0639\u0644\",\n  \"read_changelog\": \"\u0642\u0631\u0627\u0621\u0629 \u0633\u062c\u0644 \u0627\u0644\u062a\u063a\u064a\u064a\u0631\",\n  \"readonly_mode_disabled\": \"\u062a\u0645 \u062a\u0639\u0637\u064a\u0644 \u0648\u0636\u0639 \u0627\u0644\u0642\u0631\u0627\u0621\u0629 \u0641\u0642\u0637\",\n  \"readonly_mode_enabled\": \"\u062a\u0645 \u062a\u0641\u0639\u064a\u0644 \u0648\u0636\u0639 \u0627\u0644\u0642\u0631\u0627\u0621\u0629 \u0641\u0642\u0637\",\n  \"ready_for_upload\": \"\u062c\u0627\u0647\u0632 \u0644\u0644\u0631\u0641\u0639\",\n  \"reassign\": \"\u0625\u0639\u0627\u062f\u0629 \u0627\u0644\u062a\u0639\u064a\u064a\u0646\",\n  \"reassigned_assets_to_existing_person\": \"\u062a\u0645\u062a \u0625\u0639\u0627\u062f\u0629 \u062a\u0639\u064a\u064a\u0646 {count, plural, one {# \u0627\u0644\u0623\u0635\u0644} other {# \u0627\u0644\u0627\u0635\u0648\u0644}} \u0625\u0644\u0649 {name, select, null {\u0634\u062e\u0635 \u0645\u0648\u062c\u0648\u062f } other {{name}}}\",",
+      "subagent_a": {
+        "draft_label": "FP",
+        "confidence": "high",
+        "source_to_sink_summary": "Line 1714, rating_description, contains U+202B RIGHT-TO-LEFT EMBEDDING and U+200C ZERO WIDTH NON-JOINER in an Arabic sentence. Those characters affect display of the translation and are not interpreted as a program. There is no template or eval sink in the locale file.",
+        "code_snippet": "  \"purchase_settings_server_activated\": \"\u064a\u062a\u0645 \u0625\u062f\u0627\u0631\u0629 \u0645\u0641\u062a\u0627\u062d \u0645\u0646\u062a\u062c \u0627\u0644\u062e\u0627\u062f\u0645 \u0645\u0646 \u0642\u0628\u0644 \u0645\u062f\u064a\u0631 \u0627\u0644\u0646\u0638\u0627\u0645\",\n  \"query_asset_id\": \"\u0627\u0633\u062a\u0639\u0644\u0627\u0645 \u0639\u0646 \u0645\u0639\u0631\u0641 \u0627\u0644\u0623\u0635\u0644\",\n  \"queue_status\": \"\u064a\u062a\u0645 \u0627\u0644\u0627\u0636\u0627\u0641\u0629 \u0627\u0644\u0649 \u0642\u0627\u0626\u0645\u0629 \u0627\u0646\u062a\u0638\u0627\u0631 \u0627\u0644\u0646\u0633\u062e \u0627\u0644\u0627\u062d\u062a\u064a\u0627\u0637\u064a {count}/{total}\",\n  \"rate_asset\": \"\u062a\u0642\u064a\u064a\u0645 \u0627\u0644\u0627\u0635\u0644\",\n  \"rating\": \"\u062a\u0642\u064a\u064a\u0645 \u0646\u062c\u0645\u064a\",\n  \"rating_clear\": \"\u0645\u0633\u062d \u0627\u0644\u062a\u0642\u064a\u064a\u0645\",\n  \"rating_count\": \"{count, plural, =0 {Unrated} one {# \u0646\u062c\u0645\u0629} other {# \u0646\u062c\u0648\u0645}}\",\n  \"rating_description\": \"\u202b\u200c\u0627\u0639\u0631\u0636 \u062a\u0642\u064a\u064a\u0645 EXIF \u0641\u064a \u0644\u0648\u062d\u0629 \u0627\u0644\u0645\u0639\u0644\u0648\u0645\u0627\u062a\",\n  \"reaction_options\": \"\u062e\u064a\u0627\u0631\u0627\u062a \u0631\u062f \u0627\u0644\u0641\u0639\u0644\",\n  \"read_changelog\": \"\u0642\u0631\u0627\u0621\u0629 \u0633\u062c\u0644 \u0627\u0644\u062a\u063a\u064a\u064a\u0631\",\n  \"readonly_mode_disabled\": \"\u062a\u0645 \u062a\u0639\u0637\u064a\u0644 \u0648\u0636\u0639 \u0627\u0644\u0642\u0631\u0627\u0621\u0629 \u0641\u0642\u0637\",\n  \"readonly_mode_enabled\": \"\u062a\u0645 \u062a\u0641\u0639\u064a\u0644 \u0648\u0636\u0639 \u0627\u0644\u0642\u0631\u0627\u0621\u0629 \u0641\u0642\u0637\",\n  \"ready_for_upload\": \"\u062c\u0627\u0647\u0632 \u0644\u0644\u0631\u0641\u0639\",\n  \"reassign\": \"\u0625\u0639\u0627\u062f\u0629 \u0627\u0644\u062a\u0639\u064a\u064a\u0646\",\n  \"reassigned_assets_to_existing_person\": \"\u062a\u0645\u062a \u0625\u0639\u0627\u062f\u0629 \u062a\u0639\u064a\u064a\u0646 {count, plural, one {# \u0627\u0644\u0623\u0635\u0644} other {# \u0627\u0644\u0627\u0635\u0648\u0644}} \u0625\u0644\u0649 {name, select, null {\u0634\u062e\u0635 \u0645\u0648\u062c\u0648\u062f } other {{name}}}\","
+      },
+      "subagent_b": {
+        "draft_label": "FP",
+        "confidence": "high",
+        "source_to_sink_summary": "Line 1714 is the Arabic rating_description value and contains U+202B plus U+200C (zero-width non-joiner) so the Latin token EXIF sits in a right-to-left sentence. Those characters are display controls in a translation string, not executable source. Nothing parses this line as code or builds a command from it.",
+        "code_snippet": "  \"query_asset_id\": \"\u0627\u0633\u062a\u0639\u0644\u0627\u0645 \u0639\u0646 \u0645\u0639\u0631\u0641 \u0627\u0644\u0623\u0635\u0644\",\n  \"queue_status\": \"\u064a\u062a\u0645 \u0627\u0644\u0627\u0636\u0627\u0641\u0629 \u0627\u0644\u0649 \u0642\u0627\u0626\u0645\u0629 \u0627\u0646\u062a\u0638\u0627\u0631 \u0627\u0644\u0646\u0633\u062e \u0627\u0644\u0627\u062d\u062a\u064a\u0627\u0637\u064a {count}/{total}\",\n  \"rate_asset\": \"\u062a\u0642\u064a\u064a\u0645 \u0627\u0644\u0627\u0635\u0644\",\n  \"rating\": \"\u062a\u0642\u064a\u064a\u0645 \u0646\u062c\u0645\u064a\",\n  \"rating_clear\": \"\u0645\u0633\u062d \u0627\u0644\u062a\u0642\u064a\u064a\u0645\",\n  \"rating_count\": \"{count, plural, =0 {Unrated} one {# \u0646\u062c\u0645\u0629} other {# \u0646\u062c\u0648\u0645}}\",\n  \"rating_description\": \"\u202b\u200c\u0627\u0639\u0631\u0636 \u062a\u0642\u064a\u064a\u0645 EXIF \u0641\u064a \u0644\u0648\u062d\u0629 \u0627\u0644\u0645\u0639\u0644\u0648\u0645\u0627\u062a\",\n  \"reaction_options\": \"\u062e\u064a\u0627\u0631\u0627\u062a \u0631\u062f \u0627\u0644\u0641\u0639\u0644\",\n  \"read_changelog\": \"\u0642\u0631\u0627\u0621\u0629 \u0633\u062c\u0644 \u0627\u0644\u062a\u063a\u064a\u064a\u0631\",\n  \"readonly_mode_disabled\": \"\u062a\u0645 \u062a\u0639\u0637\u064a\u0644 \u0648\u0636\u0639 \u0627\u0644\u0642\u0631\u0627\u0621\u0629 \u0641\u0642\u0637\",\n  \"readonly_mode_enabled\": \"\u062a\u0645 \u062a\u0641\u0639\u064a\u0644 \u0648\u0636\u0639 \u0627\u0644\u0642\u0631\u0627\u0621\u0629 \u0641\u0642\u0637\",\n  \"ready_for_upload\": \"\u062c\u0627\u0647\u0632 \u0644\u0644\u0631\u0641\u0639\",\n  \"reassign\": \"\u0625\u0639\u0627\u062f\u0629 \u0627\u0644\u062a\u0639\u064a\u064a\u0646\","
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "immich-007",
+      "file": "i18n/ar.json",
+      "line": 1762,
+      "cwe": "CWE-94",
+      "ruleId": "generic.unicode.security.bidi.contains-bidirectional-characters",
+      "code_snippet": "  \"remove_from_locked_folder\": \"\u0627\u0632\u0627\u0644\u0629 \u0645\u0646 \u0627\u0644\u0645\u062c\u0644\u062f \u0627\u0644\u0645\u0642\u0641\u0644\",\n  \"remove_from_locked_folder_confirmation\": \"\u0647\u0644 \u0627\u0646\u062a \u0645\u062a\u0623\u0643\u062f \u0645\u0646 \u0627\u0632\u0627\u0644\u0629 \u0647\u0630\u0647 \u0627\u0644\u0635\u0648\u0631 \u0648\u0627\u0644\u0641\u064a\u062f\u064a\u0648\u0647\u0627\u062a \u0645\u0646 \u0627\u0644\u0645\u062c\u0644\u062f \u0627\u0644\u0645\u0642\u0641\u0644\u061f \u0633\u064a\u0643\u0648\u0646\u0648\u0646 \u0645\u0631\u0626\u064a\u064a\u0646 \u0641\u064a \u0627\u0644\u0645\u0643\u062a\u0628\u0629 \u0627\u0644\u062e\u0627\u0635\u0629 \u0628\u0643.\",\n  \"remove_from_shared_link\": \"\u0625\u0632\u0627\u0644\u0629 \u0645\u0646 \u0627\u0644\u0631\u0627\u0628\u0637 \u0627\u0644\u0645\u0634\u062a\u0631\u0643\",\n  \"remove_memory\": \"\u0625\u0632\u0627\u0644\u0629 \u0627\u0644\u0630\u0627\u0643\u0631\u0629\",\n  \"remove_photo_from_memory\": \"\u0625\u0632\u0627\u0644\u0629 \u0627\u0644\u0635\u0648\u0631\u0629 \u0645\u0646 \u0647\u0630\u0647 \u0627\u0644\u0630\u0643\u0631\u0649\",\n  \"remove_tag\": \"\u0627\u0632\u0627\u0644\u0629 \u0639\u0644\u0627\u0645\u0629\",\n  \"remove_user\": \"\u0625\u0632\u0627\u0644\u0629 \u0627\u0644\u0645\u0633\u062a\u062e\u062f\u0645\",\n  \"removed_api_key\": \"\u062a\u0645 \u0625\u0632\u0627\u0629 \u0645\u0641\u062a\u0627\u062d API: \u202a\u202b{name}\",\n  \"removed_from_archive\": \"\u062a\u0645\u062a \u0625\u0632\u0627\u0644\u062a\u0647\u0627 \u0645\u0646 \u0627\u0644\u0623\u0631\u0634\u064a\u0641\",\n  \"removed_from_favorites\": \"\u062a\u0645\u062a \u0627\u0644\u0625\u0632\u0627\u0644\u0629 \u0645\u0646 \u0627\u0644\u0645\u0641\u0636\u0644\u0629\",\n  \"removed_from_favorites_count\": \"{count, plural, other {\u0623\u064f\u0632\u064a\u0644\u062a #}} \u0645\u0646 \u0627\u0644\u062a\u0641\u0636\u064a\u0644\u0627\u062a\",\n  \"removed_memory\": \"\u0627\u0644\u0630\u0627\u0643\u0631\u0629 \u0627\u0644\u0645\u062d\u0630\u0648\u0641\u0629\",\n  \"removed_tagged_assets\": \"\u062a\u0645\u062a \u0625\u0632\u0627\u0644\u0629 \u0627\u0644\u0639\u0644\u0627\u0645\u0629 \u0645\u0646 {count, plural, one {# \u0627\u0644\u0623\u0635\u0644} other {# \u0627\u0644\u0623\u0635\u0648\u0644}}\",\n  \"rename\": \"\u0625\u0639\u0627\u062f\u0629 \u062a\u0633\u0645\u064a\u0629\",\n  \"repository\": \"\u0627\u0644\u0645\u0633\u062a\u0648\u062f\u0639\",",
+      "subagent_a": {
+        "draft_label": "FP",
+        "confidence": "high",
+        "source_to_sink_summary": "Line 1762, removed_api_key, places U+202A LEFT-TO-RIGHT EMBEDDING and U+202B RIGHT-TO-LEFT EMBEDDING around the {name} placeholder. They keep the placeholder ordered inside Arabic text. The value is a translation string, not executable source, so this is not CWE-94.",
+        "code_snippet": "  \"remove_from_locked_folder\": \"\u0627\u0632\u0627\u0644\u0629 \u0645\u0646 \u0627\u0644\u0645\u062c\u0644\u062f \u0627\u0644\u0645\u0642\u0641\u0644\",\n  \"remove_from_locked_folder_confirmation\": \"\u0647\u0644 \u0627\u0646\u062a \u0645\u062a\u0623\u0643\u062f \u0645\u0646 \u0627\u0632\u0627\u0644\u0629 \u0647\u0630\u0647 \u0627\u0644\u0635\u0648\u0631 \u0648\u0627\u0644\u0641\u064a\u062f\u064a\u0648\u0647\u0627\u062a \u0645\u0646 \u0627\u0644\u0645\u062c\u0644\u062f \u0627\u0644\u0645\u0642\u0641\u0644\u061f \u0633\u064a\u0643\u0648\u0646\u0648\u0646 \u0645\u0631\u0626\u064a\u064a\u0646 \u0641\u064a \u0627\u0644\u0645\u0643\u062a\u0628\u0629 \u0627\u0644\u062e\u0627\u0635\u0629 \u0628\u0643.\",\n  \"remove_from_shared_link\": \"\u0625\u0632\u0627\u0644\u0629 \u0645\u0646 \u0627\u0644\u0631\u0627\u0628\u0637 \u0627\u0644\u0645\u0634\u062a\u0631\u0643\",\n  \"remove_memory\": \"\u0625\u0632\u0627\u0644\u0629 \u0627\u0644\u0630\u0627\u0643\u0631\u0629\",\n  \"remove_photo_from_memory\": \"\u0625\u0632\u0627\u0644\u0629 \u0627\u0644\u0635\u0648\u0631\u0629 \u0645\u0646 \u0647\u0630\u0647 \u0627\u0644\u0630\u0643\u0631\u0649\",\n  \"remove_tag\": \"\u0627\u0632\u0627\u0644\u0629 \u0639\u0644\u0627\u0645\u0629\",\n  \"remove_user\": \"\u0625\u0632\u0627\u0644\u0629 \u0627\u0644\u0645\u0633\u062a\u062e\u062f\u0645\",\n  \"removed_api_key\": \"\u062a\u0645 \u0625\u0632\u0627\u0629 \u0645\u0641\u062a\u0627\u062d API: \u202a\u202b{name}\",\n  \"removed_from_archive\": \"\u062a\u0645\u062a \u0625\u0632\u0627\u0644\u062a\u0647\u0627 \u0645\u0646 \u0627\u0644\u0623\u0631\u0634\u064a\u0641\",\n  \"removed_from_favorites\": \"\u062a\u0645\u062a \u0627\u0644\u0625\u0632\u0627\u0644\u0629 \u0645\u0646 \u0627\u0644\u0645\u0641\u0636\u0644\u0629\",\n  \"removed_from_favorites_count\": \"{count, plural, other {\u0623\u064f\u0632\u064a\u0644\u062a #}} \u0645\u0646 \u0627\u0644\u062a\u0641\u0636\u064a\u0644\u0627\u062a\",\n  \"removed_memory\": \"\u0627\u0644\u0630\u0627\u0643\u0631\u0629 \u0627\u0644\u0645\u062d\u0630\u0648\u0641\u0629\",\n  \"removed_tagged_assets\": \"\u062a\u0645\u062a \u0625\u0632\u0627\u0644\u0629 \u0627\u0644\u0639\u0644\u0627\u0645\u0629 \u0645\u0646 {count, plural, one {# \u0627\u0644\u0623\u0635\u0644} other {# \u0627\u0644\u0623\u0635\u0648\u0644}}\",\n  \"rename\": \"\u0625\u0639\u0627\u062f\u0629 \u062a\u0633\u0645\u064a\u0629\",\n  \"repository\": \"\u0627\u0644\u0645\u0633\u062a\u0648\u062f\u0639\","
+      },
+      "subagent_b": {
+        "draft_label": "FP",
+        "confidence": "high",
+        "source_to_sink_summary": "Line 1762 is the Arabic removed_api_key string and contains U+202A (left-to-right embedding) immediately before U+202B, wrapping the {name} placeholder. The marks keep the placeholder direction stable in a right-to-left sentence. The value is translation data, not code, so the embedding character is not a code-injection sink.",
+        "code_snippet": "  \"remove_from_locked_folder_confirmation\": \"\u0647\u0644 \u0627\u0646\u062a \u0645\u062a\u0623\u0643\u062f \u0645\u0646 \u0627\u0632\u0627\u0644\u0629 \u0647\u0630\u0647 \u0627\u0644\u0635\u0648\u0631 \u0648\u0627\u0644\u0641\u064a\u062f\u064a\u0648\u0647\u0627\u062a \u0645\u0646 \u0627\u0644\u0645\u062c\u0644\u062f \u0627\u0644\u0645\u0642\u0641\u0644\u061f \u0633\u064a\u0643\u0648\u0646\u0648\u0646 \u0645\u0631\u0626\u064a\u064a\u0646 \u0641\u064a \u0627\u0644\u0645\u0643\u062a\u0628\u0629 \u0627\u0644\u062e\u0627\u0635\u0629 \u0628\u0643.\",\n  \"remove_from_shared_link\": \"\u0625\u0632\u0627\u0644\u0629 \u0645\u0646 \u0627\u0644\u0631\u0627\u0628\u0637 \u0627\u0644\u0645\u0634\u062a\u0631\u0643\",\n  \"remove_memory\": \"\u0625\u0632\u0627\u0644\u0629 \u0627\u0644\u0630\u0627\u0643\u0631\u0629\",\n  \"remove_photo_from_memory\": \"\u0625\u0632\u0627\u0644\u0629 \u0627\u0644\u0635\u0648\u0631\u0629 \u0645\u0646 \u0647\u0630\u0647 \u0627\u0644\u0630\u0643\u0631\u0649\",\n  \"remove_tag\": \"\u0627\u0632\u0627\u0644\u0629 \u0639\u0644\u0627\u0645\u0629\",\n  \"remove_user\": \"\u0625\u0632\u0627\u0644\u0629 \u0627\u0644\u0645\u0633\u062a\u062e\u062f\u0645\",\n  \"removed_api_key\": \"\u062a\u0645 \u0625\u0632\u0627\u0629 \u0645\u0641\u062a\u0627\u062d API: \u202a\u202b{name}\",\n  \"removed_from_archive\": \"\u062a\u0645\u062a \u0625\u0632\u0627\u0644\u062a\u0647\u0627 \u0645\u0646 \u0627\u0644\u0623\u0631\u0634\u064a\u0641\",\n  \"removed_from_favorites\": \"\u062a\u0645\u062a \u0627\u0644\u0625\u0632\u0627\u0644\u0629 \u0645\u0646 \u0627\u0644\u0645\u0641\u0636\u0644\u0629\",\n  \"removed_from_favorites_count\": \"{count, plural, other {\u0623\u064f\u0632\u064a\u0644\u062a #}} \u0645\u0646 \u0627\u0644\u062a\u0641\u0636\u064a\u0644\u0627\u062a\",\n  \"removed_memory\": \"\u0627\u0644\u0630\u0627\u0643\u0631\u0629 \u0627\u0644\u0645\u062d\u0630\u0648\u0641\u0629\",\n  \"removed_tagged_assets\": \"\u062a\u0645\u062a \u0625\u0632\u0627\u0644\u0629 \u0627\u0644\u0639\u0644\u0627\u0645\u0629 \u0645\u0646 {count, plural, one {# \u0627\u0644\u0623\u0635\u0644} other {# \u0627\u0644\u0623\u0635\u0648\u0644}}\",\n  \"rename\": \"\u0625\u0639\u0627\u062f\u0629 \u062a\u0633\u0645\u064a\u0629\","
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "immich-008",
+      "file": "i18n/ar.json",
+      "line": 1762,
+      "cwe": "CWE-94",
+      "ruleId": "generic.unicode.security.bidi.contains-bidirectional-characters",
+      "code_snippet": "  \"remove_from_locked_folder\": \"\u0627\u0632\u0627\u0644\u0629 \u0645\u0646 \u0627\u0644\u0645\u062c\u0644\u062f \u0627\u0644\u0645\u0642\u0641\u0644\",\n  \"remove_from_locked_folder_confirmation\": \"\u0647\u0644 \u0627\u0646\u062a \u0645\u062a\u0623\u0643\u062f \u0645\u0646 \u0627\u0632\u0627\u0644\u0629 \u0647\u0630\u0647 \u0627\u0644\u0635\u0648\u0631 \u0648\u0627\u0644\u0641\u064a\u062f\u064a\u0648\u0647\u0627\u062a \u0645\u0646 \u0627\u0644\u0645\u062c\u0644\u062f \u0627\u0644\u0645\u0642\u0641\u0644\u061f \u0633\u064a\u0643\u0648\u0646\u0648\u0646 \u0645\u0631\u0626\u064a\u064a\u0646 \u0641\u064a \u0627\u0644\u0645\u0643\u062a\u0628\u0629 \u0627\u0644\u062e\u0627\u0635\u0629 \u0628\u0643.\",\n  \"remove_from_shared_link\": \"\u0625\u0632\u0627\u0644\u0629 \u0645\u0646 \u0627\u0644\u0631\u0627\u0628\u0637 \u0627\u0644\u0645\u0634\u062a\u0631\u0643\",\n  \"remove_memory\": \"\u0625\u0632\u0627\u0644\u0629 \u0627\u0644\u0630\u0627\u0643\u0631\u0629\",\n  \"remove_photo_from_memory\": \"\u0625\u0632\u0627\u0644\u0629 \u0627\u0644\u0635\u0648\u0631\u0629 \u0645\u0646 \u0647\u0630\u0647 \u0627\u0644\u0630\u0643\u0631\u0649\",\n  \"remove_tag\": \"\u0627\u0632\u0627\u0644\u0629 \u0639\u0644\u0627\u0645\u0629\",\n  \"remove_user\": \"\u0625\u0632\u0627\u0644\u0629 \u0627\u0644\u0645\u0633\u062a\u062e\u062f\u0645\",\n  \"removed_api_key\": \"\u062a\u0645 \u0625\u0632\u0627\u0629 \u0645\u0641\u062a\u0627\u062d API: \u202a\u202b{name}\",\n  \"removed_from_archive\": \"\u062a\u0645\u062a \u0625\u0632\u0627\u0644\u062a\u0647\u0627 \u0645\u0646 \u0627\u0644\u0623\u0631\u0634\u064a\u0641\",\n  \"removed_from_favorites\": \"\u062a\u0645\u062a \u0627\u0644\u0625\u0632\u0627\u0644\u0629 \u0645\u0646 \u0627\u0644\u0645\u0641\u0636\u0644\u0629\",\n  \"removed_from_favorites_count\": \"{count, plural, other {\u0623\u064f\u0632\u064a\u0644\u062a #}} \u0645\u0646 \u0627\u0644\u062a\u0641\u0636\u064a\u0644\u0627\u062a\",\n  \"removed_memory\": \"\u0627\u0644\u0630\u0627\u0643\u0631\u0629 \u0627\u0644\u0645\u062d\u0630\u0648\u0641\u0629\",\n  \"removed_tagged_assets\": \"\u062a\u0645\u062a \u0625\u0632\u0627\u0644\u0629 \u0627\u0644\u0639\u0644\u0627\u0645\u0629 \u0645\u0646 {count, plural, one {# \u0627\u0644\u0623\u0635\u0644} other {# \u0627\u0644\u0623\u0635\u0648\u0644}}\",\n  \"rename\": \"\u0625\u0639\u0627\u062f\u0629 \u062a\u0633\u0645\u064a\u0629\",\n  \"repository\": \"\u0627\u0644\u0645\u0633\u062a\u0648\u062f\u0639\",",
+      "subagent_a": {
+        "draft_label": "FP",
+        "confidence": "high",
+        "source_to_sink_summary": "The second bidi character on removed_api_key at line 1762 is U+202B RIGHT-TO-LEFT EMBEDDING, paired with U+202A on the same placeholder. Both are formatting controls in an Arabic UI string. The JSON file does not pass this line to an eval or HTML parser of its own.",
+        "code_snippet": "  \"remove_from_locked_folder\": \"\u0627\u0632\u0627\u0644\u0629 \u0645\u0646 \u0627\u0644\u0645\u062c\u0644\u062f \u0627\u0644\u0645\u0642\u0641\u0644\",\n  \"remove_from_locked_folder_confirmation\": \"\u0647\u0644 \u0627\u0646\u062a \u0645\u062a\u0623\u0643\u062f \u0645\u0646 \u0627\u0632\u0627\u0644\u0629 \u0647\u0630\u0647 \u0627\u0644\u0635\u0648\u0631 \u0648\u0627\u0644\u0641\u064a\u062f\u064a\u0648\u0647\u0627\u062a \u0645\u0646 \u0627\u0644\u0645\u062c\u0644\u062f \u0627\u0644\u0645\u0642\u0641\u0644\u061f \u0633\u064a\u0643\u0648\u0646\u0648\u0646 \u0645\u0631\u0626\u064a\u064a\u0646 \u0641\u064a \u0627\u0644\u0645\u0643\u062a\u0628\u0629 \u0627\u0644\u062e\u0627\u0635\u0629 \u0628\u0643.\",\n  \"remove_from_shared_link\": \"\u0625\u0632\u0627\u0644\u0629 \u0645\u0646 \u0627\u0644\u0631\u0627\u0628\u0637 \u0627\u0644\u0645\u0634\u062a\u0631\u0643\",\n  \"remove_memory\": \"\u0625\u0632\u0627\u0644\u0629 \u0627\u0644\u0630\u0627\u0643\u0631\u0629\",\n  \"remove_photo_from_memory\": \"\u0625\u0632\u0627\u0644\u0629 \u0627\u0644\u0635\u0648\u0631\u0629 \u0645\u0646 \u0647\u0630\u0647 \u0627\u0644\u0630\u0643\u0631\u0649\",\n  \"remove_tag\": \"\u0627\u0632\u0627\u0644\u0629 \u0639\u0644\u0627\u0645\u0629\",\n  \"remove_user\": \"\u0625\u0632\u0627\u0644\u0629 \u0627\u0644\u0645\u0633\u062a\u062e\u062f\u0645\",\n  \"removed_api_key\": \"\u062a\u0645 \u0625\u0632\u0627\u0629 \u0645\u0641\u062a\u0627\u062d API: \u202a\u202b{name}\",\n  \"removed_from_archive\": \"\u062a\u0645\u062a \u0625\u0632\u0627\u0644\u062a\u0647\u0627 \u0645\u0646 \u0627\u0644\u0623\u0631\u0634\u064a\u0641\",\n  \"removed_from_favorites\": \"\u062a\u0645\u062a \u0627\u0644\u0625\u0632\u0627\u0644\u0629 \u0645\u0646 \u0627\u0644\u0645\u0641\u0636\u0644\u0629\",\n  \"removed_from_favorites_count\": \"{count, plural, other {\u0623\u064f\u0632\u064a\u0644\u062a #}} \u0645\u0646 \u0627\u0644\u062a\u0641\u0636\u064a\u0644\u0627\u062a\",\n  \"removed_memory\": \"\u0627\u0644\u0630\u0627\u0643\u0631\u0629 \u0627\u0644\u0645\u062d\u0630\u0648\u0641\u0629\",\n  \"removed_tagged_assets\": \"\u062a\u0645\u062a \u0625\u0632\u0627\u0644\u0629 \u0627\u0644\u0639\u0644\u0627\u0645\u0629 \u0645\u0646 {count, plural, one {# \u0627\u0644\u0623\u0635\u0644} other {# \u0627\u0644\u0623\u0635\u0648\u0644}}\",\n  \"rename\": \"\u0625\u0639\u0627\u062f\u0629 \u062a\u0633\u0645\u064a\u0629\",\n  \"repository\": \"\u0627\u0644\u0645\u0633\u062a\u0648\u062f\u0639\","
+      },
+      "subagent_b": {
+        "draft_label": "FP",
+        "confidence": "high",
+        "source_to_sink_summary": "The same removed_api_key line, 1762 of i18n/ar.json, also contains U+202B (right-to-left embedding) next to the {name} placeholder and the U+202A mark. Both marks are bidirectional formatting inside a JSON translation value. The string is not compiled, eval'd, or copied into a template that interprets the marks as syntax.",
+        "code_snippet": "  \"remove_from_locked_folder_confirmation\": \"\u0647\u0644 \u0627\u0646\u062a \u0645\u062a\u0623\u0643\u062f \u0645\u0646 \u0627\u0632\u0627\u0644\u0629 \u0647\u0630\u0647 \u0627\u0644\u0635\u0648\u0631 \u0648\u0627\u0644\u0641\u064a\u062f\u064a\u0648\u0647\u0627\u062a \u0645\u0646 \u0627\u0644\u0645\u062c\u0644\u062f \u0627\u0644\u0645\u0642\u0641\u0644\u061f \u0633\u064a\u0643\u0648\u0646\u0648\u0646 \u0645\u0631\u0626\u064a\u064a\u0646 \u0641\u064a \u0627\u0644\u0645\u0643\u062a\u0628\u0629 \u0627\u0644\u062e\u0627\u0635\u0629 \u0628\u0643.\",\n  \"remove_from_shared_link\": \"\u0625\u0632\u0627\u0644\u0629 \u0645\u0646 \u0627\u0644\u0631\u0627\u0628\u0637 \u0627\u0644\u0645\u0634\u062a\u0631\u0643\",\n  \"remove_memory\": \"\u0625\u0632\u0627\u0644\u0629 \u0627\u0644\u0630\u0627\u0643\u0631\u0629\",\n  \"remove_photo_from_memory\": \"\u0625\u0632\u0627\u0644\u0629 \u0627\u0644\u0635\u0648\u0631\u0629 \u0645\u0646 \u0647\u0630\u0647 \u0627\u0644\u0630\u0643\u0631\u0649\",\n  \"remove_tag\": \"\u0627\u0632\u0627\u0644\u0629 \u0639\u0644\u0627\u0645\u0629\",\n  \"remove_user\": \"\u0625\u0632\u0627\u0644\u0629 \u0627\u0644\u0645\u0633\u062a\u062e\u062f\u0645\",\n  \"removed_api_key\": \"\u062a\u0645 \u0625\u0632\u0627\u0629 \u0645\u0641\u062a\u0627\u062d API: \u202a\u202b{name}\",\n  \"removed_from_archive\": \"\u062a\u0645\u062a \u0625\u0632\u0627\u0644\u062a\u0647\u0627 \u0645\u0646 \u0627\u0644\u0623\u0631\u0634\u064a\u0641\",\n  \"removed_from_favorites\": \"\u062a\u0645\u062a \u0627\u0644\u0625\u0632\u0627\u0644\u0629 \u0645\u0646 \u0627\u0644\u0645\u0641\u0636\u0644\u0629\",\n  \"removed_from_favorites_count\": \"{count, plural, other {\u0623\u064f\u0632\u064a\u0644\u062a #}} \u0645\u0646 \u0627\u0644\u062a\u0641\u0636\u064a\u0644\u0627\u062a\",\n  \"removed_memory\": \"\u0627\u0644\u0630\u0627\u0643\u0631\u0629 \u0627\u0644\u0645\u062d\u0630\u0648\u0641\u0629\",\n  \"removed_tagged_assets\": \"\u062a\u0645\u062a \u0625\u0632\u0627\u0644\u0629 \u0627\u0644\u0639\u0644\u0627\u0645\u0629 \u0645\u0646 {count, plural, one {# \u0627\u0644\u0623\u0635\u0644} other {# \u0627\u0644\u0623\u0635\u0648\u0644}}\",\n  \"rename\": \"\u0625\u0639\u0627\u062f\u0629 \u062a\u0633\u0645\u064a\u0629\","
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "immich-009",
+      "file": "i18n/ar.json",
+      "line": 1845,
+      "cwe": "CWE-94",
+      "ruleId": "generic.unicode.security.bidi.contains-bidirectional-characters",
+      "code_snippet": "  \"search_filter_filename\": \"\u0628\u062d\u062b \u0628\u0627\u0633\u062a\u062e\u062f\u0627\u0645 \u0627\u0644\u0627\u0633\u0645\",\n  \"search_filter_location\": \"\u0627\u0644\u0645\u0648\u0642\u0639\",\n  \"search_filter_location_title\": \"\u0627\u062e\u062a\u0631 \u0627\u0644\u0645\u0648\u0642\u0639\",\n  \"search_filter_media_type\": \"\u0646\u0648\u0639 \u0627\u0644\u0648\u0633\u0627\u0626\u0637\",\n  \"search_filter_media_type_title\": \"\u0627\u062e\u062a\u0631 \u0646\u0648\u0639 \u0627\u0644\u0648\u0633\u0627\u0626\u0637\",\n  \"search_filter_people_title\": \"\u0627\u062e\u062a\u0631 \u0627\u0644\u0627\u0634\u062e\u0627\u0635\",\n  \"search_filter_star_rating\": \"\u062a\u0642\u064a\u064a\u0645 \u0627\u0644\u0646\u062c\u0648\u0645\",\n  \"search_filter_tags_title\": \"\u202a\u062a\u062d\u062f\u064a\u062f \u0627\u0644\u0639\u0644\u0627\u0645\u0627\u062a\",\n  \"search_for\": \"\u0627\u0644\u0628\u062d\u062b \u0639\u0646\",\n  \"search_for_existing_person\": \"\u0627\u0644\u0628\u062d\u062b \u0639\u0646 \u0634\u062e\u0635 \u0645\u0648\u062c\u0648\u062f\",\n  \"search_no_more_result\": \"\u0644\u0627 \u062a\u0648\u062c\u062f \u0646\u062a\u0627\u0626\u062c \u0627\u0636\u0627\u0641\u064a\u0629\",\n  \"search_no_people\": \"\u0644\u0627 \u064a\u0648\u062c\u062f \u0623\u0634\u062e\u0627\u0635\",\n  \"search_no_people_named\": \"\u0644\u0627 \u064a\u0648\u062c\u062f \u0623\u0634\u062e\u0627\u0635 \u0628\u0627\u0644\u0627\u0633\u0645 \\\"{name}\\\"\",\n  \"search_no_result\": \"\u0644\u0627 \u062a\u0648\u062c\u062f \u0646\u062a\u0627\u0626\u062c\u060c \u062d\u0627\u0648\u0644 \u0627\u0633\u062a\u062e\u062f\u0627\u0645 \u0645\u0635\u0637\u0644\u062d \u0628\u062d\u062b \u0645\u062e\u062a\u0644\u0641 \u0627\u0648 \u062a\u0631\u0643\u064a\u0628\u0629\",\n  \"search_options\": \"\u062e\u064a\u0627\u0631\u0627\u062a \u0627\u0644\u0628\u062d\u062b\",",
+      "subagent_a": {
+        "draft_label": "FP",
+        "confidence": "high",
+        "source_to_sink_summary": "Line 1845, search_filter_tags_title, contains U+202A LEFT-TO-RIGHT EMBEDDING at the start of an Arabic label. It is a direction mark in locale data. The string is not compiled or executed, so the bidirectional-character rule is a false alarm here.",
+        "code_snippet": "  \"search_filter_filename\": \"\u0628\u062d\u062b \u0628\u0627\u0633\u062a\u062e\u062f\u0627\u0645 \u0627\u0644\u0627\u0633\u0645\",\n  \"search_filter_location\": \"\u0627\u0644\u0645\u0648\u0642\u0639\",\n  \"search_filter_location_title\": \"\u0627\u062e\u062a\u0631 \u0627\u0644\u0645\u0648\u0642\u0639\",\n  \"search_filter_media_type\": \"\u0646\u0648\u0639 \u0627\u0644\u0648\u0633\u0627\u0626\u0637\",\n  \"search_filter_media_type_title\": \"\u0627\u062e\u062a\u0631 \u0646\u0648\u0639 \u0627\u0644\u0648\u0633\u0627\u0626\u0637\",\n  \"search_filter_people_title\": \"\u0627\u062e\u062a\u0631 \u0627\u0644\u0627\u0634\u062e\u0627\u0635\",\n  \"search_filter_star_rating\": \"\u062a\u0642\u064a\u064a\u0645 \u0627\u0644\u0646\u062c\u0648\u0645\",\n  \"search_filter_tags_title\": \"\u202a\u062a\u062d\u062f\u064a\u062f \u0627\u0644\u0639\u0644\u0627\u0645\u0627\u062a\",\n  \"search_for\": \"\u0627\u0644\u0628\u062d\u062b \u0639\u0646\",\n  \"search_for_existing_person\": \"\u0627\u0644\u0628\u062d\u062b \u0639\u0646 \u0634\u062e\u0635 \u0645\u0648\u062c\u0648\u062f\",\n  \"search_no_more_result\": \"\u0644\u0627 \u062a\u0648\u062c\u062f \u0646\u062a\u0627\u0626\u062c \u0627\u0636\u0627\u0641\u064a\u0629\",\n  \"search_no_people\": \"\u0644\u0627 \u064a\u0648\u062c\u062f \u0623\u0634\u062e\u0627\u0635\",\n  \"search_no_people_named\": \"\u0644\u0627 \u064a\u0648\u062c\u062f \u0623\u0634\u062e\u0627\u0635 \u0628\u0627\u0644\u0627\u0633\u0645 \\\"{name}\\\"\",\n  \"search_no_result\": \"\u0644\u0627 \u062a\u0648\u062c\u062f \u0646\u062a\u0627\u0626\u062c\u060c \u062d\u0627\u0648\u0644 \u0627\u0633\u062a\u062e\u062f\u0627\u0645 \u0645\u0635\u0637\u0644\u062d \u0628\u062d\u062b \u0645\u062e\u062a\u0644\u0641 \u0627\u0648 \u062a\u0631\u0643\u064a\u0628\u0629\",\n  \"search_options\": \"\u062e\u064a\u0627\u0631\u0627\u062a \u0627\u0644\u0628\u062d\u062b\","
+      },
+      "subagent_b": {
+        "draft_label": "FP",
+        "confidence": "high",
+        "source_to_sink_summary": "Line 1845 is the Arabic search_filter_tags_title value and starts its visible text with U+202A (left-to-right embedding). The character only affects how the translation is displayed. The JSON file is not an execution sink, and no application function on this line interpolates the mark into generated code.",
+        "code_snippet": "  \"search_filter_location\": \"\u0627\u0644\u0645\u0648\u0642\u0639\",\n  \"search_filter_location_title\": \"\u0627\u062e\u062a\u0631 \u0627\u0644\u0645\u0648\u0642\u0639\",\n  \"search_filter_media_type\": \"\u0646\u0648\u0639 \u0627\u0644\u0648\u0633\u0627\u0626\u0637\",\n  \"search_filter_media_type_title\": \"\u0627\u062e\u062a\u0631 \u0646\u0648\u0639 \u0627\u0644\u0648\u0633\u0627\u0626\u0637\",\n  \"search_filter_people_title\": \"\u0627\u062e\u062a\u0631 \u0627\u0644\u0627\u0634\u062e\u0627\u0635\",\n  \"search_filter_star_rating\": \"\u062a\u0642\u064a\u064a\u0645 \u0627\u0644\u0646\u062c\u0648\u0645\",\n  \"search_filter_tags_title\": \"\u202a\u062a\u062d\u062f\u064a\u062f \u0627\u0644\u0639\u0644\u0627\u0645\u0627\u062a\",\n  \"search_for\": \"\u0627\u0644\u0628\u062d\u062b \u0639\u0646\",\n  \"search_for_existing_person\": \"\u0627\u0644\u0628\u062d\u062b \u0639\u0646 \u0634\u062e\u0635 \u0645\u0648\u062c\u0648\u062f\",\n  \"search_no_more_result\": \"\u0644\u0627 \u062a\u0648\u062c\u062f \u0646\u062a\u0627\u0626\u062c \u0627\u0636\u0627\u0641\u064a\u0629\",\n  \"search_no_people\": \"\u0644\u0627 \u064a\u0648\u062c\u062f \u0623\u0634\u062e\u0627\u0635\",\n  \"search_no_people_named\": \"\u0644\u0627 \u064a\u0648\u062c\u062f \u0623\u0634\u062e\u0627\u0635 \u0628\u0627\u0644\u0627\u0633\u0645 \\\"{name}\\\"\",\n  \"search_no_result\": \"\u0644\u0627 \u062a\u0648\u062c\u062f \u0646\u062a\u0627\u0626\u062c\u060c \u062d\u0627\u0648\u0644 \u0627\u0633\u062a\u062e\u062f\u0627\u0645 \u0645\u0635\u0637\u0644\u062d \u0628\u062d\u062b \u0645\u062e\u062a\u0644\u0641 \u0627\u0648 \u062a\u0631\u0643\u064a\u0628\u0629\","
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "immich-010",
+      "file": "i18n/he.json",
+      "line": 441,
+      "cwe": "CWE-94",
+      "ruleId": "generic.unicode.security.bidi.contains-bidirectional-characters",
+      "code_snippet": "    \"transcoding_policy\": \"\u05de\u05d3\u05d9\u05e0\u05d9\u05d5\u05ea \u05d4\u05de\u05e8\u05d4\",\n    \"transcoding_policy_description\": \"\u05d4\u05d2\u05d3\u05e8 \u05de\u05ea\u05d9 \u05e1\u05e8\u05d8\u05d5\u05df \u05d9\u05e2\u05d1\u05d5\u05e8 \u05d4\u05de\u05e8\u05ea \u05e7\u05d9\u05d3\u05d5\u05d3\",\n    \"transcoding_preferred_hardware_device\": \"\u05de\u05db\u05e9\u05d9\u05e8 \u05d7\u05d5\u05de\u05e8\u05d4 \u05de\u05d5\u05e2\u05d3\u05e3\",\n    \"transcoding_preferred_hardware_device_description\": \"\u05d7\u05dc \u05e8\u05e7 \u05e2\u05dc VAAPI \u05d5-QSV. \u05de\u05d2\u05d3\u05d9\u05e8 \u05d0\u05ea \u05e6\u05d5\u05de\u05ea \u05d4-dri \u05d4\u05de\u05e9\u05de\u05e9 \u05dc\u05d4\u05de\u05e8\u05ea \u05e7\u05d9\u05d3\u05d5\u05d3 \u05e9\u05dc \u05d7\u05d5\u05de\u05e8\u05d4.\",\n    \"transcoding_preset_preset\": \"\u05d4\u05d2\u05d3\u05e8\u05d5\u05ea \u05e7\u05d1\u05d5\u05e2\u05d5\u05ea \u05de\u05e8\u05d0\u05e9 (-preset)\",\n    \"transcoding_preset_preset_description\": \"\u05de\u05d4\u05d9\u05e8\u05d5\u05ea \u05d3\u05d7\u05d9\u05e1\u05d4. \u05d4\u05d2\u05d3\u05e8\u05d5\u05ea \u05e7\u05d1\u05d5\u05e2\u05d5\u05ea \u05de\u05e8\u05d0\u05e9 \u05d0\u05d9\u05d8\u05d9\u05d5\u05ea \u05d9\u05d5\u05ea\u05e8 \u05de\u05d9\u05d9\u05e6\u05e8\u05d5\u05ea \u05e7\u05d1\u05e6\u05d9\u05dd \u05e7\u05d8\u05e0\u05d9\u05dd \u05d9\u05d5\u05ea\u05e8, \u05d5\u05de\u05d2\u05d1\u05d9\u05e8\u05d5\u05ea \u05d0\u05ea \u05d4\u05d0\u05d9\u05db\u05d5\u05ea \u05db\u05d0\u05e9\u05e8 \u05de\u05db\u05d5\u05d5\u05e0\u05d9\u05dd \u05dc\u05e7\u05e6\u05d1 \u05e1\u05d9\u05d1\u05d9\u05d5\u05ea \u05de\u05e1\u05d5\u05d9\u05dd. VP9 \u05de\u05ea\u05e2\u05dc\u05dd \u05de\u05de\u05d4\u05d9\u05e8\u05d5\u05d9\u05d5\u05ea \u05de\u05e2\u05dc '\u05de\u05d4\u05d9\u05e8 \u05d9\u05d5\u05ea\u05e8'.\",\n    \"transcoding_realtime\": \"\u05e7\u05d9\u05d3\u05d5\u05d3 \u05d1\u05d6\u05de\u05df \u05d0\u05de\u05ea [\u05e0\u05d9\u05e1\u05d9\u05d5\u05e0\u05d9]\",\n    \"transcoding_realtime_description\": \"\u05d0\u05e4\u05e9\u05e8 \u05e7\u05d9\u05d3\u05d5\u05d3 \u05d1\u05d6\u05de\u05df \u05d0\u05de\u05ea \u05d1\u05d6\u05de\u05df \u05e9\u05d4\u05e1\u05e8\u05d8\u05d5\u05df \u05de\u05e9\u05d5\u05d3\u05e8\u202e. \u05de\u05d0\u05e4\u05e9\u05e8 \u05d4\u05d7\u05dc\u05e4\u05ea \u05d0\u05d9\u05db\u05d5\u05ea, \u05d0\u05da \u05e2\u05dc\u05d5\u05dc \u05dc\u05d2\u05e8\u05d5\u05dd \u05dc\u05d4\u05e9\u05d4\u05d9\u05d5\u05ea \u05d5\u05d2\u05de\u05d2\u05d5\u05de\u05d9\u05dd \u05d1\u05d4\u05ea\u05d0\u05dd \u05dc\u05d9\u05db\u05d5\u05dc\u05d5\u05ea \u05d4\u05e9\u05e8\u05ea.\",\n    \"transcoding_realtime_enabled\": \"\u05d4\u05e4\u05e2\u05dc \u05e7\u05d9\u05d3\u05d5\u05d3 \u05d1\u05d6\u05de\u05df \u05d0\u05de\u05ea\",\n    \"transcoding_realtime_enabled_description\": \"\u05d0\u05dd \u05d0\u05e4\u05e9\u05e8\u05d5\u05ea \u05d6\u05d5 \u05de\u05d5\u05e9\u05d1\u05ea\u05ea, \u05d4\u05e9\u05e8\u05ea \u05d9\u05e1\u05e8\u05d1 \u05dc\u05d4\u05ea\u05d7\u05d9\u05dc \u05d4\u05e4\u05e2\u05dc\u05d5\u05ea \u05d7\u05d3\u05e9\u05d5\u05ea \u05e9\u05dc \u05d4\u05de\u05e8\u05d4 \u05d1\u05d6\u05de\u05df \u05d0\u05de\u05ea.\",\n    \"transcoding_realtime_resolutions\": \"\u05e8\u05d6\u05d5\u05dc\u05d5\u05e6\u05d9\u05d5\u05ea\",\n    \"transcoding_realtime_resolutions_description\": \"\u05d4\u05e8\u05d6\u05d5\u05dc\u05d5\u05e6\u05d9\u05d5\u05ea \u05d4\u05d6\u05de\u05d9\u05e0\u05d5\u05ea \u05dc\u05d4\u05de\u05e8\u05d4 \u05d1\u05d6\u05de\u05df \u05d0\u05de\u05ea. \u05e8\u05d6\u05d5\u05dc\u05d5\u05e6\u05d9\u05d5\u05ea \u05d2\u05d1\u05d5\u05d4\u05d5\u05ea \u05d9\u05d5\u05ea\u05e8 \u05e2\u05dc\u05d5\u05dc\u05d5\u05ea \u05dc\u05d2\u05e8\u05d5\u05dd \u05dc\u05d1\u05e2\u05d9\u05d5\u05ea \u05d1\u05e0\u05d9\u05d2\u05d5\u05df \u05d0\u05dd \u05d4\u05e9\u05e8\u05ea \u05d0\u05d9\u05e0\u05d5 \u05de\u05e1\u05d5\u05d2\u05dc \u05dc\u05d1\u05e6\u05e2 \u05d0\u05ea \u05d4\u05d4\u05de\u05e8\u05d4 \u05d1\u05de\u05d4\u05d9\u05e8\u05d5\u05ea \u05de\u05e1\u05e4\u05e7\u05ea.\",\n    \"transcoding_realtime_video_codecs\": \"\u05de\u05e7\u05d5\u05d3\u05d3\u05d9 \u05d5\u05d9\u05d3\u05d0\u05d5\",\n    \"transcoding_realtime_video_codecs_description\": \"\u05de\u05e7\u05d5\u05d3\u05d3\u05d9 \u05d4\u05d5\u05d5\u05d9\u05d3\u05d0\u05d5 \u05d4\u05d6\u05de\u05d9\u05e0\u05d9\u05dd \u05dc\u05d8\u05e8\u05e0\u05e1\u05e7\u05d5\u05d3\u05d9\u05e0\u05d2 \u05d1\u05d6\u05de\u05df \u05d0\u05de\u05ea. \u05d9\u05d9\u05e9\u05d5\u05de\u05d9 \u05d4\u05e7\u05e6\u05d4 \u05d9\u05d1\u05d7\u05e8\u05d5 \u05d1\u05de\u05d4\u05dc\u05da \u05d4\u05d4\u05e4\u05e2\u05dc\u05d4 \u05d0\u05ea \u05d4\u05d0\u05e4\u05e9\u05e8\u05d5\u05ea \u05d4\u05d8\u05d5\u05d1\u05d4 \u05d1\u05d9\u05d5\u05ea\u05e8 \u05e9\u05d1\u05d4 \u05d4\u05dd \u05ea\u05d5\u05de\u05db\u05d9\u05dd. AV1 \u05d9\u05e2\u05d9\u05dc \u05d9\u05d5\u05ea\u05e8 \u05de\u05beHEVC, \u05d0\u05e9\u05e8 \u05d9\u05e2\u05d9\u05dc \u05d9\u05d5\u05ea\u05e8 \u05de\u05beH.264. \u05d1\u05e2\u05ea \u05e9\u05d9\u05de\u05d5\u05e9 \u05d1\u05d4\u05d0\u05e6\u05ea \u05d7\u05d5\u05de\u05e8\u05d4, \u05d9\u05e9 \u05dc\u05d1\u05d7\u05d5\u05e8 \u05e8\u05e7 \u05d0\u05ea \u05d4\u05de\u05e7\u05d5\u05d3\u05d3\u05d9\u05dd \u05e9\u05d1\u05d4\u05dd \u05de\u05d0\u05d9\u05e5 \u05d4\u05d7\u05d5\u05de\u05e8\u05d4 \u05de\u05e1\u05d5\u05d2\u05dc \u05dc\u05d1\u05e6\u05e2 \u05e7\u05d9\u05d3\u05d5\u05d3. \u05d1\u05e2\u05ea \u05e9\u05d9\u05de\u05d5\u05e9 \u05d1\u05d8\u05e8\u05e0\u05e1\u05e7\u05d5\u05d3\u05d9\u05e0\u05d2 \u05d1\u05d0\u05de\u05e6\u05e2\u05d5\u05ea \u05ea\u05d5\u05db\u05e0\u05d4, \u05d9\u05e9 \u05dc\u05e9\u05d9\u05dd \u05dc\u05d1 \u05e9\u05beH.264 \u05de\u05d4\u05d9\u05e8 \u05d9\u05d5\u05ea\u05e8 \u05de\u05beAV1, \u05d0\u05e9\u05e8 \u05de\u05d4\u05d9\u05e8 \u05d9\u05d5\u05ea\u05e8 \u05de\u05beHEVC.\",\n    \"transcoding_reference_frames\": \"\u05e4\u05e8\u05d9\u05d9\u05de\u05d9\u05dd \u05dc\u05d9\u05d9\u05d7\u05d5\u05e1\",",
+      "subagent_a": {
+        "draft_label": "Info",
+        "confidence": "medium",
+        "source_to_sink_summary": "Line 441, transcoding_realtime_description, contains U+202E RIGHT-TO-LEFT OVERRIDE in a Hebrew settings sentence. When the string is rendered, that override can visually reorder the following clause, which is a display-spoofing smell in translator content. The value is not parsed as code and there is no injection sink, so this is a best-practice note rather than an exploit.",
+        "code_snippet": "    \"transcoding_policy\": \"\u05de\u05d3\u05d9\u05e0\u05d9\u05d5\u05ea \u05d4\u05de\u05e8\u05d4\",\n    \"transcoding_policy_description\": \"\u05d4\u05d2\u05d3\u05e8 \u05de\u05ea\u05d9 \u05e1\u05e8\u05d8\u05d5\u05df \u05d9\u05e2\u05d1\u05d5\u05e8 \u05d4\u05de\u05e8\u05ea \u05e7\u05d9\u05d3\u05d5\u05d3\",\n    \"transcoding_preferred_hardware_device\": \"\u05de\u05db\u05e9\u05d9\u05e8 \u05d7\u05d5\u05de\u05e8\u05d4 \u05de\u05d5\u05e2\u05d3\u05e3\",\n    \"transcoding_preferred_hardware_device_description\": \"\u05d7\u05dc \u05e8\u05e7 \u05e2\u05dc VAAPI \u05d5-QSV. \u05de\u05d2\u05d3\u05d9\u05e8 \u05d0\u05ea \u05e6\u05d5\u05de\u05ea \u05d4-dri \u05d4\u05de\u05e9\u05de\u05e9 \u05dc\u05d4\u05de\u05e8\u05ea \u05e7\u05d9\u05d3\u05d5\u05d3 \u05e9\u05dc \u05d7\u05d5\u05de\u05e8\u05d4.\",\n    \"transcoding_preset_preset\": \"\u05d4\u05d2\u05d3\u05e8\u05d5\u05ea \u05e7\u05d1\u05d5\u05e2\u05d5\u05ea \u05de\u05e8\u05d0\u05e9 (-preset)\",\n    \"transcoding_preset_preset_description\": \"\u05de\u05d4\u05d9\u05e8\u05d5\u05ea \u05d3\u05d7\u05d9\u05e1\u05d4. \u05d4\u05d2\u05d3\u05e8\u05d5\u05ea \u05e7\u05d1\u05d5\u05e2\u05d5\u05ea \u05de\u05e8\u05d0\u05e9 \u05d0\u05d9\u05d8\u05d9\u05d5\u05ea \u05d9\u05d5\u05ea\u05e8 \u05de\u05d9\u05d9\u05e6\u05e8\u05d5\u05ea \u05e7\u05d1\u05e6\u05d9\u05dd \u05e7\u05d8\u05e0\u05d9\u05dd \u05d9\u05d5\u05ea\u05e8, \u05d5\u05de\u05d2\u05d1\u05d9\u05e8\u05d5\u05ea \u05d0\u05ea \u05d4\u05d0\u05d9\u05db\u05d5\u05ea \u05db\u05d0\u05e9\u05e8 \u05de\u05db\u05d5\u05d5\u05e0\u05d9\u05dd \u05dc\u05e7\u05e6\u05d1 \u05e1\u05d9\u05d1\u05d9\u05d5\u05ea \u05de\u05e1\u05d5\u05d9\u05dd. VP9 \u05de\u05ea\u05e2\u05dc\u05dd \u05de\u05de\u05d4\u05d9\u05e8\u05d5\u05d9\u05d5\u05ea \u05de\u05e2\u05dc '\u05de\u05d4\u05d9\u05e8 \u05d9\u05d5\u05ea\u05e8'.\",\n    \"transcoding_realtime\": \"\u05e7\u05d9\u05d3\u05d5\u05d3 \u05d1\u05d6\u05de\u05df \u05d0\u05de\u05ea [\u05e0\u05d9\u05e1\u05d9\u05d5\u05e0\u05d9]\",\n    \"transcoding_realtime_description\": \"\u05d0\u05e4\u05e9\u05e8 \u05e7\u05d9\u05d3\u05d5\u05d3 \u05d1\u05d6\u05de\u05df \u05d0\u05de\u05ea \u05d1\u05d6\u05de\u05df \u05e9\u05d4\u05e1\u05e8\u05d8\u05d5\u05df \u05de\u05e9\u05d5\u05d3\u05e8\u202e. \u05de\u05d0\u05e4\u05e9\u05e8 \u05d4\u05d7\u05dc\u05e4\u05ea \u05d0\u05d9\u05db\u05d5\u05ea, \u05d0\u05da \u05e2\u05dc\u05d5\u05dc \u05dc\u05d2\u05e8\u05d5\u05dd \u05dc\u05d4\u05e9\u05d4\u05d9\u05d5\u05ea \u05d5\u05d2\u05de\u05d2\u05d5\u05de\u05d9\u05dd \u05d1\u05d4\u05ea\u05d0\u05dd \u05dc\u05d9\u05db\u05d5\u05dc\u05d5\u05ea \u05d4\u05e9\u05e8\u05ea.\",\n    \"transcoding_realtime_enabled\": \"\u05d4\u05e4\u05e2\u05dc \u05e7\u05d9\u05d3\u05d5\u05d3 \u05d1\u05d6\u05de\u05df \u05d0\u05de\u05ea\",\n    \"transcoding_realtime_enabled_description\": \"\u05d0\u05dd \u05d0\u05e4\u05e9\u05e8\u05d5\u05ea \u05d6\u05d5 \u05de\u05d5\u05e9\u05d1\u05ea\u05ea, \u05d4\u05e9\u05e8\u05ea \u05d9\u05e1\u05e8\u05d1 \u05dc\u05d4\u05ea\u05d7\u05d9\u05dc \u05d4\u05e4\u05e2\u05dc\u05d5\u05ea \u05d7\u05d3\u05e9\u05d5\u05ea \u05e9\u05dc \u05d4\u05de\u05e8\u05d4 \u05d1\u05d6\u05de\u05df \u05d0\u05de\u05ea.\",\n    \"transcoding_realtime_resolutions\": \"\u05e8\u05d6\u05d5\u05dc\u05d5\u05e6\u05d9\u05d5\u05ea\",\n    \"transcoding_realtime_resolutions_description\": \"\u05d4\u05e8\u05d6\u05d5\u05dc\u05d5\u05e6\u05d9\u05d5\u05ea \u05d4\u05d6\u05de\u05d9\u05e0\u05d5\u05ea \u05dc\u05d4\u05de\u05e8\u05d4 \u05d1\u05d6\u05de\u05df \u05d0\u05de\u05ea. \u05e8\u05d6\u05d5\u05dc\u05d5\u05e6\u05d9\u05d5\u05ea \u05d2\u05d1\u05d5\u05d4\u05d5\u05ea \u05d9\u05d5\u05ea\u05e8 \u05e2\u05dc\u05d5\u05dc\u05d5\u05ea \u05dc\u05d2\u05e8\u05d5\u05dd \u05dc\u05d1\u05e2\u05d9\u05d5\u05ea \u05d1\u05e0\u05d9\u05d2\u05d5\u05df \u05d0\u05dd \u05d4\u05e9\u05e8\u05ea \u05d0\u05d9\u05e0\u05d5 \u05de\u05e1\u05d5\u05d2\u05dc \u05dc\u05d1\u05e6\u05e2 \u05d0\u05ea \u05d4\u05d4\u05de\u05e8\u05d4 \u05d1\u05de\u05d4\u05d9\u05e8\u05d5\u05ea \u05de\u05e1\u05e4\u05e7\u05ea.\",\n    \"transcoding_realtime_video_codecs\": \"\u05de\u05e7\u05d5\u05d3\u05d3\u05d9 \u05d5\u05d9\u05d3\u05d0\u05d5\",\n    \"transcoding_realtime_video_codecs_description\": \"\u05de\u05e7\u05d5\u05d3\u05d3\u05d9 \u05d4\u05d5\u05d5\u05d9\u05d3\u05d0\u05d5 \u05d4\u05d6\u05de\u05d9\u05e0\u05d9\u05dd \u05dc\u05d8\u05e8\u05e0\u05e1\u05e7\u05d5\u05d3\u05d9\u05e0\u05d2 \u05d1\u05d6\u05de\u05df \u05d0\u05de\u05ea. \u05d9\u05d9\u05e9\u05d5\u05de\u05d9 \u05d4\u05e7\u05e6\u05d4 \u05d9\u05d1\u05d7\u05e8\u05d5 \u05d1\u05de\u05d4\u05dc\u05da \u05d4\u05d4\u05e4\u05e2\u05dc\u05d4 \u05d0\u05ea \u05d4\u05d0\u05e4\u05e9\u05e8\u05d5\u05ea \u05d4\u05d8\u05d5\u05d1\u05d4 \u05d1\u05d9\u05d5\u05ea\u05e8 \u05e9\u05d1\u05d4 \u05d4\u05dd \u05ea\u05d5\u05de\u05db\u05d9\u05dd. AV1 \u05d9\u05e2\u05d9\u05dc \u05d9\u05d5\u05ea\u05e8 \u05de\u05beHEVC, \u05d0\u05e9\u05e8 \u05d9\u05e2\u05d9\u05dc \u05d9\u05d5\u05ea\u05e8 \u05de\u05beH.264. \u05d1\u05e2\u05ea \u05e9\u05d9\u05de\u05d5\u05e9 \u05d1\u05d4\u05d0\u05e6\u05ea \u05d7\u05d5\u05de\u05e8\u05d4, \u05d9\u05e9 \u05dc\u05d1\u05d7\u05d5\u05e8 \u05e8\u05e7 \u05d0\u05ea \u05d4\u05de\u05e7\u05d5\u05d3\u05d3\u05d9\u05dd \u05e9\u05d1\u05d4\u05dd \u05de\u05d0\u05d9\u05e5 \u05d4\u05d7\u05d5\u05de\u05e8\u05d4 \u05de\u05e1\u05d5\u05d2\u05dc \u05dc\u05d1\u05e6\u05e2 \u05e7\u05d9\u05d3\u05d5\u05d3. \u05d1\u05e2\u05ea \u05e9\u05d9\u05de\u05d5\u05e9 \u05d1\u05d8\u05e8\u05e0\u05e1\u05e7\u05d5\u05d3\u05d9\u05e0\u05d2 \u05d1\u05d0\u05de\u05e6\u05e2\u05d5\u05ea \u05ea\u05d5\u05db\u05e0\u05d4, \u05d9\u05e9 \u05dc\u05e9\u05d9\u05dd \u05dc\u05d1 \u05e9\u05beH.264 \u05de\u05d4\u05d9\u05e8 \u05d9\u05d5\u05ea\u05e8 \u05de\u05beAV1, \u05d0\u05e9\u05e8 \u05de\u05d4\u05d9\u05e8 \u05d9\u05d5\u05ea\u05e8 \u05de\u05beHEVC.\",\n    \"transcoding_reference_frames\": \"\u05e4\u05e8\u05d9\u05d9\u05de\u05d9\u05dd \u05dc\u05d9\u05d9\u05d7\u05d5\u05e1\","
+      },
+      "subagent_b": {
+        "draft_label": "FP",
+        "confidence": "high",
+        "source_to_sink_summary": "Line 441 of i18n/he.json is transcoding_realtime_description and contains U+202E (right-to-left override) before the sentence punctuation. The override can change visual order inside this Hebrew string, but the file is a translation catalog, not source that a compiler executes. No function reads this line as code or as a command.",
+        "code_snippet": "    \"transcoding_policy_description\": \"\u05d4\u05d2\u05d3\u05e8 \u05de\u05ea\u05d9 \u05e1\u05e8\u05d8\u05d5\u05df \u05d9\u05e2\u05d1\u05d5\u05e8 \u05d4\u05de\u05e8\u05ea \u05e7\u05d9\u05d3\u05d5\u05d3\",\n    \"transcoding_preferred_hardware_device\": \"\u05de\u05db\u05e9\u05d9\u05e8 \u05d7\u05d5\u05de\u05e8\u05d4 \u05de\u05d5\u05e2\u05d3\u05e3\",\n    \"transcoding_preferred_hardware_device_description\": \"\u05d7\u05dc \u05e8\u05e7 \u05e2\u05dc VAAPI \u05d5-QSV. \u05de\u05d2\u05d3\u05d9\u05e8 \u05d0\u05ea \u05e6\u05d5\u05de\u05ea \u05d4-dri \u05d4\u05de\u05e9\u05de\u05e9 \u05dc\u05d4\u05de\u05e8\u05ea \u05e7\u05d9\u05d3\u05d5\u05d3 \u05e9\u05dc \u05d7\u05d5\u05de\u05e8\u05d4.\",\n    \"transcoding_preset_preset\": \"\u05d4\u05d2\u05d3\u05e8\u05d5\u05ea \u05e7\u05d1\u05d5\u05e2\u05d5\u05ea \u05de\u05e8\u05d0\u05e9 (-preset)\",\n    \"transcoding_preset_preset_description\": \"\u05de\u05d4\u05d9\u05e8\u05d5\u05ea \u05d3\u05d7\u05d9\u05e1\u05d4. \u05d4\u05d2\u05d3\u05e8\u05d5\u05ea \u05e7\u05d1\u05d5\u05e2\u05d5\u05ea \u05de\u05e8\u05d0\u05e9 \u05d0\u05d9\u05d8\u05d9\u05d5\u05ea \u05d9\u05d5\u05ea\u05e8 \u05de\u05d9\u05d9\u05e6\u05e8\u05d5\u05ea \u05e7\u05d1\u05e6\u05d9\u05dd \u05e7\u05d8\u05e0\u05d9\u05dd \u05d9\u05d5\u05ea\u05e8, \u05d5\u05de\u05d2\u05d1\u05d9\u05e8\u05d5\u05ea \u05d0\u05ea \u05d4\u05d0\u05d9\u05db\u05d5\u05ea \u05db\u05d0\u05e9\u05e8 \u05de\u05db\u05d5\u05d5\u05e0\u05d9\u05dd \u05dc\u05e7\u05e6\u05d1 \u05e1\u05d9\u05d1\u05d9\u05d5\u05ea \u05de\u05e1\u05d5\u05d9\u05dd. VP9 \u05de\u05ea\u05e2\u05dc\u05dd \u05de\u05de\u05d4\u05d9\u05e8\u05d5\u05d9\u05d5\u05ea \u05de\u05e2\u05dc '\u05de\u05d4\u05d9\u05e8 \u05d9\u05d5\u05ea\u05e8'.\",\n    \"transcoding_realtime\": \"\u05e7\u05d9\u05d3\u05d5\u05d3 \u05d1\u05d6\u05de\u05df \u05d0\u05de\u05ea [\u05e0\u05d9\u05e1\u05d9\u05d5\u05e0\u05d9]\",\n    \"transcoding_realtime_description\": \"\u05d0\u05e4\u05e9\u05e8 \u05e7\u05d9\u05d3\u05d5\u05d3 \u05d1\u05d6\u05de\u05df \u05d0\u05de\u05ea \u05d1\u05d6\u05de\u05df \u05e9\u05d4\u05e1\u05e8\u05d8\u05d5\u05df \u05de\u05e9\u05d5\u05d3\u05e8\u202e. \u05de\u05d0\u05e4\u05e9\u05e8 \u05d4\u05d7\u05dc\u05e4\u05ea \u05d0\u05d9\u05db\u05d5\u05ea, \u05d0\u05da \u05e2\u05dc\u05d5\u05dc \u05dc\u05d2\u05e8\u05d5\u05dd \u05dc\u05d4\u05e9\u05d4\u05d9\u05d5\u05ea \u05d5\u05d2\u05de\u05d2\u05d5\u05de\u05d9\u05dd \u05d1\u05d4\u05ea\u05d0\u05dd \u05dc\u05d9\u05db\u05d5\u05dc\u05d5\u05ea \u05d4\u05e9\u05e8\u05ea.\",\n    \"transcoding_realtime_enabled\": \"\u05d4\u05e4\u05e2\u05dc \u05e7\u05d9\u05d3\u05d5\u05d3 \u05d1\u05d6\u05de\u05df \u05d0\u05de\u05ea\",\n    \"transcoding_realtime_enabled_description\": \"\u05d0\u05dd \u05d0\u05e4\u05e9\u05e8\u05d5\u05ea \u05d6\u05d5 \u05de\u05d5\u05e9\u05d1\u05ea\u05ea, \u05d4\u05e9\u05e8\u05ea \u05d9\u05e1\u05e8\u05d1 \u05dc\u05d4\u05ea\u05d7\u05d9\u05dc \u05d4\u05e4\u05e2\u05dc\u05d5\u05ea \u05d7\u05d3\u05e9\u05d5\u05ea \u05e9\u05dc \u05d4\u05de\u05e8\u05d4 \u05d1\u05d6\u05de\u05df \u05d0\u05de\u05ea.\",\n    \"transcoding_realtime_resolutions\": \"\u05e8\u05d6\u05d5\u05dc\u05d5\u05e6\u05d9\u05d5\u05ea\",\n    \"transcoding_realtime_resolutions_description\": \"\u05d4\u05e8\u05d6\u05d5\u05dc\u05d5\u05e6\u05d9\u05d5\u05ea \u05d4\u05d6\u05de\u05d9\u05e0\u05d5\u05ea \u05dc\u05d4\u05de\u05e8\u05d4 \u05d1\u05d6\u05de\u05df \u05d0\u05de\u05ea. \u05e8\u05d6\u05d5\u05dc\u05d5\u05e6\u05d9\u05d5\u05ea \u05d2\u05d1\u05d5\u05d4\u05d5\u05ea \u05d9\u05d5\u05ea\u05e8 \u05e2\u05dc\u05d5\u05dc\u05d5\u05ea \u05dc\u05d2\u05e8\u05d5\u05dd \u05dc\u05d1\u05e2\u05d9\u05d5\u05ea \u05d1\u05e0\u05d9\u05d2\u05d5\u05df \u05d0\u05dd \u05d4\u05e9\u05e8\u05ea \u05d0\u05d9\u05e0\u05d5 \u05de\u05e1\u05d5\u05d2\u05dc \u05dc\u05d1\u05e6\u05e2 \u05d0\u05ea \u05d4\u05d4\u05de\u05e8\u05d4 \u05d1\u05de\u05d4\u05d9\u05e8\u05d5\u05ea \u05de\u05e1\u05e4\u05e7\u05ea.\",\n    \"transcoding_realtime_video_codecs\": \"\u05de\u05e7\u05d5\u05d3\u05d3\u05d9 \u05d5\u05d9\u05d3\u05d0\u05d5\",\n    \"transcoding_realtime_video_codecs_description\": \"\u05de\u05e7\u05d5\u05d3\u05d3\u05d9 \u05d4\u05d5\u05d5\u05d9\u05d3\u05d0\u05d5 \u05d4\u05d6\u05de\u05d9\u05e0\u05d9\u05dd \u05dc\u05d8\u05e8\u05e0\u05e1\u05e7\u05d5\u05d3\u05d9\u05e0\u05d2 \u05d1\u05d6\u05de\u05df \u05d0\u05de\u05ea. \u05d9\u05d9\u05e9\u05d5\u05de\u05d9 \u05d4\u05e7\u05e6\u05d4 \u05d9\u05d1\u05d7\u05e8\u05d5 \u05d1\u05de\u05d4\u05dc\u05da \u05d4\u05d4\u05e4\u05e2\u05dc\u05d4 \u05d0\u05ea \u05d4\u05d0\u05e4\u05e9\u05e8\u05d5\u05ea \u05d4\u05d8\u05d5\u05d1\u05d4 \u05d1\u05d9\u05d5\u05ea\u05e8 \u05e9\u05d1\u05d4 \u05d4\u05dd \u05ea\u05d5\u05de\u05db\u05d9\u05dd. AV1 \u05d9\u05e2\u05d9\u05dc \u05d9\u05d5\u05ea\u05e8 \u05de\u05beHEVC, \u05d0\u05e9\u05e8 \u05d9\u05e2\u05d9\u05dc \u05d9\u05d5\u05ea\u05e8 \u05de\u05beH.264. \u05d1\u05e2\u05ea \u05e9\u05d9\u05de\u05d5\u05e9 \u05d1\u05d4\u05d0\u05e6\u05ea \u05d7\u05d5\u05de\u05e8\u05d4, \u05d9\u05e9 \u05dc\u05d1\u05d7\u05d5\u05e8 \u05e8\u05e7 \u05d0\u05ea \u05d4\u05de\u05e7\u05d5\u05d3\u05d3\u05d9\u05dd \u05e9\u05d1\u05d4\u05dd \u05de\u05d0\u05d9\u05e5 \u05d4\u05d7\u05d5\u05de\u05e8\u05d4 \u05de\u05e1\u05d5\u05d2\u05dc \u05dc\u05d1\u05e6\u05e2 \u05e7\u05d9\u05d3\u05d5\u05d3. \u05d1\u05e2\u05ea \u05e9\u05d9\u05de\u05d5\u05e9 \u05d1\u05d8\u05e8\u05e0\u05e1\u05e7\u05d5\u05d3\u05d9\u05e0\u05d2 \u05d1\u05d0\u05de\u05e6\u05e2\u05d5\u05ea \u05ea\u05d5\u05db\u05e0\u05d4, \u05d9\u05e9 \u05dc\u05e9\u05d9\u05dd \u05dc\u05d1 \u05e9\u05beH.264 \u05de\u05d4\u05d9\u05e8 \u05d9\u05d5\u05ea\u05e8 \u05de\u05beAV1, \u05d0\u05e9\u05e8 \u05de\u05d4\u05d9\u05e8 \u05d9\u05d5\u05ea\u05e8 \u05de\u05beHEVC.\","
+      },
+      "agreement_status": "DISAGREE \u2014 PRIORITY HUMAN REVIEW",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "immich-011",
+      "file": "i18n/he.json",
+      "line": 1280,
+      "cwe": "CWE-94",
+      "ruleId": "generic.unicode.security.bidi.contains-bidirectional-characters",
+      "code_snippet": "  \"keep_on_device\": \"\u05e9\u05de\u05d5\u05e8 \u05d1\u05de\u05db\u05e9\u05d9\u05e8\",\n  \"keep_on_device_hint\": \"\u05d1\u05d7\u05e8 \u05e4\u05e8\u05d9\u05d8\u05d9\u05dd \u05dc\u05e9\u05de\u05d9\u05e8\u05d4 \u05d1\u05de\u05db\u05e9\u05d9\u05e8 \u05d6\u05d4\",\n  \"keep_this_delete_others\": \"\u05e9\u05de\u05d5\u05e8 \u05e2\u05dc \u05d6\u05d4, \u05de\u05d7\u05e7 \u05d0\u05d7\u05e8\u05d9\u05dd\",\n  \"keeping\": \"\u05e9\u05d5\u05de\u05e8: {items}\",\n  \"kept_this_deleted_others\": \"\u05ea\u05de\u05d5\u05e0\u05d4 \u05d6\u05d5 \u05e0\u05e9\u05de\u05e8\u05d4 \u05d5\u05e0\u05de\u05d7\u05e7\u05d5 {count, plural, one {\u05ea\u05de\u05d5\u05e0\u05d4 #} other {# \u05ea\u05de\u05d5\u05e0\u05d5\u05ea}}\",\n  \"keyboard_shortcuts\": \"\u05e7\u05d9\u05e6\u05d5\u05e8\u05d9 \u05de\u05e7\u05dc\u05d3\u05ea\",\n  \"language\": \"\u05e9\u05e4\u05d4\",\n  \"language_no_results_subtitle\": \"\u05e0\u05e1\u05d4 \u05dc\u05e9\u05e0\u05d5\u05ea \u05d0\u05ea \u202a\u05de\u05d5\u05e0\u05d7 \u05d4\u05d7\u05d9\u05e4\u05d5\u05e9 \u05e9\u05dc\u05da\",\n  \"language_no_results_title\": \"\u05dc\u05d0 \u05e0\u05de\u05e6\u05d0\u05d4 \u05e9\u05e4\u05d4\",\n  \"language_search_hint\": \"\u05d7\u05e4\u05e9 \u05e9\u05e4\u05d5\u05ea...\",\n  \"language_setting_description\": \"\u05d1\u05d7\u05e8 \u05d0\u05ea \u05d4\u05e9\u05e4\u05d4 \u05d4\u05de\u05d5\u05e2\u05d3\u05e4\u05ea \u05e2\u05dc\u05d9\u05da\",\n  \"large_files\": \"\u05e7\u05d1\u05e6\u05d9\u05dd \u05d2\u05d3\u05d5\u05dc\u05d9\u05dd\",\n  \"last\": \"\u05d0\u05d7\u05e8\u05d5\u05df\",\n  \"last_months\": \"{count, plural, one {\u05d4\u05d7\u05d5\u05d3\u05e9 \u05d4\u05d0\u05d7\u05e8\u05d5\u05df} other {# \u05d4\u05d7\u05d5\u05d3\u05e9\u05d9\u05dd \u05d4\u05d0\u05d7\u05e8\u05d5\u05e0\u05d9\u05dd}}\",\n  \"last_seen\": \"\u05e0\u05e8\u05d0\u05d4 \u05dc\u05d0\u05d7\u05e8\u05d5\u05e0\u05d4\",",
+      "subagent_a": {
+        "draft_label": "FP",
+        "confidence": "high",
+        "source_to_sink_summary": "Line 1280, language_no_results_subtitle, contains U+202A LEFT-TO-RIGHT EMBEDDING before a Hebrew phrase. That is a normal direction mark in an RTL catalog entry. The line is not evaluated as code, so the CWE-94 finding does not hold.",
+        "code_snippet": "  \"keep_on_device\": \"\u05e9\u05de\u05d5\u05e8 \u05d1\u05de\u05db\u05e9\u05d9\u05e8\",\n  \"keep_on_device_hint\": \"\u05d1\u05d7\u05e8 \u05e4\u05e8\u05d9\u05d8\u05d9\u05dd \u05dc\u05e9\u05de\u05d9\u05e8\u05d4 \u05d1\u05de\u05db\u05e9\u05d9\u05e8 \u05d6\u05d4\",\n  \"keep_this_delete_others\": \"\u05e9\u05de\u05d5\u05e8 \u05e2\u05dc \u05d6\u05d4, \u05de\u05d7\u05e7 \u05d0\u05d7\u05e8\u05d9\u05dd\",\n  \"keeping\": \"\u05e9\u05d5\u05de\u05e8: {items}\",\n  \"kept_this_deleted_others\": \"\u05ea\u05de\u05d5\u05e0\u05d4 \u05d6\u05d5 \u05e0\u05e9\u05de\u05e8\u05d4 \u05d5\u05e0\u05de\u05d7\u05e7\u05d5 {count, plural, one {\u05ea\u05de\u05d5\u05e0\u05d4 #} other {# \u05ea\u05de\u05d5\u05e0\u05d5\u05ea}}\",\n  \"keyboard_shortcuts\": \"\u05e7\u05d9\u05e6\u05d5\u05e8\u05d9 \u05de\u05e7\u05dc\u05d3\u05ea\",\n  \"language\": \"\u05e9\u05e4\u05d4\",\n  \"language_no_results_subtitle\": \"\u05e0\u05e1\u05d4 \u05dc\u05e9\u05e0\u05d5\u05ea \u05d0\u05ea \u202a\u05de\u05d5\u05e0\u05d7 \u05d4\u05d7\u05d9\u05e4\u05d5\u05e9 \u05e9\u05dc\u05da\",\n  \"language_no_results_title\": \"\u05dc\u05d0 \u05e0\u05de\u05e6\u05d0\u05d4 \u05e9\u05e4\u05d4\",\n  \"language_search_hint\": \"\u05d7\u05e4\u05e9 \u05e9\u05e4\u05d5\u05ea...\",\n  \"language_setting_description\": \"\u05d1\u05d7\u05e8 \u05d0\u05ea \u05d4\u05e9\u05e4\u05d4 \u05d4\u05de\u05d5\u05e2\u05d3\u05e4\u05ea \u05e2\u05dc\u05d9\u05da\",\n  \"large_files\": \"\u05e7\u05d1\u05e6\u05d9\u05dd \u05d2\u05d3\u05d5\u05dc\u05d9\u05dd\",\n  \"last\": \"\u05d0\u05d7\u05e8\u05d5\u05df\",\n  \"last_months\": \"{count, plural, one {\u05d4\u05d7\u05d5\u05d3\u05e9 \u05d4\u05d0\u05d7\u05e8\u05d5\u05df} other {# \u05d4\u05d7\u05d5\u05d3\u05e9\u05d9\u05dd \u05d4\u05d0\u05d7\u05e8\u05d5\u05e0\u05d9\u05dd}}\",\n  \"last_seen\": \"\u05e0\u05e8\u05d0\u05d4 \u05dc\u05d0\u05d7\u05e8\u05d5\u05e0\u05d4\","
+      },
+      "subagent_b": {
+        "draft_label": "FP",
+        "confidence": "high",
+        "source_to_sink_summary": "Line 1280 of i18n/he.json is language_no_results_subtitle and contains U+202A so the following Hebrew words keep a stable direction after a Latin-direction boundary. The mark is inside a JSON string value. It is not evaluated and does not reach a code-generation or HTML-parsing sink in this file.",
+        "code_snippet": "  \"keep_on_device_hint\": \"\u05d1\u05d7\u05e8 \u05e4\u05e8\u05d9\u05d8\u05d9\u05dd \u05dc\u05e9\u05de\u05d9\u05e8\u05d4 \u05d1\u05de\u05db\u05e9\u05d9\u05e8 \u05d6\u05d4\",\n  \"keep_this_delete_others\": \"\u05e9\u05de\u05d5\u05e8 \u05e2\u05dc \u05d6\u05d4, \u05de\u05d7\u05e7 \u05d0\u05d7\u05e8\u05d9\u05dd\",\n  \"keeping\": \"\u05e9\u05d5\u05de\u05e8: {items}\",\n  \"kept_this_deleted_others\": \"\u05ea\u05de\u05d5\u05e0\u05d4 \u05d6\u05d5 \u05e0\u05e9\u05de\u05e8\u05d4 \u05d5\u05e0\u05de\u05d7\u05e7\u05d5 {count, plural, one {\u05ea\u05de\u05d5\u05e0\u05d4 #} other {# \u05ea\u05de\u05d5\u05e0\u05d5\u05ea}}\",\n  \"keyboard_shortcuts\": \"\u05e7\u05d9\u05e6\u05d5\u05e8\u05d9 \u05de\u05e7\u05dc\u05d3\u05ea\",\n  \"language\": \"\u05e9\u05e4\u05d4\",\n  \"language_no_results_subtitle\": \"\u05e0\u05e1\u05d4 \u05dc\u05e9\u05e0\u05d5\u05ea \u05d0\u05ea \u202a\u05de\u05d5\u05e0\u05d7 \u05d4\u05d7\u05d9\u05e4\u05d5\u05e9 \u05e9\u05dc\u05da\",\n  \"language_no_results_title\": \"\u05dc\u05d0 \u05e0\u05de\u05e6\u05d0\u05d4 \u05e9\u05e4\u05d4\",\n  \"language_search_hint\": \"\u05d7\u05e4\u05e9 \u05e9\u05e4\u05d5\u05ea...\",\n  \"language_setting_description\": \"\u05d1\u05d7\u05e8 \u05d0\u05ea \u05d4\u05e9\u05e4\u05d4 \u05d4\u05de\u05d5\u05e2\u05d3\u05e4\u05ea \u05e2\u05dc\u05d9\u05da\",\n  \"large_files\": \"\u05e7\u05d1\u05e6\u05d9\u05dd \u05d2\u05d3\u05d5\u05dc\u05d9\u05dd\",\n  \"last\": \"\u05d0\u05d7\u05e8\u05d5\u05df\",\n  \"last_months\": \"{count, plural, one {\u05d4\u05d7\u05d5\u05d3\u05e9 \u05d4\u05d0\u05d7\u05e8\u05d5\u05df} other {# \u05d4\u05d7\u05d5\u05d3\u05e9\u05d9\u05dd \u05d4\u05d0\u05d7\u05e8\u05d5\u05e0\u05d9\u05dd}}\","
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "immich-012",
+      "file": "machine-learning/immich_ml/sessions/ort.py",
+      "line": 271,
+      "cwe": "CWE-502",
+      "ruleId": "python.lang.security.deserialization.pickle.avoid-pickle",
+      "code_snippet": "    return spec.model_path.parent / manifest.graph if manifest.facts == spec.facts else None\n\n\ndef prepared(spec: GraphSpec) -> Path:\n    if (graph := fresh(spec)) is None:\n        log.info(f\"Preparing {spec.model_path} for {spec.provider} {dict(spec.pins)}\")\n        # child process prepares the graph to avoid memory overhead in the main process\n        child = subprocess.run([sys.executable, \"-m\", \"immich_ml.sessions.prepare\"], input=pickle.dumps(spec))\n        if (graph := fresh(spec)) is None:\n            if child.returncode == UNREADABLE:\n                raise InvalidProtobuf(f\"{spec.model_path} could not be read\")\n            raise RuntimeError(f\"Preparing {spec.model_path} failed; the output above says why\")\n    return graph\n\n",
+      "subagent_a": {
+        "draft_label": "FP",
+        "confidence": "high",
+        "source_to_sink_summary": "prepared() at ort.py line 271 starts python -m immich_ml.sessions.prepare and passes pickle.dumps(spec) on the child stdin. GraphSpec is constructed in-process from the model path and provider settings, not from a request body. The matching loads only sees that pipe, so there is no untrusted deserialization source.",
+        "code_snippet": "    return spec.model_path.parent / manifest.graph if manifest.facts == spec.facts else None\n\n\ndef prepared(spec: GraphSpec) -> Path:\n    if (graph := fresh(spec)) is None:\n        log.info(f\"Preparing {spec.model_path} for {spec.provider} {dict(spec.pins)}\")\n        # child process prepares the graph to avoid memory overhead in the main process\n        child = subprocess.run([sys.executable, \"-m\", \"immich_ml.sessions.prepare\"], input=pickle.dumps(spec))\n        if (graph := fresh(spec)) is None:\n            if child.returncode == UNREADABLE:\n                raise InvalidProtobuf(f\"{spec.model_path} could not be read\")\n            raise RuntimeError(f\"Preparing {spec.model_path} failed; the output above says why\")\n    return graph\n\n"
+      },
+      "subagent_b": {
+        "draft_label": "FP",
+        "confidence": "high",
+        "source_to_sink_summary": "prepared() at ort.py line 271 pickle.dumps a GraphSpec constructed in-process and passes those bytes as stdin to subprocess.run of python -m immich_ml.sessions.prepare. prepare.main at prepare.py line 19 is the matching pickle.loads of that pipe. The child is not a socket listener, and the bytes are not taken from a request, upload, or model file.",
+        "code_snippet": "\n\ndef prepared(spec: GraphSpec) -> Path:\n    if (graph := fresh(spec)) is None:\n        log.info(f\"Preparing {spec.model_path} for {spec.provider} {dict(spec.pins)}\")\n        # child process prepares the graph to avoid memory overhead in the main process\n        child = subprocess.run([sys.executable, \"-m\", \"immich_ml.sessions.prepare\"], input=pickle.dumps(spec))\n        if (graph := fresh(spec)) is None:\n            if child.returncode == UNREADABLE:\n                raise InvalidProtobuf(f\"{spec.model_path} could not be read\")\n            raise RuntimeError(f\"Preparing {spec.model_path} failed; the output above says why\")\n    return graph\n"
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "immich-013",
+      "file": "machine-learning/immich_ml/sessions/prepare.py",
+      "line": 19,
+      "cwe": "CWE-502",
+      "ruleId": "python.lang.security.deserialization.pickle.avoid-pickle",
+      "code_snippet": "from onnxruntime.capi.onnxruntime_pybind11_state import InvalidProtobuf, NoSuchFile\n\nfrom ..config import settings\nfrom .ort import UNREADABLE, GraphSpec, Manifest, fresh\n\n\ndef main() -> None:\n    spec: GraphSpec = pickle.loads(sys.stdin.buffer.read())\n    with spec.model_path.with_suffix(\".lock\").open(\"w\") as lock:\n        fcntl.flock(lock, fcntl.LOCK_EX)  # several workers may want the same graph\n        if fresh(spec) is None:\n            try:\n                prepare(spec)\n            except (InvalidProtobuf, NoSuchFile, DecodeError):\n                sys.exit(UNREADABLE)",
+      "subagent_a": {
+        "draft_label": "FP",
+        "confidence": "high",
+        "source_to_sink_summary": "main() at prepare.py line 19 calls pickle.loads on sys.stdin.buffer.read(). The only production caller is prepared() in ort.py line 271, which pickle.dumps a GraphSpec it just built and supplies it as subprocess input. Stdin is that pipe, not a socket, and no attacker-controlled bytes reach the loads.",
+        "code_snippet": "from onnxruntime.capi.onnxruntime_pybind11_state import InvalidProtobuf, NoSuchFile\n\nfrom ..config import settings\nfrom .ort import UNREADABLE, GraphSpec, Manifest, fresh\n\n\ndef main() -> None:\n    spec: GraphSpec = pickle.loads(sys.stdin.buffer.read())\n    with spec.model_path.with_suffix(\".lock\").open(\"w\") as lock:\n        fcntl.flock(lock, fcntl.LOCK_EX)  # several workers may want the same graph\n        if fresh(spec) is None:\n            try:\n                prepare(spec)\n            except (InvalidProtobuf, NoSuchFile, DecodeError):\n                sys.exit(UNREADABLE)"
+      },
+      "subagent_b": {
+        "draft_label": "FP",
+        "confidence": "high",
+        "source_to_sink_summary": "prepare.main at prepare.py line 19 unpickles sys.stdin.buffer and uses the result as a GraphSpec. The only writer is prepared() in ort.py line 271, which pickle.dumps its own dataclass into that stdin pipe before the child starts. No request handler or on-disk artifact is passed to pickle.loads.",
+        "code_snippet": "\nfrom ..config import settings\nfrom .ort import UNREADABLE, GraphSpec, Manifest, fresh\n\n\ndef main() -> None:\n    spec: GraphSpec = pickle.loads(sys.stdin.buffer.read())\n    with spec.model_path.with_suffix(\".lock\").open(\"w\") as lock:\n        fcntl.flock(lock, fcntl.LOCK_EX)  # several workers may want the same graph\n        if fresh(spec) is None:\n            try:\n                prepare(spec)\n            except (InvalidProtobuf, NoSuchFile, DecodeError):"
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "immich-014",
+      "file": "machine-learning/pyproject.toml",
+      "line": 72,
+      "cwe": "CWE-829",
+      "ruleId": "package_managers.uv.uv-missing-dependency-cooldown.uv-missing-dependency-cooldown",
+      "code_snippet": "  \"onnxruntime-ep-nv-tensorrt-rtx-cu12>=0.4.0,<0.5 ; platform_machine == 'x86_64'\",\n]\nopenvino = [\"onnxruntime-openvino>=1.24.1,<2\"]\narmnn = [\"onnxruntime>=1.23.2,<2\"]\nrknn = [\"onnxruntime>=1.23.2,<2\"]\nrocm = [\"onnxruntime-migraphx>=1.23.2,<2\"]\n\n[tool.uv]\ncompile-bytecode = true\noverride-dependencies = [\"opencv-python ; sys_platform == 'never'\"] # only install the headless version\n\n[tool.uv.sources]\nimmich-model = { git = \"https://github.com/immich-app/ml-models.git\", rev = \"0de5234e6cc35ebc24edf6251e151df784559cb9\" }\nonnxruntime-gpu = { index = \"onnxruntime-cuda-12\" }\nopenvino = { index = \"openvino-nightly\" }",
+      "subagent_a": {
+        "draft_label": "Info",
+        "confidence": "high",
+        "source_to_sink_summary": "The [tool.uv] table at pyproject.toml line 72 sets compile-bytecode and override-dependencies and does not set a dependency cooldown or exclude-newer. uv can therefore resolve a package as soon as it is published. This is a supply-chain hardening gap with no application taint path in the file.",
+        "code_snippet": "  \"onnxruntime-ep-nv-tensorrt-rtx-cu12>=0.4.0,<0.5 ; platform_machine == 'x86_64'\",\n]\nopenvino = [\"onnxruntime-openvino>=1.24.1,<2\"]\narmnn = [\"onnxruntime>=1.23.2,<2\"]\nrknn = [\"onnxruntime>=1.23.2,<2\"]\nrocm = [\"onnxruntime-migraphx>=1.23.2,<2\"]\n\n[tool.uv]\ncompile-bytecode = true\noverride-dependencies = [\"opencv-python ; sys_platform == 'never'\"] # only install the headless version\n\n[tool.uv.sources]\nimmich-model = { git = \"https://github.com/immich-app/ml-models.git\", rev = \"0de5234e6cc35ebc24edf6251e151df784559cb9\" }\nonnxruntime-gpu = { index = \"onnxruntime-cuda-12\" }\nopenvino = { index = \"openvino-nightly\" }"
+      },
+      "subagent_b": {
+        "draft_label": "Info",
+        "confidence": "high",
+        "source_to_sink_summary": "The [tool.uv] table at machine-learning/pyproject.toml line 72 sets compile-bytecode and override-dependencies and does not set a dependency cooldown such as exclude-newer. uv can therefore install a dependency release as soon as it is published. That is supply-chain hygiene, not a tainted sink in the ML service.",
+        "code_snippet": "]\nopenvino = [\"onnxruntime-openvino>=1.24.1,<2\"]\narmnn = [\"onnxruntime>=1.23.2,<2\"]\nrknn = [\"onnxruntime>=1.23.2,<2\"]\nrocm = [\"onnxruntime-migraphx>=1.23.2,<2\"]\n\n[tool.uv]\ncompile-bytecode = true\noverride-dependencies = [\"opencv-python ; sys_platform == 'never'\"] # only install the headless version\n\n[tool.uv.sources]\nimmich-model = { git = \"https://github.com/immich-app/ml-models.git\", rev = \"0de5234e6cc35ebc24edf6251e151df784559cb9\" }\nonnxruntime-gpu = { index = \"onnxruntime-cuda-12\" }"
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "immich-015",
+      "file": "machine-learning/scripts/healthcheck.py",
+      "line": 22,
+      "cwe": "CWE-319",
+      "ruleId": "python.lang.security.audit.insecure-transport.requests.request-with-http.request-with-http",
+      "code_snippet": "        return ip_address(host).version == 6\n    except ValueError:\n        return False\n\n\nhost = \"localhost\" if host == \"0.0.0.0\" else host\nhost = f\"[{host}]\" if is_ipv6(host) else host\n\ntry:\n    response = requests.get(f\"http://{host}:{port}/ping\", timeout=2)\n    if response.status_code == 200:\n        sys.exit(0)\n    sys.exit(1)\nexcept requests.RequestException:\n    sys.exit(1)",
+      "subagent_a": {
+        "draft_label": "FP",
+        "confidence": "high",
+        "source_to_sink_summary": "healthcheck.py line 22 calls requests.get on http://{host}:{port}/ping with a two-second timeout. Line 18 rewrites a default host of 0.0.0.0 to localhost before the request, and the call only checks the status code. No credential or user payload is sent; this is the container-local health probe.",
+        "code_snippet": "        return ip_address(host).version == 6\n    except ValueError:\n        return False\n\n\nhost = \"localhost\" if host == \"0.0.0.0\" else host\nhost = f\"[{host}]\" if is_ipv6(host) else host\n\ntry:\n    response = requests.get(f\"http://{host}:{port}/ping\", timeout=2)\n    if response.status_code == 200:\n        sys.exit(0)\n    sys.exit(1)\nexcept requests.RequestException:\n    sys.exit(1)"
+      },
+      "subagent_b": {
+        "draft_label": "FP",
+        "confidence": "high",
+        "source_to_sink_summary": "healthcheck.py line 22 calls requests.get on an http URL built from IMMICH_HOST and IMMICH_PORT, after line 18 rewrites 0.0.0.0 to localhost, and only checks that /ping returns 200. The request has no Authorization header, body, or other secret. The cleartext scheme is a local liveness probe, not disclosure of credentials.",
+        "code_snippet": "        return False\n\n\nhost = \"localhost\" if host == \"0.0.0.0\" else host\nhost = f\"[{host}]\" if is_ipv6(host) else host\n\ntry:\n    response = requests.get(f\"http://{host}:{port}/ping\", timeout=2)\n    if response.status_code == 200:\n        sys.exit(0)\n    sys.exit(1)\nexcept requests.RequestException:\n    sys.exit(1)"
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "immich-016",
+      "file": "machine-learning/test_main.py",
+      "line": 741,
+      "cwe": "CWE-502",
+      "ruleId": "python.lang.security.deserialization.pickle.avoid-pickle",
+      "code_snippet": "    def test_opens_what_a_child_prepared_until_the_facts_change(self, tmp_path: Path, mocker: MockerFixture) -> None:\n        graph = linear_graph(tmp_path)\n\n        def spec() -> GraphSpec:  # a graph is opened once, so what holds while it is cannot change under it\n            return graph_spec(graph, overrides=[(\"batch\", 2)])\n\n        def stand_in(*args: Any, **kwargs: Any) -> SimpleNamespace:\n            prepare_module.prepare(pickle.loads(kwargs[\"input\"]))\n            return SimpleNamespace(returncode=0)\n\n        child = mocker.patch(\"immich_ml.sessions.ort.subprocess.run\", side_effect=stand_in)\n\n        assert prepared(spec()) == prepared(spec()) == tmp_path / \"cpu\" / platform.machine() / \"model.onnx\"\n        child.assert_called_once()\n        assert child.call_args.args[0][1:] == [\"-m\", \"immich_ml.sessions.prepare\"]",
+      "subagent_a": {
+        "draft_label": "Noise",
+        "confidence": "high",
+        "source_to_sink_summary": "test_opens_what_a_child_prepared_until_the_facts_change at test_main.py line 741 calls pickle.loads on the mocked subprocess input inside the machine-learning test suite. The bytes are the test's own GraphSpec, passed through a stand-in for subprocess.run. This is test-only pickle use.",
+        "code_snippet": "    def test_opens_what_a_child_prepared_until_the_facts_change(self, tmp_path: Path, mocker: MockerFixture) -> None:\n        graph = linear_graph(tmp_path)\n\n        def spec() -> GraphSpec:  # a graph is opened once, so what holds while it is cannot change under it\n            return graph_spec(graph, overrides=[(\"batch\", 2)])\n\n        def stand_in(*args: Any, **kwargs: Any) -> SimpleNamespace:\n            prepare_module.prepare(pickle.loads(kwargs[\"input\"]))\n            return SimpleNamespace(returncode=0)\n\n        child = mocker.patch(\"immich_ml.sessions.ort.subprocess.run\", side_effect=stand_in)\n\n        assert prepared(spec()) == prepared(spec()) == tmp_path / \"cpu\" / platform.machine() / \"model.onnx\"\n        child.assert_called_once()\n        assert child.call_args.args[0][1:] == [\"-m\", \"immich_ml.sessions.prepare\"]"
+      },
+      "subagent_b": {
+        "draft_label": "Noise",
+        "confidence": "high",
+        "source_to_sink_summary": "TestPreparedGraphs.test_opens_what_a_child_prepared_until_the_facts_change at test_main.py line 741 calls pickle.loads on the input keyword of a mocked subprocess.run, then passes the object to prepare_module.prepare. The bytes are a GraphSpec the test itself built. This is pytest code, not the production process boundary.",
+        "code_snippet": "        graph = linear_graph(tmp_path)\n\n        def spec() -> GraphSpec:  # a graph is opened once, so what holds while it is cannot change under it\n            return graph_spec(graph, overrides=[(\"batch\", 2)])\n\n        def stand_in(*args: Any, **kwargs: Any) -> SimpleNamespace:\n            prepare_module.prepare(pickle.loads(kwargs[\"input\"]))\n            return SimpleNamespace(returncode=0)\n\n        child = mocker.patch(\"immich_ml.sessions.ort.subprocess.run\", side_effect=stand_in)\n\n        assert prepared(spec()) == prepared(spec()) == tmp_path / \"cpu\" / platform.machine() / \"model.onnx\"\n        child.assert_called_once()"
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "immich-017",
+      "file": "machine-learning/test_main.py",
+      "line": 793,
+      "cwe": "CWE-502",
+      "ruleId": "python.lang.security.deserialization.pickle.avoid-pickle",
+      "code_snippet": "        mocker.patch(\"immich_ml.sessions.ort.subprocess.run\", return_value=SimpleNamespace(returncode=returncode))\n\n        with pytest.raises(error):  # the first has the download cleared and fetched again\n            prepared(graph_spec(linear_graph(tmp_path)))\n\n    def test_the_child_reports_an_unreadable_source(self, tmp_path: Path, mocker: MockerFixture) -> None:\n        tmp_path.joinpath(\"model.onnx\").write_bytes(b\"not a graph\")\n        request = pickle.dumps(graph_spec(tmp_path / \"model.onnx\"))\n        mocker.patch(\n            \"immich_ml.sessions.prepare.sys.stdin\", SimpleNamespace(buffer=SimpleNamespace(read=lambda: request))\n        )\n\n        with pytest.raises(SystemExit) as left:\n            prepare_module.main()\n",
+      "subagent_a": {
+        "draft_label": "Noise",
+        "confidence": "high",
+        "source_to_sink_summary": "test_the_child_reports_an_unreadable_source at test_main.py line 793 builds a request with pickle.dumps of a GraphSpec for a temporary model file. A mock then presents those bytes as stdin to prepare.main. The file is a unit test, not a production deserializer.",
+        "code_snippet": "        mocker.patch(\"immich_ml.sessions.ort.subprocess.run\", return_value=SimpleNamespace(returncode=returncode))\n\n        with pytest.raises(error):  # the first has the download cleared and fetched again\n            prepared(graph_spec(linear_graph(tmp_path)))\n\n    def test_the_child_reports_an_unreadable_source(self, tmp_path: Path, mocker: MockerFixture) -> None:\n        tmp_path.joinpath(\"model.onnx\").write_bytes(b\"not a graph\")\n        request = pickle.dumps(graph_spec(tmp_path / \"model.onnx\"))\n        mocker.patch(\n            \"immich_ml.sessions.prepare.sys.stdin\", SimpleNamespace(buffer=SimpleNamespace(read=lambda: request))\n        )\n\n        with pytest.raises(SystemExit) as left:\n            prepare_module.main()\n"
+      },
+      "subagent_b": {
+        "draft_label": "Noise",
+        "confidence": "high",
+        "source_to_sink_summary": "test_the_child_reports_an_unreadable_source at test_main.py line 793 pickle.dumps a GraphSpec for a temporary model.onnx and feeds those bytes to a mocked sys.stdin before prepare_module.main(). The object never leaves the pytest process. This is test fixture plumbing.",
+        "code_snippet": "\n        with pytest.raises(error):  # the first has the download cleared and fetched again\n            prepared(graph_spec(linear_graph(tmp_path)))\n\n    def test_the_child_reports_an_unreadable_source(self, tmp_path: Path, mocker: MockerFixture) -> None:\n        tmp_path.joinpath(\"model.onnx\").write_bytes(b\"not a graph\")\n        request = pickle.dumps(graph_spec(tmp_path / \"model.onnx\"))\n        mocker.patch(\n            \"immich_ml.sessions.prepare.sys.stdin\", SimpleNamespace(buffer=SimpleNamespace(read=lambda: request))\n        )\n\n        with pytest.raises(SystemExit) as left:\n            prepare_module.main()"
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "immich-018",
+      "file": "mobile/android/app/src/main/AndroidManifest.xml",
+      "line": 141,
+      "cwe": "CWE-926",
+      "ruleId": "java.android.security.exported_activity.exported_activity",
+      "code_snippet": "        <data\n          android:host=\"my.immich.app\"\n          android:pathPrefix=\"/photos/\" />\n      </intent-filter>\n    </activity>\n\n\n    <activity\n      android:name=\"com.linusu.flutter_web_auth_2.CallbackActivity\"\n      android:exported=\"true\">\n      <intent-filter android:label=\"flutter_web_auth_2\">\n        <action android:name=\"android.intent.action.VIEW\" />\n        <category android:name=\"android.intent.category.DEFAULT\" />\n        <category android:name=\"android.intent.category.BROWSABLE\" />\n        <data android:scheme=\"app.immich\" android:pathPrefix=\"/oauth-callback\" />",
+      "subagent_a": {
+        "draft_label": "Info",
+        "confidence": "high",
+        "source_to_sink_summary": "The CallbackActivity element begins at AndroidManifest.xml line 141 and sets android:exported=true on line 143. Its intent-filter accepts VIEW and BROWSABLE only for scheme app.immich and pathPrefix /oauth-callback, which the browser must be able to open to finish OAuth. Export is required for that redirect; the manifest does not expose a separate privileged action.",
+        "code_snippet": "        <data\n          android:host=\"my.immich.app\"\n          android:pathPrefix=\"/photos/\" />\n      </intent-filter>\n    </activity>\n\n\n    <activity\n      android:name=\"com.linusu.flutter_web_auth_2.CallbackActivity\"\n      android:exported=\"true\">\n      <intent-filter android:label=\"flutter_web_auth_2\">\n        <action android:name=\"android.intent.action.VIEW\" />\n        <category android:name=\"android.intent.category.DEFAULT\" />\n        <category android:name=\"android.intent.category.BROWSABLE\" />\n        <data android:scheme=\"app.immich\" android:pathPrefix=\"/oauth-callback\" />"
+      },
+      "subagent_b": {
+        "draft_label": "Info",
+        "confidence": "high",
+        "source_to_sink_summary": "AndroidManifest.xml line 143 sets android:exported=true on flutter_web_auth_2.CallbackActivity, and the intent filter allows only VIEW for scheme app.immich and pathPrefix /oauth-callback. OAuthService.oAuthLogin in mobile/lib/services/oauth.service.dart line 35 waits for that callback and finishOAuth sends state and codeVerifier to the server. Export is required for the browser redirect; the manifest does not show an arbitrary code-execution sink.",
+        "code_snippet": "          android:host=\"my.immich.app\"\n          android:pathPrefix=\"/photos/\" />\n      </intent-filter>\n    </activity>\n\n\n    <activity\n      android:name=\"com.linusu.flutter_web_auth_2.CallbackActivity\"\n      android:exported=\"true\">\n      <intent-filter android:label=\"flutter_web_auth_2\">\n        <action android:name=\"android.intent.action.VIEW\" />\n        <category android:name=\"android.intent.category.DEFAULT\" />\n        <category android:name=\"android.intent.category.BROWSABLE\" />"
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "immich-019",
+      "file": "mobile/android/app/src/main/AndroidManifest.xml",
+      "line": 181,
+      "cwe": "CWE-926",
+      "ruleId": "java.android.security.exported_activity.exported_activity",
+      "code_snippet": "        <action android:name=\"android.appwidget.action.APPWIDGET_UPDATE\" />\n      </intent-filter>\n      <meta-data\n        android:name=\"android.appwidget.provider\"\n        android:resource=\"@xml/memory_widget\" />\n    </receiver>\n\n    <activity android:name=\".widget.configure.RandomConfigure\"\n      android:exported=\"true\"\n      android:theme=\"@style/Theme.Material3.DayNight.NoActionBar\">\n\n      <intent-filter>\n        <action android:name=\"android.appwidget.action.APPWIDGET_CONFIGURE\"/>\n      </intent-filter>\n    </activity>",
+      "subagent_a": {
+        "draft_label": "Info",
+        "confidence": "high",
+        "source_to_sink_summary": "RandomConfigure is exported at AndroidManifest.xml line 182, just after the activity tag at line 181, with an APPWIDGET_CONFIGURE intent-filter so the launcher can open widget setup. RandomConfigure.onCreate reads EXTRA_APPWIDGET_ID and finishes when the id is missing (RandomConfigure.kt lines 38-45). Another app can start the screen, but the result is the configuration UI rather than a silent data sink.",
+        "code_snippet": "        <action android:name=\"android.appwidget.action.APPWIDGET_UPDATE\" />\n      </intent-filter>\n      <meta-data\n        android:name=\"android.appwidget.provider\"\n        android:resource=\"@xml/memory_widget\" />\n    </receiver>\n\n    <activity android:name=\".widget.configure.RandomConfigure\"\n      android:exported=\"true\"\n      android:theme=\"@style/Theme.Material3.DayNight.NoActionBar\">\n\n      <intent-filter>\n        <action android:name=\"android.appwidget.action.APPWIDGET_CONFIGURE\"/>\n      </intent-filter>\n    </activity>"
+      },
+      "subagent_b": {
+        "draft_label": "FP",
+        "confidence": "high",
+        "source_to_sink_summary": "RandomConfigure at AndroidManifest.xml line 181 is exported with a single intent filter for android.appwidget.action.APPWIDGET_CONFIGURE. The launcher must be able to open a widget configuration activity, and the filter does not include VIEW or BROWSABLE. No untrusted extra is consumed at this line, so the export is the platform widget contract.",
+        "code_snippet": "      </intent-filter>\n      <meta-data\n        android:name=\"android.appwidget.provider\"\n        android:resource=\"@xml/memory_widget\" />\n    </receiver>\n\n    <activity android:name=\".widget.configure.RandomConfigure\"\n      android:exported=\"true\"\n      android:theme=\"@style/Theme.Material3.DayNight.NoActionBar\">\n\n      <intent-filter>\n        <action android:name=\"android.appwidget.action.APPWIDGET_CONFIGURE\"/>\n      </intent-filter>"
+      },
+      "agreement_status": "DISAGREE \u2014 PRIORITY HUMAN REVIEW",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "immich-020",
+      "file": "mobile/android/app/src/main/kotlin/app/alextran/immich/sync/MessagesImplBase.kt",
+      "line": 449,
+      "cwe": "CWE-327",
+      "ruleId": "kotlin.lang.security.use-of-sha1.use-of-sha1",
+      "code_snippet": "        completeWhenActive(callback, Result.failure(e))\n      }\n    }\n  }\n\n  private suspend fun hashAsset(assetId: String): HashResult {\n    return try {\n      val digest = MessageDigest.getInstance(\"SHA-1\")\n      openOriginalStream(assetId).use { inputStream ->\n        val buffer = ByteArray(HASH_BUFFER_SIZE)\n        while (true) {\n          val bytesRead = inputStream.read(buffer)\n          if (bytesRead == -1) break\n          currentCoroutineContext().ensureActive()\n          digest.update(buffer, 0, bytesRead)",
+      "subagent_a": {
+        "draft_label": "Info",
+        "confidence": "high",
+        "source_to_sink_summary": "hashAsset at MessagesImplBase.kt line 449 calls MessageDigest.getInstance(\"SHA-1\") and updates it from openOriginalStream(assetId), then returns a Base64 digest at line 460. The digest is a local file checksum used for duplicate detection, not a password hash or a signature. SHA-1 is a weak integrity choice, and there is no authentication-bypass path at this sink.",
+        "code_snippet": "        completeWhenActive(callback, Result.failure(e))\n      }\n    }\n  }\n\n  private suspend fun hashAsset(assetId: String): HashResult {\n    return try {\n      val digest = MessageDigest.getInstance(\"SHA-1\")\n      openOriginalStream(assetId).use { inputStream ->\n        val buffer = ByteArray(HASH_BUFFER_SIZE)\n        while (true) {\n          val bytesRead = inputStream.read(buffer)\n          if (bytesRead == -1) break\n          currentCoroutineContext().ensureActive()\n          digest.update(buffer, 0, bytesRead)"
+      },
+      "subagent_b": {
+        "draft_label": "Info",
+        "confidence": "high",
+        "source_to_sink_summary": "hashAssets at MessagesImplBase.kt line 407 calls hashAsset, which at line 449 creates a SHA-1 MessageDigest and updates it from the MediaStore stream returned by openOriginalStream. The digest is Base64-encoded and returned as a content checksum for duplicate detection, not as a password hash or a signature. A SHA-1 collision would not cross an authentication or authorization check in this function.",
+        "code_snippet": "      }\n    }\n  }\n\n  private suspend fun hashAsset(assetId: String): HashResult {\n    return try {\n      val digest = MessageDigest.getInstance(\"SHA-1\")\n      openOriginalStream(assetId).use { inputStream ->\n        val buffer = ByteArray(HASH_BUFFER_SIZE)\n        while (true) {\n          val bytesRead = inputStream.read(buffer)\n          if (bytesRead == -1) break\n          currentCoroutineContext().ensureActive()"
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "immich-021",
+      "file": "packages/e2e-auth-server/test-keys.ts",
+      "line": 1,
+      "cwe": "CWE-798",
+      "ruleId": "generic.secrets.security.detected-private-key.detected-private-key",
+      "code_snippet": "export const PRIVATE_KEY_PEM = `[private-key text removed before publication]",
+      "subagent_a": {
+        "draft_label": "Noise",
+        "confidence": "high",
+        "source_to_sink_summary": "test-keys.ts line 1 defines PRIVATE_KEY_PEM, which auth-server.ts line 62 imports with importPKCS8 for RS256. The package is the private @immich/e2e-auth-server OIDC fixture, and the file is named test-keys.ts. This is non-production test material, not the Immich server credential store.",
+        "code_snippet": "export const PRIVATE_KEY_PEM = `[private-key text removed before publication]"
+      },
+      "subagent_b": {
+        "draft_label": "Noise",
+        "confidence": "high",
+        "source_to_sink_summary": "test-keys.ts line 1 defines PRIVATE_KEY_PEM, and auth-server.ts line 62 imports it with importPKCS8 for the local OIDC provider. The only consumer outside that package is e2e/src/specs/server/api/oauth.e2e-spec.ts. The key is an end-to-end test fixture, not a production credential.",
+        "code_snippet": "export const PRIVATE_KEY_PEM = `[private-key text removed before publication]"
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "immich-022",
+      "file": "packages/scripts/src/commands/release.ts",
+      "line": 55,
+      "cwe": "CWE-78",
+      "ruleId": "javascript.lang.security.detect-child-process.detect-child-process",
+      "code_snippet": "\n  // package.json\n  for (const file of [Files.PackageJson.Root, ...Files.PackageJson.Rest]) {\n    pump(file, /^  \"version\": \".*\"/m, `  \"version\": \"${newVersionRaw}\"`);\n  }\n\n  // machine-learning\n  execSync(`mise exec -- uv version ${newVersionRaw}`, {\n    cwd: join(root, 'machine-learning'),\n    stdio: 'inherit',\n  });\n\n  // mobile\n  pump(\n    Files.Mobile.Fastfile,",
+      "subagent_a": {
+        "draft_label": "FP",
+        "confidence": "high",
+        "source_to_sink_summary": "handleRelease at release.ts line 55 passes a command containing newVersionRaw to execSync. getNewVersion at line 108 rejects any type outside RELEASE_TYPES and returns only a semver.inc result or major.minor.patch after semver.parse. The CLI also limits --type to those choices, so the interpolated text cannot carry shell metacharacters from an untrusted caller.",
+        "code_snippet": "\n  // package.json\n  for (const file of [Files.PackageJson.Root, ...Files.PackageJson.Rest]) {\n    pump(file, /^  \"version\": \".*\"/m, `  \"version\": \"${newVersionRaw}\"`);\n  }\n\n  // machine-learning\n  execSync(`mise exec -- uv version ${newVersionRaw}`, {\n    cwd: join(root, 'machine-learning'),\n    stdio: 'inherit',\n  });\n\n  // mobile\n  pump(\n    Files.Mobile.Fastfile,"
+      },
+      "subagent_b": {
+        "draft_label": "FP",
+        "confidence": "high",
+        "source_to_sink_summary": "handleRelease at release.ts line 55 interpolates newVersionRaw into execSync, which runs a shell. getNewVersion at lines 108-185 accepts only RELEASE_TYPES, builds the value with semver.inc, and runs normalize plus semver.parse before returning it. cli.ts line 29 also restricts --type to that list, so the interpolated text is a version string and not raw argv.",
+        "code_snippet": "  // package.json\n  for (const file of [Files.PackageJson.Root, ...Files.PackageJson.Rest]) {\n    pump(file, /^  \"version\": \".*\"/m, `  \"version\": \"${newVersionRaw}\"`);\n  }\n\n  // machine-learning\n  execSync(`mise exec -- uv version ${newVersionRaw}`, {\n    cwd: join(root, 'machine-learning'),\n    stdio: 'inherit',\n  });\n\n  // mobile\n  pump("
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "immich-023",
+      "file": "pnpm-workspace.yaml",
+      "line": 1,
+      "cwe": "CWE-829",
+      "ruleId": "package_managers.pnpm.pnpm-block-exotic-sub-dependencies.pnpm-block-exotic-sub-dependencies",
+      "code_snippet": "packages:\n  - packages/**\n  - docs\n  - e2e\n  - i18n\n  - native/crates/native_core_node\n  - server\n  - plugins\n  - web\n  - .github\n  - packages/*\nallowBuilds:\n  '@nestjs/core': false\n  '@parcel/watcher': false\n  '@scarf/scarf': false",
+      "subagent_a": {
+        "draft_label": "Info",
+        "confidence": "high",
+        "source_to_sink_summary": "pnpm-workspace.yaml starts at line 1 with the workspace package list and later sets allowBuilds and overrides, but it never blocks exotic git, URL, or file transitive dependencies. A dependency could still pull a non-registry package. That is supply-chain hardening with no application taint path in this file.",
+        "code_snippet": "packages:\n  - packages/**\n  - docs\n  - e2e\n  - i18n\n  - native/crates/native_core_node\n  - server\n  - plugins\n  - web\n  - .github\n  - packages/*\nallowBuilds:\n  '@nestjs/core': false\n  '@parcel/watcher': false\n  '@scarf/scarf': false"
+      },
+      "subagent_b": {
+        "draft_label": "Info",
+        "confidence": "high",
+        "source_to_sink_summary": "pnpm-workspace.yaml never sets blockExoticSubdeps, and line 1 is only the packages key where the missing-policy check is anchored. The rest of the file lists workspace globs, allowBuilds, overrides, and minimumReleaseAgeExclude, so exotic transitive sources are not blocked. That is install-time hygiene, not a runtime taint sink.",
+        "code_snippet": "packages:\n  - packages/**\n  - docs\n  - e2e\n  - i18n\n  - native/crates/native_core_node\n  - server\n  - plugins\n  - web\n  - .github\n  - packages/*\nallowBuilds:\n  '@nestjs/core': false"
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "immich-024",
+      "file": "pnpm-workspace.yaml",
+      "line": 1,
+      "cwe": "CWE-829",
+      "ruleId": "package_managers.pnpm.pnpm-missing-minimum-release-age.pnpm-minimum-release-age",
+      "code_snippet": "packages:\n  - packages/**\n  - docs\n  - e2e\n  - i18n\n  - native/crates/native_core_node\n  - server\n  - plugins\n  - web\n  - .github\n  - packages/*\nallowBuilds:\n  '@nestjs/core': false\n  '@parcel/watcher': false\n  '@scarf/scarf': false",
+      "subagent_a": {
+        "draft_label": "Info",
+        "confidence": "high",
+        "source_to_sink_summary": "The workspace file has no minimumReleaseAge, or any equivalent install delay, anywhere in the document. pnpm can install a dependency on the day it is published. The missing cooldown is a best-practice note, not an exploitable sink at line 1.",
+        "code_snippet": "packages:\n  - packages/**\n  - docs\n  - e2e\n  - i18n\n  - native/crates/native_core_node\n  - server\n  - plugins\n  - web\n  - .github\n  - packages/*\nallowBuilds:\n  '@nestjs/core': false\n  '@parcel/watcher': false\n  '@scarf/scarf': false"
+      },
+      "subagent_b": {
+        "draft_label": "Info",
+        "confidence": "high",
+        "source_to_sink_summary": "The workspace file lists minimumReleaseAgeExclude at lines 74-79 but never sets minimumReleaseAge, so the exclude list does not turn on a cooldown. The finding is anchored at line 1. A resolved package can still be installed as soon as it is published.",
+        "code_snippet": "packages:\n  - packages/**\n  - docs\n  - e2e\n  - i18n\n  - native/crates/native_core_node\n  - server\n  - plugins\n  - web\n  - .github\n  - packages/*\nallowBuilds:\n  '@nestjs/core': false"
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "immich-025",
+      "file": "pnpm-workspace.yaml",
+      "line": 1,
+      "cwe": "CWE-829",
+      "ruleId": "package_managers.pnpm.pnpm-trust-policy.pnpm-trust-policy",
+      "code_snippet": "packages:\n  - packages/**\n  - docs\n  - e2e\n  - i18n\n  - native/crates/native_core_node\n  - server\n  - plugins\n  - web\n  - .github\n  - packages/*\nallowBuilds:\n  '@nestjs/core': false\n  '@parcel/watcher': false\n  '@scarf/scarf': false",
+      "subagent_a": {
+        "draft_label": "Info",
+        "confidence": "high",
+        "source_to_sink_summary": "pnpm-workspace.yaml does not declare a trustPolicy. Nothing in the file adds a signature or trust check beyond what the lockfile already records. This is package-manager hardening without a source-to-sink bug.",
+        "code_snippet": "packages:\n  - packages/**\n  - docs\n  - e2e\n  - i18n\n  - native/crates/native_core_node\n  - server\n  - plugins\n  - web\n  - .github\n  - packages/*\nallowBuilds:\n  '@nestjs/core': false\n  '@parcel/watcher': false\n  '@scarf/scarf': false"
+      },
+      "subagent_b": {
+        "draft_label": "Info",
+        "confidence": "high",
+        "source_to_sink_summary": "pnpm-workspace.yaml does not set trustPolicy or a trust-policy exclusion list anywhere in the file. The checker anchors that absence at line 1. There is no signed-publish trust gate, which is a supply-chain best practice rather than an exploitable application defect.",
+        "code_snippet": "packages:\n  - packages/**\n  - docs\n  - e2e\n  - i18n\n  - native/crates/native_core_node\n  - server\n  - plugins\n  - web\n  - .github\n  - packages/*\nallowBuilds:\n  '@nestjs/core': false"
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "immich-026",
+      "file": "renovate.json",
+      "line": 12,
+      "cwe": "CWE-829",
+      "ruleId": "package_managers.renovate.renovate-missing-minimum-release-age.renovate-missing-minimum-release-age",
+      "code_snippet": "    {\n      \"matchFileNames\": [\n        \"machine-learning/**\"\n      ],\n      \"groupName\": \"machine-learning\",\n      \"rangeStrategy\": \"in-range-only\"\n    },\n    {\n      \"matchFileNames\": [\n        \"machine-learning/**\"\n      ],\n      \"matchPackageNames\": [\n        \"onnxruntime*\",\n        \"rknn-toolkit-lite2\"\n      ],",
+      "subagent_a": {
+        "draft_label": "Info",
+        "confidence": "high",
+        "source_to_sink_summary": "renovate.json line 12 opens a packageRules entry for the machine-learning onnxruntime and rknn packages and does not set minimumReleaseAge. The file never sets a global minimumReleaseAge either. Renovate can open an update as soon as a version exists, which is a supply-chain delay gap rather than a runtime vulnerability.",
+        "code_snippet": "    {\n      \"matchFileNames\": [\n        \"machine-learning/**\"\n      ],\n      \"groupName\": \"machine-learning\",\n      \"rangeStrategy\": \"in-range-only\"\n    },\n    {\n      \"matchFileNames\": [\n        \"machine-learning/**\"\n      ],\n      \"matchPackageNames\": [\n        \"onnxruntime*\",\n        \"rknn-toolkit-lite2\"\n      ],"
+      },
+      "subagent_b": {
+        "draft_label": "Info",
+        "confidence": "medium",
+        "source_to_sink_summary": "renovate.json extends local>immich-app/.github:renovate-config, which is not in this checkout, and the machine-learning packageRules entry ending at line 12 sets rangeStrategy without minimumReleaseAge. This file therefore does not show a release-age cooldown for those dependencies. The gap is dependency-update hygiene, and the shared preset could still define an age that is not visible here.",
+        "code_snippet": "      \"matchFileNames\": [\n        \"machine-learning/**\"\n      ],\n      \"groupName\": \"machine-learning\",\n      \"rangeStrategy\": \"in-range-only\"\n    },\n    {\n      \"matchFileNames\": [\n        \"machine-learning/**\"\n      ],\n      \"matchPackageNames\": [\n        \"onnxruntime*\",\n        \"rknn-toolkit-lite2\""
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "immich-027",
+      "file": "renovate.json",
+      "line": 35,
+      "cwe": "CWE-829",
+      "ruleId": "package_managers.renovate.renovate-missing-minimum-release-age.renovate-missing-minimum-release-age",
+      "code_snippet": "        \"minor\",\n        \"patch\"\n      ],\n      \"addLabels\": [\n        \"\ud83d\udcf1mobile\"\n      ]\n    },\n    {\n      \"matchPackageNames\": [\"ghcr.io/immich-app/postgres\"],\n      \"matchUpdateTypes\": [\"major\"],\n      \"enabled\": false\n    },\n    {\n      \"matchPackageNames\": [\"ghcr.io/immich-app/base-server-*\"],\n      \"maxMajorIncrement\": 0",
+      "subagent_a": {
+        "draft_label": "Info",
+        "confidence": "high",
+        "source_to_sink_summary": "Line 35 starts the package rule that disables major updates of ghcr.io/immich-app/postgres. That rule, and the rest of the file, still omit minimumReleaseAge, so other updates are not held for a cooldown. Disabling one major bump is not a release-age control.",
+        "code_snippet": "        \"minor\",\n        \"patch\"\n      ],\n      \"addLabels\": [\n        \"\ud83d\udcf1mobile\"\n      ]\n    },\n    {\n      \"matchPackageNames\": [\"ghcr.io/immich-app/postgres\"],\n      \"matchUpdateTypes\": [\"major\"],\n      \"enabled\": false\n    },\n    {\n      \"matchPackageNames\": [\"ghcr.io/immich-app/base-server-*\"],\n      \"maxMajorIncrement\": 0"
+      },
+      "subagent_b": {
+        "draft_label": "Info",
+        "confidence": "medium",
+        "source_to_sink_summary": "The packageRules object at renovate.json lines 35-39 matches ghcr.io/immich-app/postgres major updates and disables them, and it does not set minimumReleaseAge. The file-level extends preset is outside this checkout, so this rule does not itself establish a cooldown. Disabling a major bump is not an exploit path.",
+        "code_snippet": "        \"patch\"\n      ],\n      \"addLabels\": [\n        \"\ud83d\udcf1mobile\"\n      ]\n    },\n    {\n      \"matchPackageNames\": [\"ghcr.io/immich-app/postgres\"],\n      \"matchUpdateTypes\": [\"major\"],\n      \"enabled\": false\n    },\n    {\n      \"matchPackageNames\": [\"ghcr.io/immich-app/base-server-*\"],"
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "immich-028",
+      "file": "renovate.json",
+      "line": 40,
+      "cwe": "CWE-829",
+      "ruleId": "package_managers.renovate.renovate-missing-minimum-release-age.renovate-missing-minimum-release-age",
+      "code_snippet": "      ]\n    },\n    {\n      \"matchPackageNames\": [\"ghcr.io/immich-app/postgres\"],\n      \"matchUpdateTypes\": [\"major\"],\n      \"enabled\": false\n    },\n    {\n      \"matchPackageNames\": [\"ghcr.io/immich-app/base-server-*\"],\n      \"maxMajorIncrement\": 0\n    },\n    {\n      \"matchPackageNames\": [\"ruby\"],\n      \"groupName\": \"ruby\",\n      \"matchCurrentVersion\": \"< 3.4\",",
+      "subagent_a": {
+        "draft_label": "Info",
+        "confidence": "high",
+        "source_to_sink_summary": "Line 40 starts the rule that sets maxMajorIncrement to 0 for ghcr.io/immich-app/base-server images. It does not set minimumReleaseAge, and no other rule in the file does. Holding major image bumps is separate from delaying a newly published version.",
+        "code_snippet": "      ]\n    },\n    {\n      \"matchPackageNames\": [\"ghcr.io/immich-app/postgres\"],\n      \"matchUpdateTypes\": [\"major\"],\n      \"enabled\": false\n    },\n    {\n      \"matchPackageNames\": [\"ghcr.io/immich-app/base-server-*\"],\n      \"maxMajorIncrement\": 0\n    },\n    {\n      \"matchPackageNames\": [\"ruby\"],\n      \"groupName\": \"ruby\",\n      \"matchCurrentVersion\": \"< 3.4\","
+      },
+      "subagent_b": {
+        "draft_label": "Info",
+        "confidence": "medium",
+        "source_to_sink_summary": "The packageRules object at renovate.json lines 40-43 matches ghcr.io/immich-app/base-server-* and sets maxMajorIncrement to 0, with no minimumReleaseAge. As with the other rules, any cooldown would have to come from the external renovate preset, which is not in this tree. The line is a missing hardening control, not a vulnerable sink.",
+        "code_snippet": "    },\n    {\n      \"matchPackageNames\": [\"ghcr.io/immich-app/postgres\"],\n      \"matchUpdateTypes\": [\"major\"],\n      \"enabled\": false\n    },\n    {\n      \"matchPackageNames\": [\"ghcr.io/immich-app/base-server-*\"],\n      \"maxMajorIncrement\": 0\n    },\n    {\n      \"matchPackageNames\": [\"ruby\"],\n      \"groupName\": \"ruby\","
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "immich-029",
+      "file": "renovate.json",
+      "line": 44,
+      "cwe": "CWE-829",
+      "ruleId": "package_managers.renovate.renovate-missing-minimum-release-age.renovate-missing-minimum-release-age",
+      "code_snippet": "      \"matchUpdateTypes\": [\"major\"],\n      \"enabled\": false\n    },\n    {\n      \"matchPackageNames\": [\"ghcr.io/immich-app/base-server-*\"],\n      \"maxMajorIncrement\": 0\n    },\n    {\n      \"matchPackageNames\": [\"ruby\"],\n      \"groupName\": \"ruby\",\n      \"matchCurrentVersion\": \"< 3.4\",\n      \"enabled\": false\n    }\n  ],\n  \"ignorePaths\": [",
+      "subagent_a": {
+        "draft_label": "Info",
+        "confidence": "high",
+        "source_to_sink_summary": "Line 44 starts the ruby package rule, which is disabled while the current version is below 3.4. The rule does not add minimumReleaseAge, and the document has none. Turning one rule off does not delay the dependencies Renovate still updates.",
+        "code_snippet": "      \"matchUpdateTypes\": [\"major\"],\n      \"enabled\": false\n    },\n    {\n      \"matchPackageNames\": [\"ghcr.io/immich-app/base-server-*\"],\n      \"maxMajorIncrement\": 0\n    },\n    {\n      \"matchPackageNames\": [\"ruby\"],\n      \"groupName\": \"ruby\",\n      \"matchCurrentVersion\": \"< 3.4\",\n      \"enabled\": false\n    }\n  ],\n  \"ignorePaths\": ["
+      },
+      "subagent_b": {
+        "draft_label": "Info",
+        "confidence": "medium",
+        "source_to_sink_summary": "The ruby packageRules entry at renovate.json lines 44-49 disables updates below 3.4 and does not set minimumReleaseAge. The root config only extends an external preset that this checkout does not contain. The cited object is update policy, not an application source-to-sink path.",
+        "code_snippet": "      \"enabled\": false\n    },\n    {\n      \"matchPackageNames\": [\"ghcr.io/immich-app/base-server-*\"],\n      \"maxMajorIncrement\": 0\n    },\n    {\n      \"matchPackageNames\": [\"ruby\"],\n      \"groupName\": \"ruby\",\n      \"matchCurrentVersion\": \"< 3.4\",\n      \"enabled\": false\n    }\n  ],"
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "immich-030",
+      "file": "server/src/app.common.ts",
+      "line": 60,
+      "cwe": "CWE-183",
+      "ruleId": "typescript.nestjs.security.audit.nestjs-header-cors-any.nestjs-header-cors-any",
+      "code_snippet": "  }\n\n  app.use(cookieParser());\n  app.use(json({ limit: '10mb' }));\n  app.use(urlencoded({ limit: '10mb' }));\n\n  if (configRepository.isDev()) {\n    app.enableCors();\n  }\n\n  app.setGlobalPrefix('api', { exclude: excludePaths });\n  app.useWebSocketAdapter(new WebSocketAdapter(app));\n\n  useSwagger(app, { write: configRepository.isDev() && permitSwaggerWrite });\n",
+      "subagent_a": {
+        "draft_label": "FP",
+        "confidence": "high",
+        "source_to_sink_summary": "app.common.ts line 60 calls app.enableCors() with no origin list, but only inside if (configRepository.isDev()) at line 59. isDev() in config.repository.ts line 419 is true only when IMMICH_ENV is Development, and line 215 defaults IMMICH_ENV to Production. The permissive CORS call is not on the production path.",
+        "code_snippet": "  }\n\n  app.use(cookieParser());\n  app.use(json({ limit: '10mb' }));\n  app.use(urlencoded({ limit: '10mb' }));\n\n  if (configRepository.isDev()) {\n    app.enableCors();\n  }\n\n  app.setGlobalPrefix('api', { exclude: excludePaths });\n  app.useWebSocketAdapter(new WebSocketAdapter(app));\n\n  useSwagger(app, { write: configRepository.isDev() && permitSwaggerWrite });\n"
+      },
+      "subagent_b": {
+        "draft_label": "FP",
+        "confidence": "high",
+        "source_to_sink_summary": "app.common.ts calls app.enableCors() with no origin list at line 60 only inside if (configRepository.isDev()). isDev at config.repository.ts line 419 is true only when the environment is ImmichEnvironment.Development, and getEnv at line 215 defaults IMMICH_ENV to Production. The wildcard CORS call is not on the production startup path.",
+        "code_snippet": "\n  app.use(cookieParser());\n  app.use(json({ limit: '10mb' }));\n  app.use(urlencoded({ limit: '10mb' }));\n\n  if (configRepository.isDev()) {\n    app.enableCors();\n  }\n\n  app.setGlobalPrefix('api', { exclude: excludePaths });\n  app.useWebSocketAdapter(new WebSocketAdapter(app));\n\n  useSwagger(app, { write: configRepository.isDev() && permitSwaggerWrite });"
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "immich-031",
+      "file": "server/src/constants.ts",
+      "line": 61,
+      "cwe": "CWE-798",
+      "ruleId": "generic.secrets.security.detected-bcrypt-hash.detected-bcrypt-hash",
+      "code_snippet": "  [VectorIndex.Face]: 'face_search',\n} as const;\n\nexport const VECTORCHORD_LIST_SLACK_FACTOR = 1.2;\n\nexport const SALT_ROUNDS = 10;\n// Syntactically valid bcrypt hash used in login() preventing timing-based user enumeration.\nexport const LOGIN_DUMMY_HASH = '$2b$10$abcdefghijklmnopqrstuuABCDEFGHIJKLMNOPQRSTUVWXYZabcde';\nexport const AUTH_CODE_TTL = Duration.fromObject({ minutes: 1 });\n\nexport const IWorker = 'IWorker';\n\nconst basePath = dirname(import.meta.filename);\nconst packageFile = join(basePath, '..', 'package.json');\nconst { version } = JSON.parse(readFileSync(packageFile, 'utf8'));",
+      "subagent_a": {
+        "draft_label": "FP",
+        "confidence": "high",
+        "source_to_sink_summary": "LOGIN_DUMMY_HASH at constants.ts line 61 is a fixed bcrypt-shaped string, as the comment on line 60 states. login() in auth.service.ts line 75 passes it to compareBcrypt only when the looked-up user has no password hash, so the comparison always runs. The constant is not a stored password and a match against it does not create a session, because line 77 still rejects a missing user.",
+        "code_snippet": "  [VectorIndex.Face]: 'face_search',\n} as const;\n\nexport const VECTORCHORD_LIST_SLACK_FACTOR = 1.2;\n\nexport const SALT_ROUNDS = 10;\n// Syntactically valid bcrypt hash used in login() preventing timing-based user enumeration.\nexport const LOGIN_DUMMY_HASH = '$2b$10$abcdefghijklmnopqrstuuABCDEFGHIJKLMNOPQRSTUVWXYZabcde';\nexport const AUTH_CODE_TTL = Duration.fromObject({ minutes: 1 });\n\nexport const IWorker = 'IWorker';\n\nconst basePath = dirname(import.meta.filename);\nconst packageFile = join(basePath, '..', 'package.json');\nconst { version } = JSON.parse(readFileSync(packageFile, 'utf8'));"
+      },
+      "subagent_b": {
+        "draft_label": "FP",
+        "confidence": "high",
+        "source_to_sink_summary": "LOGIN_DUMMY_HASH at constants.ts line 61 is a fixed bcrypt-shaped literal, documented on the previous line as a timing pad. AuthService.login at auth.service.ts line 75 passes it to compareBcrypt only when the looked-up user has no password hash, and a failed compare still returns Unauthorized. It is not a stored password, API key, or other secret.",
+        "code_snippet": "} as const;\n\nexport const VECTORCHORD_LIST_SLACK_FACTOR = 1.2;\n\nexport const SALT_ROUNDS = 10;\n// Syntactically valid bcrypt hash used in login() preventing timing-based user enumeration.\nexport const LOGIN_DUMMY_HASH = '$2b$10$abcdefghijklmnopqrstuuABCDEFGHIJKLMNOPQRSTUVWXYZabcde';\nexport const AUTH_CODE_TTL = Duration.fromObject({ minutes: 1 });\n\nexport const IWorker = 'IWorker';\n\nconst basePath = dirname(import.meta.filename);\nconst packageFile = join(basePath, '..', 'package.json');"
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "immich-032",
+      "file": "server/src/controllers/oauth.controller.ts",
+      "line": 34,
+      "cwe": "CWE-601",
+      "ruleId": "typescript.nestjs.security.audit.nestjs-open-redirect.nestjs-open-redirect",
+      "code_snippet": "  @Endpoint({\n    summary: 'Redirect OAuth to mobile',\n    description:\n      'Requests to this URL are automatically forwarded to the mobile app, and is used in some cases for OAuth redirecting.',\n    history: new HistoryBuilder().added('v1').beta('v1').stable('v2'),\n  })\n  redirectOAuthToMobile(@Req() request: Request) {\n    return {\n      url: this.service.getMobileRedirect(request.url),\n      statusCode: HttpStatus.TEMPORARY_REDIRECT,\n    };\n  }\n\n  @Post('authorize')\n  @Authenticated({ public: true })",
+      "subagent_a": {
+        "draft_label": "FP",
+        "confidence": "high",
+        "source_to_sink_summary": "redirectOAuthToMobile at oauth.controller.ts lines 33-37 returns the url from AuthService.getMobileRedirect(request.url) to the @Redirect decorator. getMobileRedirect at auth.service.ts lines 325-327 prefixes the constant MOBILE_REDIRECT from constants.ts line 74, app.immich:///oauth-callback, and appends only the query string. The redirect destination is not taken from the request, so this is not an open redirect.",
+        "code_snippet": "  @Endpoint({\n    summary: 'Redirect OAuth to mobile',\n    description:\n      'Requests to this URL are automatically forwarded to the mobile app, and is used in some cases for OAuth redirecting.',\n    history: new HistoryBuilder().added('v1').beta('v1').stable('v2'),\n  })\n  redirectOAuthToMobile(@Req() request: Request) {\n    return {\n      url: this.service.getMobileRedirect(request.url),\n      statusCode: HttpStatus.TEMPORARY_REDIRECT,\n    };\n  }\n\n  @Post('authorize')\n  @Authenticated({ public: true })"
+      },
+      "subagent_b": {
+        "draft_label": "FP",
+        "confidence": "high",
+        "source_to_sink_summary": "redirectOAuthToMobile at oauth.controller.ts lines 33-37 returns the url from AuthService.getMobileRedirect(request.url). getMobileRedirect at auth.service.ts lines 325-327 always prefixes the constant MOBILE_REDIRECT, app.immich:///oauth-callback, and appends only the query portion of request.url. The redirect scheme and host are not taken from the caller, so this is not an open redirect.",
+        "code_snippet": "    summary: 'Redirect OAuth to mobile',\n    description:\n      'Requests to this URL are automatically forwarded to the mobile app, and is used in some cases for OAuth redirecting.',\n    history: new HistoryBuilder().added('v1').beta('v1').stable('v2'),\n  })\n  redirectOAuthToMobile(@Req() request: Request) {\n    return {\n      url: this.service.getMobileRedirect(request.url),\n      statusCode: HttpStatus.TEMPORARY_REDIRECT,\n    };\n  }\n\n  @Post('authorize')"
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "immich-033",
+      "file": "server/src/emails/album-invite.email.tsx",
+      "line": 45,
+      "cwe": "CWE-79",
+      "ruleId": "typescript.react.security.audit.react-dangerouslysetinnerhtml.react-dangerouslysetinnerhtml",
+      "code_snippet": "\n  return (\n    <ImmichLayout\n      preview={customTemplate ? templatePreview(customTemplate, variables) : 'You have been added to a shared album.'}\n    >\n      {customTemplate && (\n        <Text className=\"m-0\">\n          <div dangerouslySetInnerHTML={{ __html: emailContent }}></div>\n        </Text>\n      )}\n\n      {!customTemplate && emailContent}\n\n      {cid && (\n        <Section className=\"flex justify-center my-0\">",
+      "subagent_a": {
+        "draft_label": "FP",
+        "confidence": "high",
+        "source_to_sink_summary": "AlbumInviteEmail builds emailContent with replaceTemplateTags(customTemplate, variables) at line 26 and, when a template is set, passes that string to dangerouslySetInnerHTML at line 45. replaceTemplateTags in replace-template-tags.ts lines 3-14 HTML-escapes each interpolated value with lodash escape by default, and this call leaves that default on. customTemplate comes from admin system config via notification.service.ts line 381, and system-config updates require admin, so fields such as albumName cannot break out of the markup.",
+        "code_snippet": "\n  return (\n    <ImmichLayout\n      preview={customTemplate ? templatePreview(customTemplate, variables) : 'You have been added to a shared album.'}\n    >\n      {customTemplate && (\n        <Text className=\"m-0\">\n          <div dangerouslySetInnerHTML={{ __html: emailContent }}></div>\n        </Text>\n      )}\n\n      {!customTemplate && emailContent}\n\n      {cid && (\n        <Section className=\"flex justify-center my-0\">"
+      },
+      "subagent_b": {
+        "draft_label": "FP",
+        "confidence": "high",
+        "source_to_sink_summary": "AlbumInviteEmail line 45 sets dangerouslySetInnerHTML only when customTemplate is present, and emailContent is the return value of replaceTemplateTags. replaceTemplateTags in replace-template-tags.ts lines 3-14 HTML-escapes each interpolated value with lodash escape, and this call leaves escapeHtml at its default of true. The template string is admin system configuration, and album and user fields are escaped before the HTML sink.",
+        "code_snippet": "  return (\n    <ImmichLayout\n      preview={customTemplate ? templatePreview(customTemplate, variables) : 'You have been added to a shared album.'}\n    >\n      {customTemplate && (\n        <Text className=\"m-0\">\n          <div dangerouslySetInnerHTML={{ __html: emailContent }}></div>\n        </Text>\n      )}\n\n      {!customTemplate && emailContent}\n\n      {cid && ("
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "immich-034",
+      "file": "server/src/emails/album-update.email.tsx",
+      "line": 48,
+      "cwe": "CWE-79",
+      "ruleId": "typescript.react.security.audit.react-dangerouslysetinnerhtml.react-dangerouslysetinnerhtml",
+      "code_snippet": "        customTemplate\n          ? templatePreview(customTemplate, usableTemplateVariables)\n          : 'New media has been added to a shared album.'\n      }\n    >\n      {customTemplate && (\n        <Text className=\"m-0\">\n          <div dangerouslySetInnerHTML={{ __html: emailContent }}></div>\n        </Text>\n      )}\n\n      {!customTemplate && emailContent}\n\n      {cid && (\n        <Section className=\"flex justify-center my-0\">",
+      "subagent_a": {
+        "draft_label": "FP",
+        "confidence": "high",
+        "source_to_sink_summary": "AlbumUpdateEmail uses the same pattern: replaceTemplateTags at line 24 and dangerouslySetInnerHTML at line 48. Variable values, including albumName and recipientName, go through lodash escape in replace-template-tags.ts because escapeHtml stays at its default. The template is the admin albumUpdateTemplate supplied from notification.service.ts line 437, not an anonymous request body.",
+        "code_snippet": "        customTemplate\n          ? templatePreview(customTemplate, usableTemplateVariables)\n          : 'New media has been added to a shared album.'\n      }\n    >\n      {customTemplate && (\n        <Text className=\"m-0\">\n          <div dangerouslySetInnerHTML={{ __html: emailContent }}></div>\n        </Text>\n      )}\n\n      {!customTemplate && emailContent}\n\n      {cid && (\n        <Section className=\"flex justify-center my-0\">"
+      },
+      "subagent_b": {
+        "draft_label": "FP",
+        "confidence": "high",
+        "source_to_sink_summary": "AlbumUpdateEmail line 48 uses dangerouslySetInnerHTML for emailContent only in the customTemplate branch. That string is replaceTemplateTags(customTemplate, usableTemplateVariables), which escapes albumName, recipientName, albumId, and baseUrl via lodash escape. notification.service.ts passes templates.email.albumUpdateTemplate from admin config, not from an unauthenticated request body.",
+        "code_snippet": "          ? templatePreview(customTemplate, usableTemplateVariables)\n          : 'New media has been added to a shared album.'\n      }\n    >\n      {customTemplate && (\n        <Text className=\"m-0\">\n          <div dangerouslySetInnerHTML={{ __html: emailContent }}></div>\n        </Text>\n      )}\n\n      {!customTemplate && emailContent}\n\n      {cid && ("
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "immich-035",
+      "file": "server/src/emails/welcome.email.tsx",
+      "line": 48,
+      "cwe": "CWE-79",
+      "ruleId": "typescript.react.security.audit.react-dangerouslysetinnerhtml.react-dangerouslysetinnerhtml",
+      "code_snippet": "        customTemplate\n          ? templatePreview(customTemplate, usableTemplateVariables)\n          : 'You have been invited to a new Immich instance.'\n      }\n    >\n      {customTemplate && (\n        <Text className=\"m-0\">\n          <div dangerouslySetInnerHTML={{ __html: emailContent }}></div>\n        </Text>\n      )}\n\n      {!customTemplate && emailContent}\n\n      <Section className=\"flex justify-center my-6\">\n        <ImmichButton href={`${baseUrl}/auth/login`}>Login</ImmichButton>",
+      "subagent_a": {
+        "draft_label": "FP",
+        "confidence": "high",
+        "source_to_sink_summary": "WelcomeEmail interpolates displayName, username, password, and baseUrl through replaceTemplateTags at line 17 and renders that result with dangerouslySetInnerHTML at line 48 only when customTemplate is set. The helper escapes those values unless escapeHtml is disabled, and this call does not disable it. The template is the admin welcomeTemplate from notification.service.ts line 332.",
+        "code_snippet": "        customTemplate\n          ? templatePreview(customTemplate, usableTemplateVariables)\n          : 'You have been invited to a new Immich instance.'\n      }\n    >\n      {customTemplate && (\n        <Text className=\"m-0\">\n          <div dangerouslySetInnerHTML={{ __html: emailContent }}></div>\n        </Text>\n      )}\n\n      {!customTemplate && emailContent}\n\n      <Section className=\"flex justify-center my-6\">\n        <ImmichButton href={`${baseUrl}/auth/login`}>Login</ImmichButton>"
+      },
+      "subagent_b": {
+        "draft_label": "FP",
+        "confidence": "high",
+        "source_to_sink_summary": "WelcomeEmail line 48 renders customTemplate through dangerouslySetInnerHTML after replaceTemplateTags. displayName, username, password, and baseUrl are escaped by lodash escape in replace-template-tags.ts before they are inserted. handleUserSignup in notification.service.ts supplies templates.email.welcomeTemplate, which is updated only through the admin system-config endpoint.",
+        "code_snippet": "          ? templatePreview(customTemplate, usableTemplateVariables)\n          : 'You have been invited to a new Immich instance.'\n      }\n    >\n      {customTemplate && (\n        <Text className=\"m-0\">\n          <div dangerouslySetInnerHTML={{ __html: emailContent }}></div>\n        </Text>\n      )}\n\n      {!customTemplate && emailContent}\n\n      <Section className=\"flex justify-center my-6\">"
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "immich-036",
+      "file": "server/src/maintenance/maintenance-health.repository.ts",
+      "line": 48,
+      "cwe": "CWE-319",
+      "ruleId": "typescript.react.security.react-insecure-request.react-insecure-request",
+      "code_snippet": "          reject(error);\n        } else {\n          resolve();\n        }\n      }\n\n      async function ping() {\n        const response = await fetch(`http://${HEALTH_CHECK_HOST}:${HEALTH_CHECK_PORT}/api/server/ping`, {\n          signal: AbortSignal.timeout(PING_INTERVAL * 5),\n        }).catch(() => null);\n\n        if (response?.ok) {\n          settle();\n        } else if (!settled) {\n          pingTimer = setTimeout(() => void ping(), PING_INTERVAL);",
+      "subagent_a": {
+        "draft_label": "FP",
+        "confidence": "high",
+        "source_to_sink_summary": "ping() at maintenance-health.repository.ts line 48 fetches http://127.0.0.1:33001/api/server/ping. HEALTH_CHECK_HOST and HEALTH_CHECK_PORT are the constants at lines 5-6, and the forked API worker is started with those same values at lines 21-22. The request is a loopback liveness probe and carries no token or user input.",
+        "code_snippet": "          reject(error);\n        } else {\n          resolve();\n        }\n      }\n\n      async function ping() {\n        const response = await fetch(`http://${HEALTH_CHECK_HOST}:${HEALTH_CHECK_PORT}/api/server/ping`, {\n          signal: AbortSignal.timeout(PING_INTERVAL * 5),\n        }).catch(() => null);\n\n        if (response?.ok) {\n          settle();\n        } else if (!settled) {\n          pingTimer = setTimeout(() => void ping(), PING_INTERVAL);"
+      },
+      "subagent_b": {
+        "draft_label": "FP",
+        "confidence": "high",
+        "source_to_sink_summary": "MaintenanceHealthRepository.ping at maintenance-health.repository.ts line 48 fetches http://127.0.0.1:33001/api/server/ping using the constants HEALTH_CHECK_HOST and HEALTH_CHECK_PORT. The forked child is the local api.js worker started just above, and the request carries no credentials. The cleartext URL is a loopback readiness probe.",
+        "code_snippet": "        } else {\n          resolve();\n        }\n      }\n\n      async function ping() {\n        const response = await fetch(`http://${HEALTH_CHECK_HOST}:${HEALTH_CHECK_PORT}/api/server/ping`, {\n          signal: AbortSignal.timeout(PING_INTERVAL * 5),\n        }).catch(() => null);\n\n        if (response?.ok) {\n          settle();\n        } else if (!settled) {"
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "immich-037",
+      "file": "server/src/utils/workflow.ts",
+      "line": 82,
+      "cwe": "CWE-1333",
+      "ruleId": "javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp",
+      "code_snippet": "  const methodName = matches.groups?.method;\n  return { pluginName, version, methodName };\n};\n\nexport const isAllowedHost = (hostname: string, allowedHosts: string[]) => {\n  const target = hostname.toLowerCase();\n  return allowedHosts.some((pattern) => {\n    const source = pattern\n      .toLowerCase()\n      .split('*')\n      .map((part) => part.replaceAll(/[$()+.?[\\\\\\]^{|}]/g, String.raw`\\$&`))\n      .join('.*');\n    return new RegExp(`^${source}$`).test(target);\n  });\n};",
+      "subagent_a": {
+        "draft_label": "FP",
+        "confidence": "high",
+        "source_to_sink_summary": "isAllowedHost at workflow.ts lines 74-83 compiles a RegExp from each allowedHosts glob: metacharacters other than the asterisk are escaped, each asterisk becomes .*, and the pattern is anchored at both ends. workflow-execution.service.ts lines 96-98 test new URL(args[0]).hostname against the plugin manifest allowlist before fetch. The subject is a hostname and the pattern is not a raw attacker regular expression, so this is not an unguarded ReDoS sink.",
+        "code_snippet": "  const methodName = matches.groups?.method;\n  return { pluginName, version, methodName };\n};\n\nexport const isAllowedHost = (hostname: string, allowedHosts: string[]) => {\n  const target = hostname.toLowerCase();\n  return allowedHosts.some((pattern) => {\n    const source = pattern\n      .toLowerCase()\n      .split('*')\n      .map((part) => part.replaceAll(/[$()+.?[\\\\\\]^{|}]/g, String.raw`\\$&`))\n      .join('.*');\n    return new RegExp(`^${source}$`).test(target);\n  });\n};"
+      },
+      "subagent_b": {
+        "draft_label": "FP",
+        "confidence": "high",
+        "source_to_sink_summary": "isAllowedHost at workflow.ts lines 74-83 builds a RegExp from each allowedHosts pattern by escaping regex metacharacters and turning only * into .*. The hostname, taken from the plugin URL at workflow-execution.service.ts line 96, is the subject of RegExp.test, not the pattern source. The result is anchored and has no nested quantifiers, so this is not an untrusted-regex sink.",
+        "code_snippet": "};\n\nexport const isAllowedHost = (hostname: string, allowedHosts: string[]) => {\n  const target = hostname.toLowerCase();\n  return allowedHosts.some((pattern) => {\n    const source = pattern\n      .toLowerCase()\n      .split('*')\n      .map((part) => part.replaceAll(/[$()+.?[\\\\\\]^{|}]/g, String.raw`\\$&`))\n      .join('.*');\n    return new RegExp(`^${source}$`).test(target);\n  });\n};"
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "immich-038",
+      "file": "web/.npmrc",
+      "line": 1,
+      "cwe": "CWE-829",
+      "ruleId": "package_managers.npm.npm-missing-minimum-release-age.npm-missing-minimum-release-age",
+      "code_snippet": "engine-strict=true",
+      "subagent_a": {
+        "draft_label": "Info",
+        "confidence": "high",
+        "source_to_sink_summary": "web/.npmrc contains only engine-strict=true at line 1. It does not set a minimum release age, so npm is not told to wait after a package is published. That is a supply-chain best practice, and the file has no runtime sink.",
+        "code_snippet": "engine-strict=true"
+      },
+      "subagent_b": {
+        "draft_label": "Info",
+        "confidence": "high",
+        "source_to_sink_summary": "web/.npmrc line 1 sets engine-strict=true and the file has no min-release-age setting. A tool that honors this file will not delay a package that was just published. The missing cooldown is supply-chain hygiene, and the line is not an application sink.",
+        "code_snippet": "engine-strict=true"
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "immich-039",
+      "file": "web/src/hooks.client.ts",
+      "line": 40,
+      "cwe": "CWE-134",
+      "ruleId": "javascript.lang.security.audit.unsafe-formatstring.unsafe-formatstring",
+      "code_snippet": "    return;\n  }\n\n  return {\n    message: error.message || DEFAULT_MESSAGE,\n    code: error.status,\n  };\n};\n\nexport const handleError: HandleClientError = (error) => {\n  const result = parseError(error);\n\n  console.error(`[hooks.client.ts]:handleError ${result?.message}`, error);\n  return result;\n};",
+      "subagent_a": {
+        "draft_label": "FP",
+        "confidence": "high",
+        "source_to_sink_summary": "handleError in hooks.client.ts line 40 calls console.error with a JavaScript template literal that already interpolates result?.message from parseError. The browser client hook does not pass that string to a native printf implementation. A percent sign in the message can only change log text, so the format-string finding is a syntactic false alarm.",
+        "code_snippet": "    return;\n  }\n\n  return {\n    message: error.message || DEFAULT_MESSAGE,\n    code: error.status,\n  };\n};\n\nexport const handleError: HandleClientError = (error) => {\n  const result = parseError(error);\n\n  console.error(`[hooks.client.ts]:handleError ${result?.message}`, error);\n  return result;\n};"
+      },
+      "subagent_b": {
+        "draft_label": "FP",
+        "confidence": "high",
+        "source_to_sink_summary": "handleError in hooks.client.ts line 40 passes console.error a template literal that already interpolates result.message from parseError, plus the error object. The message can come from an HTTP or client error, but browser console formatting has no C-style write conversion. A percent sign in the message cannot change control flow or write memory.",
+        "code_snippet": "\n  return {\n    message: error.message || DEFAULT_MESSAGE,\n    code: error.status,\n  };\n};\n\nexport const handleError: HandleClientError = (error) => {\n  const result = parseError(error);\n\n  console.error(`[hooks.client.ts]:handleError ${result?.message}`, error);\n  return result;\n};"
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "immich-040",
+      "file": "web/src/lib/utils.ts",
+      "line": 363,
+      "cwe": "CWE-134",
+      "ruleId": "javascript.lang.security.audit.unsafe-formatstring.unsafe-formatstring",
+      "code_snippet": "export const asyncTimeout = (ms: number) => {\n  return new Promise((resolve) => {\n    setTimeout(resolve, ms);\n  });\n};\n\nexport const handlePromiseError = <T>(promise: Promise<T>): void => {\n  promise.catch((error) => console.error(`[utils.ts]:handlePromiseError ${error}`, error));\n};\n\nexport const memoryLaneTitle = derived(t, ($t) => {\n  return (memory: MemoryResponseDto) => {\n    if (memory.type === MemoryType.OnThisDay) {\n      const now = DateTime.now();\n      const memoryDate = DateTime.fromISO(memory.memoryAt, { zone: 'utc' });",
+      "subagent_a": {
+        "draft_label": "FP",
+        "confidence": "high",
+        "source_to_sink_summary": "handlePromiseError in web/src/lib/utils.ts line 363 interpolates the rejection value into a template literal and passes the result to console.error. The string is built before the call, and the sink is the browser logger. This matches template syntax, not a user-controlled format string in a vulnerable formatter.",
+        "code_snippet": "export const asyncTimeout = (ms: number) => {\n  return new Promise((resolve) => {\n    setTimeout(resolve, ms);\n  });\n};\n\nexport const handlePromiseError = <T>(promise: Promise<T>): void => {\n  promise.catch((error) => console.error(`[utils.ts]:handlePromiseError ${error}`, error));\n};\n\nexport const memoryLaneTitle = derived(t, ($t) => {\n  return (memory: MemoryResponseDto) => {\n    if (memory.type === MemoryType.OnThisDay) {\n      const now = DateTime.now();\n      const memoryDate = DateTime.fromISO(memory.memoryAt, { zone: 'utc' });"
+      },
+      "subagent_b": {
+        "draft_label": "FP",
+        "confidence": "high",
+        "source_to_sink_summary": "handlePromiseError at web/src/lib/utils.ts line 363 sends a rejected error to console.error inside a template literal. The rejection value is interpolated before the call, and the same error object is the second argument. JavaScript console output is not a format-string execution sink.",
+        "code_snippet": "  return new Promise((resolve) => {\n    setTimeout(resolve, ms);\n  });\n};\n\nexport const handlePromiseError = <T>(promise: Promise<T>): void => {\n  promise.catch((error) => console.error(`[utils.ts]:handlePromiseError ${error}`, error));\n};\n\nexport const memoryLaneTitle = derived(t, ($t) => {\n  return (memory: MemoryResponseDto) => {\n    if (memory.type === MemoryType.OnThisDay) {\n      const now = DateTime.now();"
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "immich-041",
+      "file": "web/src/lib/utils/file-uploader.ts",
+      "line": 182,
+      "cwe": "CWE-134",
+      "ruleId": "javascript.lang.security.audit.unsafe-formatstring.unsafe-formatstring",
+      "code_snippet": "      formData.append('visibility', AssetVisibility.Locked);\n    }\n\n    let responseData: { id: string; status: AssetMediaStatus; isTrashed?: boolean } | undefined;\n    if (!authManager.isSharedLink) {\n      uploadAssetsStore.updateItem(deviceAssetId, { message: $t('asset_hashing') });\n      await tick();\n      const onError = (error: unknown) => console.error(`Error calculating sha1 file=${assetFile.name})`, error);\n      const checksum = await hashFile(assetFile).catch(onError);\n      const response = checksum\n        ? await executeMutation(\n            checkBulkUploadMutation,\n            [{ assetBulkUploadCheckDto: { assets: [{ id: assetFile.name, checksum }] } }],\n            { onError },\n          )",
+      "subagent_a": {
+        "draft_label": "FP",
+        "confidence": "high",
+        "source_to_sink_summary": "file-uploader.ts line 182 assigns an onError callback that console.errors a template containing assetFile.name, and line 183 uses it if hashFile rejects. The file name is interpolated by JavaScript before console.error runs. A percent sign in a filename cannot become a memory-safety format-string bug in this browser logger.",
+        "code_snippet": "      formData.append('visibility', AssetVisibility.Locked);\n    }\n\n    let responseData: { id: string; status: AssetMediaStatus; isTrashed?: boolean } | undefined;\n    if (!authManager.isSharedLink) {\n      uploadAssetsStore.updateItem(deviceAssetId, { message: $t('asset_hashing') });\n      await tick();\n      const onError = (error: unknown) => console.error(`Error calculating sha1 file=${assetFile.name})`, error);\n      const checksum = await hashFile(assetFile).catch(onError);\n      const response = checksum\n        ? await executeMutation(\n            checkBulkUploadMutation,\n            [{ assetBulkUploadCheckDto: { assets: [{ id: assetFile.name, checksum }] } }],\n            { onError },\n          )"
+      },
+      "subagent_b": {
+        "draft_label": "FP",
+        "confidence": "high",
+        "source_to_sink_summary": "The onError closure at file-uploader.ts line 182 logs assetFile.name while hashFile is computing a checksum for a file the user selected. The name is interpolated into a template literal passed to console.error. A crafted filename can only affect how the console prints the following error argument.",
+        "code_snippet": "    }\n\n    let responseData: { id: string; status: AssetMediaStatus; isTrashed?: boolean } | undefined;\n    if (!authManager.isSharedLink) {\n      uploadAssetsStore.updateItem(deviceAssetId, { message: $t('asset_hashing') });\n      await tick();\n      const onError = (error: unknown) => console.error(`Error calculating sha1 file=${assetFile.name})`, error);\n      const checksum = await hashFile(assetFile).catch(onError);\n      const response = checksum\n        ? await executeMutation(\n            checkBulkUploadMutation,\n            [{ assetBulkUploadCheckDto: { assets: [{ id: assetFile.name, checksum }] } }],\n            { onError },"
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    },
+    {
+      "id": "immich-042",
+      "file": "web/src/lib/utils/handle-error.ts",
+      "line": 45,
+      "cwe": "CWE-134",
+      "ruleId": "javascript.lang.security.audit.unsafe-formatstring.unsafe-formatstring",
+      "code_snippet": "export function handleError(error: unknown, localizedMessage: string, options?: { notify?: boolean }) {\n  const { notify = true } = options ?? {};\n  const standardizedError = standardizeError(error);\n  if (standardizedError.name === 'AbortError') {\n    return;\n  }\n\n  console.error(`[handleError]: ${standardizedError}`, error, standardizedError.stack);\n\n  try {\n    let serverMessage = getServerErrorMessage(error);\n    if (serverMessage) {\n      serverMessage = `${serverMessage.slice(0, 75)}\\n(Immich Server Error)`;\n    }\n",
+      "subagent_a": {
+        "draft_label": "FP",
+        "confidence": "high",
+        "source_to_sink_summary": "handleError in handle-error.ts line 45 logs standardizedError, the original error, and the stack through console.error using a template literal. standardizeError at line 34 only wraps a non-Error value in Error. The interpolated text is log content, not a format string consumed by a vulnerable formatter.",
+        "code_snippet": "export function handleError(error: unknown, localizedMessage: string, options?: { notify?: boolean }) {\n  const { notify = true } = options ?? {};\n  const standardizedError = standardizeError(error);\n  if (standardizedError.name === 'AbortError') {\n    return;\n  }\n\n  console.error(`[handleError]: ${standardizedError}`, error, standardizedError.stack);\n\n  try {\n    let serverMessage = getServerErrorMessage(error);\n    if (serverMessage) {\n      serverMessage = `${serverMessage.slice(0, 75)}\\n(Immich Server Error)`;\n    }\n"
+      },
+      "subagent_b": {
+        "draft_label": "FP",
+        "confidence": "high",
+        "source_to_sink_summary": "handleError at handle-error.ts line 45 logs standardizedError, the original error, and the stack with console.error. getServerErrorMessage may include a server-provided message, but it is concatenated into the template string rather than used as a format program. This console call cannot apply a format-string write.",
+        "code_snippet": "  const { notify = true } = options ?? {};\n  const standardizedError = standardizeError(error);\n  if (standardizedError.name === 'AbortError') {\n    return;\n  }\n\n  console.error(`[handleError]: ${standardizedError}`, error, standardizedError.stack);\n\n  try {\n    let serverMessage = getServerErrorMessage(error);\n    if (serverMessage) {\n      serverMessage = `${serverMessage.slice(0, 75)}\\n(Immich Server Error)`;\n    }"
+      },
+      "agreement_status": "AGREE",
+      "matthew_label": "",
+      "frederico_label": ""
+    }
+  ]
+}

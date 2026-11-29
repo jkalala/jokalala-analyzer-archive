@@ -4,4 +4,4 @@ The adjudication templates have an empty label on every row. `matthew_label` and
 
 `review-packets/_incoming/reviewer-01/` is an incoming package. It is not an approved reviewer submission. `reviewer1Label`, `reviewer2Label`, and `consensusLabel` are empty. `aiDraftLabel` is not a label.
 
-Three draft files were not copied because they contain a private key from a scanned project. They are listed in `results/WITHHELD.txt`.
+`review-packets/immich-evidence-packet.json` and `review-packets/_drafts/a.json` and `b.json` are included with the private-key text removed. Each has a sibling `.redaction.txt`. They are not byte-identical to the measurement files.

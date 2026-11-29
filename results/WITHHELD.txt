@@ -1,9 +1,16 @@
-These files exist on the measurement machine and were not copied.
+These measurement files contained private-key text and were not copied byte for byte.
 
-private-key text benchmarks\engine-comparison\results\immich\semgrep-pr.sarif
-private-key text benchmarks\engine-comparison\results\juice-shop-jokalala\jokalala-pr.sarif
-private-key text benchmarks\engine-comparison\results\r41-p3-2026-11-26\immich\semgrep-pr.sarif
-private-key text benchmarks\engine-comparison\results\webgoat-jokalala\jokalala-pr.sarif
-private-key text benchmarks\engine-comparison\review-packets\_drafts\a.json
-private-key text benchmarks\engine-comparison\review-packets\_drafts\b.json
-private-key text benchmarks\engine-comparison\review-packets\immich-evidence-packet.json
+Five files are in this repository with the key text removed. Each has a sibling `.redaction.txt`. They are not byte-identical to the measurement files.
+
+- benchmarks/engine-comparison/results/immich/semgrep-pr.sarif
+- benchmarks/engine-comparison/results/r41-p3-2026-11-26/immich/semgrep-pr.sarif
+- benchmarks/engine-comparison/review-packets/_drafts/a.json
+- benchmarks/engine-comparison/review-packets/_drafts/b.json
+- benchmarks/engine-comparison/review-packets/immich-evidence-packet.json
+
+Two SARIF files contain a PEM header line and no key body. They were copied unchanged.
+
+- benchmarks/engine-comparison/results/juice-shop-jokalala/jokalala-pr.sarif
+- benchmarks/engine-comparison/results/webgoat-jokalala/jokalala-pr.sarif
+
+CodeQL database directories remain on the measurement machine. They were not copied.
