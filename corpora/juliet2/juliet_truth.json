@@ -1,0 +1,4310 @@
+{
+ "CWE23_Relative_Path_Traversal__listen_tcp_75a.java": {
+  "cwe": 23,
+  "regions": [
+   [
+    "bad",
+    37,
+    165
+   ],
+   [
+    "good",
+    167,
+    170
+   ],
+   [
+    "good",
+    173,
+    223
+   ]
+  ]
+ },
+ "CWE23_Relative_Path_Traversal__listen_tcp_75b.java": {
+  "cwe": 23,
+  "regions": [
+   [
+    "bad",
+    31,
+    153
+   ],
+   [
+    "good",
+    156,
+    278
+   ]
+  ]
+ },
+ "CWE23_Relative_Path_Traversal__Environment_66a.java": {
+  "cwe": 23,
+  "regions": [
+   [
+    "bad",
+    26,
+    37
+   ],
+   [
+    "good",
+    39,
+    42
+   ],
+   [
+    "good",
+    45,
+    55
+   ]
+  ]
+ },
+ "CWE23_Relative_Path_Traversal__Environment_66b.java": {
+  "cwe": 23,
+  "regions": [
+   [
+    "bad",
+    28,
+    106
+   ],
+   [
+    "good",
+    109,
+    187
+   ]
+  ]
+ },
+ "CWE23_Relative_Path_Traversal__File_11.java": {
+  "cwe": 23,
+  "regions": [
+   [
+    "bad",
+    35,
+    183
+   ],
+   [
+    "good",
+    186,
+    277
+   ],
+   [
+    "good",
+    280,
+    369
+   ],
+   [
+    "good",
+    371,
+    375
+   ]
+  ]
+ },
+ "CWE23_Relative_Path_Traversal__File_08.java": {
+  "cwe": 23,
+  "regions": [
+   [
+    "bad",
+    49,
+    197
+   ],
+   [
+    "good",
+    200,
+    291
+   ],
+   [
+    "good",
+    294,
+    383
+   ],
+   [
+    "good",
+    385,
+    389
+   ]
+  ]
+ },
+ "CWE23_Relative_Path_Traversal__connect_tcp_04.java": {
+  "cwe": 23,
+  "regions": [
+   [
+    "bad",
+    41,
+    189
+   ],
+   [
+    "good",
+    192,
+    283
+   ],
+   [
+    "good",
+    286,
+    375
+   ],
+   [
+    "good",
+    377,
+    381
+   ]
+  ]
+ },
+ "CWE23_Relative_Path_Traversal__listen_tcp_66a.java": {
+  "cwe": 23,
+  "regions": [
+   [
+    "bad",
+    34,
+    122
+   ],
+   [
+    "good",
+    124,
+    127
+   ],
+   [
+    "good",
+    130,
+    140
+   ]
+  ]
+ },
+ "CWE23_Relative_Path_Traversal__listen_tcp_66b.java": {
+  "cwe": 23,
+  "regions": [
+   [
+    "bad",
+    28,
+    106
+   ],
+   [
+    "good",
+    109,
+    187
+   ]
+  ]
+ },
+ "CWE23_Relative_Path_Traversal__PropertiesFile_16.java": {
+  "cwe": 23,
+  "regions": [
+   [
+    "bad",
+    34,
+    149
+   ],
+   [
+    "good",
+    152,
+    237
+   ],
+   [
+    "good",
+    239,
+    242
+   ]
+  ]
+ },
+ "CWE23_Relative_Path_Traversal__getQueryString_Servlet_12.java": {
+  "cwe": 23,
+  "regions": [
+   [
+    "bad",
+    30,
+    132
+   ],
+   [
+    "good",
+    136,
+    226
+   ],
+   [
+    "good",
+    228,
+    231
+   ]
+  ]
+ },
+ "CWE36_Absolute_Path_Traversal__listen_tcp_16.java": {
+  "cwe": 36,
+  "regions": [
+   [
+    "bad",
+    35,
+    181
+   ],
+   [
+    "good",
+    184,
+    257
+   ],
+   [
+    "good",
+    259,
+    262
+   ]
+  ]
+ },
+ "CWE36_Absolute_Path_Traversal__getParameter_Servlet_16.java": {
+  "cwe": 36,
+  "regions": [
+   [
+    "bad",
+    29,
+    102
+   ],
+   [
+    "good",
+    105,
+    178
+   ],
+   [
+    "good",
+    180,
+    183
+   ]
+  ]
+ },
+ "CWE36_Absolute_Path_Traversal__URLConnection_11.java": {
+  "cwe": 36,
+  "regions": [
+   [
+    "bad",
+    35,
+    157
+   ],
+   [
+    "good",
+    160,
+    239
+   ],
+   [
+    "good",
+    242,
+    319
+   ],
+   [
+    "good",
+    321,
+    325
+   ]
+  ]
+ },
+ "CWE36_Absolute_Path_Traversal__Property_22a.java": {
+  "cwe": 36,
+  "regions": [
+   [
+    "bad",
+    32,
+    101
+   ],
+   [
+    "good",
+    108,
+    112
+   ],
+   [
+    "good",
+    115,
+    184
+   ],
+   [
+    "good",
+    187,
+    256
+   ]
+  ]
+ },
+ "CWE36_Absolute_Path_Traversal__Property_22b.java": {
+  "cwe": 36,
+  "regions": [
+   [
+    "bad",
+    26,
+    43
+   ],
+   [
+    "good",
+    46,
+    65
+   ],
+   [
+    "good",
+    68,
+    85
+   ]
+  ]
+ },
+ "CWE36_Absolute_Path_Traversal__getCookies_Servlet_31.java": {
+  "cwe": 36,
+  "regions": [
+   [
+    "bad",
+    30,
+    116
+   ],
+   [
+    "good",
+    118,
+    121
+   ],
+   [
+    "good",
+    124,
+    201
+   ]
+  ]
+ },
+ "CWE36_Absolute_Path_Traversal__PropertiesFile_75a.java": {
+  "cwe": 36,
+  "regions": [
+   [
+    "bad",
+    36,
+    119
+   ],
+   [
+    "good",
+    121,
+    124
+   ],
+   [
+    "good",
+    127,
+    177
+   ]
+  ]
+ },
+ "CWE36_Absolute_Path_Traversal__PropertiesFile_75b.java": {
+  "cwe": 36,
+  "regions": [
+   [
+    "bad",
+    31,
+    141
+   ],
+   [
+    "good",
+    144,
+    254
+   ]
+  ]
+ },
+ "CWE36_Absolute_Path_Traversal__Environment_22a.java": {
+  "cwe": 36,
+  "regions": [
+   [
+    "bad",
+    32,
+    101
+   ],
+   [
+    "good",
+    108,
+    112
+   ],
+   [
+    "good",
+    115,
+    184
+   ],
+   [
+    "good",
+    187,
+    256
+   ]
+  ]
+ },
+ "CWE36_Absolute_Path_Traversal__Environment_22b.java": {
+  "cwe": 36,
+  "regions": [
+   [
+    "bad",
+    26,
+    43
+   ],
+   [
+    "good",
+    46,
+    65
+   ],
+   [
+    "good",
+    68,
+    85
+   ]
+  ]
+ },
+ "CWE36_Absolute_Path_Traversal__getCookies_Servlet_07.java": {
+  "cwe": 36,
+  "regions": [
+   [
+    "bad",
+    35,
+    120
+   ],
+   [
+    "good",
+    123,
+    202
+   ],
+   [
+    "good",
+    205,
+    282
+   ],
+   [
+    "good",
+    284,
+    288
+   ]
+  ]
+ },
+ "CWE78_OS_Command_Injection__getParameter_Servlet_42.java": {
+  "cwe": 78,
+  "regions": [
+   [
+    "bad",
+    25,
+    33
+   ],
+   [
+    "bad",
+    36,
+    56
+   ],
+   [
+    "good",
+    58,
+    66
+   ],
+   [
+    "good",
+    69,
+    89
+   ],
+   [
+    "good",
+    91,
+    94
+   ]
+  ]
+ },
+ "CWE78_OS_Command_Injection__PropertiesFile_10.java": {
+  "cwe": 78,
+  "regions": [
+   [
+    "bad",
+    32,
+    93
+   ],
+   [
+    "good",
+    96,
+    129
+   ],
+   [
+    "good",
+    132,
+    163
+   ],
+   [
+    "good",
+    165,
+    169
+   ]
+  ]
+ },
+ "CWE78_OS_Command_Injection__console_readLine_03.java": {
+  "cwe": 78,
+  "regions": [
+   [
+    "bad",
+    31,
+    104
+   ],
+   [
+    "good",
+    107,
+    140
+   ],
+   [
+    "good",
+    143,
+    174
+   ],
+   [
+    "good",
+    176,
+    180
+   ]
+  ]
+ },
+ "CWE78_OS_Command_Injection__getCookies_Servlet_81_xa.java": {
+  "cwe": 78,
+  "regions": [
+   [
+    "bad",
+    1,
+    46
+   ]
+  ]
+ },
+ "CWE78_OS_Command_Injection__getCookies_Servlet_81_base.java": {
+  "cwe": 78,
+  "regions": []
+ },
+ "CWE78_OS_Command_Injection__getCookies_Servlet_81_xbG2B.java": {
+  "cwe": 78,
+  "regions": [
+   [
+    "good",
+    1,
+    46
+   ]
+  ]
+ },
+ "CWE78_OS_Command_Injection__getCookies_Servlet_81a.java": {
+  "cwe": 78,
+  "regions": [
+   [
+    "bad",
+    26,
+    44
+   ],
+   [
+    "good",
+    46,
+    49
+   ],
+   [
+    "good",
+    52,
+    61
+   ]
+  ]
+ },
+ "CWE78_OS_Command_Injection__connect_tcp_31.java": {
+  "cwe": 78,
+  "regions": [
+   [
+    "bad",
+    33,
+    128
+   ],
+   [
+    "good",
+    130,
+    133
+   ],
+   [
+    "good",
+    136,
+    167
+   ]
+  ]
+ },
+ "CWE78_OS_Command_Injection__listen_tcp_12.java": {
+  "cwe": 78,
+  "regions": [
+   [
+    "bad",
+    33,
+    138
+   ],
+   [
+    "good",
+    142,
+    174
+   ],
+   [
+    "good",
+    176,
+    179
+   ]
+  ]
+ },
+ "CWE78_OS_Command_Injection__getQueryString_Servlet_07.java": {
+  "cwe": 78,
+  "regions": [
+   [
+    "bad",
+    33,
+    76
+   ],
+   [
+    "good",
+    79,
+    112
+   ],
+   [
+    "good",
+    115,
+    146
+   ],
+   [
+    "good",
+    148,
+    152
+   ]
+  ]
+ },
+ "CWE78_OS_Command_Injection__database_07.java": {
+  "cwe": 78,
+  "regions": [
+   [
+    "bad",
+    38,
+    127
+   ],
+   [
+    "good",
+    130,
+    163
+   ],
+   [
+    "good",
+    166,
+    197
+   ],
+   [
+    "good",
+    199,
+    203
+   ]
+  ]
+ },
+ "CWE80_XSS__Servlet_connect_tcp_17.java": {
+  "cwe": 80,
+  "regions": [
+   [
+    "bad",
+    31,
+    110
+   ],
+   [
+    "good",
+    114,
+    129
+   ],
+   [
+    "good",
+    131,
+    134
+   ]
+  ]
+ },
+ "CWE80_XSS__Servlet_listen_tcp_10.java": {
+  "cwe": 80,
+  "regions": [
+   [
+    "bad",
+    32,
+    126
+   ],
+   [
+    "good",
+    129,
+    152
+   ],
+   [
+    "good",
+    155,
+    176
+   ],
+   [
+    "good",
+    178,
+    182
+   ]
+  ]
+ },
+ "CWE80_XSS__Servlet_getCookies_Servlet_22a.java": {
+  "cwe": 80,
+  "regions": [
+   [
+    "bad",
+    28,
+    41
+   ],
+   [
+    "good",
+    48,
+    52
+   ],
+   [
+    "good",
+    55,
+    68
+   ],
+   [
+    "good",
+    71,
+    84
+   ]
+  ]
+ },
+ "CWE80_XSS__Servlet_getCookies_Servlet_22b.java": {
+  "cwe": 80,
+  "regions": [
+   [
+    "bad",
+    25,
+    49
+   ],
+   [
+    "good",
+    52,
+    71
+   ],
+   [
+    "good",
+    74,
+    91
+   ]
+  ]
+ },
+ "CWE80_XSS__Servlet_getQueryString_Servlet_04.java": {
+  "cwe": 80,
+  "regions": [
+   [
+    "bad",
+    33,
+    66
+   ],
+   [
+    "good",
+    69,
+    92
+   ],
+   [
+    "good",
+    95,
+    116
+   ],
+   [
+    "good",
+    118,
+    122
+   ]
+  ]
+ },
+ "CWE80_XSS__CWE182_Servlet_getQueryString_Servlet_41.java": {
+  "cwe": 80,
+  "regions": [
+   [
+    "bad",
+    25,
+    34
+   ],
+   [
+    "bad",
+    36,
+    57
+   ],
+   [
+    "good",
+    59,
+    62
+   ],
+   [
+    "good",
+    64,
+    73
+   ],
+   [
+    "good",
+    76,
+    84
+   ]
+  ]
+ },
+ "CWE80_XSS__CWE182_Servlet_PropertiesFile_02.java": {
+  "cwe": 80,
+  "regions": [
+   [
+    "bad",
+    31,
+    82
+   ],
+   [
+    "good",
+    85,
+    108
+   ],
+   [
+    "good",
+    111,
+    132
+   ],
+   [
+    "good",
+    134,
+    138
+   ]
+  ]
+ },
+ "CWE80_XSS__CWE182_Servlet_File_67a.java": {
+  "cwe": 80,
+  "regions": [
+   [
+    "bad",
+    37,
+    108
+   ],
+   [
+    "good",
+    110,
+    113
+   ],
+   [
+    "good",
+    116,
+    126
+   ]
+  ]
+ },
+ "CWE80_XSS__CWE182_Servlet_File_67b.java": {
+  "cwe": 80,
+  "regions": [
+   [
+    "bad",
+    24,
+    34
+   ],
+   [
+    "good",
+    37,
+    47
+   ]
+  ]
+ },
+ "CWE80_XSS__Servlet_connect_tcp_09.java": {
+  "cwe": 80,
+  "regions": [
+   [
+    "bad",
+    31,
+    111
+   ],
+   [
+    "good",
+    114,
+    137
+   ],
+   [
+    "good",
+    140,
+    161
+   ],
+   [
+    "good",
+    163,
+    167
+   ]
+  ]
+ },
+ "CWE83_XSS_Attribute__Servlet_getParameter_Servlet_45.java": {
+  "cwe": 83,
+  "regions": [
+   [
+    "bad",
+    29,
+    39
+   ],
+   [
+    "bad",
+    42,
+    51
+   ],
+   [
+    "good",
+    53,
+    56
+   ],
+   [
+    "good",
+    58,
+    68
+   ],
+   [
+    "good",
+    71,
+    80
+   ]
+  ]
+ },
+ "CWE83_XSS_Attribute__Servlet_database_31.java": {
+  "cwe": 83,
+  "regions": [
+   [
+    "bad",
+    33,
+    116
+   ],
+   [
+    "good",
+    118,
+    121
+   ],
+   [
+    "good",
+    124,
+    145
+   ]
+  ]
+ },
+ "CWE83_XSS_Attribute__Servlet_getCookies_Servlet_15.java": {
+  "cwe": 83,
+  "regions": [
+   [
+    "bad",
+    26,
+    57
+   ],
+   [
+    "good",
+    60,
+    83
+   ],
+   [
+    "good",
+    86,
+    109
+   ],
+   [
+    "good",
+    111,
+    115
+   ]
+  ]
+ },
+ "CWE83_XSS_Attribute__Servlet_getParameter_Servlet_01.java": {
+  "cwe": 83,
+  "regions": [
+   [
+    "bad",
+    26,
+    39
+   ],
+   [
+    "good",
+    41,
+    44
+   ],
+   [
+    "good",
+    47,
+    60
+   ]
+  ]
+ },
+ "CWE83_XSS_Attribute__Servlet_getQueryString_Servlet_17.java": {
+  "cwe": 83,
+  "regions": [
+   [
+    "bad",
+    27,
+    55
+   ],
+   [
+    "good",
+    59,
+    74
+   ],
+   [
+    "good",
+    76,
+    79
+   ]
+  ]
+ },
+ "CWE83_XSS_Attribute__Servlet_URLConnection_14.java": {
+  "cwe": 83,
+  "regions": [
+   [
+    "bad",
+    33,
+    99
+   ],
+   [
+    "good",
+    102,
+    125
+   ],
+   [
+    "good",
+    128,
+    149
+   ],
+   [
+    "good",
+    151,
+    155
+   ]
+  ]
+ },
+ "CWE83_XSS_Attribute__Servlet_getQueryString_Servlet_74a.java": {
+  "cwe": 83,
+  "regions": [
+   [
+    "bad",
+    28,
+    53
+   ],
+   [
+    "good",
+    55,
+    58
+   ],
+   [
+    "good",
+    61,
+    73
+   ]
+  ]
+ },
+ "CWE83_XSS_Attribute__Servlet_getQueryString_Servlet_74b.java": {
+  "cwe": 83,
+  "regions": [
+   [
+    "bad",
+    26,
+    36
+   ],
+   [
+    "good",
+    39,
+    49
+   ]
+  ]
+ },
+ "CWE83_XSS_Attribute__Servlet_URLConnection_31.java": {
+  "cwe": 83,
+  "regions": [
+   [
+    "bad",
+    34,
+    103
+   ],
+   [
+    "good",
+    105,
+    108
+   ],
+   [
+    "good",
+    111,
+    132
+   ]
+  ]
+ },
+ "CWE89_SQL_Injection__getCookies_Servlet_executeQuery_10.java": {
+  "cwe": 89,
+  "regions": [
+   [
+    "bad",
+    30,
+    109
+   ],
+   [
+    "good",
+    112,
+    185
+   ],
+   [
+    "good",
+    188,
+    259
+   ],
+   [
+    "good",
+    262,
+    352
+   ],
+   [
+    "good",
+    355,
+    435
+   ],
+   [
+    "good",
+    437,
+    443
+   ]
+  ]
+ },
+ "CWE89_SQL_Injection__getCookies_Servlet_executeBatch_45.java": {
+  "cwe": 89,
+  "regions": [
+   [
+    "bad",
+    34,
+    95
+   ],
+   [
+    "bad",
+    97,
+    115
+   ],
+   [
+    "good",
+    117,
+    121
+   ],
+   [
+    "good",
+    123,
+    184
+   ],
+   [
+    "good",
+    187,
+    196
+   ],
+   [
+    "good",
+    198,
+    260
+   ],
+   [
+    "good",
+    263,
+    281
+   ]
+  ]
+ },
+ "CWE89_SQL_Injection__connect_tcp_executeQuery_51a.java": {
+  "cwe": 89,
+  "regions": [
+   [
+    "bad",
+    32,
+    104
+   ],
+   [
+    "good",
+    106,
+    110
+   ],
+   [
+    "good",
+    113,
+    121
+   ],
+   [
+    "good",
+    124,
+    196
+   ]
+  ]
+ },
+ "CWE89_SQL_Injection__connect_tcp_executeQuery_51b.java": {
+  "cwe": 89,
+  "regions": [
+   [
+    "bad",
+    29,
+    89
+   ],
+   [
+    "good",
+    92,
+    152
+   ],
+   [
+    "good",
+    155,
+    216
+   ]
+  ]
+ },
+ "CWE89_SQL_Injection__Environment_prepareStatement_42.java": {
+  "cwe": 89,
+  "regions": [
+   [
+    "bad",
+    29,
+    38
+   ],
+   [
+    "bad",
+    40,
+    95
+   ],
+   [
+    "good",
+    98,
+    106
+   ],
+   [
+    "good",
+    108,
+    163
+   ],
+   [
+    "good",
+    166,
+    175
+   ],
+   [
+    "good",
+    177,
+    233
+   ],
+   [
+    "good",
+    235,
+    239
+   ]
+  ]
+ },
+ "CWE89_SQL_Injection__getParameter_Servlet_execute_04.java": {
+  "cwe": 89,
+  "regions": [
+   [
+    "bad",
+    37,
+    102
+   ],
+   [
+    "good",
+    105,
+    172
+   ],
+   [
+    "good",
+    175,
+    240
+   ],
+   [
+    "good",
+    243,
+    319
+   ],
+   [
+    "good",
+    322,
+    388
+   ],
+   [
+    "good",
+    390,
+    396
+   ]
+  ]
+ },
+ "CWE89_SQL_Injection__Environment_prepareStatement_10.java": {
+  "cwe": 89,
+  "regions": [
+   [
+    "bad",
+    29,
+    95
+   ],
+   [
+    "good",
+    98,
+    165
+   ],
+   [
+    "good",
+    168,
+    233
+   ],
+   [
+    "good",
+    236,
+    313
+   ],
+   [
+    "good",
+    316,
+    383
+   ],
+   [
+    "good",
+    385,
+    391
+   ]
+  ]
+ },
+ "CWE89_SQL_Injection__database_prepareStatement_06.java": {
+  "cwe": 89,
+  "regions": [
+   [
+    "bad",
+    40,
+    163
+   ],
+   [
+    "good",
+    166,
+    233
+   ],
+   [
+    "good",
+    236,
+    301
+   ],
+   [
+    "good",
+    304,
+    438
+   ],
+   [
+    "good",
+    441,
+    565
+   ],
+   [
+    "good",
+    567,
+    573
+   ]
+  ]
+ },
+ "CWE89_SQL_Injection__URLConnection_executeQuery_52a.java": {
+  "cwe": 89,
+  "regions": [
+   [
+    "bad",
+    33,
+    89
+   ],
+   [
+    "good",
+    91,
+    95
+   ],
+   [
+    "good",
+    98,
+    106
+   ],
+   [
+    "good",
+    109,
+    165
+   ]
+  ]
+ },
+ "CWE89_SQL_Injection__URLConnection_executeQuery_52b.java": {
+  "cwe": 89,
+  "regions": [
+   [
+    "bad",
+    25,
+    28
+   ],
+   [
+    "good",
+    31,
+    34
+   ],
+   [
+    "good",
+    37,
+    40
+   ]
+  ]
+ },
+ "CWE89_SQL_Injection__URLConnection_executeQuery_52c.java": {
+  "cwe": 89,
+  "regions": [
+   [
+    "bad",
+    29,
+    89
+   ],
+   [
+    "good",
+    92,
+    152
+   ],
+   [
+    "good",
+    155,
+    216
+   ]
+  ]
+ },
+ "CWE90_LDAP_Injection__database_08.java": {
+  "cwe": 90,
+  "regions": [
+   [
+    "bad",
+    51,
+    171
+   ],
+   [
+    "good",
+    174,
+    238
+   ],
+   [
+    "good",
+    241,
+    303
+   ],
+   [
+    "good",
+    305,
+    309
+   ]
+  ]
+ },
+ "CWE90_LDAP_Injection__connect_tcp_03.java": {
+  "cwe": 90,
+  "regions": [
+   [
+    "bad",
+    37,
+    158
+   ],
+   [
+    "good",
+    161,
+    225
+   ],
+   [
+    "good",
+    228,
+    290
+   ],
+   [
+    "good",
+    292,
+    296
+   ]
+  ]
+ },
+ "CWE90_LDAP_Injection__database_10.java": {
+  "cwe": 90,
+  "regions": [
+   [
+    "bad",
+    37,
+    157
+   ],
+   [
+    "good",
+    160,
+    224
+   ],
+   [
+    "good",
+    227,
+    289
+   ],
+   [
+    "good",
+    291,
+    295
+   ]
+  ]
+ },
+ "CWE90_LDAP_Injection__getParameter_Servlet_22a.java": {
+  "cwe": 90,
+  "regions": [
+   [
+    "bad",
+    35,
+    89
+   ],
+   [
+    "good",
+    96,
+    100
+   ],
+   [
+    "good",
+    103,
+    157
+   ],
+   [
+    "good",
+    160,
+    214
+   ]
+  ]
+ },
+ "CWE90_LDAP_Injection__getParameter_Servlet_22b.java": {
+  "cwe": 90,
+  "regions": [
+   [
+    "bad",
+    26,
+    42
+   ],
+   [
+    "good",
+    45,
+    64
+   ],
+   [
+    "good",
+    67,
+    84
+   ]
+  ]
+ },
+ "CWE90_LDAP_Injection__database_72a.java": {
+  "cwe": 90,
+  "regions": [
+   [
+    "bad",
+    33,
+    107
+   ],
+   [
+    "good",
+    109,
+    112
+   ],
+   [
+    "good",
+    115,
+    127
+   ]
+  ]
+ },
+ "CWE90_LDAP_Injection__database_72b.java": {
+  "cwe": 90,
+  "regions": [
+   [
+    "bad",
+    32,
+    83
+   ],
+   [
+    "good",
+    86,
+    137
+   ]
+  ]
+ },
+ "CWE90_LDAP_Injection__PropertiesFile_41.java": {
+  "cwe": 90,
+  "regions": [
+   [
+    "bad",
+    36,
+    86
+   ],
+   [
+    "bad",
+    88,
+    129
+   ],
+   [
+    "good",
+    131,
+    134
+   ],
+   [
+    "good",
+    136,
+    186
+   ],
+   [
+    "good",
+    189,
+    197
+   ]
+  ]
+ },
+ "CWE90_LDAP_Injection__console_readLine_11.java": {
+  "cwe": 90,
+  "regions": [
+   [
+    "bad",
+    36,
+    140
+   ],
+   [
+    "good",
+    143,
+    207
+   ],
+   [
+    "good",
+    210,
+    272
+   ],
+   [
+    "good",
+    274,
+    278
+   ]
+  ]
+ },
+ "CWE90_LDAP_Injection__listen_tcp_08.java": {
+  "cwe": 90,
+  "regions": [
+   [
+    "bad",
+    52,
+    187
+   ],
+   [
+    "good",
+    190,
+    254
+   ],
+   [
+    "good",
+    257,
+    319
+   ],
+   [
+    "good",
+    321,
+    325
+   ]
+  ]
+ },
+ "CWE113_HTTP_Response_Splitting__getParameter_Servlet_addCookieServlet_04.java": {
+  "cwe": 113,
+  "regions": [
+   [
+    "bad",
+    35,
+    59
+   ],
+   [
+    "good",
+    62,
+    88
+   ],
+   [
+    "good",
+    91,
+    115
+   ],
+   [
+    "good",
+    118,
+    149
+   ],
+   [
+    "good",
+    152,
+    176
+   ],
+   [
+    "good",
+    178,
+    184
+   ]
+  ]
+ },
+ "CWE113_HTTP_Response_Splitting__listen_tcp_addCookieServlet_08.java": {
+  "cwe": 113,
+  "regions": [
+   [
+    "bad",
+    48,
+    145
+   ],
+   [
+    "good",
+    148,
+    174
+   ],
+   [
+    "good",
+    177,
+    201
+   ],
+   [
+    "good",
+    204,
+    308
+   ],
+   [
+    "good",
+    311,
+    408
+   ],
+   [
+    "good",
+    410,
+    416
+   ]
+  ]
+ },
+ "CWE113_HTTP_Response_Splitting__Property_addHeaderServlet_11.java": {
+  "cwe": 113,
+  "regions": [
+   [
+    "bad",
+    27,
+    51
+   ],
+   [
+    "good",
+    54,
+    79
+   ],
+   [
+    "good",
+    82,
+    106
+   ],
+   [
+    "good",
+    109,
+    141
+   ],
+   [
+    "good",
+    144,
+    169
+   ],
+   [
+    "good",
+    171,
+    177
+   ]
+  ]
+ },
+ "CWE113_HTTP_Response_Splitting__URLConnection_addCookieServlet_01.java": {
+  "cwe": 113,
+  "regions": [
+   [
+    "bad",
+    35,
+    97
+   ],
+   [
+    "good",
+    99,
+    103
+   ],
+   [
+    "good",
+    106,
+    120
+   ],
+   [
+    "good",
+    123,
+    185
+   ]
+  ]
+ },
+ "CWE113_HTTP_Response_Splitting__Property_addCookieServlet_54a.java": {
+  "cwe": 113,
+  "regions": [
+   [
+    "bad",
+    25,
+    34
+   ],
+   [
+    "good",
+    36,
+    40
+   ],
+   [
+    "good",
+    43,
+    51
+   ],
+   [
+    "good",
+    54,
+    63
+   ]
+  ]
+ },
+ "CWE113_HTTP_Response_Splitting__Property_addCookieServlet_54b.java": {
+  "cwe": 113,
+  "regions": [
+   [
+    "bad",
+    25,
+    28
+   ],
+   [
+    "good",
+    31,
+    34
+   ],
+   [
+    "good",
+    37,
+    40
+   ]
+  ]
+ },
+ "CWE113_HTTP_Response_Splitting__Property_addCookieServlet_54c.java": {
+  "cwe": 113,
+  "regions": [
+   [
+    "bad",
+    25,
+    28
+   ],
+   [
+    "good",
+    31,
+    34
+   ],
+   [
+    "good",
+    37,
+    40
+   ]
+  ]
+ },
+ "CWE113_HTTP_Response_Splitting__Property_addCookieServlet_54d.java": {
+  "cwe": 113,
+  "regions": [
+   [
+    "bad",
+    25,
+    28
+   ],
+   [
+    "good",
+    31,
+    34
+   ],
+   [
+    "good",
+    37,
+    40
+   ]
+  ]
+ },
+ "CWE113_HTTP_Response_Splitting__Property_addCookieServlet_54e.java": {
+  "cwe": 113,
+  "regions": [
+   [
+    "bad",
+    27,
+    37
+   ],
+   [
+    "good",
+    40,
+    50
+   ],
+   [
+    "good",
+    53,
+    63
+   ]
+  ]
+ },
+ "CWE113_HTTP_Response_Splitting__Property_addHeaderServlet_07.java": {
+  "cwe": 113,
+  "regions": [
+   [
+    "bad",
+    32,
+    56
+   ],
+   [
+    "good",
+    59,
+    84
+   ],
+   [
+    "good",
+    87,
+    110
+   ],
+   [
+    "good",
+    113,
+    145
+   ],
+   [
+    "good",
+    148,
+    173
+   ],
+   [
+    "good",
+    175,
+    181
+   ]
+  ]
+ },
+ "CWE113_HTTP_Response_Splitting__getParameter_Servlet_addHeaderServlet_67a.java": {
+  "cwe": 113,
+  "regions": [
+   [
+    "bad",
+    31,
+    41
+   ],
+   [
+    "good",
+    43,
+    47
+   ],
+   [
+    "good",
+    50,
+    60
+   ],
+   [
+    "good",
+    63,
+    73
+   ]
+  ]
+ },
+ "CWE113_HTTP_Response_Splitting__getParameter_Servlet_addHeaderServlet_67b.java": {
+  "cwe": 113,
+  "regions": [
+   [
+    "bad",
+    27,
+    37
+   ],
+   [
+    "good",
+    40,
+    50
+   ],
+   [
+    "good",
+    53,
+    64
+   ]
+  ]
+ },
+ "CWE113_HTTP_Response_Splitting__connect_tcp_setHeaderServlet_81_xa.java": {
+  "cwe": 113,
+  "regions": [
+   [
+    "bad",
+    1,
+    38
+   ]
+  ]
+ },
+ "CWE113_HTTP_Response_Splitting__connect_tcp_setHeaderServlet_81_base.java": {
+  "cwe": 113,
+  "regions": []
+ },
+ "CWE113_HTTP_Response_Splitting__connect_tcp_setHeaderServlet_81_xbB2G.java": {
+  "cwe": 113,
+  "regions": [
+   [
+    "good",
+    1,
+    39
+   ]
+  ]
+ },
+ "CWE113_HTTP_Response_Splitting__connect_tcp_setHeaderServlet_81_xbG2B.java": {
+  "cwe": 113,
+  "regions": [
+   [
+    "good",
+    1,
+    38
+   ]
+  ]
+ },
+ "CWE113_HTTP_Response_Splitting__connect_tcp_setHeaderServlet_81a.java": {
+  "cwe": 113,
+  "regions": [
+   [
+    "bad",
+    32,
+    105
+   ],
+   [
+    "good",
+    107,
+    111
+   ],
+   [
+    "good",
+    114,
+    123
+   ],
+   [
+    "good",
+    126,
+    199
+   ]
+  ]
+ },
+ "CWE134_Uncontrolled_Format_String__console_readLine_printf_06.java": {
+  "cwe": 134,
+  "regions": [
+   [
+    "bad",
+    34,
+    99
+   ],
+   [
+    "good",
+    102,
+    127
+   ],
+   [
+    "good",
+    130,
+    153
+   ],
+   [
+    "good",
+    156,
+    228
+   ],
+   [
+    "good",
+    231,
+    296
+   ],
+   [
+    "good",
+    298,
+    304
+   ]
+  ]
+ },
+ "CWE134_Uncontrolled_Format_String__database_format_72a.java": {
+  "cwe": 134,
+  "regions": [
+   [
+    "bad",
+    31,
+    105
+   ],
+   [
+    "good",
+    107,
+    111
+   ],
+   [
+    "good",
+    114,
+    126
+   ],
+   [
+    "good",
+    129,
+    203
+   ]
+  ]
+ },
+ "CWE134_Uncontrolled_Format_String__database_format_72b.java": {
+  "cwe": 134,
+  "regions": [
+   [
+    "bad",
+    24,
+    34
+   ],
+   [
+    "good",
+    37,
+    47
+   ],
+   [
+    "good",
+    50,
+    60
+   ]
+  ]
+ },
+ "CWE134_Uncontrolled_Format_String__listen_tcp_format_72a.java": {
+  "cwe": 134,
+  "regions": [
+   [
+    "bad",
+    32,
+    122
+   ],
+   [
+    "good",
+    124,
+    128
+   ],
+   [
+    "good",
+    131,
+    143
+   ],
+   [
+    "good",
+    146,
+    236
+   ]
+  ]
+ },
+ "CWE134_Uncontrolled_Format_String__listen_tcp_format_72b.java": {
+  "cwe": 134,
+  "regions": [
+   [
+    "bad",
+    24,
+    34
+   ],
+   [
+    "good",
+    37,
+    47
+   ],
+   [
+    "good",
+    50,
+    60
+   ]
+  ]
+ },
+ "CWE134_Uncontrolled_Format_String__Property_format_74a.java": {
+  "cwe": 134,
+  "regions": [
+   [
+    "bad",
+    24,
+    37
+   ],
+   [
+    "good",
+    39,
+    43
+   ],
+   [
+    "good",
+    46,
+    58
+   ],
+   [
+    "good",
+    61,
+    74
+   ]
+  ]
+ },
+ "CWE134_Uncontrolled_Format_String__Property_format_74b.java": {
+  "cwe": 134,
+  "regions": [
+   [
+    "bad",
+    24,
+    34
+   ],
+   [
+    "good",
+    37,
+    47
+   ],
+   [
+    "good",
+    50,
+    60
+   ]
+  ]
+ },
+ "CWE134_Uncontrolled_Format_String__database_printf_52a.java": {
+  "cwe": 134,
+  "regions": [
+   [
+    "bad",
+    30,
+    100
+   ],
+   [
+    "good",
+    102,
+    106
+   ],
+   [
+    "good",
+    109,
+    117
+   ],
+   [
+    "good",
+    120,
+    190
+   ]
+  ]
+ },
+ "CWE134_Uncontrolled_Format_String__database_printf_52b.java": {
+  "cwe": 134,
+  "regions": [
+   [
+    "bad",
+    23,
+    26
+   ],
+   [
+    "good",
+    29,
+    32
+   ],
+   [
+    "good",
+    35,
+    38
+   ]
+  ]
+ },
+ "CWE134_Uncontrolled_Format_String__database_printf_52c.java": {
+  "cwe": 134,
+  "regions": [
+   [
+    "bad",
+    23,
+    32
+   ],
+   [
+    "good",
+    35,
+    44
+   ],
+   [
+    "good",
+    47,
+    56
+   ]
+  ]
+ },
+ "CWE134_Uncontrolled_Format_String__Property_printf_61a.java": {
+  "cwe": 134,
+  "regions": [
+   [
+    "bad",
+    23,
+    33
+   ],
+   [
+    "good",
+    35,
+    39
+   ],
+   [
+    "good",
+    42,
+    52
+   ],
+   [
+    "good",
+    55,
+    65
+   ]
+  ]
+ },
+ "CWE134_Uncontrolled_Format_String__Property_printf_61b.java": {
+  "cwe": 134,
+  "regions": [
+   [
+    "bad",
+    23,
+    32
+   ],
+   [
+    "good",
+    35,
+    43
+   ],
+   [
+    "good",
+    46,
+    55
+   ]
+  ]
+ },
+ "CWE134_Uncontrolled_Format_String__database_printf_75a.java": {
+  "cwe": 134,
+  "regions": [
+   [
+    "bad",
+    34,
+    146
+   ],
+   [
+    "good",
+    148,
+    152
+   ],
+   [
+    "good",
+    155,
+    205
+   ],
+   [
+    "good",
+    208,
+    320
+   ]
+  ]
+ },
+ "CWE134_Uncontrolled_Format_String__database_printf_75b.java": {
+  "cwe": 134,
+  "regions": [
+   [
+    "bad",
+    27,
+    81
+   ],
+   [
+    "good",
+    84,
+    137
+   ],
+   [
+    "good",
+    140,
+    194
+   ]
+  ]
+ },
+ "CWE134_Uncontrolled_Format_String__listen_tcp_format_01.java": {
+  "cwe": 134,
+  "regions": [
+   [
+    "bad",
+    31,
+    122
+   ],
+   [
+    "good",
+    124,
+    128
+   ],
+   [
+    "good",
+    131,
+    144
+   ],
+   [
+    "good",
+    147,
+    238
+   ]
+  ]
+ },
+ "CWE259_Hard_Coded_Password__kerberosKey_73a.java": {
+  "cwe": 259,
+  "regions": [
+   [
+    "bad",
+    27,
+    39
+   ],
+   [
+    "good",
+    41,
+    44
+   ],
+   [
+    "good",
+    47,
+    74
+   ]
+  ]
+ },
+ "CWE259_Hard_Coded_Password__kerberosKey_73b.java": {
+  "cwe": 259,
+  "regions": [
+   [
+    "bad",
+    30,
+    42
+   ],
+   [
+    "good",
+    45,
+    57
+   ]
+  ]
+ },
+ "CWE259_Hard_Coded_Password__passwordAuth_73a.java": {
+  "cwe": 259,
+  "regions": [
+   [
+    "bad",
+    27,
+    39
+   ],
+   [
+    "good",
+    41,
+    44
+   ],
+   [
+    "good",
+    47,
+    74
+   ]
+  ]
+ },
+ "CWE259_Hard_Coded_Password__passwordAuth_73b.java": {
+  "cwe": 259,
+  "regions": [
+   [
+    "bad",
+    29,
+    40
+   ],
+   [
+    "good",
+    43,
+    54
+   ]
+  ]
+ },
+ "CWE259_Hard_Coded_Password__kerberosKey_11.java": {
+  "cwe": 259,
+  "regions": [
+   [
+    "bad",
+    29,
+    52
+   ],
+   [
+    "good",
+    55,
+    95
+   ],
+   [
+    "good",
+    98,
+    133
+   ],
+   [
+    "good",
+    135,
+    139
+   ]
+  ]
+ },
+ "CWE259_Hard_Coded_Password__passwordAuth_17.java": {
+  "cwe": 259,
+  "regions": [
+   [
+    "bad",
+    28,
+    44
+   ],
+   [
+    "good",
+    48,
+    79
+   ],
+   [
+    "good",
+    81,
+    84
+   ]
+  ]
+ },
+ "CWE259_Hard_Coded_Password__kerberosKey_53a.java": {
+  "cwe": 259,
+  "regions": [
+   [
+    "bad",
+    26,
+    34
+   ],
+   [
+    "good",
+    36,
+    39
+   ],
+   [
+    "good",
+    42,
+    65
+   ]
+  ]
+ },
+ "CWE259_Hard_Coded_Password__kerberosKey_53b.java": {
+  "cwe": 259,
+  "regions": [
+   [
+    "bad",
+    26,
+    29
+   ],
+   [
+    "good",
+    32,
+    35
+   ]
+  ]
+ },
+ "CWE259_Hard_Coded_Password__kerberosKey_53c.java": {
+  "cwe": 259,
+  "regions": [
+   [
+    "bad",
+    26,
+    29
+   ],
+   [
+    "good",
+    32,
+    35
+   ]
+  ]
+ },
+ "CWE259_Hard_Coded_Password__kerberosKey_53d.java": {
+  "cwe": 259,
+  "regions": [
+   [
+    "bad",
+    29,
+    40
+   ],
+   [
+    "good",
+    43,
+    54
+   ]
+  ]
+ },
+ "CWE259_Hard_Coded_Password__kerberosKey_54a.java": {
+  "cwe": 259,
+  "regions": [
+   [
+    "bad",
+    26,
+    34
+   ],
+   [
+    "good",
+    36,
+    39
+   ],
+   [
+    "good",
+    42,
+    65
+   ]
+  ]
+ },
+ "CWE259_Hard_Coded_Password__kerberosKey_54b.java": {
+  "cwe": 259,
+  "regions": [
+   [
+    "bad",
+    26,
+    29
+   ],
+   [
+    "good",
+    32,
+    35
+   ]
+  ]
+ },
+ "CWE259_Hard_Coded_Password__kerberosKey_54c.java": {
+  "cwe": 259,
+  "regions": [
+   [
+    "bad",
+    26,
+    29
+   ],
+   [
+    "good",
+    32,
+    35
+   ]
+  ]
+ },
+ "CWE259_Hard_Coded_Password__kerberosKey_54d.java": {
+  "cwe": 259,
+  "regions": [
+   [
+    "bad",
+    26,
+    29
+   ],
+   [
+    "good",
+    32,
+    35
+   ]
+  ]
+ },
+ "CWE259_Hard_Coded_Password__kerberosKey_54e.java": {
+  "cwe": 259,
+  "regions": [
+   [
+    "bad",
+    29,
+    40
+   ],
+   [
+    "good",
+    43,
+    54
+   ]
+  ]
+ },
+ "CWE259_Hard_Coded_Password__kerberosKey_10.java": {
+  "cwe": 259,
+  "regions": [
+   [
+    "bad",
+    29,
+    52
+   ],
+   [
+    "good",
+    55,
+    95
+   ],
+   [
+    "good",
+    98,
+    133
+   ],
+   [
+    "good",
+    135,
+    139
+   ]
+  ]
+ },
+ "CWE259_Hard_Coded_Password__passwordAuth_05.java": {
+  "cwe": 259,
+  "regions": [
+   [
+    "bad",
+    35,
+    57
+   ],
+   [
+    "good",
+    60,
+    99
+   ],
+   [
+    "good",
+    102,
+    136
+   ],
+   [
+    "good",
+    138,
+    142
+   ]
+  ]
+ },
+ "CWE319_Cleartext_Tx_Sensitive_Info__listen_tcp_kerberosKey_71a.java": {
+  "cwe": 319,
+  "regions": [
+   [
+    "bad",
+    32,
+    116
+   ],
+   [
+    "good",
+    118,
+    122
+   ],
+   [
+    "good",
+    125,
+    134
+   ],
+   [
+    "good",
+    137,
+    221
+   ]
+  ]
+ },
+ "CWE319_Cleartext_Tx_Sensitive_Info__listen_tcp_kerberosKey_71b.java": {
+  "cwe": 319,
+  "regions": [
+   [
+    "bad",
+    31,
+    43
+   ],
+   [
+    "good",
+    46,
+    58
+   ],
+   [
+    "good",
+    61,
+    80
+   ]
+  ]
+ },
+ "CWE319_Cleartext_Tx_Sensitive_Info__listen_tcp_driverManager_16.java": {
+  "cwe": 319,
+  "regions": [
+   [
+    "bad",
+    39,
+    178
+   ],
+   [
+    "good",
+    181,
+    250
+   ],
+   [
+    "good",
+    253,
+    403
+   ],
+   [
+    "good",
+    405,
+    409
+   ]
+  ]
+ },
+ "CWE319_Cleartext_Tx_Sensitive_Info__listen_tcp_driverManager_71a.java": {
+  "cwe": 319,
+  "regions": [
+   [
+    "bad",
+    32,
+    116
+   ],
+   [
+    "good",
+    118,
+    122
+   ],
+   [
+    "good",
+    125,
+    134
+   ],
+   [
+    "good",
+    137,
+    221
+   ]
+  ]
+ },
+ "CWE319_Cleartext_Tx_Sensitive_Info__listen_tcp_driverManager_71b.java": {
+  "cwe": 319,
+  "regions": [
+   [
+    "bad",
+    32,
+    89
+   ],
+   [
+    "good",
+    92,
+    149
+   ],
+   [
+    "good",
+    152,
+    220
+   ]
+  ]
+ },
+ "CWE319_Cleartext_Tx_Sensitive_Info__send_11.java": {
+  "cwe": 319,
+  "regions": [
+   [
+    "bad",
+    33,
+    86
+   ],
+   [
+    "good",
+    89,
+    141
+   ],
+   [
+    "good",
+    144,
+    195
+   ],
+   [
+    "good",
+    198,
+    261
+   ],
+   [
+    "good",
+    264,
+    319
+   ],
+   [
+    "good",
+    321,
+    327
+   ]
+  ]
+ },
+ "CWE319_Cleartext_Tx_Sensitive_Info__connect_tcp_driverManager_04.java": {
+  "cwe": 319,
+  "regions": [
+   [
+    "bad",
+    45,
+    174
+   ],
+   [
+    "good",
+    177,
+    250
+   ],
+   [
+    "good",
+    253,
+    324
+   ],
+   [
+    "good",
+    327,
+    474
+   ],
+   [
+    "good",
+    477,
+    617
+   ],
+   [
+    "good",
+    619,
+    625
+   ]
+  ]
+ },
+ "CWE319_Cleartext_Tx_Sensitive_Info__connect_tcp_kerberosKey_31.java": {
+  "cwe": 319,
+  "regions": [
+   [
+    "bad",
+    38,
+    124
+   ],
+   [
+    "good",
+    126,
+    130
+   ],
+   [
+    "good",
+    133,
+    157
+   ],
+   [
+    "good",
+    160,
+    253
+   ]
+  ]
+ },
+ "CWE319_Cleartext_Tx_Sensitive_Info__send_73a.java": {
+  "cwe": 319,
+  "regions": [
+   [
+    "bad",
+    29,
+    45
+   ],
+   [
+    "good",
+    47,
+    51
+   ],
+   [
+    "good",
+    54,
+    66
+   ],
+   [
+    "good",
+    69,
+    85
+   ]
+  ]
+ },
+ "CWE319_Cleartext_Tx_Sensitive_Info__send_73b.java": {
+  "cwe": 319,
+  "regions": [
+   [
+    "bad",
+    32,
+    70
+   ],
+   [
+    "good",
+    73,
+    111
+   ],
+   [
+    "good",
+    114,
+    154
+   ]
+  ]
+ },
+ "CWE319_Cleartext_Tx_Sensitive_Info__URLConnection_passwordAuth_12.java": {
+  "cwe": 319,
+  "regions": [
+   [
+    "bad",
+    37,
+    126
+   ],
+   [
+    "good",
+    130,
+    168
+   ],
+   [
+    "good",
+    172,
+    315
+   ],
+   [
+    "good",
+    317,
+    321
+   ]
+  ]
+ },
+ "CWE327_Use_Broken_Crypto__DES_08.java": {
+  "cwe": 327,
+  "regions": [
+   [
+    "bad",
+    41,
+    58
+   ],
+   [
+    "good",
+    61,
+    92
+   ],
+   [
+    "good",
+    95,
+    112
+   ],
+   [
+    "good",
+    114,
+    118
+   ]
+  ]
+ },
+ "CWE327_Use_Broken_Crypto__3DES_13.java": {
+  "cwe": 327,
+  "regions": [
+   [
+    "bad",
+    27,
+    44
+   ],
+   [
+    "good",
+    47,
+    78
+   ],
+   [
+    "good",
+    81,
+    98
+   ],
+   [
+    "good",
+    100,
+    104
+   ]
+  ]
+ },
+ "CWE327_Use_Broken_Crypto__DES_03.java": {
+  "cwe": 327,
+  "regions": [
+   [
+    "bad",
+    27,
+    44
+   ],
+   [
+    "good",
+    47,
+    78
+   ],
+   [
+    "good",
+    81,
+    98
+   ],
+   [
+    "good",
+    100,
+    104
+   ]
+  ]
+ },
+ "CWE327_Use_Broken_Crypto__3DES_14.java": {
+  "cwe": 327,
+  "regions": [
+   [
+    "bad",
+    27,
+    44
+   ],
+   [
+    "good",
+    47,
+    78
+   ],
+   [
+    "good",
+    81,
+    98
+   ],
+   [
+    "good",
+    100,
+    104
+   ]
+  ]
+ },
+ "CWE327_Use_Broken_Crypto__DES_13.java": {
+  "cwe": 327,
+  "regions": [
+   [
+    "bad",
+    27,
+    44
+   ],
+   [
+    "good",
+    47,
+    78
+   ],
+   [
+    "good",
+    81,
+    98
+   ],
+   [
+    "good",
+    100,
+    104
+   ]
+  ]
+ },
+ "CWE327_Use_Broken_Crypto__DES_04.java": {
+  "cwe": 327,
+  "regions": [
+   [
+    "bad",
+    34,
+    51
+   ],
+   [
+    "good",
+    54,
+    85
+   ],
+   [
+    "good",
+    88,
+    105
+   ],
+   [
+    "good",
+    107,
+    111
+   ]
+  ]
+ },
+ "CWE327_Use_Broken_Crypto__DES_05.java": {
+  "cwe": 327,
+  "regions": [
+   [
+    "bad",
+    34,
+    51
+   ],
+   [
+    "good",
+    54,
+    85
+   ],
+   [
+    "good",
+    88,
+    105
+   ],
+   [
+    "good",
+    107,
+    111
+   ]
+  ]
+ },
+ "CWE327_Use_Broken_Crypto__DES_10.java": {
+  "cwe": 327,
+  "regions": [
+   [
+    "bad",
+    27,
+    44
+   ],
+   [
+    "good",
+    47,
+    78
+   ],
+   [
+    "good",
+    81,
+    98
+   ],
+   [
+    "good",
+    100,
+    104
+   ]
+  ]
+ },
+ "CWE328_Reversible_One_Way_Hash__SHA1_04.java": {
+  "cwe": 328,
+  "regions": [
+   [
+    "bad",
+    31,
+    41
+   ],
+   [
+    "good",
+    44,
+    63
+   ],
+   [
+    "good",
+    66,
+    76
+   ],
+   [
+    "good",
+    78,
+    82
+   ]
+  ]
+ },
+ "CWE328_Reversible_One_Way_Hash__SHA1_16.java": {
+  "cwe": 328,
+  "regions": [
+   [
+    "bad",
+    24,
+    35
+   ],
+   [
+    "good",
+    38,
+    49
+   ],
+   [
+    "good",
+    51,
+    54
+   ]
+  ]
+ },
+ "CWE328_Reversible_One_Way_Hash__SHA1_14.java": {
+  "cwe": 328,
+  "regions": [
+   [
+    "bad",
+    24,
+    34
+   ],
+   [
+    "good",
+    37,
+    56
+   ],
+   [
+    "good",
+    59,
+    69
+   ],
+   [
+    "good",
+    71,
+    75
+   ]
+  ]
+ },
+ "CWE328_Reversible_One_Way_Hash__SHA1_10.java": {
+  "cwe": 328,
+  "regions": [
+   [
+    "bad",
+    24,
+    34
+   ],
+   [
+    "good",
+    37,
+    56
+   ],
+   [
+    "good",
+    59,
+    69
+   ],
+   [
+    "good",
+    71,
+    75
+   ]
+  ]
+ },
+ "CWE328_Reversible_One_Way_Hash__MD5_13.java": {
+  "cwe": 328,
+  "regions": [
+   [
+    "bad",
+    24,
+    34
+   ],
+   [
+    "good",
+    37,
+    56
+   ],
+   [
+    "good",
+    59,
+    69
+   ],
+   [
+    "good",
+    71,
+    75
+   ]
+  ]
+ },
+ "CWE328_Reversible_One_Way_Hash__MD5_06.java": {
+  "cwe": 328,
+  "regions": [
+   [
+    "bad",
+    30,
+    40
+   ],
+   [
+    "good",
+    43,
+    62
+   ],
+   [
+    "good",
+    65,
+    75
+   ],
+   [
+    "good",
+    77,
+    81
+   ]
+  ]
+ },
+ "CWE328_Reversible_One_Way_Hash__MD2_16.java": {
+  "cwe": 328,
+  "regions": [
+   [
+    "bad",
+    24,
+    35
+   ],
+   [
+    "good",
+    38,
+    49
+   ],
+   [
+    "good",
+    51,
+    54
+   ]
+  ]
+ },
+ "CWE328_Reversible_One_Way_Hash__SHA1_03.java": {
+  "cwe": 328,
+  "regions": [
+   [
+    "bad",
+    24,
+    34
+   ],
+   [
+    "good",
+    37,
+    56
+   ],
+   [
+    "good",
+    59,
+    69
+   ],
+   [
+    "good",
+    71,
+    75
+   ]
+  ]
+ },
+ "CWE338_Weak_PRNG__util_03.java": {
+  "cwe": 338,
+  "regions": [
+   [
+    "bad",
+    26,
+    34
+   ],
+   [
+    "good",
+    37,
+    53
+   ],
+   [
+    "good",
+    56,
+    64
+   ],
+   [
+    "good",
+    66,
+    70
+   ]
+  ]
+ },
+ "CWE338_Weak_PRNG__math_14.java": {
+  "cwe": 338,
+  "regions": [
+   [
+    "bad",
+    24,
+    31
+   ],
+   [
+    "good",
+    34,
+    50
+   ],
+   [
+    "good",
+    53,
+    61
+   ],
+   [
+    "good",
+    63,
+    67
+   ]
+  ]
+ },
+ "CWE338_Weak_PRNG__util_10.java": {
+  "cwe": 338,
+  "regions": [
+   [
+    "bad",
+    26,
+    34
+   ],
+   [
+    "good",
+    37,
+    53
+   ],
+   [
+    "good",
+    56,
+    64
+   ],
+   [
+    "good",
+    66,
+    70
+   ]
+  ]
+ },
+ "CWE338_Weak_PRNG__util_06.java": {
+  "cwe": 338,
+  "regions": [
+   [
+    "bad",
+    32,
+    40
+   ],
+   [
+    "good",
+    43,
+    59
+   ],
+   [
+    "good",
+    62,
+    70
+   ],
+   [
+    "good",
+    72,
+    76
+   ]
+  ]
+ },
+ "CWE338_Weak_PRNG__math_04.java": {
+  "cwe": 338,
+  "regions": [
+   [
+    "bad",
+    31,
+    38
+   ],
+   [
+    "good",
+    41,
+    57
+   ],
+   [
+    "good",
+    60,
+    68
+   ],
+   [
+    "good",
+    70,
+    74
+   ]
+  ]
+ },
+ "CWE338_Weak_PRNG__math_13.java": {
+  "cwe": 338,
+  "regions": [
+   [
+    "bad",
+    24,
+    31
+   ],
+   [
+    "good",
+    34,
+    50
+   ],
+   [
+    "good",
+    53,
+    61
+   ],
+   [
+    "good",
+    63,
+    67
+   ]
+  ]
+ },
+ "CWE338_Weak_PRNG__math_02.java": {
+  "cwe": 338,
+  "regions": [
+   [
+    "bad",
+    24,
+    31
+   ],
+   [
+    "good",
+    34,
+    50
+   ],
+   [
+    "good",
+    53,
+    61
+   ],
+   [
+    "good",
+    63,
+    67
+   ]
+  ]
+ },
+ "CWE338_Weak_PRNG__math_08.java": {
+  "cwe": 338,
+  "regions": [
+   [
+    "bad",
+    38,
+    45
+   ],
+   [
+    "good",
+    48,
+    64
+   ],
+   [
+    "good",
+    67,
+    75
+   ],
+   [
+    "good",
+    77,
+    81
+   ]
+  ]
+ },
+ "CWE601_Open_Redirect__Servlet_PropertiesFile_21.java": {
+  "cwe": 601,
+  "regions": [
+   [
+    "bad",
+    38,
+    65
+   ],
+   [
+    "bad",
+    67,
+    114
+   ],
+   [
+    "good",
+    120,
+    124
+   ],
+   [
+    "good",
+    127,
+    154
+   ],
+   [
+    "good",
+    156,
+    175
+   ],
+   [
+    "good",
+    178,
+    205
+   ],
+   [
+    "good",
+    207,
+    224
+   ]
+  ]
+ },
+ "CWE601_Open_Redirect__Servlet_File_68a.java": {
+  "cwe": 601,
+  "regions": [
+   [
+    "bad",
+    34,
+    102
+   ],
+   [
+    "good",
+    104,
+    107
+   ],
+   [
+    "good",
+    110,
+    117
+   ]
+  ]
+ },
+ "CWE601_Open_Redirect__Servlet_File_68b.java": {
+  "cwe": 601,
+  "regions": [
+   [
+    "bad",
+    27,
+    51
+   ],
+   [
+    "good",
+    54,
+    78
+   ]
+  ]
+ },
+ "CWE601_Open_Redirect__Servlet_listen_tcp_07.java": {
+  "cwe": 601,
+  "regions": [
+   [
+    "bad",
+    42,
+    150
+   ],
+   [
+    "good",
+    153,
+    190
+   ],
+   [
+    "good",
+    193,
+    228
+   ],
+   [
+    "good",
+    230,
+    234
+   ]
+  ]
+ },
+ "CWE601_Open_Redirect__Servlet_File_53a.java": {
+  "cwe": 601,
+  "regions": [
+   [
+    "bad",
+    33,
+    102
+   ],
+   [
+    "good",
+    104,
+    107
+   ],
+   [
+    "good",
+    110,
+    118
+   ]
+  ]
+ },
+ "CWE601_Open_Redirect__Servlet_File_53b.java": {
+  "cwe": 601,
+  "regions": [
+   [
+    "bad",
+    25,
+    28
+   ],
+   [
+    "good",
+    31,
+    34
+   ]
+  ]
+ },
+ "CWE601_Open_Redirect__Servlet_File_53c.java": {
+  "cwe": 601,
+  "regions": [
+   [
+    "bad",
+    25,
+    28
+   ],
+   [
+    "good",
+    31,
+    34
+   ]
+  ]
+ },
+ "CWE601_Open_Redirect__Servlet_File_53d.java": {
+  "cwe": 601,
+  "regions": [
+   [
+    "bad",
+    28,
+    51
+   ],
+   [
+    "good",
+    54,
+    77
+   ]
+  ]
+ },
+ "CWE601_Open_Redirect__Servlet_connect_tcp_68a.java": {
+  "cwe": 601,
+  "regions": [
+   [
+    "bad",
+    33,
+    104
+   ],
+   [
+    "good",
+    106,
+    109
+   ],
+   [
+    "good",
+    112,
+    119
+   ]
+  ]
+ },
+ "CWE601_Open_Redirect__Servlet_connect_tcp_68b.java": {
+  "cwe": 601,
+  "regions": [
+   [
+    "bad",
+    27,
+    51
+   ],
+   [
+    "good",
+    54,
+    78
+   ]
+  ]
+ },
+ "CWE601_Open_Redirect__Servlet_listen_tcp_15.java": {
+  "cwe": 601,
+  "regions": [
+   [
+    "bad",
+    36,
+    146
+   ],
+   [
+    "good",
+    149,
+    186
+   ],
+   [
+    "good",
+    189,
+    226
+   ],
+   [
+    "good",
+    228,
+    232
+   ]
+  ]
+ },
+ "CWE601_Open_Redirect__Servlet_connect_tcp_07.java": {
+  "cwe": 601,
+  "regions": [
+   [
+    "bad",
+    41,
+    135
+   ],
+   [
+    "good",
+    138,
+    175
+   ],
+   [
+    "good",
+    178,
+    213
+   ],
+   [
+    "good",
+    215,
+    219
+   ]
+  ]
+ },
+ "CWE601_Open_Redirect__Servlet_getQueryString_Servlet_14.java": {
+  "cwe": 601,
+  "regions": [
+   [
+    "bad",
+    30,
+    77
+   ],
+   [
+    "good",
+    80,
+    117
+   ],
+   [
+    "good",
+    120,
+    155
+   ],
+   [
+    "good",
+    157,
+    161
+   ]
+  ]
+ },
+ "CWE614_Sensitive_Cookie_Without_Secure__Servlet_04.java": {
+  "cwe": 614,
+  "regions": [
+   [
+    "bad",
+    32,
+    43
+   ],
+   [
+    "good",
+    46,
+    65
+   ],
+   [
+    "good",
+    68,
+    80
+   ],
+   [
+    "good",
+    82,
+    86
+   ]
+  ]
+ },
+ "CWE614_Sensitive_Cookie_Without_Secure__Servlet_06.java": {
+  "cwe": 614,
+  "regions": [
+   [
+    "bad",
+    31,
+    42
+   ],
+   [
+    "good",
+    45,
+    64
+   ],
+   [
+    "good",
+    67,
+    79
+   ],
+   [
+    "good",
+    81,
+    85
+   ]
+  ]
+ },
+ "CWE614_Sensitive_Cookie_Without_Secure__Servlet_05.java": {
+  "cwe": 614,
+  "regions": [
+   [
+    "bad",
+    32,
+    43
+   ],
+   [
+    "good",
+    46,
+    65
+   ],
+   [
+    "good",
+    68,
+    80
+   ],
+   [
+    "good",
+    82,
+    86
+   ]
+  ]
+ },
+ "CWE614_Sensitive_Cookie_Without_Secure__Servlet_08.java": {
+  "cwe": 614,
+  "regions": [
+   [
+    "bad",
+    39,
+    50
+   ],
+   [
+    "good",
+    53,
+    72
+   ],
+   [
+    "good",
+    75,
+    87
+   ],
+   [
+    "good",
+    89,
+    93
+   ]
+  ]
+ },
+ "CWE614_Sensitive_Cookie_Without_Secure__Servlet_03.java": {
+  "cwe": 614,
+  "regions": [
+   [
+    "bad",
+    25,
+    36
+   ],
+   [
+    "good",
+    39,
+    58
+   ],
+   [
+    "good",
+    61,
+    73
+   ],
+   [
+    "good",
+    75,
+    79
+   ]
+  ]
+ },
+ "CWE614_Sensitive_Cookie_Without_Secure__Servlet_02.java": {
+  "cwe": 614,
+  "regions": [
+   [
+    "bad",
+    25,
+    36
+   ],
+   [
+    "good",
+    39,
+    58
+   ],
+   [
+    "good",
+    61,
+    73
+   ],
+   [
+    "good",
+    75,
+    79
+   ]
+  ]
+ },
+ "CWE614_Sensitive_Cookie_Without_Secure__Servlet_10.java": {
+  "cwe": 614,
+  "regions": [
+   [
+    "bad",
+    25,
+    36
+   ],
+   [
+    "good",
+    39,
+    58
+   ],
+   [
+    "good",
+    61,
+    73
+   ],
+   [
+    "good",
+    75,
+    79
+   ]
+  ]
+ },
+ "CWE614_Sensitive_Cookie_Without_Secure__Servlet_17.java": {
+  "cwe": 614,
+  "regions": [
+   [
+    "bad",
+    25,
+    36
+   ],
+   [
+    "good",
+    39,
+    51
+   ],
+   [
+    "good",
+    53,
+    56
+   ]
+  ]
+ },
+ "CWE643_Xpath_Injection__getQueryString_Servlet_51a.java": {
+  "cwe": 643,
+  "regions": [
+   [
+    "bad",
+    28,
+    49
+   ],
+   [
+    "good",
+    51,
+    55
+   ],
+   [
+    "good",
+    58,
+    66
+   ],
+   [
+    "good",
+    69,
+    90
+   ]
+  ]
+ },
+ "CWE643_Xpath_Injection__getQueryString_Servlet_51b.java": {
+  "cwe": 643,
+  "regions": [
+   [
+    "bad",
+    32,
+    69
+   ],
+   [
+    "good",
+    72,
+    109
+   ],
+   [
+    "good",
+    112,
+    147
+   ]
+  ]
+ },
+ "CWE643_Xpath_Injection__Environment_17.java": {
+  "cwe": 643,
+  "regions": [
+   [
+    "bad",
+    32,
+    80
+   ],
+   [
+    "good",
+    83,
+    125
+   ],
+   [
+    "good",
+    128,
+    169
+   ],
+   [
+    "good",
+    171,
+    175
+   ]
+  ]
+ },
+ "CWE643_Xpath_Injection__Environment_67a.java": {
+  "cwe": 643,
+  "regions": [
+   [
+    "bad",
+    31,
+    42
+   ],
+   [
+    "good",
+    44,
+    48
+   ],
+   [
+    "good",
+    51,
+    61
+   ],
+   [
+    "good",
+    64,
+    75
+   ]
+  ]
+ },
+ "CWE643_Xpath_Injection__Environment_67b.java": {
+  "cwe": 643,
+  "regions": [
+   [
+    "bad",
+    32,
+    70
+   ],
+   [
+    "good",
+    73,
+    111
+   ],
+   [
+    "good",
+    114,
+    150
+   ]
+  ]
+ },
+ "CWE643_Xpath_Injection__connect_tcp_02.java": {
+  "cwe": 643,
+  "regions": [
+   [
+    "bad",
+    39,
+    148
+   ],
+   [
+    "good",
+    151,
+    203
+   ],
+   [
+    "good",
+    206,
+    256
+   ],
+   [
+    "good",
+    259,
+    374
+   ],
+   [
+    "good",
+    377,
+    484
+   ],
+   [
+    "good",
+    486,
+    492
+   ]
+  ]
+ },
+ "CWE643_Xpath_Injection__connect_tcp_01.java": {
+  "cwe": 643,
+  "regions": [
+   [
+    "bad",
+    39,
+    144
+   ],
+   [
+    "good",
+    146,
+    150
+   ],
+   [
+    "good",
+    153,
+    194
+   ],
+   [
+    "good",
+    197,
+    300
+   ]
+  ]
+ },
+ "CWE643_Xpath_Injection__PropertiesFile_16.java": {
+  "cwe": 643,
+  "regions": [
+   [
+    "bad",
+    39,
+    116
+   ],
+   [
+    "good",
+    119,
+    167
+   ],
+   [
+    "good",
+    170,
+    245
+   ],
+   [
+    "good",
+    247,
+    251
+   ]
+  ]
+ },
+ "CWE643_Xpath_Injection__Property_21.java": {
+  "cwe": 643,
+  "regions": [
+   [
+    "bad",
+    35,
+    45
+   ],
+   [
+    "bad",
+    47,
+    84
+   ],
+   [
+    "good",
+    91,
+    96
+   ],
+   [
+    "good",
+    99,
+    109
+   ],
+   [
+    "good",
+    111,
+    154
+   ],
+   [
+    "good",
+    157,
+    167
+   ],
+   [
+    "good",
+    169,
+    204
+   ],
+   [
+    "good",
+    207,
+    216
+   ],
+   [
+    "good",
+    218,
+    255
+   ]
+  ]
+ },
+ "CWE643_Xpath_Injection__getParameter_Servlet_16.java": {
+  "cwe": 643,
+  "regions": [
+   [
+    "bad",
+    33,
+    80
+   ],
+   [
+    "good",
+    83,
+    131
+   ],
+   [
+    "good",
+    134,
+    179
+   ],
+   [
+    "good",
+    181,
+    185
+   ]
+  ]
+ }
+}

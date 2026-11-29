@@ -1,0 +1,192 @@
+{
+ "VUL4J-24": {
+  "cwe": "CWE-611",
+  "repo": "tuhh-softsec/Vul4J",
+  "fix": "fb2719e8299fadddae62245482de112052a0e08c",
+  "vuln": "2e8c7a1aeebacd275f21d88edede79117f84b4f7",
+  "files": [
+   "bundles/extensions/xss/src/main/java/org/apache/sling/xss/impl/XSSAPIImpl.java"
+  ],
+  "modules": [
+   "bundles/extensions/xss"
+  ]
+ },
+ "VUL4J-43": {
+  "cwe": "CWE-22",
+  "repo": "eclipse/rdf4j",
+  "fix": "df15a4d7a8f2789c043b27c9eafe1b30316cfa79",
+  "vuln": "f63510ba14910fee4a5489f584fd2fd2da5b42e5",
+  "files": [
+   "util/src/main/java/org/eclipse/rdf4j/common/io/ZipUtil.java"
+  ],
+  "modules": [
+   "util"
+  ]
+ },
+ "VUL4J-15": {
+  "cwe": "CWE-611",
+  "repo": "apache/cxf",
+  "fix": "d9e2a6e7260ea12efa5355ffdfbf0b2415bccd14",
+  "vuln": "1cdab6490f3a83599326c3bae51ae76af3b5b8fe",
+  "files": [
+   "rt/rs/extensions/providers/src/main/java/org/apache/cxf/jaxrs/provider/atom/AbstractAtomProvider.java"
+  ],
+  "modules": [
+   "rt/rs/extensions/providers"
+  ]
+ },
+ "VUL4J-32": {
+  "cwe": "Not Mapping",
+  "repo": "apache/struts",
+  "fix": "d832747d647df343ed07a58b1b5e540a05a4d51b",
+  "vuln": "8ab3272d9fd547880f06aa32366f7956628e6630",
+  "files": [
+   "xwork-core/src/main/java/com/opensymphony/xwork2/security/DefaultExcludedPatternsChecker.java"
+  ],
+  "modules": [
+   "xwork-core"
+  ]
+ },
+ "VUL4J-7": {
+  "cwe": "CWE-835",
+  "repo": "apache/commons-compress",
+  "fix": "a41ce6892cb0590b2e658704434ac0dbcb6834c8",
+  "vuln": "64ed6dde03afbef6715fdfdeab5fc04be6192899",
+  "files": [
+   "src/main/java/org/apache/commons/compress/archivers/zip/ZipArchiveInputStream.java"
+  ],
+  "modules": [
+   "."
+  ]
+ },
+ "VUL4J-10": {
+  "cwe": "CWE-20",
+  "repo": "apache/commons-fileupload",
+  "fix": "163a6061fbc077d4b6e4787d26857c2baba495d1",
+  "vuln": "e685ae49df3ccb864493f51a14ddd884e86e7e03",
+  "files": [
+   "src/main/java/org/apache/commons/fileupload/disk/DiskFileItem.java"
+  ],
+  "modules": [
+   "."
+  ]
+ },
+ "VUL4J-79": {
+  "cwe": "CWE-22",
+  "repo": "zeroturnaround/zt-zip",
+  "fix": "759b72f33bc8f4d69f84f09fcb7f010ad45d6fff",
+  "vuln": "d1c40776d2ff18550d95db2609d3d154692dea93",
+  "files": [
+   "src/main/java/org/zeroturnaround/zip/ZipUtil.java"
+  ],
+  "modules": [
+   "."
+  ]
+ },
+ "VUL4J-37": {
+  "cwe": "CWE-502",
+  "repo": "apache/tomee",
+  "fix": "58cdbbef9c77ab2b44870f9d606593b49cde76d9",
+  "vuln": "5689b25ac70a243c4d838962e068856f889ea87f",
+  "files": [
+   "arquillian/arquillian-tomee-common/src/main/java/org/apache/openejb/arquillian/common/Setup.java",
+   "arquillian/arquillian-tomee-common/src/main/java/org/apache/openejb/arquillian/common/TomEEConfiguration.java",
+   "arquillian/arquillian-tomee-embedded/src/main/java/org/apache/openejb/arquillian/embedded/EmbeddedTomEEConfiguration.java",
+   "container/openejb-core/src/main/java/org/apache/openejb/core/rmi/BlacklistClassResolver.java",
+   "server/openejb-client/src/main/java/org/apache/openejb/client/EjbObjectInputStream.java",
+   "tomee/tomee-common/src/main/java/org/apache/tomee/installer/Installer.java"
+  ],
+  "modules": [
+   "arquillian/arquillian-tomee-common",
+   "arquillian/arquillian-tomee-embedded",
+   "container/openejb-core",
+   "server/openejb-client",
+   "tomee/tomee-common"
+  ]
+ },
+ "VUL4J-33": {
+  "cwe": "CWE-77",
+  "repo": "apache/struts",
+  "fix": "f238cf4f1091be19fbcfd086b042c86a1bcaa7fc",
+  "vuln": "016b8eedd5ca47fce95e2a16069e640e3842906d",
+  "files": [
+   "core/src/main/java/com/opensymphony/xwork2/ognl/OgnlUtil.java"
+  ],
+  "modules": [
+   "core"
+  ]
+ },
+ "VUL4J-35": {
+  "cwe": "CWE-352",
+  "repo": "apache/struts",
+  "fix": "1f301038a751bf16e525607c3db513db835b2999",
+  "vuln": "e1025a207ddfa1b8971ec6261ea2c09da2af157f",
+  "files": [
+   "core/src/main/java/org/apache/struts2/util/TokenHelper.java"
+  ],
+  "modules": [
+   "core"
+  ]
+ },
+ "VUL4J-13": {
+  "cwe": "CWE-835",
+  "repo": "apache/commons-imaging",
+  "fix": "f5574bfe285edd79207fe8c30f53cb0af06e26bb",
+  "vuln": "eb98398bd111cdc35b2c9a5fc8022a28d7c99035",
+  "files": [
+   "src/main/java/org/apache/commons/imaging/formats/rgbe/RgbeInfo.java"
+  ],
+  "modules": [
+   "."
+  ]
+ },
+ "VUL4J-47": {
+  "cwe": "CWE-611",
+  "repo": "FasterXML/jackson-dataformat-xml",
+  "fix": "eeff2c312e9d4caa8c9f27b8f740c7529d00524a",
+  "vuln": "48759e9822db9d7cbdf69faf519836e4c92ab5b1",
+  "files": [
+   "src/main/java/com/fasterxml/jackson/dataformat/xml/XmlFactory.java"
+  ],
+  "modules": [
+   "."
+  ]
+ },
+ "VUL4J-51": {
+  "cwe": "CWE-918",
+  "repo": "jenkinsci/ccm-plugin",
+  "fix": "066cb43b4413b3490d822ec8b8a32072ebd213ca",
+  "vuln": "fed6ee7435429b7f6a4576acb823a84277c669fc",
+  "files": [
+   "src/main/java/hudson/plugins/ccm/parser/CcmParser.java"
+  ],
+  "modules": [
+   "."
+  ]
+ },
+ "VUL4J-29": {
+  "cwe": "CWE-264",
+  "repo": "bqcuong/vul4j",
+  "fix": "1a668af7f1ffccea4a3b46d8d8c1fe1c7331ff02",
+  "vuln": "dbcdbd0d129657ddceafbd8df36406e4bb7b7b91",
+  "files": [
+   "core/src/main/java/org/apache/struts2/interceptor/CookieInterceptor.java"
+  ],
+  "modules": [
+   "core"
+  ]
+ },
+ "VUL4J-58": {
+  "cwe": "CWE-863",
+  "repo": "jenkinsci/subversion-plugin",
+  "fix": "25f6afbb02a5863f363b0a2f664ac717ace743b4",
+  "vuln": "6826814479b2b6b77ab31bf9bab85b01e060da5b",
+  "files": [
+   "src/main/java/hudson/scm/SubversionRepositoryStatus.java",
+   "src/main/java/hudson/scm/SubversionStatus.java"
+  ],
+  "modules": [
+   "."
+  ]
+ }
+}

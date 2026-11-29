@@ -14,8 +14,11 @@ Each third-party tree keeps the license in its own directory. This archive does 
 
 | Directory | What it is |
 | --- | --- |
+| `juliet` | 215-file Juliet Java slice from `Downloads\jokalala-tests (2)\juliet`. This is not the full NIST suite. |
+| `juliet2` | 199-file Juliet Java slice from `Downloads\jokalala-tests (2)\juliet2`, the 26 November set. `juliet_truth.json` is inside it. This is not the full NIST suite. |
 | `juliet3-src` | The Juliet slice that was drawn for the 27 November run. The file list is `juliet3-file-list.txt`. |
-| `vul4j-filesets` | The Vul4J parent and patch slices that were on disk. `vul4j-filesets.json` and `vul4j-fifteen.json` are the manifests. |
+| `trackc2` | The 15 Vul4J directory trees from `Downloads\jokalala-tests (2)\trackc2`. Git history and `_clones` were not copied. `trackc_truth.json` is the manifest beside this directory. |
+| `vul4j-filesets` | The smaller Vul4J parent and patch slices used on 27 November. `vul4j-filesets.json` and `vul4j-fifteen.json` are the manifests. |
 | `gate-fixture` | The gate fixture. The candidate string is the public AWS documentation key `AKIAIOSFODNN7EXAMPLE`. |
 
-The rest of Juliet, and the Vul4J checkouts that had no files, are not here.
+The full NIST Juliet suite is not here. The Vul4J checkouts that had no files are not here. CodeQL database directories from that download were not copied.
