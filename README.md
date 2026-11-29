@@ -4,7 +4,7 @@ This repository is the public archive for the Jokalala analyzer papers. It is no
 
 The extension is a separate repository: https://github.com/jkalala/jokalala-code-analyzer-vscode
 
-No DOI has been issued. Do not cite this repository as the source of a Paper 1 or Paper 2 number until the missing rows below are filled and a deposit exists.
+The deposit of this index is [10.5281/zenodo.24644981](https://doi.org/10.5281/zenodo.24644981), release `v1.0.0-index`. It is the index. It is not a source for a Paper 1 or Paper 2 number. The missing rows below were missing at publication.
 
 | Category | Status | Record |
 | --- | --- | --- |
