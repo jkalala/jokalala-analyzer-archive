@@ -564,7 +564,7 @@ Distinguish query-time filtering from analysis-scope reduction.
 
 \begin{table}[htbp]
 \centering
-\caption{Corpus and replay design. The four repository pins were scanned with the freeze binary. Vul4J file-set counts are in Table~\ref{tab:vul4j-files}. Mall production-Java counts are in Table~\ref{tab:mall}. History replay, OWASP, and a fresh Juliet draw were not run.}
+\caption{Corpus and replay design. The four repository pins were scanned with the freeze binary. Vul4J file-set counts are in Table~\ref{tab:vul4j-files}. Mall production-Java counts are in Table~\ref{tab:mall}. Juliet file-list counts are in Table~\ref{tab:juliet}. History replay and OWASP were not run.}
 \label{tab:replay}
 \small
 \begin{tabularx}{\linewidth}{lYY}
@@ -854,7 +854,7 @@ One explicit skip does not replace that series.
 \toprule
 RQ & Primary endpoint & Result \\
 \midrule
-1 & Matched and native-policy \(P\), \(R\), and \(F_1\); fresh Java tracks & Counts in Tables~\ref{tab:prbag} and~\ref{tab:later}. Confirmatory CodeQL alert counts are in Table~\ref{tab:codeql-confirmatory}. Vul4J file-set alert counts are in Table~\ref{tab:vul4j-files}. Mall production-Java alert counts are in Table~\ref{tab:mall}. \(P\), \(R\), and \(F_1\) remain NR. \\
+1 & Matched and native-policy \(P\), \(R\), and \(F_1\); fresh Java tracks & Counts in Tables~\ref{tab:prbag} and~\ref{tab:later}. Confirmatory CodeQL alert counts are in Table~\ref{tab:codeql-confirmatory}. Vul4J file-set alert counts are in Table~\ref{tab:vul4j-files}. Mall production-Java alert counts are in Table~\ref{tab:mall}. Juliet file-list alert counts are in Table~\ref{tab:juliet}. \(P\), \(R\), and \(F_1\) remain NR. \\
 2 & Paired pull-request latency and recall by scope & Section~\ref{sec:pilot}. Recall undefined. \\
 3 & True and false positives removed by ablation & NR \\
 4 & History stability, inheritance, and resurfacing & NR \\
@@ -985,6 +985,62 @@ Pin & Files & Results & Wall (s) & Exit \\
 \bottomrule
 \end{tabular}
 \end{table}
+The Juliet3 file list was scanned with the freeze binary.
+The list is \path{juliet3-file-list.txt}, 188 paths, SHA-256 \texttt{ec1439e1 139aefd4 418f1e65 2e5e60e3 fd65e890 f32d98e2 ae477324 1c696ead}.
+Those paths were copied into a scan directory, and the command was \texttt{scan . --backend local --precision high --no-llm}.
+None of the 188 basenames appear in \path{jok-juliet2.csv}.
+The SARIF records \texttt{backend} \texttt{local} and \texttt{backendFallback} false.
+\texttt{compiledGitCommit} is \texttt{c6086f73b00368a9cdc4df8c86956dcf72e380e4}, and \texttt{compiledGitDirty} is false.
+The copy sits inside the manuscript work tree, so \texttt{gitCommit} is \texttt{1b2700d986e7363fb87ac8dee935cb504c84b7a0} and \texttt{gitDirty} is true.
+The CLI scanned 188 files and reported 108 critical findings and 36 high findings.
+The SARIF has 144 results.
+Table~\ref{tab:juliet-rules} gives the rule-id counts.
+Exit 1 is the CLI high-severity gate.
+The process wall was 482.47\,s. The CLI summary reported 476.84\,s.
+Those counts are not precision, recall, or \(F_1\).
+They are not scored from good or bad filenames.
+This draw is not pooled with the 27~November Juliet scan, which used a different release file, reported 134 results, and exited 0.
+The OWASP Benchmark holdout was not scanned. Its Round~2 case-id list is not recoverable.
+
+\begin{table}[htbp]
+\centering
+\caption{Freeze-binary alert counts on the Juliet3 file list. Not precision or recall. Not scored from filenames.}
+\label{tab:juliet}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+List & Files & Results & Wall (s) & Exit \\
+\midrule
+Juliet3 & 188 & 144 & 482.47 & 1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Rule ids in the Juliet3 SARIF. Not a score.}
+\label{tab:juliet-rules}
+\scriptsize
+\begin{tabular}{lr}
+\toprule
+Rule id & \(n\) \\
+\midrule
+\texttt{CWE-22} & 51 \\
+\texttt{CWE-259} & 16 \\
+\texttt{CWE-79} & 13 \\
+\texttt{java-ldap-search-concat} & 12 \\
+\texttt{java-sql-concat} & 9 \\
+\texttt{CWE-798} & 8 \\
+\texttt{CWE-78} & 7 \\
+\texttt{java-runtime-exec-concat} & 7 \\
+\texttt{CWE-502} & 5 \\
+\texttt{java-object-deserialization} & 5 \\
+\texttt{CWE-338} & 4 \\
+\texttt{CWE-330} & 4 \\
+\texttt{CWE-89} & 3 \\
+\bottomrule
+\end{tabular}
+\end{table}
 \texttt{cli-rust/build.rs} already embeds \texttt{git rev-parse HEAD} as \texttt{GIT\_COMMIT} and records whether the work tree was dirty.
 The public archive is \url{https://doi.org/10.5281/zenodo.24644980}.
 That identifier resolves to the latest version.
@@ -1077,7 +1133,7 @@ The local archive index is \path{benchmarks/archive/README.md}.
 The public archive is \url{https://doi.org/10.5281/zenodo.24644980}.
 It holds a later source snapshot, corpus manifests, raw SARIF, logs, scripts, and protocol deviations.
 It does not hold reviewer labels.
-This commit of the archive holds the confirmatory binary, the confirmatory SARIF and logs, the empty review sheets, the fifteen Vul4J diff-tree file sets, and the mall production-Java scan.
+This commit of the archive holds the confirmatory binary, the confirmatory SARIF and logs, the empty review sheets, the fifteen Vul4J diff-tree file sets, the mall production-Java scan, and the Juliet3 file-list scan.
 It does not hold a completed label file.
 Zenodo version \texttt{v1.7.0-ablation}, \url{https://doi.org/10.5281/zenodo.24696667}, records the freeze and Gate C arms A--F.
 Zenodo version \texttt{v1.8.0-codeql-rerun}, \url{https://doi.org/10.5281/zenodo.24698383}, records the confirmatory CodeQL alert counts.

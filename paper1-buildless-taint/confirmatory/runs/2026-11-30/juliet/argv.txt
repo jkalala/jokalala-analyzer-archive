@@ -1,0 +1,13 @@
+binary=C:\Users\joaqu\jokalala\cargo-target-c6086f73\release\jokalala.exe
+sha256=B1352D32C0D06BA3292A49982C73CE4DB5A9EF48784132B3C36862796185D68F
+compiledGitCommit=c6086f73b00368a9cdc4df8c86956dcf72e380e4
+list=C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\independent-comparison\round3-freeze\juliet3-file-list.txt
+list_sha256=ec1439e1139aefd4418f1e652e5e60e3fd65e890f32d98e2ae4773241c696ead
+paths=188
+copied_java=188
+stage=C:\Users\joaqu\jokalala\sprint-p2-wt\docs\papers\confirmatory\runs\2026-11-30\juliet\src
+sourceRoot=C:\Users\joaqu\Downloads\juliet-raw
+argv=scan . --backend local --precision high --no-llm --output sarif --output-file run.sarif
+started_utc=2026-11-30T23:44:28.454Z
+notRound2=Basenames present in jok-juliet2.csv were checked and none of these 188 paths overlap. This is not pooled with the 27 November Juliet scan.
+notScoredFromFilenames=Alert counts only. Good and bad suffixes are not labels.
