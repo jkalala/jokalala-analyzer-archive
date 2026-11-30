@@ -19,6 +19,7 @@ The DOI that always points at the latest version is [10.5281/zenodo.24644980](ht
 | `v1.7.0-ablation` | [10.5281/zenodo.24696667](https://doi.org/10.5281/zenodo.24696667) |
 | `v1.8.0-codeql-rerun` | [10.5281/zenodo.24698383](https://doi.org/10.5281/zenodo.24698383) |
 | `v1.9.0-vul4j-files` | [10.5281/zenodo.24698618](https://doi.org/10.5281/zenodo.24698618) |
+| `v1.10.0-confirmatory-artifacts` | [10.5281/zenodo.24698917](https://doi.org/10.5281/zenodo.24698917) |
 
 `LICENSE` is the MIT license of the analyzer source and of the text written for this archive. Third-party trees under `paper1-buildless-taint/corpora/` keep the license in their own directory.
 
