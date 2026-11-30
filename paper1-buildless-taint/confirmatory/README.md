@@ -1,6 +1,6 @@
 # Confirmatory freeze
 
-This note records the clean release used for the confirmatory runs. It is not a result table. Precision, recall, \(F_1\), and kappa are not here. Both reviewer columns are empty. No Zenodo version was issued for this run.
+This note records the clean release used for the confirmatory runs. It is not a result table. Precision, recall, \(F_1\), and kappa are not here. Both reviewer columns are empty. Zenodo issued `10.5281/zenodo.24696667` for archive tag `v1.7.0-ablation`. That release contains the Paper 1 PDF and this note. It does not contain the confirmatory binary, SARIF, logs, or label files.
 
 | Item | Value |
 | --- | --- |
