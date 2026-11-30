@@ -854,7 +854,7 @@ One explicit skip does not replace that series.
 \toprule
 RQ & Primary endpoint & Result \\
 \midrule
-1 & Matched and native-policy \(P\), \(R\), and \(F_1\); fresh Java tracks & Counts in Tables~\ref{tab:prbag} and~\ref{tab:later}. \(P\), \(R\), and \(F_1\) remain NR. \\
+1 & Matched and native-policy \(P\), \(R\), and \(F_1\); fresh Java tracks & Counts in Tables~\ref{tab:prbag} and~\ref{tab:later}. Confirmatory CodeQL alert counts are in Table~\ref{tab:codeql-confirmatory}. \(P\), \(R\), and \(F_1\) remain NR. \\
 2 & Paired pull-request latency and recall by scope & Section~\ref{sec:pilot}. Recall undefined. \\
 3 & True and false positives removed by ablation & NR \\
 4 & History stability, inheritance, and resurfacing & NR \\
@@ -878,6 +878,36 @@ They are not precision, recall, or \(F_1\).
 Both reviewer columns for that SARIF are empty.
 Table~\ref{tab:ablation-cli} records the finished Gate C arms A--F.
 It does not report true or false positives removed, so research question 3 stays NR.
+CodeQL 2.27.5 was run again on the same four pins.
+Java used \path{codeql/java-queries} 1.12.1 and \path{java-security-extended.qls}, and the create command passed \texttt{--build-mode=none}.
+JavaScript used \path{codeql/javascript-queries} 2.5.1 and \path{javascript-security-extended.qls}.
+That create command did not pass \texttt{--build-mode} or \texttt{--command}.
+Each create log also ran \path{autobuild.cmd}.
+Table~\ref{tab:codeql-confirmatory} gives the SARIF result counts and the wall times.
+Those counts are not precision, recall, or \(F_1\).
+PetClinic's count of 0 is a finished SARIF with no results.
+Create and analyze exited 0 on all four repositories.
+PetClinic analyze logged two errors for \path{java/csrf-unprotected-request-type}: the start nodes \texttt{initUpdateOwnerForm} and \texttt{initUpdateForm} do not appear in the path graph.
+WebGoat analyze logged one error for the same rule: the start node \texttt{login} does not appear in the path graph.
+Both reviewer columns for these results are empty.
+The databases were removed after the SARIF files were saved.
+
+\begin{table}[htbp]
+\centering
+\caption{CodeQL 2.27.5 confirmatory alert counts on the four pins. Not precision or recall.}
+\label{tab:codeql-confirmatory}
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+Repository & Results & Create (s) & Analyze (s) & Create exit & Analyze exit \\
+\midrule
+Juice Shop & 93 & 268.626 & 366.156 & 0 & 0 \\
+Immich & 24 & 384.937 & 543.055 & 0 & 0 \\
+WebGoat & 72 & 1{,}101.875 & 201.610 & 0 & 0 \\
+PetClinic & 0 & 1{,}087.093 & 277.406 & 0 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
 The Vul4J omissions and the mall track were not rerun, and no Juice Shop or Immich history has been replayed for Equations~(\ref{eq:stability})--(\ref{eq:sensitivity}).
 \texttt{cli-rust/build.rs} already embeds \texttt{git rev-parse HEAD} as \texttt{GIT\_COMMIT} and records whether the work tree was dirty.
 The public archive is \url{https://doi.org/10.5281/zenodo.24644980}.
@@ -969,7 +999,9 @@ The local archive index is \path{benchmarks/archive/README.md}.
 The public archive is \url{https://doi.org/10.5281/zenodo.24644980}.
 It holds a later source snapshot, corpus manifests, raw SARIF, logs, scripts, and protocol deviations.
 It does not hold reviewer labels.
-This commit of the archive does not hold the confirmatory SARIF, the confirmatory logs, or a completed label file, and no Zenodo version was issued for that run.
+This commit of the archive does not hold the confirmatory SARIF, the confirmatory logs, or a completed label file.
+Zenodo version \texttt{v1.7.0-ablation}, \url{https://doi.org/10.5281/zenodo.24696667}, records the freeze and Gate C arms A--F.
+It does not hold those files either.
 Of the release files named in Appendix~\ref{app:record}, only the unused 5D6F77D8 file is in the archive.
 This discussion draft is an editorial restructuring of that measurement record.
 The author must verify every claim and approve authorship and disclosures.
