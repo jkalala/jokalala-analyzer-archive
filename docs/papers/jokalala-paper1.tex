@@ -614,17 +614,54 @@ G & Optional model stage added to D & Companion paper only. \\
 Arms B1, B2, and impact mode still require instrumentation or implementation.
 Keep all other factors constant.
 Record per-finding transitions and compare them on the same truth set.
-Gate C arms A--D were run on Juice Shop with the freeze binary, \texttt{--backend local}, and \texttt{--no-llm}.
-The CLI severity totals are not true or false positives.
-Arm A reported 82 critical, 342 high, 2{,}473 medium, and 9 low, in 2008.15\,s.
-Arm B reported 89 critical, 349 high, 2{,}450 medium, and 9 low, in 1804.699\,s.
-Arm C reported 89 critical, 484 high, 2{,}465 medium, and 9 low, in 10607.609\,s.
-Arm D reported 90 critical, 455 high, 2{,}490 medium, and 8 low, in 2186.771\,s.
-Each exit was 1 because the CLI's high-severity gate fired.
-When this paragraph was written, Juice Shop arm E was still running, and arm F and the Immich, WebGoat, and PetClinic arms had not started.
+Gate C arms A--F finished on the four repositories with the freeze binary, \texttt{--backend local}, and \texttt{--no-llm}.
+Table~\ref{tab:ablation-cli} gives the CLI severity totals.
+Those totals are not true or false positives.
+Exit 1 on arms A--E is the CLI high-severity gate.
+Juice Shop arm F wrote no SARIF: the diff changes one prose file, so no scanned path intersects it, and the exit is 0.
+Immich arm F reported no security issues and exited 1 because one file exceeded the 512\,KB upload limit and the CLI failed closed.
+WebGoat arm F and PetClinic arm F reported no security issues and exited 0.
 Arm G was not started.
 Arms B1, B2, and impact mode were not run.
-The first Juice Shop arm A process was stopped after it wrote no SARIF; that stop is not one of the four totals above.
+An earlier Juice Shop arm A process was stopped after it wrote no SARIF.
+That stop is not the Juice Shop arm A row below.
+
+\begin{table}[htbp]
+\centering
+\caption{CLI severity totals for Gate C arms A--F. Not true or false positives.}
+\label{tab:ablation-cli}
+\scriptsize
+\begin{tabular}{llrrrrrrc}
+\toprule
+Repository & Arm & Crit. & High & Med. & Low & Files & Wall (s) & Exit \\
+\midrule
+Juice Shop & A & 82 & 342 & 2{,}473 & 9 & 1{,}445 & 2008.15 & 1 \\
+Juice Shop & B & 89 & 349 & 2{,}450 & 9 & 1{,}445 & 1804.699 & 1 \\
+Juice Shop & C & 89 & 484 & 2{,}465 & 9 & 1{,}445 & 10607.609 & 1 \\
+Juice Shop & D & 90 & 455 & 2{,}490 & 8 & 1{,}445 & 2186.771 & 1 \\
+Juice Shop & E & 58 & 331 & 0 & 0 & 1{,}445 & 1931.318 & 1 \\
+Juice Shop & F & --- & --- & --- & --- & --- & 14.204 & 0 \\
+Immich & A & 74 & 239 & 7{,}628 & 62 & 3{,}595 & 1972.794 & 1 \\
+Immich & B & 74 & 254 & 7{,}682 & 62 & 3{,}595 & 1258.384 & 1 \\
+Immich & C & 77 & 259 & 7{,}692 & 62 & 3{,}595 & 2610.868 & 1 \\
+Immich & D & 75 & 195 & 7{,}417 & 15 & 3{,}595 & 2337.825 & 1 \\
+Immich & E & 40 & 122 & 0 & 0 & 3{,}595 & 2328.423 & 1 \\
+Immich & F & 0 & 0 & 0 & 0 & 15 & 58.67 & 1 \\
+WebGoat & A & 93 & 136 & 377 & 2 & 1{,}054 & 208.316 & 1 \\
+WebGoat & B & 97 & 149 & 387 & 2 & 1{,}054 & 167.507 & 1 \\
+WebGoat & C & 108 & 143 & 380 & 2 & 1{,}054 & 2197.18 & 1 \\
+WebGoat & D & 107 & 140 & 372 & 0 & 1{,}054 & 583.657 & 1 \\
+WebGoat & E & 66 & 91 & 0 & 0 & 1{,}054 & 1504.179 & 1 \\
+WebGoat & F & 0 & 0 & 0 & 0 & 1 & 31.365 & 0 \\
+PetClinic & A & 7 & 7 & 26 & 7 & 142 & 40.393 & 1 \\
+PetClinic & B & 7 & 7 & 26 & 7 & 142 & 39.412 & 1 \\
+PetClinic & C & 7 & 7 & 26 & 7 & 142 & 191.141 & 1 \\
+PetClinic & D & 7 & 6 & 26 & 7 & 142 & 83.686 & 1 \\
+PetClinic & E & 2 & 2 & 0 & 0 & 142 & 114.078 & 1 \\
+PetClinic & F & 0 & 0 & 0 & 0 & 4 & 22.325 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \section{Adjudication and statistical analysis}
 The existing 158-row sample contains only Semgrep alerts: 50 Juice Shop, 42 Immich, 50 WebGoat, and 16 PetClinic.
@@ -839,6 +876,8 @@ A retry with long paths enabled wrote a SARIF file, reported no high-severity fi
 Those logs are alert counts, exits, and wall times.
 They are not precision, recall, or \(F_1\).
 Both reviewer columns for that SARIF are empty.
+Table~\ref{tab:ablation-cli} records the finished Gate C arms A--F.
+It does not report true or false positives removed, so research question 3 stays NR.
 The Vul4J omissions and the mall track were not rerun, and no Juice Shop or Immich history has been replayed for Equations~(\ref{eq:stability})--(\ref{eq:sensitivity}).
 \texttt{cli-rust/build.rs} already embeds \texttt{git rev-parse HEAD} as \texttt{GIT\_COMMIT} and records whether the work tree was dirty.
 The public archive is \url{https://doi.org/10.5281/zenodo.24644980}.
