@@ -1,0 +1,15 @@
+# Confirmatory freeze
+
+This note records the clean release used for the confirmatory runs. It is not a result table. Precision, recall, \(F_1\), and kappa are not here. Both reviewer columns are empty. No Zenodo version was issued for this run.
+
+| Item | Value |
+| --- | --- |
+| Commit | `c6086f73b00368a9cdc4df8c86956dcf72e380e4` |
+| `GIT_DIRTY` | `false` |
+| Binary SHA-256 | `B1352D32C0D06BA3292A49982C73CE4DB5A9EF48784132B3C36862796185D68F` |
+| Binary bytes | 5,612,032 |
+| Build time | 2026-11-29 18:58:58 UTC |
+| Backend | `local` |
+| Rule-pack tree SHA-256 | `CDD66238C9640C8853F2E2E4E2525B2041A7807D3492F5E17C38C2088019B307` |
+
+The binary, the SARIF, the logs, and the label files are not in this commit. The Paper 1 source in `docs/papers/jokalala-paper1.tex` names the same binary and keeps \(P\), \(R\), and \(F_1\) as not reported. The November files under `binaries/` and `results/` stay the exploratory record.

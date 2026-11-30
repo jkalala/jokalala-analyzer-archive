@@ -7,7 +7,7 @@ Read `SOURCE.md` before treating any file here as the system that produced a pap
 | Path | Contents |
 | --- | --- |
 | `source/` | Analyzer source at monorepo commit `db0bbae16a5ce600a91dc110cbdbcd9a7dc123e4`. |
-| `binaries/` | `jokalala-5D6F77D8.exe` only. |
+| `binaries/` | `jokalala-5D6F77D8.exe` only. The confirmatory binary is not in this directory. See `confirmatory/README.md`. |
 | `corpora/` | Pinned trees and the Juliet and Vul4J slices that were on disk. |
 | `results/sarif/` | SARIF. Five files that contained private-key text are redacted. See `results/WITHHELD.txt`. |
 | `results/timing-logs/` | Repeat and timing logs. |

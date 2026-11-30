@@ -10,3 +10,5 @@
 | `v1.5.0-paper2-scripts` | 10.5281/zenodo.24657759 | The Paper 2 scripts from commit `94a86879` and the two committed copies of `rag-grounding.test.ts`. |
 | `v1.6.0-citation` | 10.5281/zenodo.24657893 | The two paper sources cite `10.5281/zenodo.24644980`. |
 | `v1.6.1-codeql` | 10.5281/zenodo.24658698 | The CodeQL databases that fit under GitHub's file limit. Three query logs of 95 MB or larger were left out. Human labels are still absent. The four older release binaries are not in this archive. |
+
+No release after `v1.6.1-codeql` has been issued. The Paper 1 source records the confirmatory freeze of commit `c6086f73b00368a9cdc4df8c86956dcf72e380e4`. The confirmatory binary, SARIF, logs, and label files are not in this commit. Reviewer columns are empty.

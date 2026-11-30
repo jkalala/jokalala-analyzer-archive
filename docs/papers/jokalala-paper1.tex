@@ -550,6 +550,10 @@ Baseline tests & 18 Windows; 19 Ubuntu WSL & Cross-host baseline exchange succee
 \end{tabularx}
 \end{table}
 
+\noindent The twelve cases were run again on commit \texttt{c6086f73b00368a9cdc4df8c86956dcf72e380e4}, whose work tree was clean.
+Case 12 again kept the digest where the oracle says change.
+That observation is not a confirmatory rate, and Table~\ref{tab:identity} stays the earlier record.
+
 \section{Confirmatory evaluation protocol}
 Freeze the protocol, engine source and executable hashes, actual backend, rule packs, environment, test corpus, and label rubric before accessing concealed labels.
 Record commands, exits, timeouts, fallback, parse coverage, process-tree resource use, and SARIF hashes.
@@ -560,7 +564,7 @@ Distinguish query-time filtering from analysis-scope reduction.
 
 \begin{table}[htbp]
 \centering
-\caption{Corpus and replay design. Designed, not run.}
+\caption{Corpus and replay design. The four repository pins were scanned with the freeze binary. History replay and the lower rows were not.}
 \label{tab:replay}
 \small
 \begin{tabularx}{\linewidth}{lYY}
@@ -587,7 +591,7 @@ Cluster by pull request or repository rather than treating repeated timings as i
 
 \begin{table}[htbp]
 \centering
-\caption{Ablation plan. No measurements yet.}
+\caption{Ablation plan. True and false positive removals are unmeasured.}
 \label{tab:ablation}
 \small
 \begin{tabularx}{\linewidth}{llY}
@@ -610,6 +614,17 @@ G & Optional model stage added to D & Companion paper only. \\
 Arms B1, B2, and impact mode still require instrumentation or implementation.
 Keep all other factors constant.
 Record per-finding transitions and compare them on the same truth set.
+Gate C arms A--D were run on Juice Shop with the freeze binary, \texttt{--backend local}, and \texttt{--no-llm}.
+The CLI severity totals are not true or false positives.
+Arm A reported 82 critical, 342 high, 2{,}473 medium, and 9 low, in 2008.15\,s.
+Arm B reported 89 critical, 349 high, 2{,}450 medium, and 9 low, in 1804.699\,s.
+Arm C reported 89 critical, 484 high, 2{,}465 medium, and 9 low, in 10607.609\,s.
+Arm D reported 90 critical, 455 high, 2{,}490 medium, and 8 low, in 2186.771\,s.
+Each exit was 1 because the CLI's high-severity gate fired.
+When this paragraph was written, Juice Shop arm E was still running, and arm F and the Immich, WebGoat, and PetClinic arms had not started.
+Arm G was not started.
+Arms B1, B2, and impact mode were not run.
+The first Juice Shop arm A process was stopped after it wrote no SARIF; that stop is not one of the four totals above.
 
 \section{Adjudication and statistical analysis}
 The existing 158-row sample contains only Semgrep alerts: 50 Juice Shop, 42 Immich, 50 WebGoat, and 16 PetClinic.
@@ -738,6 +753,10 @@ That is the local-scan behavior, not a pull-request gate.
 The service applies ignore comments to the source it receives.
 When a diff base is set, the CLI blanks those directives in the payload and applies comments, config, and the baseline from the base revision.
 A missing base file contributes no suppression.
+The same nine cases were run again with the freeze binary on a copy of the fixture.
+The exits and finding counts matched Table~\ref{tab:gate}: the three diff-base suppressions left the finding in place, and the prose scan wrote no SARIF and exited 0.
+Those counts remain 0/3 and 0/1 on this fixture.
+They are not a population rate, and they do not replace the 27~November row.
 
 \section{PetClinic latency pilot}
 \label{sec:pilot}
@@ -808,8 +827,18 @@ RQ & Primary endpoint & Result \\
 \end{tabularx}
 \end{table}
 
-\noindent The confirmatory endpoints above are still unmeasured.
-No blinded multi-engine adjudication has been recorded, so \(\kappa\), \(P\), \(R\), and \(F_1\) stay NR.
+\noindent The precision, recall, \(F_1\), and \(\kappa\) endpoints above are still unmeasured.
+No blinded multi-engine adjudication has been recorded.
+A clean release of commit \texttt{c6086f73b00368a9cdc4df8c86956dcf72e380e4} was built with \texttt{GIT\_DIRTY} false.
+Its SHA-256 is \texttt{B1352D32 C0D06BA3 292A4998 2C73CE4D B5A9EF48 784132B3 C3686279 6185D68F}, and it is 5{,}612{,}032 bytes, written at 2026-11-29 18:58:58 UTC.
+The builtin rule-pack tree hash is \texttt{CDD66238 C9640C88 53F2E2E4 E2525B20 41A7807D 3492F5E1 7C38C208 8019B307}.
+That binary scanned the four pins in Table~\ref{tab:replay} with \texttt{--backend local} and \texttt{--no-llm}, in full-tree, sink-only, and trace-aware scope.
+The Juice Shop sink-only diff changed only prose and wrote no SARIF.
+The first Juice Shop trace-aware invocation failed because \texttt{git show} reported \texttt{Filename too long}, and it wrote no SARIF.
+A retry with long paths enabled wrote a SARIF file, reported no high-severity finding, and exited 1 because 294 files had incomplete coverage.
+Those logs are alert counts, exits, and wall times.
+They are not precision, recall, or \(F_1\).
+Both reviewer columns for that SARIF are empty.
 The Vul4J omissions and the mall track were not rerun, and no Juice Shop or Immich history has been replayed for Equations~(\ref{eq:stability})--(\ref{eq:sensitivity}).
 \texttt{cli-rust/build.rs} already embeds \texttt{git rev-parse HEAD} as \texttt{GIT\_COMMIT} and records whether the work tree was dirty.
 The public archive is \url{https://doi.org/10.5281/zenodo.24644980}.
@@ -826,8 +855,11 @@ Report failures, missing strata, and protocol deviations explicitly.
 \section{Conclusion}
 The preliminary data show a substantial scope-related latency difference on one PetClinic change, but trace-aware analysis costs much more and no recall preservation is established.
 Those counts come from the November release files.
-Section~\ref{sec:arch} describes a later source, and that source has not been measured on the same corpora.
-The four-repository bag reports alert counts and wall time only.
+Section~\ref{sec:arch} describes commit \texttt{ecc373aa} together with uncommitted analyzer edits, and that source has not been measured on these corpora.
+A later clean binary, commit \texttt{c6086f73}, was run on the four repositories.
+Those runs report alert counts and wall time only.
+They do not fill \(P\), \(R\), or \(F_1\).
+The November four-repository bag reports alert counts and wall time only.
 It does not rank the engines.
 Current acceptance identity has documented security-relevant limitations.
 The proposed research protocol makes these trade-offs and gate trustworthiness testable.
@@ -882,6 +914,11 @@ The work tree was dirty, so this file is not a clean build of that commit.
 It was not used for the measurements above.
 Section~\ref{sec:arch} describes commit \texttt{ecc373aa9dfd64b337c6fe029a33cb3648bb340f} together with uncommitted analyzer edits.
 That source has no release-file digest in this record, and it was not used for the measurements above.
+A confirmatory release file was built from commit \texttt{c6086f73b00368a9cdc4df8c86956dcf72e380e4}.
+The work tree was clean.
+The file is 5{,}612{,}032 bytes, written at 2026-11-29 18:58:58 UTC.
+Its SHA-256 is \texttt{B1352D32 C0D06BA3 292A4998 2C73CE4D B5A9EF48 784132B3 C3686279 6185D68F}.
+It was not used for the November measurements above.
 The public archive is \url{https://doi.org/10.5281/zenodo.24644980}.
 The 5D6F77D8 file is in that archive.
 The three measured release files named above are not.
@@ -893,6 +930,7 @@ The local archive index is \path{benchmarks/archive/README.md}.
 The public archive is \url{https://doi.org/10.5281/zenodo.24644980}.
 It holds a later source snapshot, corpus manifests, raw SARIF, logs, scripts, and protocol deviations.
 It does not hold reviewer labels.
+This commit of the archive does not hold the confirmatory SARIF, the confirmatory logs, or a completed label file, and no Zenodo version was issued for that run.
 Of the release files named in Appendix~\ref{app:record}, only the unused 5D6F77D8 file is in the archive.
 This discussion draft is an editorial restructuring of that measurement record.
 The author must verify every claim and approve authorship and disclosures.
