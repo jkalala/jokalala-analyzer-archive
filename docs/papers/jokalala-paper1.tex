@@ -854,7 +854,7 @@ One explicit skip does not replace that series.
 \toprule
 RQ & Primary endpoint & Result \\
 \midrule
-1 & Matched and native-policy \(P\), \(R\), and \(F_1\); fresh Java tracks & Counts in Tables~\ref{tab:prbag} and~\ref{tab:later}. Confirmatory CodeQL alert counts are in Table~\ref{tab:codeql-confirmatory}. Vul4J file-set alert counts are in Table~\ref{tab:vul4j-files}. \(P\), \(R\), and \(F_1\) remain NR. \\
+1 & Matched and native-policy \(P\), \(R\), and \(F_1\); fresh Java tracks & Counts in Tables~\ref{tab:prbag} and~\ref{tab:later}. Confirmatory CodeQL alert counts are in Table~\ref{tab:codeql-confirmatory}. Vul4J file-set alert counts are in Table~\ref{tab:vul4j-files}. Mall production-Java alert counts are in Table~\ref{tab:mall}. \(P\), \(R\), and \(F_1\) remain NR. \\
 2 & Paired pull-request latency and recall by scope & Section~\ref{sec:pilot}. Recall undefined. \\
 3 & True and false positives removed by ablation & NR \\
 4 & History stability, inheritance, and resurfacing & NR \\
@@ -922,7 +922,6 @@ A count of 0 is a finished SARIF.
 The binary stamp is \texttt{compiledGitCommit} \texttt{c6086f73b00368a9cdc4df8c86956dcf72e380e4} and \texttt{compiledGitDirty} false.
 The file sets sit inside the manuscript work tree, so the SARIF \texttt{gitCommit} field names that work tree.
 These rows are not pooled with the 27~November Vul4J rows.
-The mall track was not rerun, and no Juice Shop or Immich history has been replayed for Equations~(\ref{eq:stability})--(\ref{eq:sensitivity}).
 
 \begin{table}[htbp]
 \centering
@@ -948,6 +947,36 @@ VUL4J-16 & 0 & 0 & 4.058 & 14.158 & 0 & 0 \\
 VUL4J-17 & 0 & 0 & 22.273 & 6.149 & 0 & 0 \\
 VUL4J-18 & 0 & 0 & 9.108 & 5.524 & 0 & 0 \\
 VUL4J-19 & 0 & 0 & 6.085 & 5.104 & 0 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+The mall checkout \texttt{dcaa93b3150352e5044708d7211b5bed0af4509f} was scanned with the freeze binary.
+The command scanned the seven \path{src/main/java} directories with \texttt{--backend local --precision high --no-llm}.
+\texttt{document/} was not on the command line.
+The SARIF records \texttt{backend} \texttt{local} and \texttt{backendFallback} false.
+\texttt{compiledGitCommit} is \texttt{c6086f73b00368a9cdc4df8c86956dcf72e380e4}, and \texttt{compiledGitDirty} is false.
+\texttt{gitCommit} is \texttt{dcaa93b3150352e5044708d7211b5bed0af4509f}, and \texttt{gitDirty} is false.
+The CLI scanned 519 files and reported 1 critical finding and 4 high findings.
+The SARIF has five results: one \texttt{CWE-502}, two \texttt{CWE-798}, and two \texttt{CWE-330}.
+The rule metadata gives \texttt{CWE-502} security-severity 9.0 and the other two rules security-severity 7.0.
+Exit 1 is the CLI high-severity gate.
+The process wall was 836.069\,s. The CLI summary reported 833.53\,s.
+Table~\ref{tab:mall} gives that count.
+Those counts are not precision, recall, or \(F_1\).
+This pin is the commit named in the Round 3 pin file. It is not the unrecorded Round 2 mall commit.
+It is not pooled with the November mall run, which fell back to the offline pattern engine and reported 1{,}657 results, all rule id \texttt{CWE-89}.
+No Juice Shop or Immich history has been replayed for Equations~(\ref{eq:stability})--(\ref{eq:sensitivity}).
+
+\begin{table}[htbp]
+\centering
+\caption{Freeze-binary alert counts on mall production Java. Not precision or recall. Not the unrecorded Round 2 commit.}
+\label{tab:mall}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Pin & Files & Results & Wall (s) & Exit \\
+\midrule
+\texttt{dcaa93b3} & 519 & 5 & 836.069 & 1 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -1041,7 +1070,7 @@ The local archive index is \path{benchmarks/archive/README.md}.
 The public archive is \url{https://doi.org/10.5281/zenodo.24644980}.
 It holds a later source snapshot, corpus manifests, raw SARIF, logs, scripts, and protocol deviations.
 It does not hold reviewer labels.
-This commit of the archive does not hold the confirmatory SARIF, the confirmatory logs, or a completed label file.
+This commit of the archive holds the confirmatory SARIF and logs, including the mall production-Java scan. It does not hold a completed label file.
 Zenodo version \texttt{v1.7.0-ablation}, \url{https://doi.org/10.5281/zenodo.24696667}, records the freeze and Gate C arms A--F.
 Zenodo version \texttt{v1.8.0-codeql-rerun}, \url{https://doi.org/10.5281/zenodo.24698383}, records the confirmatory CodeQL alert counts.
 Neither release holds the confirmatory SARIF, the confirmatory logs, or a completed label file.

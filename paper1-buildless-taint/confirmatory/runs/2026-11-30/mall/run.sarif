@@ -1,0 +1,429 @@
+{
+  "$schema": "https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "Jokalala Security Analyzer",
+          "version": "0.2.21",
+          "informationUri": "https://jokalala.com",
+          "rules": [
+            {
+              "id": "CWE-330",
+              "name": "Use of Insufficiently Random Values",
+              "shortDescription": {
+                "text": "Use of Insufficiently Random Values"
+              },
+              "fullDescription": {
+                "text": "Weak random number generator used for security-sensitive values (Detected by 2 patterns)"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "helpUri": "https://cwe.mitre.org/data/definitions/330.html",
+              "help": {
+                "text": "Use cryptographically secure random: crypto.randomBytes (Node.js), secrets (Python), SecureRandom (Java)",
+                "markdown": "**Use of Insufficiently Random Values**\n\nWeak random number generator used for security-sensitive values (Detected by 2 patterns)\n\nUse cryptographically secure random: crypto.randomBytes (Node.js), secrets (Python), SecureRandom (Java)"
+              },
+              "properties": {
+                "security-severity": "7.0",
+                "tags": [
+                  "security",
+                  "CWE-330"
+                ]
+              }
+            },
+            {
+              "id": "CWE-798",
+              "name": "Hard-coded Credentials",
+              "shortDescription": {
+                "text": "Hard-coded Credentials"
+              },
+              "fullDescription": {
+                "text": "Hard-coded credentials found in source code"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "helpUri": "https://cwe.mitre.org/data/definitions/798.html",
+              "help": {
+                "text": "Use environment variables or secure credential storage",
+                "markdown": "**Hard-coded Credentials**\n\nHard-coded credentials found in source code\n\nUse environment variables or secure credential storage"
+              },
+              "properties": {
+                "security-severity": "7.0",
+                "tags": [
+                  "security",
+                  "CWE-798"
+                ]
+              }
+            },
+            {
+              "id": "CWE-502",
+              "name": "insecure_deserialization",
+              "shortDescription": {
+                "text": "insecure_deserialization"
+              },
+              "fullDescription": {
+                "text": "Jackson enableDefaultTyping() or LaissezFaire polymorphic typing trusts an attacker-controlled @class property and can drive gadget-chain RCE"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "helpUri": "https://cwe.mitre.org/data/definitions/502.html",
+              "help": {
+                "text": "Deserialize into a typed DTO. If polymorphic typing is required, use a strict BasicPolymorphicTypeValidator that allowlists known subtypes. Do not call enableDefaultTyping() or activateDefaultTyping() with LaissezFaireSubTypeValidator.",
+                "markdown": "**insecure_deserialization**\n\nJackson enableDefaultTyping() or LaissezFaire polymorphic typing trusts an attacker-controlled @class property and can drive gadget-chain RCE\n\nDeserialize into a typed DTO. If polymorphic typing is required, use a strict BasicPolymorphicTypeValidator that allowlists known subtypes. Do not call enableDefaultTyping() or activateDefaultTyping() with LaissezFaireSubTypeValidator."
+              },
+              "properties": {
+                "security-severity": "9.0",
+                "tags": [
+                  "security",
+                  "CWE-502"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "CWE-502",
+          "level": "error",
+          "message": {
+            "text": "Jackson enableDefaultTyping() or LaissezFaire polymorphic typing trusts an attacker-controlled @class property and can drive gadget-chain RCE"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "mall-common/src/main/java/com/macro/mall/common/config/BaseRedisConfig.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 45,
+                  "startColumn": 0,
+                  "snippet": {
+                    "text": "insecure_deserialization"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "e62137ab97bd5e2fcbf825e73967050343251177ef325b8de9f03fa21497cce9",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 88,
+            "jfp3": {
+              "anchor": "sink-line-text",
+              "evidence": "cb4a9cfea851ceeefb2a9bef0677553a09447ecd9c3543948d1665a3a6fef487",
+              "identity": "ef511b796b3290c0f88f63b2e1f70e45fb941412f1e02a32491ef83cc6a53104",
+              "ruleRevision": "rule-id"
+            }
+          }
+        },
+        {
+          "ruleId": "CWE-798",
+          "level": "error",
+          "message": {
+            "text": "Hard-coded credentials found in source code"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "mall-mbg/src/main/java/com/macro/mall/model/UmsAdminExample.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 249,
+                  "startColumn": 27,
+                  "snippet": {
+                    "text": "password =\", value, \""
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "32c74f771f8323214d125c1d316bf56b045f865e2e46458cc784049d5dbea795",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 70,
+            "detectionSources": [
+              "pattern"
+            ],
+            "jfp3": {
+              "anchor": "sink-line-text",
+              "evidence": "02b27aab058e15c761921188b032408111374af3973e0c11db3dba9fe467ab0a",
+              "identity": "b05aa1384f4a0ec1af6b93235bf92dd7e830343d58ec75f4dfe20890dcc38c10",
+              "ruleRevision": "rule-id"
+            }
+          }
+        },
+        {
+          "ruleId": "CWE-798",
+          "level": "error",
+          "message": {
+            "text": "Hard-coded credentials found in source code"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "mall-mbg/src/main/java/com/macro/mall/model/UmsMemberExample.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 336,
+                  "startColumn": 27,
+                  "snippet": {
+                    "text": "password =\", value, \""
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "ef3e6caea4e43d880a9bdeb6a275fa8931a9fafd84fe329c6e95697dfddbba18",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 70,
+            "detectionSources": [
+              "pattern"
+            ],
+            "jfp3": {
+              "anchor": "sink-line-text",
+              "evidence": "02b27aab058e15c761921188b032408111374af3973e0c11db3dba9fe467ab0a",
+              "identity": "d024dc1f83daed435301442bf0526b7c14d1398adfc78406861415953efa5dd7",
+              "ruleRevision": "rule-id"
+            }
+          }
+        },
+        {
+          "ruleId": "CWE-330",
+          "level": "error",
+          "message": {
+            "text": "Weak random number generator used for security-sensitive values (Detected by 2 patterns)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "mall-portal/src/main/java/com/macro/mall/portal/service/impl/UmsMemberCouponServiceImpl.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 91,
+                  "startColumn": 23,
+                  "snippet": {
+                    "text": "new Random()"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "d3e4c7d9d7fa51bf432473caafea9eb758edcc2798cdef3ce23d9c4ba6a3f1f8",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 70,
+            "detectionSources": [
+              "pattern"
+            ],
+            "jfp3": {
+              "anchor": "sink-line-text",
+              "evidence": "0a17b15599fba57142bfd15ee02af70991ec74d73b7c56590c8b1f266eca1b66",
+              "identity": "b68cab71dbf6e599b80c07e47da79d817a2e78242cf257e3659317b1c45a6c42",
+              "ruleRevision": "rule-id"
+            }
+          }
+        },
+        {
+          "ruleId": "CWE-330",
+          "level": "error",
+          "message": {
+            "text": "Weak random number generator used for security-sensitive values (Detected by 2 patterns)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "mall-portal/src/main/java/com/macro/mall/portal/service/impl/UmsMemberServiceImpl.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 113,
+                  "startColumn": 25,
+                  "snippet": {
+                    "text": "new Random()"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "15f5949bd22de5cdb3b22dcce6b6e2938c956d64363a78a26720d04ba689aa11",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 70,
+            "detectionSources": [
+              "pattern"
+            ],
+            "jfp3": {
+              "anchor": "sink-line-text",
+              "evidence": "b6c874d067fd4a467c981c7506dd77eb7dcc3daa9e269a4f34fb2b6a9f881acc",
+              "identity": "15b6ee6afed8c22ebf7b89b202abc2552cd68fd6ced6f19c533b730969fdb93c",
+              "ruleRevision": "rule-id"
+            }
+          }
+        }
+      ],
+      "invocations": [
+        {
+          "executionSuccessful": true,
+          "properties": {
+            "jokalalaProvenance": {
+              "analyzerPackage": "jokalala-cli@0.2.21",
+              "argv": [
+                "C:\\Users\\joaqu\\jokalala\\cargo-target-c6086f73\\release\\jokalala.exe",
+                "scan",
+                "mall-admin\\src\\main\\java",
+                "mall-common\\src\\main\\java",
+                "mall-demo\\src\\main\\java",
+                "mall-mbg\\src\\main\\java",
+                "mall-portal\\src\\main\\java",
+                "mall-search\\src\\main\\java",
+                "mall-security\\src\\main\\java",
+                "--backend",
+                "local",
+                "--precision",
+                "high",
+                "--no-llm",
+                "--output",
+                "sarif",
+                "--output-file",
+                "C:\\Users\\joaqu\\jokalala\\sprint-p2-wt\\docs\\papers\\confirmatory\\runs\\2026-11-30\\mall\\run.sarif"
+              ],
+              "backend": "local",
+              "backendFallback": false,
+              "backendLabel": "local analyzer service",
+              "cliBinarySha256": "b1352d32c0d06ba3292a49982c73ce4db5a9ef48784132b3c36862796185d68f",
+              "cliVersion": "0.2.21",
+              "compiledGitCommit": "c6086f73b00368a9cdc4df8c86956dcf72e380e4",
+              "compiledGitDirty": "false",
+              "gitCommit": "dcaa93b3150352e5044708d7211b5bed0af4509f",
+              "gitDirty": false,
+              "host": {
+                "arch": "x86_64",
+                "os": "windows"
+              },
+              "policyPacks": [],
+              "profile": "pr",
+              "schemaVersion": "jokalala-provenance-1",
+              "stageMs": {
+                "analyzeWall": 831311,
+                "dfg": 3762,
+                "diffFilter": 0,
+                "discovery": 508,
+                "gate": 1297,
+                "parse": 5146,
+                "pattern": 149731,
+                "startup": 414,
+                "taint": 8878
+              }
+            }
+          },
+          "commandLine": "C:\\Users\\joaqu\\jokalala\\cargo-target-c6086f73\\release\\jokalala.exe scan mall-admin\\src\\main\\java mall-common\\src\\main\\java mall-demo\\src\\main\\java mall-mbg\\src\\main\\java mall-portal\\src\\main\\java mall-search\\src\\main\\java mall-security\\src\\main\\java --backend local --precision high --no-llm --output sarif --output-file C:\\Users\\joaqu\\jokalala\\sprint-p2-wt\\docs\\papers\\confirmatory\\runs\\2026-11-30\\mall\\run.sarif",
+          "arguments": [
+            "C:\\Users\\joaqu\\jokalala\\cargo-target-c6086f73\\release\\jokalala.exe",
+            "scan",
+            "mall-admin\\src\\main\\java",
+            "mall-common\\src\\main\\java",
+            "mall-demo\\src\\main\\java",
+            "mall-mbg\\src\\main\\java",
+            "mall-portal\\src\\main\\java",
+            "mall-search\\src\\main\\java",
+            "mall-security\\src\\main\\java",
+            "--backend",
+            "local",
+            "--precision",
+            "high",
+            "--no-llm",
+            "--output",
+            "sarif",
+            "--output-file",
+            "C:\\Users\\joaqu\\jokalala\\sprint-p2-wt\\docs\\papers\\confirmatory\\runs\\2026-11-30\\mall\\run.sarif"
+          ]
+        }
+      ],
+      "originalUriBaseIds": {
+        "%SRCROOT%": {
+          "description": {
+            "text": "Repository root"
+          },
+          "uri": "file:///C:/Users/joaqu/jokalala/sprint-p2-wt/benchmarks/independent-comparison/round3-2026-11-26/mall/"
+        }
+      },
+      "properties": {
+        "jokalalaProvenance": {
+          "analyzerPackage": "jokalala-cli@0.2.21",
+          "argv": [
+            "C:\\Users\\joaqu\\jokalala\\cargo-target-c6086f73\\release\\jokalala.exe",
+            "scan",
+            "mall-admin\\src\\main\\java",
+            "mall-common\\src\\main\\java",
+            "mall-demo\\src\\main\\java",
+            "mall-mbg\\src\\main\\java",
+            "mall-portal\\src\\main\\java",
+            "mall-search\\src\\main\\java",
+            "mall-security\\src\\main\\java",
+            "--backend",
+            "local",
+            "--precision",
+            "high",
+            "--no-llm",
+            "--output",
+            "sarif",
+            "--output-file",
+            "C:\\Users\\joaqu\\jokalala\\sprint-p2-wt\\docs\\papers\\confirmatory\\runs\\2026-11-30\\mall\\run.sarif"
+          ],
+          "backend": "local",
+          "backendFallback": false,
+          "backendLabel": "local analyzer service",
+          "cliBinarySha256": "b1352d32c0d06ba3292a49982c73ce4db5a9ef48784132b3c36862796185d68f",
+          "cliVersion": "0.2.21",
+          "compiledGitCommit": "c6086f73b00368a9cdc4df8c86956dcf72e380e4",
+          "compiledGitDirty": "false",
+          "gitCommit": "dcaa93b3150352e5044708d7211b5bed0af4509f",
+          "gitDirty": false,
+          "host": {
+            "arch": "x86_64",
+            "os": "windows"
+          },
+          "policyPacks": [],
+          "profile": "pr",
+          "schemaVersion": "jokalala-provenance-1",
+          "stageMs": {
+            "analyzeWall": 831311,
+            "dfg": 3762,
+            "diffFilter": 0,
+            "discovery": 508,
+            "gate": 1297,
+            "parse": 5146,
+            "pattern": 149731,
+            "startup": 414,
+            "taint": 8878
+          }
+        }
+      }
+    }
+  ]
+}

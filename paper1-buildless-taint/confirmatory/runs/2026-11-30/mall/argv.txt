@@ -1,0 +1,10 @@
+binary=C:\Users\joaqu\jokalala\cargo-target-c6086f73\release\jokalala.exe
+sha256=B1352D32C0D06BA3292A49982C73CE4DB5A9EF48784132B3C36862796185D68F
+compiledGitCommit=c6086f73b00368a9cdc4df8c86956dcf72e380e4
+mall=C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\independent-comparison\round3-2026-11-26\mall
+mallHead=dcaa93b3150352e5044708d7211b5bed0af4509f
+scope=production Java under src/main/java; document/ excluded
+paths=mall-admin\src\main\java, mall-common\src\main\java, mall-demo\src\main\java, mall-mbg\src\main\java, mall-portal\src\main\java, mall-search\src\main\java, mall-security\src\main\java
+argv=scan <seven src/main/java directories> --backend local --precision high --no-llm --output sarif --output-file run.sarif
+started_utc=2026-11-30T22:48:35.241Z
+notRound2=The Round 2 mall commit was not recorded. This pin is dcaa93b3150352e5044708d7211b5bed0af4509f.
