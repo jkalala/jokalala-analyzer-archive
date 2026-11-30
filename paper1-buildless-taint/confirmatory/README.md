@@ -1,6 +1,6 @@
 # Confirmatory freeze
 
-This note records the clean release used for the confirmatory runs. It is not a result table. Precision, recall, \(F_1\), and kappa are not here. Both reviewer columns are empty. Zenodo issued `10.5281/zenodo.24696667` for archive tag `v1.7.0-ablation`. That release contains the Paper 1 PDF and this note. It does not contain the confirmatory binary, SARIF, logs, or label files. Zenodo issued `10.5281/zenodo.24698383` for archive tag `v1.8.0-codeql-rerun`. That release contains the Paper 1 PDF with the CodeQL alert counts. It does not contain the confirmatory binary, SARIF, logs, or label files.
+This note records the clean release used for the confirmatory runs. It is not a result table. Precision, recall, \(F_1\), and kappa are not here. Both reviewer columns are empty. Zenodo issued `10.5281/zenodo.24696667` for archive tag `v1.7.0-ablation`. That release contains the Paper 1 PDF and this note. It does not contain the confirmatory binary, SARIF, logs, or label files. Zenodo issued `10.5281/zenodo.24698383` for archive tag `v1.8.0-codeql-rerun`. That release contains the Paper 1 PDF with the CodeQL alert counts. It does not contain the confirmatory binary, SARIF, logs, or label files. Zenodo issued `10.5281/zenodo.24698618` for archive tag `v1.9.0-vul4j-files`. That release contains the Paper 1 PDF with the Vul4J file-set alert counts. It does not contain the confirmatory binary, SARIF, logs, or label files.
 
 | Item | Value |
 | --- | --- |
