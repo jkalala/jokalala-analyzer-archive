@@ -854,7 +854,7 @@ One explicit skip does not replace that series.
 \toprule
 RQ & Primary endpoint & Result \\
 \midrule
-1 & Matched and native-policy \(P\), \(R\), and \(F_1\); fresh Java tracks & Counts in Tables~\ref{tab:prbag} and~\ref{tab:later}. Confirmatory CodeQL alert counts are in Table~\ref{tab:codeql-confirmatory}. \(P\), \(R\), and \(F_1\) remain NR. \\
+1 & Matched and native-policy \(P\), \(R\), and \(F_1\); fresh Java tracks & Counts in Tables~\ref{tab:prbag} and~\ref{tab:later}. Confirmatory CodeQL alert counts are in Table~\ref{tab:codeql-confirmatory}. Vul4J file-set alert counts are in Table~\ref{tab:vul4j-files}. \(P\), \(R\), and \(F_1\) remain NR. \\
 2 & Paired pull-request latency and recall by scope & Section~\ref{sec:pilot}. Recall undefined. \\
 3 & True and false positives removed by ablation & NR \\
 4 & History stability, inheritance, and resurfacing & NR \\
@@ -908,7 +908,49 @@ PetClinic & 0 & 1{,}087.093 & 277.406 & 0 & 0 \\
 \bottomrule
 \end{tabular}
 \end{table}
-The Vul4J omissions and the mall track were not rerun, and no Juice Shop or Immich history has been replayed for Equations~(\ref{eq:stability})--(\ref{eq:sensitivity}).
+The fifteen Vul4J diff-tree file sets were scanned again with the freeze binary.
+The command was \texttt{scan . --backend local --precision high --no-llm}.
+The scope is those file sets, not the whole repository.
+Table~\ref{tab:vul4j-files} gives the SARIF result counts.
+Those counts are not precision, recall, or \(F_1\).
+VUL4J-3 has four results whose rule id is \texttt{CWE-22} on each copy.
+Both of those exits are 1 because the CLI high-severity gate saw four high findings.
+VUL4J-9 has four results whose rule id is \texttt{CWE-502} and one whose rule id is \texttt{CWE-22} on each copy.
+Both of those exits are 1 for the same gate.
+The other twenty-six copies have 0 results and exit 0.
+A count of 0 is a finished SARIF.
+The binary stamp is \texttt{compiledGitCommit} \texttt{c6086f73b00368a9cdc4df8c86956dcf72e380e4} and \texttt{compiledGitDirty} false.
+The file sets sit inside the manuscript work tree, so the SARIF \texttt{gitCommit} field names that work tree.
+These rows are not pooled with the 27~November Vul4J rows.
+The mall track was not rerun, and no Juice Shop or Immich history has been replayed for Equations~(\ref{eq:stability})--(\ref{eq:sensitivity}).
+
+\begin{table}[htbp]
+\centering
+\caption{Freeze-binary alert counts on the fifteen Vul4J diff-tree file sets. Not precision or recall.}
+\label{tab:vul4j-files}
+\scriptsize
+\begin{tabular}{lrrrrrr}
+\toprule
+Id & Parent \(n\) & Patch \(n\) & Parent (s) & Patch (s) & Parent exit & Patch exit \\
+\midrule
+VUL4J-1 & 0 & 0 & 18.985 & 24.665 & 0 & 0 \\
+VUL4J-2 & 0 & 0 & 18.962 & 9.2 & 0 & 0 \\
+VUL4J-3 & 4 & 4 & 7.113 & 7.128 & 1 & 1 \\
+VUL4J-4 & 0 & 0 & 8.14 & 8.124 & 0 & 0 \\
+VUL4J-5 & 0 & 0 & 7.128 & 6.111 & 0 & 0 \\
+VUL4J-6 & 0 & 0 & 4.097 & 3.077 & 0 & 0 \\
+VUL4J-8 & 0 & 0 & 2.06 & 3.067 & 0 & 0 \\
+VUL4J-9 & 5 & 5 & 3.076 & 4.084 & 1 & 1 \\
+VUL4J-11 & 0 & 0 & 16.197 & 13.168 & 0 & 0 \\
+VUL4J-12 & 0 & 0 & 10.139 & 5.429 & 0 & 0 \\
+VUL4J-14 & 0 & 0 & 8.093 & 10.14 & 0 & 0 \\
+VUL4J-16 & 0 & 0 & 4.058 & 14.158 & 0 & 0 \\
+VUL4J-17 & 0 & 0 & 22.273 & 6.149 & 0 & 0 \\
+VUL4J-18 & 0 & 0 & 9.108 & 5.524 & 0 & 0 \\
+VUL4J-19 & 0 & 0 & 6.085 & 5.104 & 0 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
 \texttt{cli-rust/build.rs} already embeds \texttt{git rev-parse HEAD} as \texttt{GIT\_COMMIT} and records whether the work tree was dirty.
 The public archive is \url{https://doi.org/10.5281/zenodo.24644980}.
 That identifier resolves to the latest version.
@@ -1001,7 +1043,8 @@ It holds a later source snapshot, corpus manifests, raw SARIF, logs, scripts, an
 It does not hold reviewer labels.
 This commit of the archive does not hold the confirmatory SARIF, the confirmatory logs, or a completed label file.
 Zenodo version \texttt{v1.7.0-ablation}, \url{https://doi.org/10.5281/zenodo.24696667}, records the freeze and Gate C arms A--F.
-It does not hold those files either.
+Zenodo version \texttt{v1.8.0-codeql-rerun}, \url{https://doi.org/10.5281/zenodo.24698383}, records the confirmatory CodeQL alert counts.
+Neither release holds the confirmatory SARIF, the confirmatory logs, or a completed label file.
 Of the release files named in Appendix~\ref{app:record}, only the unused 5D6F77D8 file is in the archive.
 This discussion draft is an editorial restructuring of that measurement record.
 The author must verify every claim and approve authorship and disclosures.
