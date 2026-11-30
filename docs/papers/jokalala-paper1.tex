@@ -564,7 +564,7 @@ Distinguish query-time filtering from analysis-scope reduction.
 
 \begin{table}[htbp]
 \centering
-\caption{Corpus and replay design. The four repository pins were scanned with the freeze binary. History replay and the lower rows were not.}
+\caption{Corpus and replay design. The four repository pins were scanned with the freeze binary. Vul4J file-set counts are in Table~\ref{tab:vul4j-files}. Mall production-Java counts are in Table~\ref{tab:mall}. History replay, OWASP, and a fresh Juliet draw were not run.}
 \label{tab:replay}
 \small
 \begin{tabularx}{\linewidth}{lYY}
@@ -922,6 +922,8 @@ A count of 0 is a finished SARIF.
 The binary stamp is \texttt{compiledGitCommit} \texttt{c6086f73b00368a9cdc4df8c86956dcf72e380e4} and \texttt{compiledGitDirty} false.
 The file sets sit inside the manuscript work tree, so the SARIF \texttt{gitCommit} field names that work tree.
 These rows are not pooled with the 27~November Vul4J rows.
+Zenodo version \texttt{v1.9.0-vul4j-files}, \url{https://doi.org/10.5281/zenodo.24698618}, records these counts.
+That release does not hold the SARIF files.
 
 \begin{table}[htbp]
 \centering
@@ -962,7 +964,10 @@ The rule metadata gives \texttt{CWE-502} security-severity 9.0 and the other two
 Exit 1 is the CLI high-severity gate.
 The process wall was 836.069\,s. The CLI summary reported 833.53\,s.
 Table~\ref{tab:mall} gives that count.
+The five result paths and lines are the five named above for the \texttt{5D6F77D8} invocation: \path{BaseRedisConfig.java} line 45, \path{UmsAdminExample.java} line 249, \path{UmsMemberExample.java} line 336, \path{UmsMemberCouponServiceImpl.java} line 91, and \path{UmsMemberServiceImpl.java} line 113.
+This invocation wrote a SARIF file. It uses the freeze binary, not the \texttt{5D6F77D8} file, and it is not pooled with that invocation.
 Those counts are not precision, recall, or \(F_1\).
+Zenodo version \texttt{v1.11.0-mall}, \url{https://doi.org/10.5281/zenodo.24699643}, records this count and that SARIF file.
 This pin is the commit named in the Round 3 pin file. It is not the unrecorded Round 2 mall commit.
 It is not pooled with the November mall run, which fell back to the offline pattern engine and reported 1{,}657 results, all rule id \texttt{CWE-89}.
 No Juice Shop or Immich history has been replayed for Equations~(\ref{eq:stability})--(\ref{eq:sensitivity}).
@@ -984,6 +989,7 @@ Pin & Files & Results & Wall (s) & Exit \\
 The public archive is \url{https://doi.org/10.5281/zenodo.24644980}.
 That identifier resolves to the latest version.
 The version current when this sentence was written is \texttt{v1.5.0-paper2-scripts}, \url{https://doi.org/10.5281/zenodo.24657759}.
+Versions issued after that sentence are named in the declarations.
 The archive is not the source of a count in this draft.
 
 Internal validity is threatened by backend drift, tuning overlap, unmatched rule coverage, and human-label bias.
@@ -1061,6 +1067,7 @@ Its SHA-256 is \texttt{B1352D32 C0D06BA3 292A4998 2C73CE4D B5A9EF48 784132B3 C36
 It was not used for the November measurements above.
 The public archive is \url{https://doi.org/10.5281/zenodo.24644980}.
 The 5D6F77D8 file is in that archive.
+The confirmatory release file is in that archive, in Zenodo version \texttt{v1.10.0-confirmatory-artifacts}, \url{https://doi.org/10.5281/zenodo.24698917}.
 The three measured release files named above are not.
 
 \section*{Declarations and artifact availability}
@@ -1070,11 +1077,19 @@ The local archive index is \path{benchmarks/archive/README.md}.
 The public archive is \url{https://doi.org/10.5281/zenodo.24644980}.
 It holds a later source snapshot, corpus manifests, raw SARIF, logs, scripts, and protocol deviations.
 It does not hold reviewer labels.
-This commit of the archive holds the confirmatory SARIF and logs, including the mall production-Java scan. It does not hold a completed label file.
+This commit of the archive holds the confirmatory binary, the confirmatory SARIF and logs, the empty review sheets, the fifteen Vul4J diff-tree file sets, and the mall production-Java scan.
+It does not hold a completed label file.
 Zenodo version \texttt{v1.7.0-ablation}, \url{https://doi.org/10.5281/zenodo.24696667}, records the freeze and Gate C arms A--F.
 Zenodo version \texttt{v1.8.0-codeql-rerun}, \url{https://doi.org/10.5281/zenodo.24698383}, records the confirmatory CodeQL alert counts.
-Neither release holds the confirmatory SARIF, the confirmatory logs, or a completed label file.
-Of the release files named in Appendix~\ref{app:record}, only the unused 5D6F77D8 file is in the archive.
+Zenodo version \texttt{v1.9.0-vul4j-files}, \url{https://doi.org/10.5281/zenodo.24698618}, records the Vul4J file-set alert counts.
+Versions \texttt{v1.7.0-ablation}, \texttt{v1.8.0-codeql-rerun}, and \texttt{v1.9.0-vul4j-files} do not hold the confirmatory binary, the confirmatory SARIF, the confirmatory logs, or a completed label file.
+Zenodo version \texttt{v1.10.0-confirmatory-artifacts}, \url{https://doi.org/10.5281/zenodo.24698917}, adds the confirmatory binary, the confirmatory SARIF and logs, the empty review sheets, and the fifteen Vul4J diff-tree file sets.
+That release does not include the mall scan.
+Reviewer columns in that release are empty.
+Zenodo version \texttt{v1.11.0-mall}, \url{https://doi.org/10.5281/zenodo.24699643}, records the mall production-Java alert count and adds that scan.
+Reviewer columns remain empty.
+Of the release files named in Appendix~\ref{app:record}, the unused 5D6F77D8 file and the confirmatory file are in the archive.
+The three measured November release files are not.
 This discussion draft is an editorial restructuring of that measurement record.
 The author must verify every claim and approve authorship and disclosures.
 
