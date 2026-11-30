@@ -1,0 +1,3 @@
+rt\rs\security\sso\saml\src\main\java\org\apache\cxf\rs\security\saml\sso\SAMLSSOResponseValidator.java
+rt\rs\security\sso\saml\src\test\java\org\apache\cxf\rs\security\saml\sso\AbstractSAMLCallbackHandler.java
+rt\rs\security\sso\saml\src\test\java\org\apache\cxf\rs\security\saml\sso\CombinedValidatorTest.java

@@ -1,0 +1,10 @@
+binary=C:\Users\joaqu\jokalala\cargo-target-c6086f73\release\jokalala.exe
+sha256=B1352D32C0D06BA3292A49982C73CE4DB5A9EF48784132B3C36862796185D68F
+compiledGitCommit=c6086f73b00368a9cdc4df8c86956dcf72e380e4
+corpus=immich
+corpusHead=eb97880e569b7f614261efa62e2512a0bac50d71
+diffBase=2330bca77f9abe1ee70faca5f2a0d13bbba3c58a
+mode=trace-aware
+cwd=C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\immich
+argv=scan . --backend local --no-llm --output sarif --output-file C:\Users\joaqu\jokalala\sprint-p2-wt\docs\papers\confirmatory\runs\2026-11-29\immich\trace-aware\run.sarif --diff-base 2330bca77f9abe1ee70faca5f2a0d13bbba3c58a --diff-report trace
+started_utc=2026-11-29T20:48:37.835Z

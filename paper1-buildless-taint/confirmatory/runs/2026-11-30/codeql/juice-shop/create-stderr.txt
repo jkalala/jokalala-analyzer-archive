@@ -1,0 +1,11 @@
+Initializing database at C:\Users\joaqu\jokalala\sprint-p2-wt\docs\papers\confirmatory\runs\2026-11-30\codeql\juice-shop\db.
+Running build command: []
+Running command in C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\juice-shop: [C:\Users\joaqu\codeql-tools\codeql\javascript\tools\autobuild.cmd]
+Finalizing database at C:\Users\joaqu\jokalala\sprint-p2-wt\docs\papers\confirmatory\runs\2026-11-30\codeql\juice-shop\db.
+Running TRAP import for CodeQL database at C:\Users\joaqu\jokalala\sprint-p2-wt\docs\papers\confirmatory\runs\2026-11-30\codeql\juice-shop\db...
+Importing TRAP files
+Merging relations
+Finished writing database (relations: 19.45 MiB; string pool: 11.03 MiB).
+TRAP import complete (1m27s).
+Finished zipping source archive (1.55 MiB).
+Successfully created database at C:\Users\joaqu\jokalala\sprint-p2-wt\docs\papers\confirmatory\runs\2026-11-30\codeql\juice-shop\db.

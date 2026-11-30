@@ -1,0 +1,7 @@
+✓ SARIF report saved to C:\Users\joaqu\jokalala\sprint-p2-wt\docs\papers\confirmatory\runs\2026-11-30\ablation\webgoat\b\run.sarif
+
+── Summary ───────────────────────────────────────
+
+  ✗ 97 critical   ✗ 149 high   ⚠ 387 medium   ● 2 low
+  1054 files scanned, 249 with issues, in 165.93s
+

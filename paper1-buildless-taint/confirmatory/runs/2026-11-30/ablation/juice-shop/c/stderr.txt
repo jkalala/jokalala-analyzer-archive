@@ -1,0 +1,8 @@
+Skipped 51 prose file(s); taint analysis does not run on Markdown
+Scanning 1445 files…
+STAGE_MS startup=1721 discovery=893 analyze_wall=10578855 parse=4671 dfg=4824 taint=16034 pattern=1527975 gate=23261 diff=0 sarif=1123
+✗ error: 573 blocking issue(s) — 89 critical, 484 high
+  └─ hint: run `jokalala fix` to apply fixes interactively
+✗ error: Found 573 security issue(s) at or above severity `high`
+  └─ hint: fix blockers: jokalala fix --auto --min-confidence 80
+  └─ hint: or lower the gate: --fail-on high

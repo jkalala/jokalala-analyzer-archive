@@ -1,0 +1,3 @@
+Skipped 2 prose file(s); taint analysis does not run on Markdown
+Scanning 3 files…
+STAGE_MS startup=724 discovery=22 analyze_wall=13890 parse=0 dfg=16 taint=1 pattern=500 gate=6 diff=0 sarif=363

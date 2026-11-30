@@ -1,0 +1,16 @@
+codeql=C:\Users\joaqu\codeql-tools\codeql\codeql.exe
+CodeQL command-line toolchain release 2.27.5.
+Copyright (C) 2019-2026 GitHub, Inc.
+Unpacked in: C:\Users\joaqu\codeql-tools\codeql
+   Analysis results depend critically on separately distributed query and
+   extractor modules. To list modules that are visible to the toolchain,
+   use 'codeql resolve packs' and 'codeql resolve languages'.
+pack=codeql/java-queries/1.12.1
+suite=codeql/java-queries:codeql-suites/java-security-extended.qls
+source=C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat
+head=4e98f1cbbf896fdd06edcc9930515ebe0ade7c69
+build_mode=none
+started_utc=2026-11-30T21:00:43.4355232Z
+free_bytes=9601716224
+create=database create db --language=java --source-root <webgoat> --build-mode=none
+analyze=database analyze db <suite> --format=sarif-latest --output=run.sarif --threads=0

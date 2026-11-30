@@ -1,0 +1,5 @@
+Skipped 51 prose file(s); taint analysis does not run on Markdown
+Scanning 1445 files…
+✗ error: git show 266448aba68cd8ba5915f526a128da4fa7bc3f9f:frontend/src/app/score-board/components/filter-settings/components/score-board-additional-settings-dialog/score-board-additional-settings-dialog.component.html failed: fatal: failed to stat '266448aba68cd8ba5915f526a128da4fa7bc3f9f:frontend/src/app/score-board/components/filter-settings/components/score-board-additional-settings-dialog/score-board-additional-settings-dialog.component.html': Filename too long
+  └─ hint: run from inside a git repository
+  └─ hint: example: jokalala scan . --diff-base origin/main

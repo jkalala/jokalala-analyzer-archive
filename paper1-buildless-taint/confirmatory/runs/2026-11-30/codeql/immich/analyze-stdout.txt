@@ -1,0 +1,1 @@
+CodeQL scanned 1260 out of 1260 JavaScript/TypeScript files and 27 out of 27 GitHub Actions files in this invocation. Typically CodeQL is configured to analyze a single CodeQL language per invocation, so check other invocations to determine overall coverage information.

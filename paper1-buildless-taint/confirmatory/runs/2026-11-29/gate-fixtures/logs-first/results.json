@@ -1,0 +1,65 @@
+﻿[
+    {
+        "name":  "JOKALALA_REPO_ROOT",
+        "exit":  1,
+        "results":  1,
+        "rules":  "aws-access-key-id error Secret.java",
+        "stage":  "STAGE_MS startup=874 discovery=433 analyze_wall=5554 parse=46 dfg=13 taint=9 pattern=346 gate=185 diff=0 sarif=3"
+    },
+    {
+        "name":  "JOKALALA_REPO_ROOT",
+        "exit":  0,
+        "results":  0,
+        "rules":  "",
+        "stage":  "STAGE_MS startup=193 discovery=2 analyze_wall=26736 parse=11 dfg=8 taint=8 pattern=313 gate=38 diff=0 sarif=9"
+    },
+    {
+        "name":  "JOKALALA_REPO_ROOT",
+        "exit":  1,
+        "results":  1,
+        "rules":  "aws-access-key-id error Secret.java",
+        "stage":  "STAGE_MS startup=2035 discovery=113 analyze_wall=4481 parse=8 dfg=2 taint=2 pattern=63 gate=659 diff=0 sarif=7"
+    },
+    {
+        "name":  "JOKALALA_REPO_ROOT",
+        "exit":  0,
+        "results":  0,
+        "rules":  "",
+        "stage":  "STAGE_MS startup=11563 discovery=20 analyze_wall=6347 parse=1 dfg=1 taint=2 pattern=1519 gate=6 diff=0 sarif=47"
+    },
+    {
+        "name":  "JOKALALA_REPO_ROOT",
+        "exit":  1,
+        "results":  1,
+        "rules":  "aws-access-key-id error Secret.java",
+        "stage":  "STAGE_MS startup=2780 discovery=121 analyze_wall=3717 parse=1 dfg=0 taint=0 pattern=59 gate=13150 diff=0 sarif=3"
+    },
+    {
+        "name":  "JOKALALA_REPO_ROOT",
+        "exit":  0,
+        "results":  0,
+        "rules":  "",
+        "stage":  "STAGE_MS startup=6247 discovery=4 analyze_wall=42630 parse=2 dfg=0 taint=1 pattern=51 gate=30 diff=0 sarif=5825"
+    },
+    {
+        "name":  "JOKALALA_REPO_ROOT",
+        "exit":  1,
+        "results":  1,
+        "rules":  "aws-access-key-id error Secret.java",
+        "stage":  "STAGE_MS startup=5367 discovery=161 analyze_wall=1933 parse=0 dfg=1 taint=1 pattern=48 gate=8745 diff=0 sarif=8"
+    },
+    {
+        "name":  "prose",
+        "exit":  0,
+        "results":  "no-sarif",
+        "rules":  "",
+        "stage":  ""
+    },
+    {
+        "name":  "parse",
+        "exit":  1,
+        "results":  "",
+        "rules":  "",
+        "stage":  "STAGE_MS startup=2721 discovery=19 analyze_wall=234 parse=0 dfg=0 taint=2 pattern=15 gate=5 diff=0 sarif=3"
+    }
+]

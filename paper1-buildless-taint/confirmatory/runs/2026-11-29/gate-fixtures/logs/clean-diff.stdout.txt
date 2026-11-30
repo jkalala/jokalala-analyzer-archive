@@ -1,0 +1,8 @@
+Diff-scope: 1 finding(s) on changed lines (dropped 0 off-diff; 2 files / 5 lines in diff)
+✓ SARIF report saved to C:\Users\joaqu\jokalala\sprint-p2-wt\docs\papers\confirmatory\runs\2026-11-29\gate-fixtures\logs\clean-diff.sarif
+
+── Summary ───────────────────────────────────────
+
+  ✗ 1 critical   ✗ 0 high   ⚠ 0 medium   ● 0 low
+  1 files scanned, 1 with issues, in 21.19s
+

@@ -1,0 +1,3 @@
+wall_seconds=583.657
+ended_utc=2026-11-30T14:11:16.449Z
+exit=1

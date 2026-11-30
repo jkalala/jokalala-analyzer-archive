@@ -1,0 +1,1 @@
+{"status":"healthy","mode":"production","timestamp":"2026-11-29T19:20:30.004Z","analyzerAvailable":true,"repoRoot":"C:\\Users\\joaqu\\jokalala\\clean-c6086f73"}

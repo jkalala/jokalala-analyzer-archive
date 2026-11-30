@@ -1,0 +1,16 @@
+codeql=C:\Users\joaqu\codeql-tools\codeql\codeql.exe
+CodeQL command-line toolchain release 2.27.5.
+Copyright (C) 2019-2026 GitHub, Inc.
+Unpacked in: C:\Users\joaqu\codeql-tools\codeql
+   Analysis results depend critically on separately distributed query and
+   extractor modules. To list modules that are visible to the toolchain,
+   use 'codeql resolve packs' and 'codeql resolve languages'.
+pack=codeql/javascript-queries/2.5.1
+suite=codeql/javascript-queries:codeql-suites/javascript-security-extended.qls
+source=C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\immich
+head=eb97880e569b7f614261efa62e2512a0bac50d71
+build_mode=not_passed
+started_utc=2026-11-30T21:33:17.5305791Z
+free_bytes=9574215680
+create=database create db --language=javascript --source-root <immich>
+analyze=database analyze db <suite> --format=sarif-latest --output=run.sarif --threads=0

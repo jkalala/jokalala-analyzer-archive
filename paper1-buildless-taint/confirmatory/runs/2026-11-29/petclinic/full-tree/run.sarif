@@ -1,0 +1,2199 @@
+{
+  "$schema": "https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "Jokalala Security Analyzer",
+          "version": "0.2.21",
+          "informationUri": "https://jokalala.com",
+          "rules": [
+            {
+              "id": "CWE-668",
+              "name": "Docker Compose Ports Bound to All Interfaces",
+              "shortDescription": {
+                "text": "Docker Compose Ports Bound to All Interfaces"
+              },
+              "fullDescription": {
+                "text": "Service \"mysql\": Ports are published to 0.0.0.0, accessible from any network"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "helpUri": "https://cwe.mitre.org/data/definitions/668.html",
+              "help": {
+                "text": "Bind to specific interface: \"127.0.0.1:8080:80\"",
+                "markdown": "**Docker Compose Ports Bound to All Interfaces**\n\nService \"mysql\": Ports are published to 0.0.0.0, accessible from any network\n\nBind to specific interface: \"127.0.0.1:8080:80\""
+              },
+              "properties": {
+                "security-severity": "5.0",
+                "tags": [
+                  "security",
+                  "CWE-668"
+                ]
+              }
+            },
+            {
+              "id": "CWE-693",
+              "name": "Dockerfile Missing HEALTHCHECK Instruction",
+              "shortDescription": {
+                "text": "Dockerfile Missing HEALTHCHECK Instruction"
+              },
+              "fullDescription": {
+                "text": "No HEALTHCHECK instruction defined for container health monitoring"
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "helpUri": "https://cwe.mitre.org/data/definitions/693.html",
+              "help": {
+                "text": "Add HEALTHCHECK instruction to enable container health monitoring",
+                "markdown": "**Dockerfile Missing HEALTHCHECK Instruction**\n\nNo HEALTHCHECK instruction defined for container health monitoring\n\nAdd HEALTHCHECK instruction to enable container health monitoring"
+              },
+              "properties": {
+                "security-severity": "2.0",
+                "tags": [
+                  "security",
+                  "CWE-693"
+                ]
+              }
+            },
+            {
+              "id": "CWE-798",
+              "name": "Docker Compose Missing Secrets Section",
+              "shortDescription": {
+                "text": "Docker Compose Missing Secrets Section"
+              },
+              "fullDescription": {
+                "text": "Services have sensitive environment variables but no secrets section defined"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "helpUri": "https://cwe.mitre.org/data/definitions/798.html",
+              "help": {
+                "text": "Define a secrets section and use Docker secrets for sensitive data",
+                "markdown": "**Docker Compose Missing Secrets Section**\n\nServices have sensitive environment variables but no secrets section defined\n\nDefine a secrets section and use Docker secrets for sensitive data"
+              },
+              "properties": {
+                "security-severity": "5.0",
+                "tags": [
+                  "security",
+                  "CWE-798"
+                ]
+              }
+            },
+            {
+              "id": "CWE-829",
+              "name": "Kubernetes Using Latest or No Tag",
+              "shortDescription": {
+                "text": "Kubernetes Using Latest or No Tag"
+              },
+              "fullDescription": {
+                "text": "Deployment \"petclinic\", container \"workload\": Container uses :latest tag or no tag, which is non-deterministic"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "helpUri": "https://cwe.mitre.org/data/definitions/829.html",
+              "help": {
+                "text": "Pin container images to specific versions or digests",
+                "markdown": "**Kubernetes Using Latest or No Tag**\n\nDeployment \"petclinic\", container \"workload\": Container uses :latest tag or no tag, which is non-deterministic\n\nPin container images to specific versions or digests"
+              },
+              "properties": {
+                "security-severity": "5.0",
+                "tags": [
+                  "security",
+                  "CWE-829"
+                ]
+              }
+            },
+            {
+              "id": "CWE-639",
+              "name": "idor",
+              "shortDescription": {
+                "text": "idor"
+              },
+              "fullDescription": {
+                "text": "Object reference looked up directly from a client-supplied id, not the authenticated identity"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "helpUri": "https://cwe.mitre.org/data/definitions/639.html",
+              "help": {
+                "text": "Verify the requested id belongs to the authenticated user before returning/mutating it",
+                "markdown": "**idor**\n\nObject reference looked up directly from a client-supplied id, not the authenticated identity\n\nVerify the requested id belongs to the authenticated user before returning/mutating it"
+              },
+              "properties": {
+                "security-severity": "9.0",
+                "tags": [
+                  "security",
+                  "CWE-639"
+                ]
+              }
+            },
+            {
+              "id": "CWE-250",
+              "name": "Dockerfile Container Running as Root",
+              "shortDescription": {
+                "text": "Dockerfile Container Running as Root"
+              },
+              "fullDescription": {
+                "text": "Container may run as root user, violating principle of least privilege (Detected by 2 analyzers)\nRelated detections: Container may run as root user, violating principle of least privilege"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "helpUri": "https://cwe.mitre.org/data/definitions/250.html",
+              "help": {
+                "text": "Add a USER instruction to run the container as a non-root user OR Add USER instruction to run container as non-root user OR Add a USER instruction to run the container as a non-root user",
+                "markdown": "**Dockerfile Container Running as Root**\n\nContainer may run as root user, violating principle of least privilege (Detected by 2 analyzers)\nRelated detections: Container may run as root user, violating principle of least privilege\n\nAdd a USER instruction to run the container as a non-root user OR Add USER instruction to run container as non-root user OR Add a USER instruction to run the container as a non-root user"
+              },
+              "properties": {
+                "security-severity": "5.0",
+                "tags": [
+                  "security",
+                  "CWE-250"
+                ]
+              }
+            },
+            {
+              "id": "CWE-352",
+              "name": "Cross-Site Request Forgery (CSRF)",
+              "shortDescription": {
+                "text": "Cross-Site Request Forgery (CSRF)"
+              },
+              "fullDescription": {
+                "text": "State-changing operation without CSRF protection (Detected by 2 patterns)"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "helpUri": "https://cwe.mitre.org/data/definitions/352.html",
+              "help": {
+                "text": "Implement CSRF token validation for all state-changing operations. Use csurf middleware for Express, @csrf_token for Django, csrf_field() for Laravel. Generate a unique token per session and validate it on the server before processing requests.",
+                "markdown": "**Cross-Site Request Forgery (CSRF)**\n\nState-changing operation without CSRF protection (Detected by 2 patterns)\n\nImplement CSRF token validation for all state-changing operations. Use csurf middleware for Express, @csrf_token for Django, csrf_field() for Laravel. Generate a unique token per session and validate it on the server before processing requests."
+              },
+              "properties": {
+                "security-severity": "5.0",
+                "tags": [
+                  "security",
+                  "CWE-352"
+                ]
+              }
+            },
+            {
+              "id": "CWE-732",
+              "name": "Docker Compose Writable Root Filesystem",
+              "shortDescription": {
+                "text": "Docker Compose Writable Root Filesystem"
+              },
+              "fullDescription": {
+                "text": "Service \"mysql\": Container filesystem is writable, allowing potential persistence"
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "helpUri": "https://cwe.mitre.org/data/definitions/732.html",
+              "help": {
+                "text": "Set read_only: true and use volumes for writable data",
+                "markdown": "**Docker Compose Writable Root Filesystem**\n\nService \"mysql\": Container filesystem is writable, allowing potential persistence\n\nSet read_only: true and use volumes for writable data"
+              },
+              "properties": {
+                "security-severity": "2.0",
+                "tags": [
+                  "security",
+                  "CWE-732"
+                ]
+              }
+            },
+            {
+              "id": "CWE-326",
+              "name": "Inadequate Encryption Strength",
+              "shortDescription": {
+                "text": "Inadequate Encryption Strength"
+              },
+              "fullDescription": {
+                "text": "Weak encryption algorithm or key size detected"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "helpUri": "https://cwe.mitre.org/data/definitions/326.html",
+              "help": {
+                "text": "Use AES-256-GCM or ChaCha20-Poly1305. Use RSA with at least 2048-bit keys.",
+                "markdown": "**Inadequate Encryption Strength**\n\nWeak encryption algorithm or key size detected\n\nUse AES-256-GCM or ChaCha20-Poly1305. Use RSA with at least 2048-bit keys."
+              },
+              "properties": {
+                "security-severity": "7.0",
+                "tags": [
+                  "security",
+                  "CWE-326"
+                ]
+              }
+            },
+            {
+              "id": "CWE-770",
+              "name": "Docker Compose No Resource Limits",
+              "shortDescription": {
+                "text": "Docker Compose No Resource Limits"
+              },
+              "fullDescription": {
+                "text": "Service \"mysql\": Container has no CPU/memory limits, vulnerable to resource exhaustion"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "helpUri": "https://cwe.mitre.org/data/definitions/770.html",
+              "help": {
+                "text": "Add deploy.resources.limits with cpus and memory constraints",
+                "markdown": "**Docker Compose No Resource Limits**\n\nService \"mysql\": Container has no CPU/memory limits, vulnerable to resource exhaustion\n\nAdd deploy.resources.limits with cpus and memory constraints"
+              },
+              "properties": {
+                "security-severity": "5.0",
+                "tags": [
+                  "security",
+                  "CWE-770"
+                ]
+              }
+            },
+            {
+              "id": "CWE-269",
+              "name": "Kubernetes Using Default Service Account",
+              "shortDescription": {
+                "text": "Kubernetes Using Default Service Account"
+              },
+              "fullDescription": {
+                "text": "Deployment \"demo-db\": Pod uses default service account which may have excessive permissions"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "helpUri": "https://cwe.mitre.org/data/definitions/269.html",
+              "help": {
+                "text": "Create and use a dedicated service account with minimal permissions",
+                "markdown": "**Kubernetes Using Default Service Account**\n\nDeployment \"demo-db\": Pod uses default service account which may have excessive permissions\n\nCreate and use a dedicated service account with minimal permissions"
+              },
+              "properties": {
+                "security-severity": "5.0",
+                "tags": [
+                  "security",
+                  "CWE-269"
+                ]
+              }
+            },
+            {
+              "id": "CWE-285",
+              "name": "Improper Authorization",
+              "shortDescription": {
+                "text": "Improper Authorization"
+              },
+              "fullDescription": {
+                "text": "Privileged operation performed without proper authorization check"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "helpUri": "https://cwe.mitre.org/data/definitions/285.html",
+              "help": {
+                "text": "Implement role-based access control (RBAC). Use middleware to enforce authorization on sensitive routes. Never trust user-supplied role/permission values.",
+                "markdown": "**Improper Authorization**\n\nPrivileged operation performed without proper authorization check\n\nImplement role-based access control (RBAC). Use middleware to enforce authorization on sensitive routes. Never trust user-supplied role/permission values."
+              },
+              "properties": {
+                "security-severity": "5.0",
+                "tags": [
+                  "security",
+                  "CWE-285"
+                ]
+              }
+            },
+            {
+              "id": "CWE-22",
+              "name": "Path Traversal",
+              "shortDescription": {
+                "text": "Path Traversal"
+              },
+              "fullDescription": {
+                "text": "Untrusted data used in file path"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "helpUri": "https://cwe.mitre.org/data/definitions/22.html",
+              "help": {
+                "text": "Resolve the user-supplied name against a fixed base directory, normalize it, and require the result to stay inside that directory before opening it. Reject \"..\" segments and absolute paths.\n\nRecommended libraries: java.nio.file.Path.normalize(), File.getCanonicalPath(), Spring StringUtils.cleanPath\n\nExample:\n// Java\nPath base = Paths.get(\"/safe/directory\").toRealPath();\nPath target = base.resolve(userInput).normalize();\nif (!target.startsWith(base)) {\n  throw new SecurityException(\"Invalid path\");\n}",
+                "markdown": "**Path Traversal**\n\nUntrusted data used in file path\n\nResolve the user-supplied name against a fixed base directory, normalize it, and require the result to stay inside that directory before opening it. Reject \"..\" segments and absolute paths.\n\nRecommended libraries: java.nio.file.Path.normalize(), File.getCanonicalPath(), Spring StringUtils.cleanPath\n\nExample:\n// Java\nPath base = Paths.get(\"/safe/directory\").toRealPath();\nPath target = base.resolve(userInput).normalize();\nif (!target.startsWith(base)) {\n  throw new SecurityException(\"Invalid path\");\n}"
+              },
+              "properties": {
+                "security-severity": "7.0",
+                "tags": [
+                  "security",
+                  "CWE-22"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "CWE-250",
+          "level": "warning",
+          "message": {
+            "text": "Container may run as root user, violating principle of least privilege (Detected by 2 analyzers)\nRelated detections: Container may run as root user, violating principle of least privilege"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".devcontainer/Dockerfile",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 0,
+                  "snippet": {
+                    "text": "runAsRoot"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "56553a26a5bda6f3fecd74cc87090c4ba413f20f16da62b6ec64e2a5d29dbb72",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 57,
+            "jfp3": {
+              "anchor": "sink-line-text",
+              "evidence": "bb4abbfe7089ffdecd15cc819dc20404c4a629ea68a8470850bd558723d3a784",
+              "identity": "95087c46bc9815718acb3d46f9f2c1d2f8a873681675e23544213c4065b2d756",
+              "ruleRevision": "rule-id"
+            }
+          }
+        },
+        {
+          "ruleId": "CWE-250",
+          "level": "warning",
+          "message": {
+            "text": "Using sudo in containers is generally unnecessary and a security risk"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".devcontainer/Dockerfile",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 10,
+                  "startColumn": 0,
+                  "snippet": {
+                    "text": "RUN sudo mkdir /home/$USER/.m2 /home/$USER/.gradle && sudo chown $USER:$USER /home/$USER/.m2 /home/$USER/.gradle"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "b18537463d6a72b943e60c2f2d5ee7f7febfb0f21de697bdd8f6deebc41e5e78",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 57,
+            "jfp3": {
+              "anchor": "sink-line-text",
+              "evidence": "a55d632d4b0f810abe5dad682e4b2136d8e1101679afc51a240d0302a7ef6e91",
+              "identity": "645ba790e3e665b6c6a360e1e1b628bee0cdd0c1012dce1c9d0c67b4d22cad2f",
+              "ruleRevision": "rule-id"
+            }
+          }
+        },
+        {
+          "ruleId": "CWE-693",
+          "level": "note",
+          "message": {
+            "text": "No HEALTHCHECK instruction defined for container health monitoring"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".devcontainer/Dockerfile",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 0,
+                  "snippet": {
+                    "text": "missingHealthcheck"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "4d915b26c71a96e303308e0cbdeb2794b07ed05801dbe5fa217998bdd2347e6b",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 57,
+            "jfp3": {
+              "anchor": "sink-line-text",
+              "evidence": "d1b0815c511e4d34da1cca6c0d6de24f714184f93776bafbe378ec0e808d29f1",
+              "identity": "eb58343c28c7f8ee9b34a2c8a995293e3aeac31a12a0e8d8eac3bb5b02dd5cb8",
+              "ruleRevision": "rule-id"
+            }
+          }
+        },
+        {
+          "ruleId": "CWE-326",
+          "level": "error",
+          "message": {
+            "text": "Weak encryption algorithm or key size detected"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".gitignore",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 27,
+                  "startColumn": 2,
+                  "snippet": {
+                    "text": "idea"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "309e9b744c3cca162d759dbe0fb469694645d5e4ccb2f7ad5c6d2edd73abe4b0",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 59,
+            "detectionSources": [
+              "pattern"
+            ],
+            "jfp3": {
+              "anchor": "sink-line-text",
+              "evidence": "e5d62135e5da2da907f1a68b8b89dd755932d7a6a6c65bcab2293c7fa6271af4",
+              "identity": "fd4799a6efaa7d16186dc5ea23a95d1620d716c30b8a7e34d84e4f480db991f8",
+              "ruleRevision": "rule-id"
+            }
+          }
+        },
+        {
+          "ruleId": "CWE-250",
+          "level": "warning",
+          "message": {
+            "text": "Service \"mysql\": Container may run as root user, violating least privilege principle (Detected by 2 analyzers)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "docker-compose.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 2,
+                  "startColumn": 0,
+                  "snippet": {
+                    "text": "runningAsRoot"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "f883b60b1832fbb66037f66daec277af06a9437759425f4f2b2567fb55c0bc91",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 57,
+            "jfp3": {
+              "anchor": "sink-line-text",
+              "evidence": "453fedbe39f4c2ebdf74a9e74aa7fc1e2c961940efd0cb7b67d6ba4222698a24",
+              "identity": "41a60a1fac5e4cd1eb2791eb53d7707cf1cf1f3631d15906abae7bbb3329a838",
+              "ruleRevision": "rule-id"
+            }
+          }
+        },
+        {
+          "ruleId": "CWE-770",
+          "level": "warning",
+          "message": {
+            "text": "Service \"mysql\": Container has no CPU/memory limits, vulnerable to resource exhaustion"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "docker-compose.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 2,
+                  "startColumn": 0,
+                  "snippet": {
+                    "text": "noResourceLimits"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "3c49cf99b0faa6f31efbadd06e6b6ef512139a69438eae04e7b85c0a6f6d5035",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 57,
+            "jfp3": {
+              "anchor": "sink-line-text",
+              "evidence": "29ffa95dcf9b68388eb8ca3673a69c1d1b13ac0aa6ce485edbbf8c17886387af",
+              "identity": "d00faeae6a0731837be9fec6d02c8f97dde03cec3dd629bb6c6aef42e2ac7353",
+              "ruleRevision": "rule-id"
+            }
+          }
+        },
+        {
+          "ruleId": "CWE-668",
+          "level": "warning",
+          "message": {
+            "text": "Service \"mysql\": Ports are published to 0.0.0.0, accessible from any network"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "docker-compose.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 2,
+                  "startColumn": 0,
+                  "snippet": {
+                    "text": "unboundPublishedPorts"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "fa88b5c3768c00d1924bd87201eb4f5d996e69861c14250c89a1b06736a9b977",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 57,
+            "jfp3": {
+              "anchor": "sink-line-text",
+              "evidence": "666b6e62e7c68bbdc027ad0eccc353b1c30cb9d47dc43d203b09ad439b017dc0",
+              "identity": "cc234fabc06bb3fa34670bf930ea0522b6debf42d912d9363e06771b417d0e2a",
+              "ruleRevision": "rule-id"
+            }
+          }
+        },
+        {
+          "ruleId": "CWE-250",
+          "level": "warning",
+          "message": {
+            "text": "Service \"postgres\": Container may run as root user, violating least privilege principle (Detected by 2 analyzers)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "docker-compose.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 14,
+                  "startColumn": 0,
+                  "snippet": {
+                    "text": "runningAsRoot"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "8fa2ab4d2d553cdae49bdef43282115a79eb53ee71bb59721b0d44a19c8a6bf1",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 57,
+            "jfp3": {
+              "anchor": "sink-line-text",
+              "evidence": "7578790c8918fb945c9969c30975a29f2a11b6bb75245b5d170c95c51f4f84fb",
+              "identity": "999fffb0b6435a145f3fbe4b2e76253ecfbba2bd1080362857ab4161d0ae7b49",
+              "ruleRevision": "rule-id"
+            }
+          }
+        },
+        {
+          "ruleId": "CWE-770",
+          "level": "warning",
+          "message": {
+            "text": "Service \"postgres\": Container has no CPU/memory limits, vulnerable to resource exhaustion"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "docker-compose.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 14,
+                  "startColumn": 0,
+                  "snippet": {
+                    "text": "noResourceLimits"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "db499b9c0ba1f7b7d32fe9997c76523e48f0d1f1f5835abfc2dae04539ac992d",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 57,
+            "jfp3": {
+              "anchor": "sink-line-text",
+              "evidence": "aa1dcaa9182a61cfb39923a857479793dcc470ded4628e3115420b4f30bbc9b0",
+              "identity": "a45b1de16b12917e975b761918cd7ac8d230bac3930470560f6b4d3f6db3b0fd",
+              "ruleRevision": "rule-id"
+            }
+          }
+        },
+        {
+          "ruleId": "CWE-668",
+          "level": "warning",
+          "message": {
+            "text": "Service \"postgres\": Ports are published to 0.0.0.0, accessible from any network"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "docker-compose.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 14,
+                  "startColumn": 0,
+                  "snippet": {
+                    "text": "unboundPublishedPorts"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "7ac18499087d84ec1c535f8397cf1970f7af3eb915b0e3502b7393954349a145",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 57,
+            "jfp3": {
+              "anchor": "sink-line-text",
+              "evidence": "31eb04319e81234ba08963813b4cc1b2c7726a153af3fc774dfc51520fc093c1",
+              "identity": "ee7b74250c0499be2c568a563b3a3690e9522c59dc346afecdc83745de11fc43",
+              "ruleRevision": "rule-id"
+            }
+          }
+        },
+        {
+          "ruleId": "CWE-693",
+          "level": "note",
+          "message": {
+            "text": "Service \"mysql\": Service has no healthcheck for monitoring container health"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "docker-compose.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 2,
+                  "startColumn": 0,
+                  "snippet": {
+                    "text": "noHealthcheck"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "c14d445ca61f6b47befada0e741860c7f7d17ae20bd3732dc368c766046fc978",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 57,
+            "jfp3": {
+              "anchor": "sink-line-text",
+              "evidence": "94cc57ae3fe4d013cf7261958784397b9e13193353e4db652d6d1fd89554abbf",
+              "identity": "42664983ec50c3b377bbd8b4f166f7cad10b007b50f78cf3d1518dfd664b5d4a",
+              "ruleRevision": "rule-id"
+            }
+          }
+        },
+        {
+          "ruleId": "CWE-732",
+          "level": "note",
+          "message": {
+            "text": "Service \"mysql\": Container filesystem is writable, allowing potential persistence"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "docker-compose.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 2,
+                  "startColumn": 0,
+                  "snippet": {
+                    "text": "writableRootFilesystem"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "90c32c63fec8191cbed60b0b705d41b7b0b5ef3c5271a26edb734f14f687fb8b",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 57,
+            "jfp3": {
+              "anchor": "sink-line-text",
+              "evidence": "4822ce0cb793639111972bd04037e48ca05ce71a328defd44079769667713bc4",
+              "identity": "88512f14bf9056b49a27e37eb7f3fa1890a40bdb575f5e854d2a051e57d6906d",
+              "ruleRevision": "rule-id"
+            }
+          }
+        },
+        {
+          "ruleId": "CWE-693",
+          "level": "note",
+          "message": {
+            "text": "Service \"postgres\": Service has no healthcheck for monitoring container health"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "docker-compose.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 14,
+                  "startColumn": 0,
+                  "snippet": {
+                    "text": "noHealthcheck"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "69ce5a04a589f12ea9e618921edf4336e16d3dabe0c865c24c3a5826a2e4eca9",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 57,
+            "jfp3": {
+              "anchor": "sink-line-text",
+              "evidence": "e0402ce794316045b63845819e1220fad8a2ce5497906e5e394a4f8cf7977256",
+              "identity": "6db1dc8ea27df7a52bd7f4f7ec9c367bfdc5e8e9d5910f7bbb69791e9fec5865",
+              "ruleRevision": "rule-id"
+            }
+          }
+        },
+        {
+          "ruleId": "CWE-732",
+          "level": "note",
+          "message": {
+            "text": "Service \"postgres\": Container filesystem is writable, allowing potential persistence"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "docker-compose.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 14,
+                  "startColumn": 0,
+                  "snippet": {
+                    "text": "writableRootFilesystem"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "35f334c9ed98a98b653feb9bcd81a8e95c468e5371cb9e9a2d868f904faedc8c",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 57,
+            "jfp3": {
+              "anchor": "sink-line-text",
+              "evidence": "d466b124b17c02d0fff5d330817ca71b63d1bb6c6930bce53767d75fddf76553",
+              "identity": "b55d0c00b546095c9fabe519b929ab67afa743f7981cb54cc528f11768e080f2",
+              "ruleRevision": "rule-id"
+            }
+          }
+        },
+        {
+          "ruleId": "CWE-798",
+          "level": "warning",
+          "message": {
+            "text": "Services have sensitive environment variables but no secrets section defined"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "docker-compose.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 0,
+                  "snippet": {
+                    "text": "missing_secrets"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "7068b4ef5c12317f130c5ea4b096b547c6d729eb7757f392a4674771598dbd82",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 85,
+            "jfp3": {
+              "anchor": "sink-line-text",
+              "evidence": "6391ae45b412ec6a6f38f3cdf42073322a0c76e05760734198e1028f37163a10",
+              "identity": "7eb7189ee20241427dbc8dde669f8f69ee66f67096e8b9ff38635ae667808d6e",
+              "ruleRevision": "rule-id"
+            }
+          }
+        },
+        {
+          "ruleId": "CWE-798",
+          "level": "error",
+          "message": {
+            "text": "Service \"mysql\": Sensitive credentials hardcoded in environment variables"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "docker-compose.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 2,
+                  "startColumn": 0,
+                  "snippet": {
+                    "text": "hardcodedSecretsEnv"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "1134ec45214addf8d8605c1169696ea9649312573d6be7fbbdf7ef06a1da8e22",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 85,
+            "jfp3": {
+              "anchor": "sink-line-text",
+              "evidence": "569efa9623c775742903da77844104fc9f212b9d5a31152ebe498c47210e72bc",
+              "identity": "8777545c501db5d9ab59011db2a6566e4dbce6e2430e7e5870e7158a49e6f5db",
+              "ruleRevision": "rule-id"
+            }
+          }
+        },
+        {
+          "ruleId": "CWE-798",
+          "level": "error",
+          "message": {
+            "text": "Service \"postgres\": Sensitive credentials hardcoded in environment variables"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "docker-compose.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 14,
+                  "startColumn": 0,
+                  "snippet": {
+                    "text": "hardcodedSecretsEnv"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "b7f7c55f6d7ddfb26799448530c2da4352b9142ebad46b0835da90f760cd1f30",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 85,
+            "jfp3": {
+              "anchor": "sink-line-text",
+              "evidence": "c41043f5bb509c2f22c81575ddcf9a27a057615819977e8c734e8bf547a54964",
+              "identity": "9cac4a3a74f004f28d2865fee7eb90913813279cccd452745973f3ae839e47b3",
+              "ruleRevision": "rule-id"
+            }
+          }
+        },
+        {
+          "ruleId": "CWE-250",
+          "level": "warning",
+          "message": {
+            "text": "Deployment \"demo-db\", container \"postgresql\": Container allows privilege escalation via setuid binaries (Detected by 3 analyzers)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "k8s/db.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 5,
+                  "startColumn": 0,
+                  "snippet": {
+                    "text": "allowPrivilegeEscalation"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "b8eb073cbbf417e4395afc27ce544ca9dd858c45cffd8b6a13c7bdce994a1eb3",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 57,
+            "jfp3": {
+              "anchor": "sink-line-text",
+              "evidence": "e613b4e19dba134de69b4829b67beea17ec0ccc7bfe83d94a725feea6be41512",
+              "identity": "8ddbb8dce364fcb9eb38f7c8a2a682533b0862c95860715863bc5aa93c46eb4a",
+              "ruleRevision": "rule-id"
+            }
+          }
+        },
+        {
+          "ruleId": "CWE-269",
+          "level": "warning",
+          "message": {
+            "text": "Deployment \"demo-db\": Pod uses default service account which may have excessive permissions"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "k8s/db.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 5,
+                  "startColumn": 0,
+                  "snippet": {
+                    "text": "defaultServiceAccount"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "fd9ddb4bafb05acf930e97ac2101c0158eeeb373e40d6f32dfd6f999a25bb3d1",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 57,
+            "jfp3": {
+              "anchor": "sink-line-text",
+              "evidence": "a47098c10c89389af97ccb5baa435263b106cc57139d596103a2576265171e64",
+              "identity": "75c338d13114d805441fe53a85724a375debcedd379f4f3eb6b775e018e5725e",
+              "ruleRevision": "rule-id"
+            }
+          }
+        },
+        {
+          "ruleId": "CWE-732",
+          "level": "warning",
+          "message": {
+            "text": "Deployment \"demo-db\", container \"postgresql\": Container filesystem is writable, allowing potential persistence"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "k8s/db.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 5,
+                  "startColumn": 0,
+                  "snippet": {
+                    "text": "writableRootFilesystem"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "0586e0ee8b7ddd13f7411a8baeb4fb1481aade140d7af0ef5018300d78f4acca",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 57,
+            "jfp3": {
+              "anchor": "sink-line-text",
+              "evidence": "0a774e237661e7eddc89d5531635ac44b8ed4d2afbc15555effb717b7f7f989d",
+              "identity": "1a4120ec18882759b44893979e494ea74f9e97526e684ee6e67e8e2f306018c8",
+              "ruleRevision": "rule-id"
+            }
+          }
+        },
+        {
+          "ruleId": "CWE-770",
+          "level": "warning",
+          "message": {
+            "text": "Deployment \"demo-db\", container \"postgresql\": Container has no CPU or memory limits, vulnerable to resource exhaustion"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "k8s/db.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 5,
+                  "startColumn": 0,
+                  "snippet": {
+                    "text": "noResourceLimits"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "b94744add7a5cf0e0c6f169be58a316da8af2daa7e669be5ce0e82c4a5ccc5ba",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 57,
+            "jfp3": {
+              "anchor": "sink-line-text",
+              "evidence": "cb017f02c208ea938272b8e72ed1ef3d64097ce14613f8c5ae1d88af0c1d3598",
+              "identity": "dda925a43700e2c4ef661eef988613f336b6d9a7bb3a7d2b6749c66773b00696",
+              "ruleRevision": "rule-id"
+            }
+          }
+        },
+        {
+          "ruleId": "CWE-693",
+          "level": "note",
+          "message": {
+            "text": "Deployment \"demo-db\", container \"postgresql\": No seccomp profile specified to restrict system calls"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "k8s/db.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 5,
+                  "startColumn": 0,
+                  "snippet": {
+                    "text": "noSeccompProfile"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "3081d0b7ad433922d24cb8b2022b67f00dd1ffdfa604c2cb6ecbe5d675d94049",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 57,
+            "jfp3": {
+              "anchor": "sink-line-text",
+              "evidence": "3f3840ac2f0b4dfd84449bf362839f40394e4ac1b57b4544fcb8de4b0e8790b4",
+              "identity": "00fcf932a3acbfc09352a2c91f8d5aa39b20e4e7689ed4a0d4c72aefbeae84d8",
+              "ruleRevision": "rule-id"
+            }
+          }
+        },
+        {
+          "ruleId": "CWE-798",
+          "level": "error",
+          "message": {
+            "text": "Secret \"demo-db\" contains inline data - consider using external secret management"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "k8s/db.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 3,
+                  "startColumn": 0,
+                  "snippet": {
+                    "text": "hardcodedSecret"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "133566390861923b1aa2972d5dfdc3c925a4e523cc46231589d3b4a44cd25484",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 85,
+            "jfp3": {
+              "anchor": "sink-line-text",
+              "evidence": "8846384220c27e433e73414a295ff098f1287d70d99250a6be5c2b3778cc7f05",
+              "identity": "2f0985a7db517cbc6bdd7358d453703b89f01b73180641cf7e22c46974469100",
+              "ruleRevision": "rule-id"
+            }
+          }
+        },
+        {
+          "ruleId": "CWE-250",
+          "level": "warning",
+          "message": {
+            "text": "Deployment \"petclinic\", container \"workload\": Container allows privilege escalation via setuid binaries (Detected by 3 analyzers)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "k8s/petclinic.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 5,
+                  "startColumn": 0,
+                  "snippet": {
+                    "text": "allowPrivilegeEscalation"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "38722cd9e153b263f1501acdf61ea839e8c3452192431e275a85cecddcc24247",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 57,
+            "jfp3": {
+              "anchor": "sink-line-text",
+              "evidence": "8a14cab0e1e555950f124dd88b7934deecf9698753b36fd16f080942f921ba94",
+              "identity": "9fd984e44051d68c86609a715a74a01190333f593b471fdf3c2ef8f0c0a5218a",
+              "ruleRevision": "rule-id"
+            }
+          }
+        },
+        {
+          "ruleId": "CWE-269",
+          "level": "warning",
+          "message": {
+            "text": "Deployment \"petclinic\": Pod uses default service account which may have excessive permissions"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "k8s/petclinic.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 5,
+                  "startColumn": 0,
+                  "snippet": {
+                    "text": "defaultServiceAccount"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "caf5ba806f0c5e50bd81c71d1a6036f9a28e6f45f7432da4f285437a88c55088",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 57,
+            "jfp3": {
+              "anchor": "sink-line-text",
+              "evidence": "9b6a2305dc20508c5a76996c6309108ae69273f0f4cbdbaee2552bb16199d63b",
+              "identity": "d1e5211b2cafcc602c607c962ee901a24796fe71bffd333660775020bb7cd2b8",
+              "ruleRevision": "rule-id"
+            }
+          }
+        },
+        {
+          "ruleId": "CWE-732",
+          "level": "warning",
+          "message": {
+            "text": "Deployment \"petclinic\", container \"workload\": Container filesystem is writable, allowing potential persistence"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "k8s/petclinic.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 5,
+                  "startColumn": 0,
+                  "snippet": {
+                    "text": "writableRootFilesystem"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "3ffc3d1966534f11248208a632d497bb3c7533cdf7336cf29ec917591e2ff4ee",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 57,
+            "jfp3": {
+              "anchor": "sink-line-text",
+              "evidence": "f395449c0e6ddf44f80855985e62bee5c335b4cba6fb00565251bd3f60e14d36",
+              "identity": "180ada18e410a93d34b252313aefcfd2324b7f5adb4fce29206a834f013b0d00",
+              "ruleRevision": "rule-id"
+            }
+          }
+        },
+        {
+          "ruleId": "CWE-770",
+          "level": "warning",
+          "message": {
+            "text": "Deployment \"petclinic\", container \"workload\": Container has no CPU or memory limits, vulnerable to resource exhaustion"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "k8s/petclinic.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 5,
+                  "startColumn": 0,
+                  "snippet": {
+                    "text": "noResourceLimits"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "c6fee8b173d6f0af2fdf480670ece9a14ed74dca66d2a3a38b0078da8124b057",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 57,
+            "jfp3": {
+              "anchor": "sink-line-text",
+              "evidence": "092c18fe07a3bc3c82fc98171422fe1b2bcfe0aab16378617b279916bb94f925",
+              "identity": "43eb46b80b54c6f56dff00da036f7790c7d9633924440c80a0664957ec44f2bb",
+              "ruleRevision": "rule-id"
+            }
+          }
+        },
+        {
+          "ruleId": "CWE-829",
+          "level": "warning",
+          "message": {
+            "text": "Deployment \"petclinic\", container \"workload\": Container uses :latest tag or no tag, which is non-deterministic"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "k8s/petclinic.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 5,
+                  "startColumn": 0,
+                  "snippet": {
+                    "text": "latestTag"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "1e9f81d307bbd3c65827c0a141cc51d5a49b58a811829a2d3d0a1749745561e5",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 57,
+            "jfp3": {
+              "anchor": "sink-line-text",
+              "evidence": "d179ade332b68e0a4512c08fed5eb28bcab3c0ca83c33ee47f620c8fda0334b3",
+              "identity": "02e63f0d94f7a68afb3d110bee577847f94db882bc59c97fdd361d1d49f49d3f",
+              "ruleRevision": "rule-id"
+            }
+          }
+        },
+        {
+          "ruleId": "CWE-693",
+          "level": "note",
+          "message": {
+            "text": "Deployment \"petclinic\", container \"workload\": No seccomp profile specified to restrict system calls"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "k8s/petclinic.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 5,
+                  "startColumn": 0,
+                  "snippet": {
+                    "text": "noSeccompProfile"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "21a2b9e34c2c719232854cb56f63b3ee01eb12140a882bdf3407233dc6d007dd",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 57,
+            "jfp3": {
+              "anchor": "sink-line-text",
+              "evidence": "1a107850fd4c88d136631631712745d31449a869ed2748e2b8c505bcad744743",
+              "identity": "01fd66083194d2f9cdf7bc59717749b3f9beaac4ba97692ba938228373ad8ae4",
+              "ruleRevision": "rule-id"
+            }
+          }
+        },
+        {
+          "ruleId": "CWE-326",
+          "level": "error",
+          "message": {
+            "text": "Weak encryption algorithm or key size detected"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "pom.xml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 245,
+                  "startColumn": 42,
+                  "snippet": {
+                    "text": "idea"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "5d5a27f143fc05ddfc2e66e5ab1d6490075d30cb2e2df6c407a9ca625608f972",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 59,
+            "detectionSources": [
+              "pattern"
+            ],
+            "jfp3": {
+              "anchor": "sink-line-text",
+              "evidence": "5b18a423e55252b4c786b3fc4e15d8eae5e844c150e1e4b242396f8df3c02b62",
+              "identity": "21e455dff9e651acb4ce7b6fa1ce538efbeb1816951d642163137a457cd457b5",
+              "ruleRevision": "rule-id"
+            }
+          }
+        },
+        {
+          "ruleId": "CWE-639",
+          "level": "error",
+          "message": {
+            "text": "Object reference looked up directly from a client-supplied id, not the authenticated identity"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/org/springframework/samples/petclinic/owner/OwnerController.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 67,
+                  "startColumn": 0,
+                  "snippet": {
+                    "text": "idor"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "c11fd8abdead7fb2662e28ea9ae7006d42ecca0481b7012526e089736673b380",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 85,
+            "jfp3": {
+              "anchor": "sink-line-text",
+              "evidence": "b40b2134d1dfc2ec7c9ce2cfb164cca76712bb4cd688107ebae0d41964fd7cbf",
+              "identity": "344d94de15f0b57f5be162dba36e367da3b54c79d855c34d29d38a882037f0a2",
+              "ruleRevision": "rule-id"
+            }
+          }
+        },
+        {
+          "ruleId": "CWE-639",
+          "level": "error",
+          "message": {
+            "text": "Object reference looked up directly from a client-supplied id, not the authenticated identity"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/org/springframework/samples/petclinic/owner/OwnerController.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 181,
+                  "startColumn": 0,
+                  "snippet": {
+                    "text": "idor"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "c7627375546e2036aa800facaf54fa1fd3db73ae75ce58c819701007fc599bcc",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 85,
+            "jfp3": {
+              "anchor": "sink-line-text",
+              "evidence": "b1fddc11ee8ffc222896b584de6e14b5a68c88338901f4490c3ea7f961206daa",
+              "identity": "be5fb9ba72c9950c4e18661e928531be902c83800b51f0edc07f0b67ff9a29d9",
+              "ruleRevision": "rule-id"
+            }
+          }
+        },
+        {
+          "ruleId": "CWE-285",
+          "level": "warning",
+          "message": {
+            "text": "Privileged operation performed without proper authorization check"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/org/springframework/samples/petclinic/owner/OwnerController.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 77,
+                  "startColumn": 2,
+                  "snippet": {
+                    "text": "@PostMapping(\"/owners/new\")"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "243251689efede11967e9277d6326c291e011d08b7f4111b69245ed87eb4d70b",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 42,
+            "detectionSources": [
+              "pattern"
+            ],
+            "jfp3": {
+              "anchor": "sink-line-text",
+              "evidence": "6c013b121055d3d5ce2a4e81ecfeca507b5a7f71f8889453450d562e1859f912",
+              "identity": "3f981bbf261f5d0c127a04c72dc3cb758c5dc3832f1f09ee55baf69654f3f4c1",
+              "ruleRevision": "rule-id"
+            }
+          }
+        },
+        {
+          "ruleId": "CWE-285",
+          "level": "warning",
+          "message": {
+            "text": "Privileged operation performed without proper authorization check"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/org/springframework/samples/petclinic/owner/OwnerController.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 153,
+                  "startColumn": 2,
+                  "snippet": {
+                    "text": "@PostMapping(\"/owners/{ownerId}/edit\")"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "e93635f8e768748acea0af60f4d508419b6cd120569cc79b1d81f96b5d71c88d",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 42,
+            "detectionSources": [
+              "pattern"
+            ],
+            "jfp3": {
+              "anchor": "sink-line-text",
+              "evidence": "208d6eb2bdeb4fd9b1c6398b390c78b848774cc2bbf2726bc1b87c4b0100d4f8",
+              "identity": "fbd5a257bfa4ec9b6d16371cbee0135f1445dea3cc51b4a5e97728177a2a005c",
+              "ruleRevision": "rule-id"
+            }
+          }
+        },
+        {
+          "ruleId": "CWE-639",
+          "level": "error",
+          "message": {
+            "text": "Object reference looked up directly from a client-supplied id, not the authenticated identity"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/org/springframework/samples/petclinic/owner/PetController.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 69,
+                  "startColumn": 0,
+                  "snippet": {
+                    "text": "idor"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "6a77d282fc4a3e610005100fd0af445b4f8695f3840f69ef4a3c6f1867b9eef3",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 85,
+            "jfp3": {
+              "anchor": "sink-line-text",
+              "evidence": "55fc5ef93ee5f5bcc2cc1936b8c13971de7aadee13062f008ebe78b2050495ff",
+              "identity": "e759277f83148e96a4c6fa18d85b32578b47cc68932e95e373dd97e61d818b6f",
+              "ruleRevision": "rule-id"
+            }
+          }
+        },
+        {
+          "ruleId": "CWE-639",
+          "level": "error",
+          "message": {
+            "text": "Object reference looked up directly from a client-supplied id, not the authenticated identity"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/org/springframework/samples/petclinic/owner/PetController.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 83,
+                  "startColumn": 0,
+                  "snippet": {
+                    "text": "idor"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "f653b163fad799d510dd0eb53f2b93c98081aa471a9e85dae5438900266ef361",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 85,
+            "jfp3": {
+              "anchor": "sink-line-text",
+              "evidence": "7521d34dbff870045fdbfbb68ea95ea556e06821b3a1bae3210e4e769e1c8023",
+              "identity": "e759277f83148e96a4c6fa18d85b32578b47cc68932e95e373dd97e61d818b6f",
+              "ruleRevision": "rule-id"
+            }
+          }
+        },
+        {
+          "ruleId": "CWE-285",
+          "level": "warning",
+          "message": {
+            "text": "Privileged operation performed without proper authorization check"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/org/springframework/samples/petclinic/owner/PetController.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 107,
+                  "startColumn": 2,
+                  "snippet": {
+                    "text": "@PostMapping(\"/pets/new\")"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "8ee15ce03279e672c891702c74c7f36be04a22fd081476c9c43e19d3a458ab7d",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 44,
+            "detectionSources": [
+              "pattern"
+            ],
+            "jfp3": {
+              "anchor": "sink-line-text",
+              "evidence": "22b456890ece70119226960bc7244bcbc53e16e7dc6ddb8a1cfc20d5196903de",
+              "identity": "6f93eec4ae21be300d41ac4013b62d18cb8f66441d5a03bdf8d3aabe50b9f9d6",
+              "ruleRevision": "rule-id"
+            }
+          }
+        },
+        {
+          "ruleId": "CWE-285",
+          "level": "warning",
+          "message": {
+            "text": "Privileged operation performed without proper authorization check"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/org/springframework/samples/petclinic/owner/PetController.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 144,
+                  "startColumn": 2,
+                  "snippet": {
+                    "text": "@PostMapping(\"/pets/{petId}/edit\")"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "ead0082cb812c327b9c31c7242acf8f7f210ea432b9ec4d22bb90a4138208e50",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 44,
+            "detectionSources": [
+              "pattern"
+            ],
+            "jfp3": {
+              "anchor": "sink-line-text",
+              "evidence": "cd61fd6e0e3aa468cf5fb01fc196f3d2a04821eeccc5d40c1c20f356c096b6e7",
+              "identity": "614d30aa136d4f03c6f3651597aaf6199d6118b5fee4b6f71480c206fea185ba",
+              "ruleRevision": "rule-id"
+            }
+          }
+        },
+        {
+          "ruleId": "CWE-639",
+          "level": "error",
+          "message": {
+            "text": "Object reference looked up directly from a client-supplied id, not the authenticated identity"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/org/springframework/samples/petclinic/owner/VisitController.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 66,
+                  "startColumn": 0,
+                  "snippet": {
+                    "text": "idor"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "ca3a52868230d005a0a4da0aa9f04c0f6f653b690eb74fd088280868e11d95d3",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 85,
+            "jfp3": {
+              "anchor": "sink-line-text",
+              "evidence": "21550f852fffe702ffef0b41d467def28b74156689252fd35bef4755092bbdab",
+              "identity": "cf5c5736edea5e7d48dd67e94ce829fbf0bb88cfe9f68f1065d756a803b21a00",
+              "ruleRevision": "rule-id"
+            }
+          }
+        },
+        {
+          "ruleId": "CWE-285",
+          "level": "warning",
+          "message": {
+            "text": "Privileged operation performed without proper authorization check"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/org/springframework/samples/petclinic/owner/VisitController.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 97,
+                  "startColumn": 2,
+                  "snippet": {
+                    "text": "@PostMapping(\"/owners/{ownerId}/pets/{petId}/visits/new\")"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "dcdd7b5933782f9c6db95ac695205c5ca12d298afc33d30facb8c36275c637a7",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 46,
+            "detectionSources": [
+              "pattern"
+            ],
+            "jfp3": {
+              "anchor": "sink-line-text",
+              "evidence": "264f20909e6cde8c254d839c430f3441a7d7bb19aa1ac36e358d72cad7b42220",
+              "identity": "17a4e271df8a49669ebf5e7415301c76894423648e1fda8d593969b4858af5b1",
+              "ruleRevision": "rule-id"
+            }
+          }
+        },
+        {
+          "ruleId": "CWE-326",
+          "level": "error",
+          "message": {
+            "text": "Weak encryption algorithm or key size detected"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/resources/messages/messages_de.properties",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 6,
+                  "startColumn": 47,
+                  "snippet": {
+                    "text": "des"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "9a28702534d18ab283767ff6239ea7e168bb1efb361067b2f339c36e51fe097c",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 59,
+            "detectionSources": [
+              "pattern"
+            ],
+            "jfp3": {
+              "anchor": "sink-line-text",
+              "evidence": "8cb17278f0e1a0df9ca1abef9564bfc167fc0c69fa8487060da9c8488bc40e40",
+              "identity": "e5877b6fb1c671f761000347b055c6dbb7317a4bd53057e3745612397d782e63",
+              "ruleRevision": "rule-id"
+            }
+          }
+        },
+        {
+          "ruleId": "CWE-326",
+          "level": "error",
+          "message": {
+            "text": "Weak encryption algorithm or key size detected"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/resources/messages/messages_de.properties",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 35,
+                  "startColumn": 45,
+                  "snippet": {
+                    "text": "des"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "bf580e5dc58bbc2ff4dc44c04b8fbcd65017a9eb40e5902e10e65a605325968b",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 59,
+            "detectionSources": [
+              "pattern"
+            ],
+            "jfp3": {
+              "anchor": "sink-line-text",
+              "evidence": "eba13587fb4c885d289e53b83478428493e23bb5ed678be96c82617b117d3a9e",
+              "identity": "3c558e02112769fcc9c1f0cb88dc840c9e20e4c4c8b3093c21c860933af22437",
+              "ruleRevision": "rule-id"
+            }
+          }
+        },
+        {
+          "ruleId": "CWE-352",
+          "level": "warning",
+          "message": {
+            "text": "State-changing operation without CSRF protection (Detected by 2 patterns)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/resources/templates/owners/createOrUpdateOwnerForm.html",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 8,
+                  "startColumn": 3,
+                  "snippet": {
+                    "text": "<form th:object=\"${owner}\" class=\"form-horizontal\" id=\"add-owner-form\" method=\"post\">"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "07ef6044031b333556187da9abb8fb879cff970758b4e1ebb83b2fff2ea34da3",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 59,
+            "detectionSources": [
+              "pattern"
+            ],
+            "jfp3": {
+              "anchor": "sink-line-text",
+              "evidence": "27705dba51482cee31f3aa9d106975a51847c247a9dd81f0128bfbf50bc61ca4",
+              "identity": "537011f5f5ee55a09f5cdee3c9652b6494e7e8d8b4d1812fe8bdbb824a5c0833",
+              "ruleRevision": "rule-id"
+            }
+          }
+        },
+        {
+          "ruleId": "CWE-352",
+          "level": "warning",
+          "message": {
+            "text": "State-changing operation without CSRF protection (Detected by 2 patterns)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/resources/templates/pets/createOrUpdatePetForm.html",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 11,
+                  "startColumn": 3,
+                  "snippet": {
+                    "text": "<form th:object=\"${pet}\" class=\"form-horizontal\" method=\"post\">"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "40ec6cf660fd6bcf9cc8729d725d8c81934d391d5955f4b37ba464abcadcf0a2",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 59,
+            "detectionSources": [
+              "pattern"
+            ],
+            "jfp3": {
+              "anchor": "sink-line-text",
+              "evidence": "296d9150ee095da6374dce7e3686d2cf14e6088397827c1e09708939bf269fa6",
+              "identity": "96e54d711b0aef28c5d8d35294609d2402033d23ba049b5b2d3500f398ad0de1",
+              "ruleRevision": "rule-id"
+            }
+          }
+        },
+        {
+          "ruleId": "CWE-352",
+          "level": "warning",
+          "message": {
+            "text": "State-changing operation without CSRF protection (Detected by 2 patterns)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/resources/templates/pets/createOrUpdateVisitForm.html",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 30,
+                  "startColumn": 3,
+                  "snippet": {
+                    "text": "<form th:object=\"${visit}\" class=\"form-horizontal\" method=\"post\">"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "9d089c10f674bcc81f3db0809fb0ce829728d69eb0c6c5b0fb9246717908dc2c",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 59,
+            "detectionSources": [
+              "pattern"
+            ],
+            "jfp3": {
+              "anchor": "sink-line-text",
+              "evidence": "3e99f89d2bbc4e3af9ec14efa2ceccd6205732929d54b8605fc7184edd9398e2",
+              "identity": "c880fb6667b8d287d022b0d2c6c521e61f4683e362d39276d44ca2550e51ae0e",
+              "ruleRevision": "rule-id"
+            }
+          }
+        },
+        {
+          "ruleId": "CWE-22",
+          "level": "error",
+          "message": {
+            "text": "Untrusted data used in file path"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/test/java/org/springframework/samples/petclinic/system/I18nPropertiesSyncTest.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 54,
+                  "startColumn": 25,
+                  "snippet": {
+                    "text": "Files.readAllLines(file)"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "1d94f4ddfdd3426caae132189d69fcb2e31ea76f0afc7f9f13c1069e493d2f5b",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 73,
+            "detectionSources": [
+              "pattern"
+            ],
+            "jfp3": {
+              "anchor": "sink-line-text",
+              "evidence": "ddc892cd5e7311350a7cb176084066c34b298c8396e4048361e82f887fe86aa0",
+              "identity": "4fd81547ba28d90019923f10491458c8b808691a471dae735d6c28c3b8d51731",
+              "ruleRevision": "rule-id"
+            }
+          }
+        }
+      ],
+      "invocations": [
+        {
+          "executionSuccessful": true,
+          "properties": {
+            "jokalalaProvenance": {
+              "analyzerPackage": "jokalala-cli@0.2.21",
+              "argv": [
+                "C:\\Users\\joaqu\\jokalala\\cargo-target-c6086f73\\release\\jokalala.exe",
+                "scan",
+                ".",
+                "--backend",
+                "local",
+                "--no-llm",
+                "--output",
+                "sarif",
+                "--output-file",
+                "C:\\Users\\joaqu\\jokalala\\sprint-p2-wt\\docs\\papers\\confirmatory\\runs\\2026-11-29\\petclinic\\full-tree\\run.sarif"
+              ],
+              "backend": "local",
+              "backendFallback": false,
+              "backendLabel": "local analyzer service",
+              "cliBinarySha256": "b1352d32c0d06ba3292a49982c73ce4db5a9ef48784132b3c36862796185d68f",
+              "cliVersion": "0.2.21",
+              "compiledGitCommit": "c6086f73b00368a9cdc4df8c86956dcf72e380e4",
+              "compiledGitDirty": "false",
+              "gitCommit": "500158f732419217507c7656904b8e6aa1bcc0d6",
+              "gitDirty": false,
+              "host": {
+                "arch": "x86_64",
+                "os": "windows"
+              },
+              "policyPacks": [],
+              "profile": null,
+              "schemaVersion": "jokalala-provenance-1",
+              "stageMs": {
+                "analyzeWall": 114960,
+                "dfg": 251,
+                "diffFilter": 0,
+                "discovery": 118,
+                "gate": 269,
+                "parse": 447,
+                "pattern": 42347,
+                "startup": 772,
+                "taint": 1185
+              }
+            }
+          },
+          "commandLine": "C:\\Users\\joaqu\\jokalala\\cargo-target-c6086f73\\release\\jokalala.exe scan . --backend local --no-llm --output sarif --output-file C:\\Users\\joaqu\\jokalala\\sprint-p2-wt\\docs\\papers\\confirmatory\\runs\\2026-11-29\\petclinic\\full-tree\\run.sarif",
+          "arguments": [
+            "C:\\Users\\joaqu\\jokalala\\cargo-target-c6086f73\\release\\jokalala.exe",
+            "scan",
+            ".",
+            "--backend",
+            "local",
+            "--no-llm",
+            "--output",
+            "sarif",
+            "--output-file",
+            "C:\\Users\\joaqu\\jokalala\\sprint-p2-wt\\docs\\papers\\confirmatory\\runs\\2026-11-29\\petclinic\\full-tree\\run.sarif"
+          ]
+        }
+      ],
+      "originalUriBaseIds": {
+        "%SRCROOT%": {
+          "description": {
+            "text": "Repository root"
+          },
+          "uri": "file:///C:/Users/joaqu/jokalala/sprint-p2-wt/benchmarks/engine-comparison/checkouts/petclinic/"
+        }
+      },
+      "properties": {
+        "jokalalaProvenance": {
+          "analyzerPackage": "jokalala-cli@0.2.21",
+          "argv": [
+            "C:\\Users\\joaqu\\jokalala\\cargo-target-c6086f73\\release\\jokalala.exe",
+            "scan",
+            ".",
+            "--backend",
+            "local",
+            "--no-llm",
+            "--output",
+            "sarif",
+            "--output-file",
+            "C:\\Users\\joaqu\\jokalala\\sprint-p2-wt\\docs\\papers\\confirmatory\\runs\\2026-11-29\\petclinic\\full-tree\\run.sarif"
+          ],
+          "backend": "local",
+          "backendFallback": false,
+          "backendLabel": "local analyzer service",
+          "cliBinarySha256": "b1352d32c0d06ba3292a49982c73ce4db5a9ef48784132b3c36862796185d68f",
+          "cliVersion": "0.2.21",
+          "compiledGitCommit": "c6086f73b00368a9cdc4df8c86956dcf72e380e4",
+          "compiledGitDirty": "false",
+          "gitCommit": "500158f732419217507c7656904b8e6aa1bcc0d6",
+          "gitDirty": false,
+          "host": {
+            "arch": "x86_64",
+            "os": "windows"
+          },
+          "policyPacks": [],
+          "profile": null,
+          "schemaVersion": "jokalala-provenance-1",
+          "stageMs": {
+            "analyzeWall": 114960,
+            "dfg": 251,
+            "diffFilter": 0,
+            "discovery": 118,
+            "gate": 269,
+            "parse": 447,
+            "pattern": 42347,
+            "startup": 772,
+            "taint": 1185
+          }
+        }
+      }
+    }
+  ]
+}

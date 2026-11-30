@@ -1,0 +1,12 @@
+binary=C:\Users\joaqu\jokalala\cargo-target-c6086f73\release\jokalala.exe
+sha256=B1352D32C0D06BA3292A49982C73CE4DB5A9EF48784132B3C36862796185D68F
+compiledGitCommit=c6086f73b00368a9cdc4df8c86956dcf72e380e4
+corpusHead=c9f99228d9d56afb5f5ca7925376292f7fa44b13
+diffBase=266448aba68cd8ba5915f526a128da4fa7bc3f9f
+mode=trace-aware
+retryOf=juice-shop/trace-aware
+gitLongPaths=process environment GIT_CONFIG_COUNT only; git config was not written
+cwd=C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\juice-shop
+argv=scan . --backend local --no-llm --output sarif --output-file C:\Users\joaqu\jokalala\sprint-p2-wt\docs\papers\confirmatory\runs\2026-11-29\juice-shop\trace-aware-longpaths\run.sarif --diff-base 266448aba68cd8ba5915f526a128da4fa7bc3f9f --diff-report trace
+started_utc=2026-11-29T22:19:54.318Z
+note=The 22:17:48Z launch exited before analysis because PowerShell treated the prose-skip line on stderr as a terminating error. This process is the scan.

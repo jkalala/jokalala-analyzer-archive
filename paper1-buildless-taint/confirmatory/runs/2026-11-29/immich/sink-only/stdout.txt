@@ -1,0 +1,8 @@
+Diff-scope: 9 finding(s) on changed lines (dropped 185 off-diff; 15 files / 481 lines in diff)
+✓ SARIF report saved to C:\Users\joaqu\jokalala\sprint-p2-wt\docs\papers\confirmatory\runs\2026-11-29\immich\sink-only\run.sarif
+
+── Summary ───────────────────────────────────────
+
+  ✗ 0 critical   ✗ 1 high   ⚠ 8 medium   ● 0 low
+  15 files scanned, 4 with issues, in 71.35s
+

@@ -1,0 +1,212 @@
+{
+  "$schema": "https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "Jokalala Security Analyzer",
+          "version": "0.2.21",
+          "informationUri": "https://jokalala.com",
+          "rules": [
+            {
+              "id": "aws-access-key-id",
+              "name": "Hardcoded AWS Access Key ID",
+              "shortDescription": {
+                "text": "Hardcoded AWS Access Key ID"
+              },
+              "fullDescription": {
+                "text": "Possible hardcoded AWS Access Key ID"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "helpUri": "https://cwe.mitre.org/data/definitions/798.html",
+              "help": {
+                "text": "Store secrets in a vault or environment variables; rotate if exposed",
+                "markdown": "**Hardcoded AWS Access Key ID**\n\nPossible hardcoded AWS Access Key ID\n\nStore secrets in a vault or environment variables; rotate if exposed"
+              },
+              "properties": {
+                "security-severity": "9.0",
+                "tags": [
+                  "security",
+                  "CWE-798"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "aws-access-key-id",
+          "level": "error",
+          "message": {
+            "text": "Possible hardcoded AWS Access Key ID"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "Secret.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 2,
+                  "startColumn": 32,
+                  "endLine": 2,
+                  "snippet": {
+                    "text": "AKIAIOSFODNN7EXAMPLE"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "f3878c5184e038cbddf7b38a82e3fa51c46fe640a1487a9e5c29fed915208550",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 90,
+            "detectionSources": [
+              "pack-ast",
+              "pattern"
+            ],
+            "jfp3": {
+              "anchor": "sink-line-text",
+              "evidence": "eeea2ec676d488dead36b9e206755b8983d417ea4eafdc516e052691ee4fdf3d",
+              "identity": "0b33144ed7ff4bd0b3cbde5c88465b6d76df67d4dadf3ff3827565acc077ca18",
+              "ruleRevision": "rule-id"
+            }
+          }
+        }
+      ],
+      "invocations": [
+        {
+          "executionSuccessful": true,
+          "properties": {
+            "jokalalaProvenance": {
+              "analyzerPackage": "jokalala-cli@0.2.21",
+              "argv": [
+                "C:\\Users\\joaqu\\jokalala\\cargo-target-c6086f73\\release\\jokalala.exe",
+                "scan",
+                ".",
+                "--backend",
+                "local",
+                "--precision",
+                "high",
+                "--no-llm",
+                "--output",
+                "sarif",
+                "--output-file",
+                "C:\\Users\\joaqu\\jokalala\\sprint-p2-wt\\docs\\papers\\confirmatory\\runs\\2026-11-29\\gate-fixtures\\logs\\base-config.sarif",
+                "--diff-base",
+                "05a14d30dcc7023b0d91ea9491c41533ed634cd6"
+              ],
+              "backend": "local",
+              "backendFallback": false,
+              "backendLabel": "local analyzer service",
+              "cliBinarySha256": "b1352d32c0d06ba3292a49982c73ce4db5a9ef48784132b3c36862796185d68f",
+              "cliVersion": "0.2.21",
+              "compiledGitCommit": "c6086f73b00368a9cdc4df8c86956dcf72e380e4",
+              "compiledGitDirty": "false",
+              "gitCommit": "aac8bee5c3f5f664802af13bdf4e2237423815b6",
+              "gitDirty": true,
+              "host": {
+                "arch": "x86_64",
+                "os": "windows"
+              },
+              "policyPacks": [],
+              "profile": "pr",
+              "schemaVersion": "jokalala-provenance-1",
+              "stageMs": {
+                "analyzeWall": 3717,
+                "dfg": 0,
+                "diffFilter": 0,
+                "discovery": 121,
+                "gate": 13150,
+                "parse": 1,
+                "pattern": 59,
+                "startup": 2780,
+                "taint": 0
+              }
+            }
+          },
+          "commandLine": "C:\\Users\\joaqu\\jokalala\\cargo-target-c6086f73\\release\\jokalala.exe scan . --backend local --precision high --no-llm --output sarif --output-file C:\\Users\\joaqu\\jokalala\\sprint-p2-wt\\docs\\papers\\confirmatory\\runs\\2026-11-29\\gate-fixtures\\logs\\base-config.sarif --diff-base 05a14d30dcc7023b0d91ea9491c41533ed634cd6",
+          "arguments": [
+            "C:\\Users\\joaqu\\jokalala\\cargo-target-c6086f73\\release\\jokalala.exe",
+            "scan",
+            ".",
+            "--backend",
+            "local",
+            "--precision",
+            "high",
+            "--no-llm",
+            "--output",
+            "sarif",
+            "--output-file",
+            "C:\\Users\\joaqu\\jokalala\\sprint-p2-wt\\docs\\papers\\confirmatory\\runs\\2026-11-29\\gate-fixtures\\logs\\base-config.sarif",
+            "--diff-base",
+            "05a14d30dcc7023b0d91ea9491c41533ed634cd6"
+          ]
+        }
+      ],
+      "originalUriBaseIds": {
+        "%SRCROOT%": {
+          "description": {
+            "text": "Repository root"
+          },
+          "uri": "file:///C:/Users/joaqu/jokalala/sprint-p2-wt/docs/papers/confirmatory/runs/2026-11-29/gate-fixtures/repo/"
+        }
+      },
+      "properties": {
+        "jokalalaProvenance": {
+          "analyzerPackage": "jokalala-cli@0.2.21",
+          "argv": [
+            "C:\\Users\\joaqu\\jokalala\\cargo-target-c6086f73\\release\\jokalala.exe",
+            "scan",
+            ".",
+            "--backend",
+            "local",
+            "--precision",
+            "high",
+            "--no-llm",
+            "--output",
+            "sarif",
+            "--output-file",
+            "C:\\Users\\joaqu\\jokalala\\sprint-p2-wt\\docs\\papers\\confirmatory\\runs\\2026-11-29\\gate-fixtures\\logs\\base-config.sarif",
+            "--diff-base",
+            "05a14d30dcc7023b0d91ea9491c41533ed634cd6"
+          ],
+          "backend": "local",
+          "backendFallback": false,
+          "backendLabel": "local analyzer service",
+          "cliBinarySha256": "b1352d32c0d06ba3292a49982c73ce4db5a9ef48784132b3c36862796185d68f",
+          "cliVersion": "0.2.21",
+          "compiledGitCommit": "c6086f73b00368a9cdc4df8c86956dcf72e380e4",
+          "compiledGitDirty": "false",
+          "gitCommit": "aac8bee5c3f5f664802af13bdf4e2237423815b6",
+          "gitDirty": true,
+          "host": {
+            "arch": "x86_64",
+            "os": "windows"
+          },
+          "policyPacks": [],
+          "profile": "pr",
+          "schemaVersion": "jokalala-provenance-1",
+          "stageMs": {
+            "analyzeWall": 3717,
+            "dfg": 0,
+            "diffFilter": 0,
+            "discovery": 121,
+            "gate": 13150,
+            "parse": 1,
+            "pattern": 59,
+            "startup": 2780,
+            "taint": 0
+          }
+        }
+      }
+    }
+  ]
+}

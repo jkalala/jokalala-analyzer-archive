@@ -1,0 +1,4 @@
+camel-core\src\main\java\org\apache\camel\builder\xml\XPathBuilder.java
+camel-core\src\test\java\org\apache\camel\builder\xml\XPathFeatureTest.java
+components\camel-saxon\src\test\java\org\apache\camel\component\xslt\SaxonXsltDTDTest.java
+components\camel-saxon\src\test\resources\org\apache\camel\language\xpath\XPathLanguageTest.xml

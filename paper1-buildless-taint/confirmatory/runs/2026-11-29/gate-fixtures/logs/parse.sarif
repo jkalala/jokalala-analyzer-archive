@@ -1,0 +1,140 @@
+{
+  "$schema": "https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "Jokalala Security Analyzer",
+          "version": "0.2.21",
+          "informationUri": "https://jokalala.com",
+          "rules": []
+        }
+      },
+      "results": [],
+      "invocations": [
+        {
+          "executionSuccessful": true,
+          "properties": {
+            "jokalalaProvenance": {
+              "analyzerPackage": "jokalala-cli@0.2.21",
+              "argv": [
+                "C:\\Users\\joaqu\\jokalala\\cargo-target-c6086f73\\release\\jokalala.exe",
+                "scan",
+                ".",
+                "--backend",
+                "local",
+                "--precision",
+                "high",
+                "--no-llm",
+                "--fail-on-parse",
+                "--output",
+                "sarif",
+                "--output-file",
+                "C:\\Users\\joaqu\\jokalala\\sprint-p2-wt\\docs\\papers\\confirmatory\\runs\\2026-11-29\\gate-fixtures\\logs\\parse.sarif"
+              ],
+              "backend": "local",
+              "backendFallback": false,
+              "backendLabel": "local analyzer service",
+              "cliBinarySha256": "b1352d32c0d06ba3292a49982c73ce4db5a9ef48784132b3c36862796185d68f",
+              "cliVersion": "0.2.21",
+              "compiledGitCommit": "c6086f73b00368a9cdc4df8c86956dcf72e380e4",
+              "compiledGitDirty": "false",
+              "gitCommit": "c6086f73b00368a9cdc4df8c86956dcf72e380e4",
+              "gitDirty": true,
+              "host": {
+                "arch": "x86_64",
+                "os": "windows"
+              },
+              "policyPacks": [],
+              "profile": "pr",
+              "schemaVersion": "jokalala-provenance-1",
+              "stageMs": {
+                "analyzeWall": 91,
+                "dfg": 0,
+                "diffFilter": 0,
+                "discovery": 2,
+                "gate": 6,
+                "parse": 0,
+                "pattern": 14,
+                "startup": 3858,
+                "taint": 1
+              }
+            }
+          },
+          "commandLine": "C:\\Users\\joaqu\\jokalala\\cargo-target-c6086f73\\release\\jokalala.exe scan . --backend local --precision high --no-llm --fail-on-parse --output sarif --output-file C:\\Users\\joaqu\\jokalala\\sprint-p2-wt\\docs\\papers\\confirmatory\\runs\\2026-11-29\\gate-fixtures\\logs\\parse.sarif",
+          "arguments": [
+            "C:\\Users\\joaqu\\jokalala\\cargo-target-c6086f73\\release\\jokalala.exe",
+            "scan",
+            ".",
+            "--backend",
+            "local",
+            "--precision",
+            "high",
+            "--no-llm",
+            "--fail-on-parse",
+            "--output",
+            "sarif",
+            "--output-file",
+            "C:\\Users\\joaqu\\jokalala\\sprint-p2-wt\\docs\\papers\\confirmatory\\runs\\2026-11-29\\gate-fixtures\\logs\\parse.sarif"
+          ]
+        }
+      ],
+      "originalUriBaseIds": {
+        "%SRCROOT%": {
+          "description": {
+            "text": "Repository root"
+          },
+          "uri": "file:///C:/Users/joaqu/jokalala/sprint-p2-wt/docs/papers/confirmatory/runs/2026-11-29/gate-fixtures/parse/"
+        }
+      },
+      "properties": {
+        "jokalalaProvenance": {
+          "analyzerPackage": "jokalala-cli@0.2.21",
+          "argv": [
+            "C:\\Users\\joaqu\\jokalala\\cargo-target-c6086f73\\release\\jokalala.exe",
+            "scan",
+            ".",
+            "--backend",
+            "local",
+            "--precision",
+            "high",
+            "--no-llm",
+            "--fail-on-parse",
+            "--output",
+            "sarif",
+            "--output-file",
+            "C:\\Users\\joaqu\\jokalala\\sprint-p2-wt\\docs\\papers\\confirmatory\\runs\\2026-11-29\\gate-fixtures\\logs\\parse.sarif"
+          ],
+          "backend": "local",
+          "backendFallback": false,
+          "backendLabel": "local analyzer service",
+          "cliBinarySha256": "b1352d32c0d06ba3292a49982c73ce4db5a9ef48784132b3c36862796185d68f",
+          "cliVersion": "0.2.21",
+          "compiledGitCommit": "c6086f73b00368a9cdc4df8c86956dcf72e380e4",
+          "compiledGitDirty": "false",
+          "gitCommit": "c6086f73b00368a9cdc4df8c86956dcf72e380e4",
+          "gitDirty": true,
+          "host": {
+            "arch": "x86_64",
+            "os": "windows"
+          },
+          "policyPacks": [],
+          "profile": "pr",
+          "schemaVersion": "jokalala-provenance-1",
+          "stageMs": {
+            "analyzeWall": 91,
+            "dfg": 0,
+            "diffFilter": 0,
+            "discovery": 2,
+            "gate": 6,
+            "parse": 0,
+            "pattern": 14,
+            "startup": 3858,
+            "taint": 1
+          }
+        }
+      }
+    }
+  ]
+}

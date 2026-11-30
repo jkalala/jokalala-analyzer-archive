@@ -1,0 +1,7 @@
+✓ SARIF report saved to C:\Users\joaqu\jokalala\sprint-p2-wt\docs\papers\confirmatory\runs\2026-11-30\ablation\juice-shop\a\run.sarif
+
+── Summary ───────────────────────────────────────
+
+  ✗ 82 critical   ✗ 342 high   ⚠ 2473 medium   ● 9 low
+  1445 files scanned, 595 with issues, in 2004.58s
+

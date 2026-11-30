@@ -1,0 +1,555 @@
+{
+  "$schema": "https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "Jokalala Security Analyzer",
+          "version": "0.2.21",
+          "informationUri": "https://jokalala.com",
+          "rules": [
+            {
+              "id": "CWE-613",
+              "name": "Insufficient Session Expiration",
+              "shortDescription": {
+                "text": "Insufficient Session Expiration"
+              },
+              "fullDescription": {
+                "text": "Session or token without proper expiration"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "helpUri": "https://cwe.mitre.org/data/definitions/613.html",
+              "help": {
+                "text": "Set reasonable session expiration times. Use short-lived access tokens with refresh tokens.",
+                "markdown": "**Insufficient Session Expiration**\n\nSession or token without proper expiration\n\nSet reasonable session expiration times. Use short-lived access tokens with refresh tokens."
+              },
+              "properties": {
+                "security-severity": "7.0",
+                "tags": [
+                  "security",
+                  "CWE-613"
+                ]
+              }
+            },
+            {
+              "id": "pack:jokalala.ai-code/ai-hallucinated-package-import",
+              "name": "ai_heuristic",
+              "shortDescription": {
+                "text": "ai_heuristic"
+              },
+              "fullDescription": {
+                "text": "AI heuristic: import 'luxon' is not in package.json dependencies"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "helpUri": "https://cwe.mitre.org/data/definitions/1104.html",
+              "help": {
+                "text": "Verify the package exists and add it to dependencies, or fix the import name",
+                "markdown": "**ai_heuristic**\n\nAI heuristic: import 'luxon' is not in package.json dependencies\n\nVerify the package exists and add it to dependencies, or fix the import name"
+              },
+              "properties": {
+                "security-severity": "5.0",
+                "tags": [
+                  "security",
+                  "CWE-1104"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "pack:jokalala.ai-code/ai-hallucinated-package-import",
+          "level": "warning",
+          "message": {
+            "text": "AI heuristic: import 'luxon' is not in package.json dependencies"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server/src/constants.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 21,
+                  "snippet": {
+                    "text": "luxon"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "a9a7b8a81a6a77cb5742767d0f386eb70a3420c33900c84991ca876d34e92a60",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 45,
+            "detectionSources": [
+              "ai-heuristic"
+            ],
+            "jfp3": {
+              "anchor": "sink-line-text",
+              "evidence": "9df88f8b67b15d923d47bfe10910379bce2850aa93bb66a8917c123644716e6e",
+              "identity": "a441808e2a1fec5052b1fca595b2ed1991155189c22e2d57cbd6fbebeceb5e63",
+              "ruleRevision": "rule-id"
+            }
+          }
+        },
+        {
+          "ruleId": "pack:jokalala.ai-code/ai-hallucinated-package-import",
+          "level": "warning",
+          "message": {
+            "text": "AI heuristic: import 'src' is not in package.json dependencies"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server/src/services/auth.service.spec.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 6,
+                  "startColumn": 52,
+                  "snippet": {
+                    "text": "src/enum.js"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "a8f2d7fc76f21ff5b06170151b0df761694dfa2aacaa59366fe2ae7fe39e5d43",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 45,
+            "detectionSources": [
+              "ai-heuristic"
+            ],
+            "jfp3": {
+              "anchor": "sink-line-text",
+              "evidence": "955916f544fcc23b781902523904abb5a61a793e44e354d9301a641ea9035441",
+              "identity": "27c1f0b6babecc20a4cda186b3b99c08736722001b089ee949ccb1deaf3f65c6",
+              "ruleRevision": "rule-id"
+            }
+          }
+        },
+        {
+          "ruleId": "pack:jokalala.ai-code/ai-hallucinated-package-import",
+          "level": "warning",
+          "message": {
+            "text": "AI heuristic: import 'src' is not in package.json dependencies"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server/src/services/auth.service.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 5,
+                  "startColumn": 85,
+                  "snippet": {
+                    "text": "src/constants.js"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "afb4cc6135f5b518fc7382b4c0dbd741beb0288f9a7380fcfb22b30aa01c588b",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 45,
+            "detectionSources": [
+              "ai-heuristic"
+            ],
+            "jfp3": {
+              "anchor": "sink-line-text",
+              "evidence": "46cb76c1c6c59a6755215240a3ac102f8f74e3c2f7d544a86a8c3a2dd04ed6e0",
+              "identity": "0fa30a0176f84c5801f44841ef447f864bcf6c2a318ce1a605a0a60182c62635",
+              "ruleRevision": "rule-id"
+            }
+          }
+        },
+        {
+          "ruleId": "pack:jokalala.ai-code/ai-hallucinated-package-import",
+          "level": "warning",
+          "message": {
+            "text": "AI heuristic: import 'src' is not in package.json dependencies"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server/src/services/auth.service.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 30,
+                  "startColumn": 102,
+                  "snippet": {
+                    "text": "src/enum.js"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "9d58dfe8856df6d4ad894a3cba2c5c6329832fa195472196d25456e928d28f08",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 45,
+            "detectionSources": [
+              "ai-heuristic"
+            ],
+            "jfp3": {
+              "anchor": "sink-line-text",
+              "evidence": "3832ab512dfaeacf66dedf3b41cc227b5a8a953b14eb9024d32ca8eba505e310",
+              "identity": "ca761ca0ff272a3564d555bd355af00c5bd68022e7ea9649e09169ab16ff6782",
+              "ruleRevision": "rule-id"
+            }
+          }
+        },
+        {
+          "ruleId": "CWE-613",
+          "level": "error",
+          "message": {
+            "text": "Session or token without proper expiration"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server/test/medium/specs/services/auth.service.spec.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 170,
+                  "startColumn": 40,
+                  "snippet": {
+                    "text": "Session({ userId: user.id })"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "6aaa3036d5ea484dd585961c14c2f3a89bf4f11070e69333e6b61f501aacf2b2",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 74,
+            "detectionSources": [
+              "pattern"
+            ],
+            "jfp3": {
+              "anchor": "sink-line-text",
+              "evidence": "e1d0b697e4bf95ec267af9e6b17daf0fb7020cf624c790740b365a9d4cec2684",
+              "identity": "ad3caf7ea46aa203ded2890b5ff23abd4c181fe36e118ed625a1059c8d790c17",
+              "ruleRevision": "rule-id"
+            }
+          }
+        },
+        {
+          "ruleId": "CWE-613",
+          "level": "warning",
+          "message": {
+            "text": "Session or token without proper expiration"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server/test/medium/specs/services/auth.service.spec.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 183,
+                  "startColumn": 40,
+                  "snippet": {
+                    "text": "Session({ userId: user.id })"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "6aaa3036d5ea484dd585961c14c2f3a89bf4f11070e69333e6b61f501aacf2b2",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 42,
+            "detectionSources": [
+              "pattern"
+            ],
+            "jfp3": {
+              "anchor": "sink-line-text",
+              "evidence": "e1d0b697e4bf95ec267af9e6b17daf0fb7020cf624c790740b365a9d4cec2684",
+              "identity": "ad3caf7ea46aa203ded2890b5ff23abd4c181fe36e118ed625a1059c8d790c17",
+              "ruleRevision": "rule-id"
+            }
+          }
+        },
+        {
+          "ruleId": "CWE-613",
+          "level": "warning",
+          "message": {
+            "text": "Session or token without proper expiration"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server/test/medium/specs/services/auth.service.spec.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 195,
+                  "startColumn": 40,
+                  "snippet": {
+                    "text": "Session({ userId: user.id })"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "6aaa3036d5ea484dd585961c14c2f3a89bf4f11070e69333e6b61f501aacf2b2",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 42,
+            "detectionSources": [
+              "pattern"
+            ],
+            "jfp3": {
+              "anchor": "sink-line-text",
+              "evidence": "e1d0b697e4bf95ec267af9e6b17daf0fb7020cf624c790740b365a9d4cec2684",
+              "identity": "ad3caf7ea46aa203ded2890b5ff23abd4c181fe36e118ed625a1059c8d790c17",
+              "ruleRevision": "rule-id"
+            }
+          }
+        },
+        {
+          "ruleId": "pack:jokalala.ai-code/ai-hallucinated-package-import",
+          "level": "warning",
+          "message": {
+            "text": "AI heuristic: import '@nestjs/common' is not in package.json dependencies"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server/test/medium/specs/services/auth.service.spec.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 55,
+                  "snippet": {
+                    "text": "@nestjs/common"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "9a2a0f301b36ed2b573dfed162dcec4eb52b180a63bdf529dc8f4d6f4bf370a1",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 45,
+            "detectionSources": [
+              "ai-heuristic"
+            ],
+            "jfp3": {
+              "anchor": "sink-line-text",
+              "evidence": "34dd5b6af1329fd3a3b287660a842d9475b35e1c0e1db0041905e87c200461f0",
+              "identity": "3c099008f352f04eb34f7f44640049d4e7512221fcebefbc2be56fda5394bb90",
+              "ruleRevision": "rule-id"
+            }
+          }
+        },
+        {
+          "ruleId": "pack:jokalala.ai-code/ai-hallucinated-package-import",
+          "level": "warning",
+          "message": {
+            "text": "AI heuristic: import 'src' is not in package.json dependencies"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server/test/medium/specs/services/auth.service.spec.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 6,
+                  "startColumn": 36,
+                  "snippet": {
+                    "text": "src/repositories/auth-challenge.repository.js"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "1eda87a9ca4a8f1a75a9e5f26b3fa98390dce0fff3897cc44aa36753ff191ed8",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 45,
+            "detectionSources": [
+              "ai-heuristic"
+            ],
+            "jfp3": {
+              "anchor": "sink-line-text",
+              "evidence": "c024174619fa5f7c812ec20bb6946f5e28033f47c237f0072aaaf56c86059697",
+              "identity": "1505169c8f4ce2e4440a6e0a664f40b27fd5f9f0cb4031cd2d45627a26433bb6",
+              "ruleRevision": "rule-id"
+            }
+          }
+        }
+      ],
+      "invocations": [
+        {
+          "executionSuccessful": true,
+          "properties": {
+            "jokalalaProvenance": {
+              "analyzerPackage": "jokalala-cli@0.2.21",
+              "argv": [
+                "C:\\Users\\joaqu\\jokalala\\cargo-target-c6086f73\\release\\jokalala.exe",
+                "scan",
+                ".",
+                "--backend",
+                "local",
+                "--no-llm",
+                "--output",
+                "sarif",
+                "--output-file",
+                "C:\\Users\\joaqu\\jokalala\\sprint-p2-wt\\docs\\papers\\confirmatory\\runs\\2026-11-29\\immich\\trace-aware\\run.sarif",
+                "--diff-base",
+                "2330bca77f9abe1ee70faca5f2a0d13bbba3c58a",
+                "--diff-report",
+                "trace"
+              ],
+              "backend": "local",
+              "backendFallback": false,
+              "backendLabel": "local analyzer service",
+              "cliBinarySha256": "b1352d32c0d06ba3292a49982c73ce4db5a9ef48784132b3c36862796185d68f",
+              "cliVersion": "0.2.21",
+              "compiledGitCommit": "c6086f73b00368a9cdc4df8c86956dcf72e380e4",
+              "compiledGitDirty": "false",
+              "gitCommit": "eb97880e569b7f614261efa62e2512a0bac50d71",
+              "gitDirty": false,
+              "host": {
+                "arch": "x86_64",
+                "os": "windows"
+              },
+              "policyPacks": [],
+              "profile": null,
+              "schemaVersion": "jokalala-provenance-1",
+              "stageMs": {
+                "analyzeWall": 1906534,
+                "dfg": 5269,
+                "diffFilter": 91,
+                "discovery": 17569,
+                "gate": 549986,
+                "parse": 6520,
+                "pattern": 1662826,
+                "startup": 2772,
+                "taint": 31006
+              }
+            }
+          },
+          "commandLine": "C:\\Users\\joaqu\\jokalala\\cargo-target-c6086f73\\release\\jokalala.exe scan . --backend local --no-llm --output sarif --output-file C:\\Users\\joaqu\\jokalala\\sprint-p2-wt\\docs\\papers\\confirmatory\\runs\\2026-11-29\\immich\\trace-aware\\run.sarif --diff-base 2330bca77f9abe1ee70faca5f2a0d13bbba3c58a --diff-report trace",
+          "arguments": [
+            "C:\\Users\\joaqu\\jokalala\\cargo-target-c6086f73\\release\\jokalala.exe",
+            "scan",
+            ".",
+            "--backend",
+            "local",
+            "--no-llm",
+            "--output",
+            "sarif",
+            "--output-file",
+            "C:\\Users\\joaqu\\jokalala\\sprint-p2-wt\\docs\\papers\\confirmatory\\runs\\2026-11-29\\immich\\trace-aware\\run.sarif",
+            "--diff-base",
+            "2330bca77f9abe1ee70faca5f2a0d13bbba3c58a",
+            "--diff-report",
+            "trace"
+          ]
+        }
+      ],
+      "originalUriBaseIds": {
+        "%SRCROOT%": {
+          "description": {
+            "text": "Repository root"
+          },
+          "uri": "file:///C:/Users/joaqu/jokalala/sprint-p2-wt/benchmarks/engine-comparison/checkouts/immich/"
+        }
+      },
+      "properties": {
+        "jokalalaProvenance": {
+          "analyzerPackage": "jokalala-cli@0.2.21",
+          "argv": [
+            "C:\\Users\\joaqu\\jokalala\\cargo-target-c6086f73\\release\\jokalala.exe",
+            "scan",
+            ".",
+            "--backend",
+            "local",
+            "--no-llm",
+            "--output",
+            "sarif",
+            "--output-file",
+            "C:\\Users\\joaqu\\jokalala\\sprint-p2-wt\\docs\\papers\\confirmatory\\runs\\2026-11-29\\immich\\trace-aware\\run.sarif",
+            "--diff-base",
+            "2330bca77f9abe1ee70faca5f2a0d13bbba3c58a",
+            "--diff-report",
+            "trace"
+          ],
+          "backend": "local",
+          "backendFallback": false,
+          "backendLabel": "local analyzer service",
+          "cliBinarySha256": "b1352d32c0d06ba3292a49982c73ce4db5a9ef48784132b3c36862796185d68f",
+          "cliVersion": "0.2.21",
+          "compiledGitCommit": "c6086f73b00368a9cdc4df8c86956dcf72e380e4",
+          "compiledGitDirty": "false",
+          "gitCommit": "eb97880e569b7f614261efa62e2512a0bac50d71",
+          "gitDirty": false,
+          "host": {
+            "arch": "x86_64",
+            "os": "windows"
+          },
+          "policyPacks": [],
+          "profile": null,
+          "schemaVersion": "jokalala-provenance-1",
+          "stageMs": {
+            "analyzeWall": 1906534,
+            "dfg": 5269,
+            "diffFilter": 91,
+            "discovery": 17569,
+            "gate": 549986,
+            "parse": 6520,
+            "pattern": 1662826,
+            "startup": 2772,
+            "taint": 31006
+          }
+        }
+      }
+    }
+  ]
+}

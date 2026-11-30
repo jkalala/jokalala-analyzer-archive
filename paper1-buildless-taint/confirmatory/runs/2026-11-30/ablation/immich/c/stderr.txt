@@ -1,0 +1,8 @@
+Skipped 123 prose file(s); taint analysis does not run on Markdown
+Scanning 3595 files…
+STAGE_MS startup=1507 discovery=1619 analyze_wall=2567553 parse=6716 dfg=6573 taint=31072 pattern=1401859 gate=33677 diff=0 sarif=4658
+✗ error: 336 blocking issue(s) — 77 critical, 259 high
+  └─ hint: run `jokalala fix` to apply fixes interactively
+✗ error: Found 336 security issue(s) at or above severity `high`
+  └─ hint: fix blockers: jokalala fix --auto --min-confidence 80
+  └─ hint: or lower the gate: --fail-on high

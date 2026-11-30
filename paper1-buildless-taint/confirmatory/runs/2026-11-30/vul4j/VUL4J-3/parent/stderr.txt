@@ -1,0 +1,7 @@
+Scanning 2 files…
+STAGE_MS startup=1535 discovery=10 analyze_wall=4343 parse=101 dfg=55 taint=106 pattern=2814 gate=13 diff=0 sarif=13
+✗ error: 4 blocking issue(s) — 0 critical, 4 high
+  └─ hint: run `jokalala fix` to apply fixes interactively
+✗ error: Found 4 security issue(s) at or above severity `high`
+  └─ hint: fix blockers: jokalala fix --auto --min-confidence 80
+  └─ hint: or lower the gate: --fail-on high

@@ -1,0 +1,6 @@
+Skipped 123 prose file(s); taint analysis does not run on Markdown
+Scanning 15 files…
+STAGE_MS startup=1098 discovery=31543 analyze_wall=22117 parse=393 dfg=389 taint=1444 pattern=18758 gate=2198 diff=3 sarif=14
+✗ error: Incomplete coverage: 1 file(s) were not fully analyzed
+  open-api/immich-openapi-specs.json: file exceeds the 512KB upload limit and was not sent
+✗ error: failing closed on incomplete coverage (1 file(s)). Pass --allow-incomplete-coverage to keep exit 0.

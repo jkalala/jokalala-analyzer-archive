@@ -1,0 +1,3 @@
+src\main\java\org\apache\commons\imaging\formats\jpeg\decoder\JpegDecoder.java
+src\test\java\org\apache\commons\imaging\formats\jpeg\decoder\JpegDecoderTest.java
+src\test\resources\IMAGING-220\timeout-48eb4251935b4ca8b26d1859ea525c1b42ae0c78

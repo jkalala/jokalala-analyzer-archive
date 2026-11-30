@@ -1,0 +1,22 @@
+Skipped 1 prose file(s); taint analysis does not run on Markdown
+Scanning 142 files…
+STAGE_MS startup=1121 discovery=529 analyze_wall=99469 parse=337 dfg=168 taint=1319 pattern=36824 gate=21352 diff=4 sarif=11
+✗ error: Incomplete coverage: 17 file(s) were not fully analyzed
+  .gradle/9.5.1/checksums/checksums.lock: Failed to read file: stream did not contain valid UTF-8
+  .gradle/9.5.1/checksums/md5-checksums.bin: Failed to read file: stream did not contain valid UTF-8
+  .gradle/9.5.1/checksums/sha1-checksums.bin: Failed to read file: stream did not contain valid UTF-8
+  .gradle/9.5.1/executionHistory/executionHistory.lock: Failed to read file: stream did not contain valid UTF-8
+  .gradle/9.5.1/fileHashes/fileHashes.bin: Failed to read file: stream did not contain valid UTF-8
+  .gradle/buildOutputCleanup/buildOutputCleanup.lock: Failed to read file: stream did not contain valid UTF-8
+  gradle/wrapper/gradle-wrapper.jar: Failed to read file: stream did not contain valid UTF-8
+  src/main/resources/static/resources/fonts/montserrat-webfont.eot: Failed to read file: stream did not contain valid UTF-8
+  src/main/resources/static/resources/fonts/montserrat-webfont.ttf: Failed to read file: stream did not contain valid UTF-8
+  src/main/resources/static/resources/fonts/montserrat-webfont.woff: Failed to read file: stream did not contain valid UTF-8
+  src/main/resources/static/resources/fonts/varela_round-webfont.eot: Failed to read file: stream did not contain valid UTF-8
+  src/main/resources/static/resources/fonts/varela_round-webfont.ttf: Failed to read file: stream did not contain valid UTF-8
+  src/main/resources/static/resources/fonts/varela_round-webfont.woff: Failed to read file: stream did not contain valid UTF-8
+  src/main/resources/static/resources/images/favicon.png: Failed to read file: stream did not contain valid UTF-8
+  src/main/resources/static/resources/images/pets.png: Failed to read file: stream did not contain valid UTF-8
+  src/main/resources/static/resources/images/spring-logo-dataflow-mobile.png: Failed to read file: stream did not contain valid UTF-8
+  src/main/resources/static/resources/images/spring-logo-dataflow.png: Failed to read file: stream did not contain valid UTF-8
+✗ error: failing closed on incomplete coverage (17 file(s)). Pass --allow-incomplete-coverage to keep exit 0.

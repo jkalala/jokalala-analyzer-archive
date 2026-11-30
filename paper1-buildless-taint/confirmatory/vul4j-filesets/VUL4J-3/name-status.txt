@@ -1,0 +1,2 @@
+M	camel-core/src/main/java/org/apache/camel/converter/jaxp/XmlConverter.java
+M	camel-core/src/test/java/org/apache/camel/component/xslt/XsltDTDTest.java

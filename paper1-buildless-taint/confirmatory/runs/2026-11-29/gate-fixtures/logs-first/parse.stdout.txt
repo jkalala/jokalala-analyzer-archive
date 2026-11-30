@@ -1,0 +1,8 @@
+✓ SARIF report saved to C:\Users\joaqu\jokalala\sprint-p2-wt\docs\papers\confirmatory\runs\2026-11-29\gate-fixtures\logs\parse.sarif
+
+── Summary ───────────────────────────────────────
+
+  ✗ 0 critical   ✗ 0 high   ⚠ 0 medium   ● 0 low
+  1 files scanned, 0 with issues, in 2.98s
+
+✓ no security issues found — clean scan

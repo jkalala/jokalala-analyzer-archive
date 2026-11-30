@@ -1,0 +1,10 @@
+binary=C:\Users\joaqu\jokalala\cargo-target-c6086f73\release\jokalala.exe
+sha256=B1352D32C0D06BA3292A49982C73CE4DB5A9EF48784132B3C36862796185D68F
+compiledGitCommit=c6086f73b00368a9cdc4df8c86956dcf72e380e4
+corpus=webgoat
+corpusHead=4e98f1cbbf896fdd06edcc9930515ebe0ade7c69
+diffBase=405f43b6f3c1796aed39328d95a4fb1683c831d5
+mode=sink-only
+cwd=C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat
+argv=scan . --backend local --no-llm --output sarif --output-file C:\Users\joaqu\jokalala\sprint-p2-wt\docs\papers\confirmatory\runs\2026-11-29\webgoat\sink-only\run.sarif --diff-base 405f43b6f3c1796aed39328d95a4fb1683c831d5 --diff-report sink
+started_utc=2026-11-29T21:43:09.792Z

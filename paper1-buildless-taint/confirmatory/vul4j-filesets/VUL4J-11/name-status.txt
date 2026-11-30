@@ -1,0 +1,4 @@
+M	src/changes/changes.xml
+M	src/main/java/org/apache/commons/fileupload/FileUploadBase.java
+M	src/main/java/org/apache/commons/fileupload/MultipartStream.java
+M	src/test/java/org/apache/commons/fileupload/MultipartStreamTest.java

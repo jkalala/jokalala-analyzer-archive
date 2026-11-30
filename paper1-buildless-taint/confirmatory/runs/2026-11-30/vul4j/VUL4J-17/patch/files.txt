@@ -1,0 +1,2 @@
+httpclient\src\main\java\org\apache\http\client\utils\URIBuilder.java
+httpclient\src\test\java\org\apache\http\client\utils\TestURIBuilder.java

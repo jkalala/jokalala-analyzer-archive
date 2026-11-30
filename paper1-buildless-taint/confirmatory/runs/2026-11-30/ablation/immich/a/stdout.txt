@@ -1,0 +1,7 @@
+✓ SARIF report saved to C:\Users\joaqu\jokalala\sprint-p2-wt\docs\papers\confirmatory\runs\2026-11-30\ablation\immich\a\run.sarif
+
+── Summary ───────────────────────────────────────
+
+  ✗ 74 critical   ✗ 239 high   ⚠ 7628 medium   ● 62 low
+  3595 files scanned, 1365 with issues, in 1966.32s
+

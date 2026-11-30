@@ -1,0 +1,1 @@
+no scanned paths intersect the diff vs `266448aba68cd8ba5915f526a128da4fa7bc3f9f` (1 files changed in git).
