@@ -27,6 +27,12 @@ pnpm exec tsx benchmarks/paper3-legacy-migration/scripts/rebuild-manuscript-tabl
 
 The script reads the JSON only. It does not call a model.
 
+## Archive
+
+Zenodo record for this study, deposited as `v1.18.0-paper3`: https://doi.org/10.5281/zenodo.24732973
+
+The concept DOI https://doi.org/10.5281/zenodo.24644980 points at the latest version of the archive that holds this directory.
+
 ## License
 
 The text, scripts, and synthetic programs in this archive are released under [CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/).
