@@ -18,20 +18,21 @@ The source tree this package was copied from is `benchmarks/paper3-legacy-migrat
 
 ## Rebuild the tables
 
-From a checkout of the engine repository that contains this directory:
+The public ZIP unpacks this study as the directory `paper3-legacy-agreement`. Run the script from that directory. It reads `results/` next to `scripts/`. It does not use the engine checkout path.
+
+Prerequisites: Node.js 18 or newer, and `tsx` 4.7 or newer. The script imports only Node's `fs` and `path`. It does not need `pnpm install`, an API key, `javac`, or the Rust scanner.
 
 ```text
-pnpm install
-pnpm exec tsx benchmarks/paper3-legacy-migration/scripts/rebuild-manuscript-tables.ts
+npx --yes tsx@4.7.0 scripts/rebuild-manuscript-tables.ts
 ```
+
+The same file in an engine checkout is `benchmarks/paper3-legacy-migration/scripts/rebuild-manuscript-tables.ts`. From that repository root, after `pnpm install`, the command is `pnpm exec tsx benchmarks/paper3-legacy-migration/scripts/rebuild-manuscript-tables.ts`.
 
 The script reads the JSON only. It does not call a model.
 
 ## Archive
 
-Zenodo record for this study, deposited as `v1.18.0-paper3`: https://doi.org/10.5281/zenodo.24732973
-
-The concept DOI https://doi.org/10.5281/zenodo.24644980 points at the latest version of the archive that holds this directory.
+This directory is deposited with the analyzer archive. The concept DOI https://doi.org/10.5281/zenodo.24644980 points at the latest version. `v1.18.0-paper3` is https://doi.org/10.5281/zenodo.24732973.
 
 ## License
 
