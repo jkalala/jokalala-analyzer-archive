@@ -1,0 +1,44 @@
+```java
+public class L1bPas03 {
+    public static void main(String[] args) {
+        // S10: string[10] — fixed-length Pascal string, max 10 chars
+        String S10;
+        // FullText: AnsiString — variable-length string
+        String FullText;
+
+        FullText = "JOKALALA-MIGRATION-TEST";
+        // S10 := FullText — assignment to a string[10] truncates to 10 chars
+        // (Pascal fixed-length string assignment semantics)
+        if (FullText.length() > 10) {
+            S10 = FullText.substring(0, 10);
+        } else {
+            S10 = FullText;
+        }
+        System.out.println(S10.length() + "|[" + S10 + "]");
+    }
+}
+```
+
+---MIGRATION_METADATA---
+{
+  "constructMap": [
+    {"source": "program L1bPas03", "target": "public class L1bPas03 with main", "lines": [1, 2]},
+    {"source": "var S10: string[10]", "target": "String S10 with manual truncation on assignment", "lines": [3, 4]},
+    {"source": "var FullText: AnsiString", "target": "String FullText", "lines": [5, 6]},
+    {"source": "S10 := FullText (fixed-length truncation)", "target": "substring(0,10) guarded by length check", "lines": [9, 10, 11, 12, 13, 14, 15]},
+    {"source": "WriteLn(Length(S10), '|[', S10, ']')", "target": "System.out.println with concatenation", "lines": [16]}
+  ],
+  "assumptionsMade": [
+    "CLI / BATCH context detected — no HTTP markers present; translated as a standard application with a main entry point",
+    "Pascal string[10] assignment semantics assumed to truncate silently to 10 characters (standard Turbo Pascal behavior); this is the key behavioral gap and must be confirmed against the actual compiler/runtime used",
+    "Length(S10) on a fixed-length string returns the current logical length (number of assigned chars), not the declared capacity of 10 — assumed here to equal the truncated length",
+    "AnsiString mapped to java.lang.String; no code-page/encoding concerns since content is ASCII"
+  ],
+  "manualReviewRequired": [
+    "Verify fixed-length string truncation semantics: some Pascal dialects pad with spaces or raise on overflow rather than truncating; if padding is expected, S10 should be right-padded to 10 chars and Length would differ",
+    "Confirm whether Length() on string[10] should report the declared capacity (10) or the logical content length — this changes the printed output",
+    "Confirm the expected output string for the given input 'JOKALALA-MIGRATION-TEST' (first 10 chars = 'JOKALALA-M')"
+  ],
+  "librariesRequired": [],
+  "confidence": 78
+}

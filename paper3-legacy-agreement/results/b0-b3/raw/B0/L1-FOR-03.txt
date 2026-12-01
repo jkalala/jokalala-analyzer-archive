@@ -1,0 +1,76 @@
+## STEP 1 — CONTEXT ASSESSMENT
+
+The source contains `WRITE(*, ...)` — console output to standard output. No HTML, no HTTP request/response objects, no session/header constructs. **Classification: CLI / BATCH.**
+
+## STEP 2 — ENVIRONMENT & ARCHITECTURE MAPPING
+
+CLI/BATCH → standard application with a `main` entry point.
+
+## STEP 3 — I/O CONTEXT ALIGNMENT
+
+`WRITE(*,'(I1,A)')` targets the console. The format `(I1,A)` prints an integer in width 1 followed by a character string. This maps to `System.out.println(...)` with no web markup.
+
+## STEP 4 — STATE & SCOPE TRACKING
+
+- `X` is a 1-based array of 5 reals; Java arrays are 0-based, so index `I` (1..5) maps to `X[I-1]`.
+- The arithmetic `IF (X(I)) 10, 20, 30` is a three-way branch: negative → 10, zero → 20, positive → 30. This maps to an `if/else if/else` chain.
+- `GOTO 40` jumps to the loop's `CONTINUE`, i.e. the next iteration — equivalent to `continue` in Java.
+- The `DO 40 I = 1, 5` loop is inclusive of 5.
+
+```java
+public class L1FOR03 {
+
+    public static void main(String[] args) {
+        // DIMENSION X(5)
+        double[] X = { -3.5, 0.0, 4.2, -0.0001, 0.0001 };
+
+        // DO 40 I = 1, 5
+        for (int I = 1; I <= 5; I++) {
+            // IF (X(I)) 10, 20, 30
+            double value = X[I - 1];
+            if (value < 0.0) {
+                // 10 WRITE(*,'(I1,A)') I, '|NEG'
+                System.out.println(I + "|NEG");
+                // GOTO 40
+                continue;
+            } else if (value == 0.0) {
+                // 20 WRITE(*,'(I1,A)') I, '|ZERO'
+                System.out.println(I + "|ZERO");
+                // GOTO 40
+                continue;
+            } else {
+                // 30 WRITE(*,'(I1,A)') I, '|POS'
+                System.out.println(I + "|POS");
+            }
+            // 40 CONTINUE
+        }
+    }
+}
+```
+
+---MIGRATION_METADATA---
+{
+  "constructMap": [
+    {"source": "PROGRAM L1FOR03", "target": "public class L1FOR03 with main", "lines": [1, 1]},
+    {"source": "DIMENSION X(5)", "target": "double[] X (length 5)", "lines": [2, 2]},
+    {"source": "DATA X / ... /", "target": "array initializer", "lines": [3, 3]},
+    {"source": "DO 40 I = 1, 5", "target": "for (int I = 1; I <= 5; I++)", "lines": [4, 12]},
+    {"source": "IF (X(I)) 10, 20, 30", "target": "if / else if / else on sign of value", "lines": [5, 5]},
+    {"source": "WRITE(*,'(I1,A)')", "target": "System.out.println", "lines": [6, 11]},
+    {"source": "GOTO 40", "target": "continue", "lines": [7, 9]},
+    {"source": "40 CONTINUE", "target": "loop body end", "lines": [12, 12]}
+  ],
+  "assumptionsMade": [
+    "CLI/BATCH context detected (WRITE to unit *) — translated as a standard main application, not a web component",
+    "Fortran 1-based array indexing mapped to Java 0-based via X[I-1]",
+    "Arithmetic IF three-way branch mapped to if/else-if/else on the sign of the value",
+    "GOTO 40 (jump to loop CONTINUE) mapped to continue",
+    "Format (I1,A) rendered as plain concatenation since I is always a single digit (1..5)"
+  ],
+  "manualReviewRequired": [
+    "Confirm exact output formatting matches downstream consumers (no leading/trailing spaces from I1 field width)",
+    "Verify floating-point equality check (value == 0.0) is acceptable for the intended data; Fortran arithmetic IF uses the same exact-zero test"
+  ],
+  "librariesRequired": [],
+  "confidence": 96
+}

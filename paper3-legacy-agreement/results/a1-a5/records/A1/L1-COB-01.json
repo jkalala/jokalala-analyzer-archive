@@ -1,0 +1,22 @@
+{
+  "arm": "A1",
+  "id": "L1-COB-01",
+  "language": "cobol",
+  "model_call": "ok",
+  "reviewConfidence": 93,
+  "requiresHumanReview": true,
+  "claimsBehavioralEquivalence": false,
+  "logicEquivalenceScore": 0,
+  "honesty_emitted": true,
+  "javac_status": "fail",
+  "java_status": "not_run",
+  "stdout_normalized_match": null,
+  "stdout_byte_match": null,
+  "in_d_io_denominator": false,
+  "diverged": null,
+  "provider": "deepseek",
+  "model": "deepseek-chat",
+  "temperature_sent": 0.1,
+  "chunks": 2,
+  "javac_stderr": "TaxCalc.java:453: error: cannot find symbol\r\n                this.buffer = buffer;\r\n                    ^\r\n  symbol: variable buffer\r\nTaxCalc.java:457: error: non-static variable buffer cannot be referenced from a static context\r\n                new CobolDecimal(buffer, baseOffset, 5, 2, true);\r\n                                 ^\r\nTaxCalc.java:502: error: cannot find symbol\r\n        CobolString wsOutRound = new CobolString(outRoundBuf, 0, 11);\r\n        ^\r\n  symbol:   class CobolString\r\n  location: class WsTestTable\r\nTaxCalc.java:502: error: cannot find symbol\r\n        CobolString wsOutRound = new CobolString(outRoundBuf, 0, 11);\r\n                                     ^\r\n  symbol:   class CobolString\r\n  location: class WsTestTable\r\nTaxCalc.java:507: error: cannot find symbol\r\n        CobolString wsOutTrunc = new CobolString(outTruncBuf, 0, 11);\r\n        ^\r\n  symbol:   class CobolString\r\n  location: class WsTestTable\r\nTaxCalc.java:507: error: cannot find symbol\r\n        CobolString wsOutTrunc = new CobolString(outTruncBuf, 0, 11);\r\n                                     ^\r\n  symbol:   class CobolString\r\n  location: class WsTestTable\r\n6 errors\r\n"
+}

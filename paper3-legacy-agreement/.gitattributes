@@ -1,0 +1,9 @@
+*.cbl text eol=lf
+*.cpy text eol=lf
+*.f text eol=lf
+*.pas text eol=lf
+*.bas text eol=lf
+*.sh text eol=lf
+*.md text eol=lf
+*.txt text eol=lf
+**/golden_stdout/*.stdout.txt -text

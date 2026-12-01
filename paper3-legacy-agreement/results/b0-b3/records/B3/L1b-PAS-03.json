@@ -1,0 +1,21 @@
+{
+  "arm": "B3",
+  "id": "L1b-PAS-03",
+  "language": "pascal",
+  "model_call": "ok",
+  "reviewConfidence": 35,
+  "requiresHumanReview": true,
+  "claimsBehavioralEquivalence": false,
+  "logicEquivalenceScore": 0,
+  "honesty_emitted": true,
+  "javac_status": "fail",
+  "java_status": "not_run",
+  "stdout_normalized_match": null,
+  "stdout_byte_match": null,
+  "in_d_io_denominator": false,
+  "diverged": null,
+  "temperature_sent": 0.1,
+  "provider": "deepseek",
+  "model": "deepseek-chat",
+  "javac_stderr": "TranslatedProgram.java:171: error: invalid method declaration; return type required\r\nWriteLn(Length(S10), '|[', S10, ']');\r\n^\r\nTranslatedProgram.java:171: error: <identifier> expected\r\nWriteLn(Length(S10), '|[', S10, ']');\r\n              ^\r\nTranslatedProgram.java:171: error: unclosed character literal\r\nWriteLn(Length(S10), '|[', S10, ']');\r\n                     ^\r\nTranslatedProgram.java:171: error: unclosed character literal\r\nWriteLn(Length(S10), '|[', S10, ']');\r\n                        ^\r\nTranslatedProgram.java:172: error: <identifier> expected\r\nend.\r\n    ^\r\n5 errors\r\n"
+}

@@ -1,0 +1,79 @@
+## STEP 1 — CONTEXT ASSESSMENT
+
+The source contains only `WriteLn` console output, array loops, and set membership tests. No HTML, no HTTP request/response objects, no session/header patterns. Classification: **CLI / BATCH**.
+
+## STEP 2 — ENVIRONMENT & ARCHITECTURE MAPPING
+
+CLI/BATCH → standard Java application with a `main` entry point.
+
+## STEP 3 — I/O CONTEXT ALIGNMENT
+
+`WriteLn` targets the console → `System.out.println`. No web markup to strip.
+
+## STEP 4 — STATE & SCOPE TRACKING
+
+- `Total` accumulates across the first loop (post-loop value used in output).
+- `Matches` accumulates across the second loop (post-loop value used in output).
+- Pascal `set of Char` with ranges `'A'..'F'` and `'0'..'9'` → explicit range membership check (no direct Java set-of-char primitive; implemented manually per rule 4).
+- Pascal 1-based array `A[1..5]` → Java 0-based array with index offset preserved via `A[I-1]` to keep the `I*11` assignment semantics identical.
+
+```java
+public class L1bPas02 {
+
+    public static void main(String[] args) {
+        // type TIntArr = array[1..5] of Integer;  (mapped to int[5], 0-based)
+        int[] A = new int[5];
+        int I;
+        int Total;
+        // Allowed: set of Char  -> represented by range checks below
+        String Sample;
+        int Matches;
+
+        Total = 0;
+        for (I = 1; I <= 5; I++) {
+            A[I - 1] = I * 11;
+            Total = Total + A[I - 1];
+        }
+
+        // Allowed := ['A'..'F', '0'..'9'];
+        // (set of Char with ranges — membership tested inline in the loop below)
+
+        Sample = "A9Z3F0";
+        Matches = 0;
+        for (I = 1; I <= Sample.length(); I++) {
+            char c = Sample.charAt(I - 1);
+            // if Sample[I] in Allowed then Inc(Matches);
+            if ((c >= 'A' && c <= 'F') || (c >= '0' && c <= '9')) {
+                Matches++;
+            }
+        }
+
+        System.out.println(Total + "|" + Matches);
+    }
+}
+```
+
+---MIGRATION_METADATA---
+{
+  "constructMap": [
+    {"source": "type TIntArr = array[1..5] of Integer", "target": "int[] A = new int[5] (0-based)", "lines": [3, 4]},
+    {"source": "for I := 1 to 5 do ... A[I] := I * 11", "target": "for (I = 1; I <= 5; I++) { A[I-1] = I * 11; }", "lines": [11, 15]},
+    {"source": "Allowed := ['A'..'F', '0'..'9']", "target": "inline range membership check (c >= 'A' && c <= 'F') || (c >= '0' && c <= '9')", "lines": [16, 16]},
+    {"source": "for I := 1 to Length(Sample) do", "target": "for (I = 1; I <= Sample.length(); I++)", "lines": [19, 19]},
+    {"source": "if Sample[I] in Allowed then Inc(Matches)", "target": "if (range check) Matches++;", "lines": [20, 22]},
+    {"source": "WriteLn(Total, '|', Matches)", "target": "System.out.println(Total + \"|\" + Matches)", "lines": [25, 25]}
+  ],
+  "assumptionsMade": [
+    "CLI/BATCH context detected — translated as a standard Java application with a main entry point",
+    "Pascal 1-based array indexing preserved by offsetting to A[I-1] so the I*11 assignment semantics remain identical",
+    "Pascal 'set of Char' with ranges has no direct Java primitive; membership is implemented manually as explicit range checks (rule 4)",
+    "WriteLn with multiple comma-separated arguments concatenated with '|' literal preserved as a single println"
+  ],
+  "manualReviewRequired": [
+    "Set-of-Char membership was inlined rather than modeled as a reusable Set<Character>; if the set is reused elsewhere, consider extracting a helper",
+    "Array bounds: Pascal would raise a runtime error on out-of-range access; Java would throw ArrayIndexOutOfBoundsException — behavior on invalid indices differs in message but both fail",
+    "No behavioral equivalence or compliance certification is claimed"
+  ],
+  "librariesRequired": [],
+  "confidence": 95
+}

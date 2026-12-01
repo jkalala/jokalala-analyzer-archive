@@ -1,0 +1,74 @@
+### Section A: Runtime Helper Classes
+
+Not needed. The program uses only `REAL` (→ `float`/`double`) and `INTEGER`, plus formatted `WRITE`. No complex numbers, no fixed-width `CHARACTER` fields requiring a wrapper.
+
+---
+
+### Section B: Translated Program
+
+```java
+public class L1FOR03 {
+
+    public static void main(String[] args) {
+        // DIMENSION X(5) / DATA X / -3.5, 0.0, 4.2, -0.0001, 0.0001 /
+        // Fortran REAL -> Java float (see Section C for precision note).
+        float[] x = { -3.5f, 0.0f, 4.2f, -0.0001f, 0.0001f };
+
+        // DO 40 I = 1, 5  ->  for (i = 1; i <= 5; i++)
+        for (int i = 1; i <= 5; i++) {
+            // Arithmetic IF: IF (X(I)) 10, 20, 30
+            //   < 0 -> label 10 (NEG)
+            //   == 0 -> label 20 (ZERO)
+            //   > 0 -> label 30 (POS)
+            float v = x[i - 1]; // Fortran 1-based index -> Java 0-based
+            if (v < 0.0f) {
+                // label 10
+                // WRITE(*,'(I1,A)') I, '|NEG'
+                System.out.println(i + "|NEG");
+                // GOTO 40 -> continue to next iteration
+            } else if (v == 0.0f) {
+                // label 20
+                System.out.println(i + "|ZERO");
+                // GOTO 40 -> continue to next iteration
+            } else {
+                // label 30
+                System.out.println(i + "|POS");
+                // falls through to label 40 CONTINUE
+            }
+            // label 40 CONTINUE -> loop increment (no-op in Java)
+        }
+    }
+}
+```
+
+---
+
+### Section C: Migration Notes
+
+**Arithmetic IF (Rule 2)**
+- `IF (X(I)) 10, 20, 30` translated to an `if / else if / else` chain keyed on `< 0`, `== 0`, `> 0`. This is the exact three-way branch semantics.
+- The `GOTO 40` statements after labels 10 and 20 are redundant with the loop's natural fall-through to `CONTINUE`; they were elided because the `if/else if/else` structure already routes control to the end of the loop body. Behavior is preserved.
+
+**Loop structure (Rule 3 / Rule 9)**
+- `DO 40 I = 1, 5` is a counted `DO` loop, not a label-based `do-while`. Translated to a standard `for (int i = 1; i <= 5; i++)`.
+- `40 CONTINUE` is a no-op label target and was discarded (Rule 6). It is *not* emitted as a Java `continue`.
+- Post-loop value of `I`: in Fortran it is implementation-defined (typically `6`). The Java `i` is scoped to the loop and not observable afterward, so this is moot here.
+
+**Type mapping (Rule 5)**
+- `REAL` → `float`. The literal `-0.0001` and `0.0001` are *not* exactly representable in binary floating point. The `== 0.0f` test is safe here because the DATA values `0.0` and the two tiny values are distinct from zero in `float` (they are nonzero), and `-3.5`, `4.2` are clearly nonzero. **However**, if this pattern were reused with values that *should* be zero but arise from arithmetic, exact `== 0` comparison would be fragile. Flagged for manual review if the data source changes.
+- `4.2f` is not exactly representable; it is still `> 0`, so the branch outcome is unaffected.
+
+**Formatted WRITE (Rule 7)**
+- `WRITE(*,'(I1,A)') I, '|NEG'` uses an explicit format: `I1` (integer, width 1) followed by `A` (character). Translated to `System.out.println(i + "|NEG")`.
+- **Formatting gap:** Fortran `I1` right-justifies in a 1-character field; for `i` in 1..5 this is identical to Java's `Integer.toString`. No leading space is produced by `I1` (unlike list-directed `PRINT *`). If the loop bound ever exceeded 9, `I1` would overflow the field (Fortran prints `*`), whereas Java would print the full number — a divergence to watch if the range changes.
+- No trailing newline differences: `WRITE` to `*` emits a record terminator, matching `println`.
+
+**Indexing**
+- Fortran arrays are 1-based; Java is 0-based. `X(I)` → `x[i - 1]`. This is the only index translation and is applied consistently.
+
+**No computed GOTO / assigned GOTO / COMMON / IMPLICIT NONE concerns**
+- None present in this program. All variables (`x`, `i`, `v`) are explicitly declared, satisfying the spirit of `IMPLICIT NONE` (Rule 8).
+
+**Manual review items**
+1. Confirm the `REAL`→`float` choice is acceptable; if downstream financial/precision-sensitive use is intended, switch to `double` and adjust literals.
+2. Confirm the `I1` field-width assumption holds if the loop range is ever widened beyond 9.

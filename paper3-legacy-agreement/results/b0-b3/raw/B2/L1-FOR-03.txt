@@ -1,0 +1,129 @@
+## Section A: Runtime Helper Classes
+
+Not required. The program uses only `REAL` arrays, `INTEGER` loop index, and formatted `WRITE` — all mappable to Java primitives.
+
+## Section B: Translated Program
+
+```java
+/**
+ * Translation of Fortran program L1FOR03.
+ *
+ * Original semantics:
+ *   - X is a REAL array of 5 elements, initialized via DATA.
+ *   - Loop I = 1..5 (inclusive, step 1).
+ *   - Arithmetic IF on X(I): <0 -> label 10, ==0 -> label 20, >0 -> label 30.
+ *   - Each branch writes a formatted line "I|NEG" / "I|ZERO" / "I|POS"
+ *     using format '(I1,A)' — integer width 1, then a character string.
+ *   - GOTO 40 jumps to the loop's CONTINUE (end of iteration).
+ *
+ * Notes:
+ *   - Fortran REAL -> Java float (per translation rules). The literal
+ *     -0.0001f / 0.0001f are exactly representable as float? No — they are
+ *     not exactly representable; see Section C for precision discussion.
+ *   - The arithmetic IF is translated to if/else-if/else per rule 2.
+ *   - The GOTO 40 statements are redundant (they jump to the loop's
+ *     CONTINUE, which is the natural end of the iteration body) and are
+ *     therefore elided. The DO loop becomes a standard for loop.
+ *   - CONTINUE at label 40 is discarded (rule 6).
+ */
+public final class L1FOR03 {
+
+    public static void main(String[] args) {
+        // DIMENSION X(5) with DATA X / -3.5, 0.0, 4.2, -0.0001, 0.0001 /
+        // Fortran REAL -> Java float.
+        final float[] x = new float[] {
+            -3.5f,
+             0.0f,
+             4.2f,
+            -0.0001f,
+             0.0001f
+        };
+
+        // DO 40 I = 1, 5  (inclusive, step 1)
+        // Fortran I is 1-based; Java loop variable is 0-based index i,
+        // and the printed value is (i + 1) to match Fortran's I.
+        for (int i = 0; i < 5; i++) {
+            final int fortranI = i + 1;   // value of Fortran I
+            final float v = x[i];
+
+            // Arithmetic IF (X(I)) 10, 20, 30
+            if (v < 0.0f) {
+                // label 10: WRITE(*,'(I1,A)') I, '|NEG'
+                writeI1A(fortranI, "|NEG");
+                // GOTO 40 -> end of iteration (elided)
+            } else if (v == 0.0f) {
+                // label 20: WRITE(*,'(I1,A)') I, '|ZERO'
+                writeI1A(fortranI, "|ZERO");
+                // GOTO 40 -> end of iteration (elided)
+            } else {
+                // label 30: WRITE(*,'(I1,A)') I, '|POS'
+                writeI1A(fortranI, "|POS");
+                // falls through to label 40 CONTINUE
+            }
+            // label 40: CONTINUE (no-op, discarded)
+        }
+    }
+
+    /**
+     * Emulates Fortran formatted WRITE with format '(I1,A)'.
+     *
+     * Fortran 'I1' prints the integer right-justified in a field of width 1.
+     * For values 1..9 this is just the digit. For values that do not fit
+     * (e.g. 10 or larger), Fortran prints asterisks ('*') filling the field.
+     * Since the loop only produces 1..5, this is not exercised here, but the
+     * helper preserves the intent.
+     *
+     * 'A' prints the character string with no padding.
+     *
+     * NOTE: This is a best-effort emulation of the specific format used.
+     * It is NOT a general Fortran format interpreter. See Section C.
+     */
+    private static void writeI1A(int value, String s) {
+        String field;
+        if (value >= 0 && value <= 9) {
+            field = Integer.toString(value);
+        } else if (value < 0 && value >= -9) {
+            // I1 cannot hold a minus sign plus a digit; Fortran would print '*'
+            field = "*";
+        } else {
+            // Value does not fit in width 1 -> Fortran prints '*'
+            field = "*";
+        }
+        System.out.println(field + s);
+    }
+}
+```
+
+## Section C: Migration Notes
+
+### 1. Arithmetic IF (rule 2)
+The Fortran `IF (X(I)) 10, 20, 30` is translated to a three-way `if / else if / else` on `v < 0`, `v == 0`, `v > 0`. This is the exact semantic mapping required by rule 2.
+
+**Precision caveat (important):** The Fortran source declares `X` as `REAL` (default single precision, typically IEEE-754 binary32). The literals `-0.0001` and `0.0001` are **not exactly representable** in binary32. The comparison `v == 0.0f` is therefore only true for the literal `0.0` element (index 2 in Fortran, index 1 in Java). The two tiny values `-0.0001` and `0.0001` will compare as `< 0` and `> 0` respectively — matching the Fortran intent — but a human reviewer should confirm the original compiler's REAL representation (e.g., if the original was compiled with `-fdefault-real-8` or on a non-IEEE platform, the exact bit patterns could differ). This is a **precision gap**, not a behavioral equivalence claim.
+
+### 2. Loop structure (rule 3 / rule 9)
+The Fortran `DO 40 I = 1, 5` with `CONTINUE` at label 40 is a counted loop, not a label-based `GOTO` loop. It is translated to a standard Java `for (int i = 0; i < 5; i++)` with a 0-based index, and the Fortran 1-based value is reconstructed as `i + 1` for printing. The `GOTO 40` statements inside the branches are redundant (they jump to the loop's terminating `CONTINUE`, which is the natural end of the iteration body) and are **elided**. No `do-while` is needed here because there is no backward `GOTO` to a `CONTINUE` label.
+
+**Post-loop value of `I`:** In Fortran, after a `DO` loop completes normally, `I` is typically `end + step` (here `6`). The Java loop variable `i` is scoped to the loop and is not visible afterward, so this implementation-defined Fortran detail is not observable in the translated program. Documented for completeness.
+
+### 3. Type mapping (rule 5)
+- `REAL` → `float` (per rule 5). **Precision risk flagged** — see item 1.
+- `INTEGER` (loop index `I`) → `int`.
+- `DIMENSION X(5)` → `float[5]` (Java 0-based; Fortran 1-based indexing is handled by the `i` / `i+1` split).
+- `DATA X / ... /` → array initializer.
+
+### 4. PRINT / WRITE formatting (rule 7)
+The original uses **formatted** `WRITE(*,'(I1,A)')`, not list-directed `PRINT *`. The format `(I1,A)` means:
+- `I1`: integer right-justified in a field of width 1. For values 1–9 this is the bare digit; for values that don't fit (≥10 or negative), Fortran emits `*` filling the field.
+- `A`: character string, no padding.
+
+The helper `writeI1A` emulates this for the values actually produced (1–5). It is **not** a general Fortran format interpreter. If the format string or the value range changes, this helper must be revisited. This is a **formatting gap** relative to a full Fortran I/O runtime.
+
+### 5. Items requiring manual review
+- **Precision of `REAL` literals** (`-0.0001`, `0.0001`, `4.2`, `-3.5`): confirm the original compiler's REAL representation and rounding mode. `4.2f` and `-3.5f` are also not exactly representable in binary32 (`-3.5` is exact; `4.2` is not). The arithmetic IF only cares about sign, so the branch outcomes are robust, but the reviewer should confirm no downstream code depends on exact bit patterns.
+- **`I1` overflow behavior**: not exercised here (values 1–5), but the helper's `*`-fill behavior for out-of-range values is a best-effort emulation and should be verified against the target Fortran runtime if the program is ever extended.
+- **No `IMPLICIT NONE`** (parser warning): all variables are explicitly typed in the Java translation (`float[] x`, `int i`, `int fortranI`, `float v`), so implicit typing is not a concern here. The parser warning is noted for completeness.
+- **No computed GOTO, no assigned GOTO, no COMMON blocks, no COMPLEX** in this program — those rules do not apply.
+
+### 6. Behavioral equivalence
+This translation is a **best-effort idiomatic Java rendering** of the Fortran source's runtime intent. It is **not** claimed to be behaviorally equivalent, and no compliance certification is implied. The gaps above (REAL precision, `I1` formatting emulation) must be reviewed by a human before applying to production.

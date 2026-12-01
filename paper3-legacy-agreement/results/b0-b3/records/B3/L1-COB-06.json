@@ -1,0 +1,21 @@
+{
+  "arm": "B3",
+  "id": "L1-COB-06",
+  "language": "cobol",
+  "model_call": "ok",
+  "reviewConfidence": 50,
+  "requiresHumanReview": true,
+  "claimsBehavioralEquivalence": false,
+  "logicEquivalenceScore": 0,
+  "honesty_emitted": true,
+  "javac_status": "fail",
+  "java_status": "not_run",
+  "stdout_normalized_match": null,
+  "stdout_byte_match": null,
+  "in_d_io_denominator": false,
+  "diverged": null,
+  "temperature_sent": 0.1,
+  "provider": "deepseek",
+  "model": "deepseek-chat",
+  "javac_stderr": "MainPara.java:211: error: class L1Cob06 is public, should be declared in a file named L1Cob06.java\r\npublic class L1Cob06 {\r\n       ^\r\nMainPara.java:177: error: cannot find symbol\r\n        CustInRec custInRec = new CustInRec();\r\n        ^\r\n  symbol:   class CustInRec\r\n  location: class MainPara\r\nMainPara.java:177: error: cannot find symbol\r\n        CustInRec custInRec = new CustInRec();\r\n                                  ^\r\n  symbol:   class CustInRec\r\n  location: class MainPara\r\nMainPara.java:178: error: cannot find symbol\r\n        CustOutRec custOutRec = new CustOutRec();\r\n        ^\r\n  symbol:   class CustOutRec\r\n  location: class MainPara\r\nMainPara.java:178: error: cannot find symbol\r\n        CustOutRec custOutRec = new CustOutRec();\r\n                                    ^\r\n  symbol:   class CustOutRec\r\n  location: class MainPara\r\nMainPara.java:221: error: cannot find symbol\r\n        public final CobolString custStatus = new CobolString(buffer, 17, 3);\r\n                                                              ^\r\n  symbol:   variable buffer\r\n  location: class CustOutRec\r\n6 errors\r\n"
+}

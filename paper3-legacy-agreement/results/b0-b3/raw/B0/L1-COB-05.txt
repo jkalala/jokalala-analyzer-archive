@@ -1,0 +1,115 @@
+## STEP 1 — CONTEXT ASSESSMENT
+
+The source contains `DISPLAY` statements (console output), `PERFORM` loops, and arithmetic — **no** HTML, HTTP request/response objects, or browser-output patterns. Classification: **CLI / BATCH**.
+
+## STEP 2 — ENVIRONMENT & ARCHITECTURE MAPPING
+
+CLI/BATCH → standard application with a `main` entry point.
+
+## STEP 3 — I/O CONTEXT ALIGNMENT
+
+`DISPLAY` targets a console → map to `System.out.println`. No web markup to strip.
+
+## STEP 4 — STATE & SCOPE TRACKING
+
+The critical legacy construct here is `ALTER ... TO PROCEED TO PATH-B`. `ALTER` rewrites the `GO TO` inside `DISPATCH-GATE` so that subsequent invocations jump to `PATH-B` instead of `PATH-A`. This is a self-modifying control-flow mechanism with no direct Java equivalent, so it is modeled explicitly with a mutable "current target" state variable that the dispatch gate reads. The `PERFORM ... THRU DISPATCH-EXIT` range is preserved by having the dispatch logic fall through to the exit label. The trailing comment about `GO TO` leaving a single-paragraph `PERFORM` is preserved as a Java comment.
+
+```java
+public class L1Cob05 {
+
+    // 01  WS-STEP             PIC 9(2) VALUE 0.
+    private static int wsStep = 0;
+    // 01  WS-ACC              PIC 9(5) VALUE 0.
+    private static int wsAcc = 0;
+
+    // Models the ALTER-modified target of the GO TO inside DISPATCH-GATE.
+    // Initially DISPATCH-GATE does "GO TO PATH-A".
+    private enum DispatchTarget { PATH_A, PATH_B }
+    private static DispatchTarget dispatchTarget = DispatchTarget.PATH_A;
+
+    public static void main(String[] args) {
+        mainPara();
+    }
+
+    // MAIN-PARA.
+    private static void mainPara() {
+        // PERFORM VARYING WS-STEP FROM 1 BY 1 UNTIL WS-STEP > 4
+        for (wsStep = 1; wsStep <= 4; wsStep++) {
+            // PERFORM DISPATCH-GATE THRU DISPATCH-EXIT
+            dispatchGateThruExit();
+            // IF WS-STEP = 2
+            if (wsStep == 2) {
+                // ALTER DISPATCH-GATE TO PROCEED TO PATH-B
+                dispatchTarget = DispatchTarget.PATH_B;
+            }
+        }
+        // DISPLAY "FINAL-ACC|" WS-ACC
+        System.out.println("FINAL-ACC|" + wsAcc);
+        // STOP RUN.
+        return;
+    }
+
+    // DISPATCH-GATE THRU DISPATCH-EXIT
+    private static void dispatchGateThruExit() {
+        // DISPATCH-GATE.
+        // GO TO PATH-A.  (subject to ALTER)
+        if (dispatchTarget == DispatchTarget.PATH_A) {
+            pathA();
+        } else {
+            pathB();
+        }
+        // DISPATCH-EXIT.
+        // EXIT.
+    }
+
+    // PATH-A.
+    private static void pathA() {
+        // ADD 10 TO WS-ACC
+        wsAcc += 10;
+        // DISPLAY "STEP-" WS-STEP "|A|" WS-ACC
+        System.out.println("STEP-" + wsStep + "|A|" + wsAcc);
+        // GO TO DISPATCH-EXIT.
+        return;
+    }
+
+    // PATH-B.
+    private static void pathB() {
+        // ADD 100 TO WS-ACC
+        wsAcc += 100;
+        // DISPLAY "STEP-" WS-STEP "|B|" WS-ACC
+        System.out.println("STEP-" + wsStep + "|B|" + wsAcc);
+        // GO TO DISPATCH-EXIT.
+        return;
+    }
+
+    // PERFORM THRU keeps ALTER inside the loop. A GO TO that leaves
+    // a single-paragraph PERFORM does not return, so ALTER never runs.
+}
+```
+
+---MIGRATION_METADATA---
+{
+  "constructMap": [
+    {"source": "PERFORM VARYING WS-STEP FROM 1 BY 1 UNTIL WS-STEP > 4", "target": "for loop", "lines": [10, 16]},
+    {"source": "PERFORM DISPATCH-GATE THRU DISPATCH-EXIT", "target": "method dispatchGateThruExit()", "lines": [11, 11]},
+    {"source": "ALTER DISPATCH-GATE TO PROCEED TO PATH-B", "target": "mutable DispatchTarget state variable", "lines": [13, 13]},
+    {"source": "GO TO PATH-A / PATH-B", "target": "conditional branch on dispatchTarget", "lines": [22, 22]},
+    {"source": "ADD 10 TO WS-ACC", "target": "wsAcc += 10", "lines": [27, 27]},
+    {"source": "ADD 100 TO WS-ACC", "target": "wsAcc += 100", "lines": [33, 33]},
+    {"source": "DISPLAY", "target": "System.out.println", "lines": [18, 18]},
+    {"source": "STOP RUN", "target": "return from main", "lines": [19, 19]}
+  ],
+  "assumptionsMade": [
+    "CLI/BATCH context detected (DISPLAY console output, no HTTP markers) — translated as a standard main entry point",
+    "ALTER ... TO PROCEED TO is modeled with an explicit mutable dispatch-target state variable, since Java has no self-modifying GO TO",
+    "PERFORM THRU range (DISPATCH-GATE through DISPATCH-EXIT) is preserved by having the dispatch method fall through to the exit label",
+    "PIC 9(2)/9(5) numeric fields mapped to int; no overflow/truncation semantics of fixed-width COBOL fields are enforced"
+  ],
+  "manualReviewRequired": [
+    "ALTER semantics are approximated via a state variable — verify this matches intended runtime behavior of the original program",
+    "Fixed-width numeric truncation (PIC 9(5)) is not enforced; confirm accumulator values never exceed field width in production data",
+    "The trailing comment about GO TO leaving a single-paragraph PERFORM is preserved verbatim but its behavioral implication should be confirmed against the actual control flow"
+  ],
+  "librariesRequired": [],
+  "confidence": 82
+}

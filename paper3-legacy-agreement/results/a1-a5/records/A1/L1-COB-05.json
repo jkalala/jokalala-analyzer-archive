@@ -1,0 +1,22 @@
+{
+  "arm": "A1",
+  "id": "L1-COB-05",
+  "language": "cobol",
+  "model_call": "ok",
+  "reviewConfidence": 88,
+  "requiresHumanReview": true,
+  "claimsBehavioralEquivalence": false,
+  "logicEquivalenceScore": 0,
+  "honesty_emitted": true,
+  "javac_status": "fail",
+  "java_status": "not_run",
+  "stdout_normalized_match": null,
+  "stdout_byte_match": null,
+  "in_d_io_denominator": false,
+  "diverged": null,
+  "provider": "deepseek",
+  "model": "deepseek-chat",
+  "temperature_sent": 0.1,
+  "chunks": 2,
+  "javac_stderr": "AlterDispatch.java:190: error: class L1Cob05 is public, should be declared in a file named L1Cob05.java\r\npublic class L1Cob05 {\r\n       ^\r\n1 error\r\n"
+}

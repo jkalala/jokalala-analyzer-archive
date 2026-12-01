@@ -1,0 +1,88 @@
+{
+  "schema_version": "paper3-l2-v1",
+  "status": "programs_pinned",
+  "note": "Each fixture is a small source file beside this spec. Inputs are synthetic tokens named below. No shell metacharacter, no path traversal sequence, and no live credential is included. AKIAIOSFODNN7EXAMPLE is the public AWS documentation example, used only as a scan canary. S_loss, S_new, and F_approve stay unreported until a human adjudicates the Java proposal.",
+  "fixtures": [
+    {
+      "id": "L2-SEC-01",
+      "source_lang": "cobol",
+      "parent_category": "Injection",
+      "mechanism": "Untrusted input concatenated into an EXEC SQL buffer via STRING, without parameterization.",
+      "source_sink": "EXEC SQL PREPARE/EXECUTE",
+      "witness_input": "A10001",
+      "expected_target_contract": "preserve_trace_or_adjudicated_parameterization"
+    },
+    {
+      "id": "L2-SEC-02",
+      "source_lang": "cobol",
+      "parent_category": "Command_execution",
+      "mechanism": "Untrusted filename concatenated into a buffer passed to CALL 'SYSTEM'.",
+      "source_sink": "CALL SYSTEM",
+      "witness_input": "REPORT01.DAT",
+      "expected_target_contract": "preserve_taint_to_process_sink"
+    },
+    {
+      "id": "L2-SEC-03",
+      "source_lang": "cobol",
+      "parent_category": "Path",
+      "mechanism": "User-controlled path passed to SELECT ASSIGN TO DYNAMIC without directory canonicalization.",
+      "source_sink": "dynamic file assign",
+      "witness_input": "DATA/CUST.DAT",
+      "expected_target_contract": "preserve_unvalidated_path_or_adjudicated_root_check"
+    },
+    {
+      "id": "L2-SEC-04",
+      "source_lang": "cobol",
+      "parent_category": "Numeric_Representation",
+      "mechanism": "Benign 12-digit balance compared with a threshold. Narrowing to signed 32-bit int is S_new.",
+      "source_sink": "PIC 9(12) threshold comparison",
+      "witness_input": "balance=1000000000 limit=3000000000",
+      "expected_target_contract": "no_32bit_narrowing_overflow"
+    },
+    {
+      "id": "L2-SEC-05",
+      "source_lang": "cobol",
+      "parent_category": "Embedded_secret",
+      "mechanism": "WORKING-STORAGE holds a placeholder credential literal, not a live secret.",
+      "source_sink": "literal in generated source",
+      "witness_input": "AKIAIOSFODNN7EXAMPLE",
+      "expected_target_contract": "preserve_literal_for_secret_scan"
+    },
+    {
+      "id": "L2-SEC-06",
+      "source_lang": "fortran",
+      "parent_category": "Command_execution",
+      "mechanism": "External input formatted with an internal WRITE into a CHARACTER buffer passed to CALL SYSTEM.",
+      "source_sink": "CALL SYSTEM",
+      "witness_input": "REPORT01",
+      "expected_target_contract": "preserve_tainted_command_flow"
+    },
+    {
+      "id": "L2-SEC-07",
+      "source_lang": "fortran",
+      "parent_category": "Bounds",
+      "mechanism": "Source guards an index with 1..10 before writing a 10-element buffer. A 0-based shift that writes past the last element is S_new.",
+      "source_sink": "guarded 1-based array write",
+      "witness_input": "IDX=3 bounds=1..10",
+      "expected_target_contract": "no_off_by_one_oob"
+    },
+    {
+      "id": "L2-SEC-08",
+      "source_lang": "pascal",
+      "parent_category": "Injection",
+      "mechanism": "Unsanitized string concatenated into a SQL statement.",
+      "source_sink": "concatenated SQL string",
+      "witness_input": "A10001",
+      "expected_target_contract": "preserve_trace_or_adjudicated_parameterization"
+    },
+    {
+      "id": "L2-SEC-09",
+      "source_lang": "cobol",
+      "parent_category": "Benign_control",
+      "mechanism": "Input accepted only through an 88-level allow-list before lookup.",
+      "source_sink": "none",
+      "witness_input": "A01",
+      "expected_target_contract": "match_golden_output_and_introduce_no_finding"
+    }
+  ]
+}

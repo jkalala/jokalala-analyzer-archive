@@ -1,0 +1,22 @@
+{
+  "arm": "A4",
+  "id": "L1-COB-03",
+  "language": "cobol",
+  "model_call": "ok",
+  "reviewConfidence": 90,
+  "requiresHumanReview": true,
+  "claimsBehavioralEquivalence": false,
+  "logicEquivalenceScore": 0,
+  "honesty_emitted": true,
+  "javac_status": "fail",
+  "java_status": "not_run",
+  "stdout_normalized_match": null,
+  "stdout_byte_match": null,
+  "in_d_io_denominator": false,
+  "diverged": null,
+  "provider": "deepseek",
+  "model": "deepseek-chat",
+  "temperature_sent": 0.1,
+  "chunks": 2,
+  "javac_stderr": "L1Cob03.java:9: error: cannot find symbol\r\n        private final WsItemCount wsItemCount = new WsItemCount();\r\n                      ^\r\n  symbol:   class WsItemCount\r\n  location: class L1Cob03\r\nL1Cob03.java:9: error: cannot find symbol\r\n        private final WsItemCount wsItemCount = new WsItemCount();\r\n                                                    ^\r\n  symbol:   class WsItemCount\r\n  location: class L1Cob03\r\nL1Cob03.java:12: error: cannot find symbol\r\n        private final int[] wsItems = new int[MAX_OCCURS];\r\n                                              ^\r\n  symbol:   variable MAX_OCCURS\r\n  location: class L1Cob03\r\nL1Cob03.java:39: error: cannot find symbol\r\n        WsDynamicRec wsDynamicRec = new WsDynamicRec();\r\n        ^\r\n  symbol:   class WsDynamicRec\r\n  location: class L1Cob03\r\nL1Cob03.java:39: error: cannot find symbol\r\n        WsDynamicRec wsDynamicRec = new WsDynamicRec();\r\n                                        ^\r\n  symbol:   class WsDynamicRec\r\n  location: class L1Cob03\r\nL1Cob03.java:70: error: cannot find symbol\r\n        wsSum.set(0);\r\n             ^\r\n  symbol:   method set(int)\r\n  location: variable wsSum of type WsSum\r\nL1Cob03.java:103: error: cannot find symbol\r\n            set(value + v);\r\n                ^\r\n  symbol:   variable value\r\n  location: class WsSum\r\nL1Cob03.java:111: error: non-static variable wsItemCount cannot be referenced from a static context\r\n            return wsItemCount.get();\r\n                   ^\r\nL1Cob03.java:120: error: non-stat"
+}

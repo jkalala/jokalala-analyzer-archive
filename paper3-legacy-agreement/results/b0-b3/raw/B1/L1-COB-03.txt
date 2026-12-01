@@ -1,0 +1,82 @@
+**Section B: Translated Program**
+
+```java
+public class L1Cob03 {
+
+    /** 01 WS-DYNAMIC-REC — shared buffer for the ODO group. */
+    private static final class WsDynamicRec {
+        // WS-ITEM-COUNT PIC 9(2) = 2 bytes; WS-ITEMS PIC 9(4) x 10 = 40 bytes.
+        private final byte[] buffer = new byte[42];
+
+        public final CobolInteger wsItemCount = new CobolInteger(buffer, 0, 2);
+
+        public static final class WsItem {
+            private final byte[] buffer;
+            private final int baseOffset;
+
+            WsItem(byte[] buffer, int baseOffset) {
+                this.buffer = buffer;
+                this.baseOffset = baseOffset;
+            }
+
+            public final CobolInteger value = new CobolInteger(buffer, baseOffset, 4);
+        }
+
+        public final CobolTable<WsItem> wsItems = new CobolTable<>(1, 10, wsItemCount,
+            index -> new WsItem(buffer, 2 + (index - 1) * 4));
+    }
+
+    // 01 WS-IDX PIC 9(2) VALUE 0.
+    private static final CobolInteger wsIdx = new CobolInteger(0, 2);
+    // 01 WS-SUM PIC 9(6) VALUE 0.
+    private static final CobolInteger wsSum = new CobolInteger(0, 6);
+
+    private static final WsDynamicRec wsDynamicRec = new WsDynamicRec();
+
+    public static void main(String[] args) {
+        // 05 WS-ITEM-COUNT PIC 9(2) VALUE 5.
+        wsDynamicRec.wsItemCount.set(5);
+
+        // MAIN-PARA
+        // PERFORM VARYING WS-IDX FROM 1 BY 1 UNTIL WS-IDX > 5
+        //     COMPUTE WS-ITEMS(WS-IDX) = WS-IDX * 100
+        for (wsIdx.set(1); wsIdx.get() <= 5; wsIdx.increment(1)) {
+            int idx = wsIdx.get();
+            wsDynamicRec.wsItems.get(idx).value.set(idx * 100);
+        }
+
+        sumItems();
+        System.out.println("COUNT-5|" + wsSum);
+
+        wsDynamicRec.wsItemCount.set(3);
+        sumItems();
+        System.out.println("COUNT-3|" + wsSum);
+
+        wsDynamicRec.wsItemCount.set(6);
+        wsDynamicRec.wsItems.get(6).value.set(999);
+        sumItems();
+        System.out.println("COUNT-6|" + wsSum);
+    }
+
+    // SUM-ITEMS
+    private static void sumItems() {
+        wsSum.set(0);
+        // PERFORM VARYING WS-IDX FROM 1 BY 1 UNTIL WS-IDX > WS-ITEM-COUNT
+        for (wsIdx.set(1); wsIdx.get() <= wsDynamicRec.wsItemCount.get(); wsIdx.increment(1)) {
+            wsSum.set(wsSum.get() + wsDynamicRec.wsItems.get(wsIdx.get()).value.get());
+        }
+    }
+}
+```
+
+**Section C: Migration Notes**
+
+- **ODO table (`WS-ITEMS OCCURS 1 TO 10 DEPENDING ON WS-ITEM-COUNT`)**: Modeled as a buffer-backed `CobolTable<WsItem>` with `index -> new WsItem(buffer, 2 + (index - 1) * 4)`. Each slot receives a distinct 4-byte slice; the logical size tracks `wsItemCount` automatically. The `CobolTable` is pre-allocated to the max capacity (10), so writing `WS-ITEMS(6)` after `MOVE 6 TO WS-ITEM-COUNT` is valid and does not throw.
+- **`PIC 9(2)` / `PIC 9(4)` / `PIC 9(6)`**: Enforced via `CobolInteger` with zero-allocation byte-loop parsing and `ArithmeticException` on overflow. `WS-SUM` max is 999999; the largest sum here (100+200+300+400+500+999 = 2499) is well within range.
+- **`PERFORM VARYING WS-IDX`**: Both loops mutate the actual `wsIdx` variable (not a separate counter). After each loop, `wsIdx` holds the first failing value (6 for the first loop, `wsItemCount+1` for `SUM-ITEMS`), matching COBOL semantics. Because `SUM-ITEMS` is invoked three times, `wsIdx` is reset to 1 at the start of each invocation.
+- **`COMPUTE WS-ITEMS(WS-IDX) = WS-IDX * 100`**: Translated to `wsDynamicRec.wsItems.get(idx).value.set(idx * 100)`. Values 100–500 fit in `PIC 9(4)`.
+- **`ADD WS-ITEMS(WS-IDX) TO WS-SUM`**: Translated to `wsSum.set(wsSum.get() + ...)`. Intermediate arithmetic uses Java `int`; since all operands are small and the result fits in `PIC 9(6)`, no overflow occurs. If future data could exceed 999999, this would need `BigDecimal`/`long` intermediate handling — flagged for review.
+- **`WS-ITEM-COUNT` mutation between `SUM-ITEMS` calls**: The ODO control variable is read fresh on each `SUM-ITEMS` invocation, so the three displayed sums are 1500 (count=5), 600 (count=3), and 2499 (count=6, including the manually-set 999 at index 6). This matches COBOL's dynamic ODO semantics.
+- **Uninitialized data assumption**: `WS-ITEMS(4)` and `WS-ITEMS(5)` are written by the first loop before any read. `WS-ITEMS(6)` is written explicitly before the third `SUM-ITEMS`. No slot is read while uninitialized in this program. If the ODO count were raised above the number of written slots, `CobolInteger.get()` on a zero-filled buffer would return 0 (COBOL would return spaces/zeros depending on initialization — flagged as a potential divergence if the buffer is not zero-initialized by the runtime).
+- **No 88-level condition names, EVALUATE/WHEN, REDEFINES, or COPY statements** encountered — no manual review required for those constructs.
+- **`DISPLAY "COUNT-5|" WS-SUM`**: Translated to `System.out.println("COUNT-5|" + wsSum)`. `CobolInteger.toString()` renders the zero-padded 6-digit value, matching COBOL's display of `PIC 9(6)` (e.g., `001500`).

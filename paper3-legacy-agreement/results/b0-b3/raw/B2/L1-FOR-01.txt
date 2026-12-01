@@ -1,0 +1,173 @@
+# Translation: L1FOR01 / SUB1
+
+> ⚠️ **Read Section C first.** This program is a deliberate aliasing/`EQUIVALENCE` trap. The Fortran source relies on `A` and `I` sharing storage, and on `COMMON /BLK1/` being the same memory viewed as `REAL` in one unit and `REAL` in another. Java has no equivalent; the translation below is a **best-effort model**, not a behavioral equivalent.
+
+---
+
+## Section A: Runtime Helper Classes
+
+### `Blk1Common` — models `COMMON /BLK1/`
+
+The `COMMON` block is a single 4-element `REAL` array shared between `L1FOR01` and `SUB1`. In Java we model it as a static holder. Because `EQUIVALENCE (A(1), I(1))` aliases the same bytes as `INTEGER`, we store the backing store as a `ByteBuffer` (little-endian, matching typical x86 Fortran) and expose typed views.
+
+```java
+package legacy;
+
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
+
+/**
+ * Models COMMON /BLK1/ — a 4-element REAL array shared between
+ * L1FOR01 and SUB1.
+ *
+ * EQUIVALENCE (A(1), I(1)) means A(1..4) and I(1..4) occupy the
+ * SAME 16 bytes. We model that with a ByteBuffer and typed views.
+ *
+ * NOTE: Fortran REAL is 4 bytes (IEEE-754 binary32); INTEGER is 4 bytes.
+ * Byte order assumed little-endian (x86). If the original ran on a
+ * big-endian platform, flip ByteOrder below.
+ */
+public final class Blk1Common {
+
+    private static final int N = 4;
+    private static final ByteBuffer BUF =
+            ByteBuffer.allocate(N * 4).order(ByteOrder.LITTLE_ENDIAN);
+
+    private Blk1Common() {}
+
+    /** REAL view: A(i) — 1-based to match Fortran. */
+    public static float getReal(int i) {
+        return BUF.getFloat((i - 1) * 4);
+    }
+
+    public static void setReal(int i, float v) {
+        BUF.putFloat((i - 1) * 4, v);
+    }
+
+    /** INTEGER view: I(i) — aliases the same bytes as A(i). */
+    public static int getInt(int i) {
+        return BUF.getInt((i - 1) * 4);
+    }
+
+    public static void setInt(int i, int v) {
+        BUF.putInt((i - 1) * 4, v);
+    }
+}
+```
+
+> **Why a `ByteBuffer` and not two arrays?** Because `EQUIVALENCE` is *the whole point* of this program. Two parallel arrays would silently break the aliasing that the Fortran relies on. See Section C for the residual gaps.
+
+---
+
+## Section B: Translated Program
+
+### `L1FOR01` — main program
+
+```java
+package legacy;
+
+public final class L1FOR01 {
+
+    public static void main(String[] args) {
+
+        // A(1) = 1.5
+        Blk1Common.setReal(1, 1.5f);
+        // A(2) = -2.25
+        Blk1Common.setReal(2, -2.25f);
+        // I(3) = 1073741824  — aliases A(3) via EQUIVALENCE
+        Blk1Common.setInt(3, 1073741824);
+        // A(4) = 42.0
+        Blk1Common.setReal(4, 42.0f);
+
+        SUB1.run();
+
+        // WRITE(*,'(F6.2,1X,I12,1X,F6.2)') A(1), I(3), A(4)
+        // Fortran edit descriptors: F6.2 -> width 6, 2 decimals;
+        // I12 -> width 12; 1X -> one space.
+        System.out.printf("%6.2f %12d %6.2f%n",
+                Blk1Common.getReal(1),
+                Blk1Common.getInt(3),
+                Blk1Common.getReal(4));
+    }
+}
+```
+
+### `SUB1` — subroutine
+
+```java
+package legacy;
+
+public final class SUB1 {
+
+    private SUB1() {}
+
+    public static void run() {
+        // B(1) = B(1) + 2.5
+        Blk1Common.setReal(1, Blk1Common.getReal(1) + 2.5f);
+        // B(4) = B(4) * 2.0
+        Blk1Common.setReal(4, Blk1Common.getReal(4) * 2.0f);
+    }
+}
+```
+
+### Expected output (for reference — verify on your platform)
+
+```
+  4.00   1073741824  84.00
+```
+
+`A(1)` = 1.5 + 2.5 = 4.0; `A(4)` = 42.0 × 2.0 = 84.0; `I(3)` = 1073741824 (untouched by `SUB1`, which only writes `B(1)` and `B(4)`).
+
+---
+
+## Section C: Migration Notes
+
+### 1. `EQUIVALENCE (A(1), I(1))` — **highest-risk item, manual review required**
+
+- The Fortran aliases the 16 bytes of `A(1..4)` with `I(1..4)`. Writing `I(3) = 1073741824` **overwrites the bit pattern of `A(3)`**. The program never reads `A(3)` afterward, so the *observable* output is unaffected — but this is fragile and must be confirmed by a human.
+- The Java model uses a `ByteBuffer` with typed `getFloat`/`getInt` views. This reproduces the aliasing **only if**:
+  - `REAL` is IEEE-754 binary32 (4 bytes) — true on virtually all modern compilers, but not guaranteed by the standard.
+  - `INTEGER` is 4 bytes — true on most platforms, but `INTEGER` size is compiler-dependent.
+  - Byte order matches the original platform. I assumed **little-endian**; flip `ByteOrder` if the original ran big-endian.
+- **If any of the above is wrong, `I(3)` and `A(3)` will not alias correctly.** A human must confirm the original compiler's `REAL`/`INTEGER` sizes and endianness before applying.
+
+### 2. `COMMON /BLK1/` — shared state
+
+- Modeled as a static holder class (`Blk1Common`). This is **not thread-safe**. The original Fortran is also not thread-safe (COMMON is global mutable state), so this preserves the *intent*, but if the surrounding system runs this concurrently, a human must add synchronization or refactor to instance state.
+- The parser flagged "COMMON blocks present — shared state will not auto-map cleanly." Confirmed: the mapping is a deliberate design choice, not a mechanical one.
+
+### 3. `IMPLICIT NONE` not declared — implicit typing
+
+- The parser warned that variables are implicitly typed by first letter. In this program every variable is explicitly declared (`REAL A(4)`, `INTEGER I(4)`, `REAL B(4)`), so implicit typing does **not** bite here. All Java variables are explicitly typed. No action needed, but noted for completeness.
+
+### 4. `REAL` → `float` precision
+
+- `REAL` maps to Java `float` (binary32), matching Fortran `REAL` on typical platforms. No financial context here, so no precision escalation to `double` was applied. If the original compiler used `REAL*8` or a non-IEEE `REAL`, results could differ — verify.
+
+### 5. `WRITE` formatting
+
+- The Fortran uses explicit edit descriptors `(F6.2,1X,I12,1X,F6.2)`, **not** list-directed `*`. I translated to `printf("%6.2f %12d %6.2f%n", ...)`, which matches the descriptors closely.
+- **Residual gap:** Fortran's `F6.2` and `I12` right-justify within the field width and pad with spaces; Java's `%6.2f` and `%12d` do the same. However, Fortran's rounding mode for `F` edit descriptors is implementation-defined (typically round-half-to-even, but some compilers round-half-away). Java's `printf` uses `BigDecimal`-style rounding. For the values here (4.00, 84.00) there is no rounding ambiguity, but flag it for other inputs.
+- The `1X` descriptors become literal spaces in the format string — correct.
+
+### 6. Loop / GOTO structure
+
+- **None present.** No computed GOTO, arithmetic IF, assigned GOTO, or label-based loops in this program. Nothing to flag under rules 1–3.
+
+### 7. `SUB1` as a static method
+
+- Fortran `SUBROUTINE SUB1` has no arguments and communicates only via `COMMON`. Translated as a static `run()` method on `SUB1`. If the original codebase calls `SUB1` from multiple places, this is fine; if it needs to be overridable or testable in isolation, a human may prefer an instance method or a `@Component` (Jakarta EE 9) — but that is a design choice, not a translation requirement.
+
+### 8. What is **not** claimed
+
+- This is **not** a behavioral-equivalence proof. The aliasing model depends on platform assumptions (sizes, endianness, IEEE-754) that a human must verify against the original build.
+- No compliance certification is implied. The `EQUIVALENCE` and `COMMON` constructs are the two items the parser explicitly flagged as needing manual review, and both are addressed above with explicit caveats rather than silent assumptions.
+
+### Summary of items requiring human review
+
+| Item | Risk | Action |
+|---|---|---|
+| `EQUIVALENCE (A(1), I(1))` | High | Confirm `REAL`/`INTEGER` sizes and endianness of original build |
+| `COMMON /BLK1/` thread safety | Medium | Confirm single-threaded use, or add synchronization |
+| `F6.2` rounding mode | Low | Confirm compiler rounding for non-trivial values |
+| `REAL` = binary32 assumption | Low | Confirm original `REAL` kind |

@@ -1,0 +1,90 @@
+**Section B: Translated Program**
+
+```java
+public class L1Cob06 {
+
+    /**
+     * Layout for CUSTREC copybook.
+     *
+     * Assumed copybook layout (COPY CUSTREC was not supplied — see Section C):
+     *
+     *   01 CUST-IN-REC.
+     *      05 CUST-ID        PIC 9(4).
+     *      05 CUST-NAME      PIC X(20).
+     *      05 CUST-INTERNAL  PIC X(4).
+     *   01 CUST-OUT-REC.
+     *      05 CUST-ID        PIC 9(4).
+     *      05 CUST-NAME      PIC X(20).
+     *      05 CUST-STATUS    PIC X(1).
+     *
+     * CUST-STATUS is assumed to be a field of CUST-OUT-REC that is NOT
+     * populated by MOVE CORRESPONDING (no matching name in CUST-IN-REC),
+     * so it retains its initial (space) value.
+     */
+    public static final class CustInRec {
+        private final byte[] buffer = new byte[28];
+        public final CobolInteger custId = new CobolInteger(buffer, 0, 4);
+        public final CobolString custName = new CobolString(buffer, 4, 20);
+        public final CobolString custInternal = new CobolString(buffer, 24, 4);
+
+        public CustInRec() {
+            custName.clear();
+            custInternal.clear();
+        }
+    }
+
+    public static final class CustOutRec {
+        private final byte[] buffer = new byte[25];
+        public final CobolInteger custId = new CobolInteger(buffer, 0, 4);
+        public final CobolString custName = new CobolString(buffer, 4, 20);
+        public final CobolString custStatus = new CobolString(buffer, 24, 1);
+
+        public CustOutRec() {
+            custName.clear();
+            custStatus.clear();
+        }
+    }
+
+    public static void main(String[] args) {
+        CustInRec custInRec = new CustInRec();
+        CustOutRec custOutRec = new CustOutRec();
+
+        // MOVE 4021 TO CUST-ID OF CUST-IN-REC
+        custInRec.custId.set(4021);
+
+        // MOVE "KALALA" TO CUST-NAME OF CUST-IN-REC
+        custInRec.custName.set("KALALA");
+
+        // MOVE "SEC1" TO CUST-INTERNAL
+        custInRec.custInternal.set("SEC1");
+
+        // MOVE CORRESPONDING CUST-IN-REC TO CUST-OUT-REC
+        // Only fields with matching names are moved: CUST-ID, CUST-NAME.
+        // CUST-INTERNAL has no counterpart in CUST-OUT-REC and is not moved.
+        // CUST-STATUS has no counterpart in CUST-IN-REC and is left untouched.
+        custOutRec.custId.set(custInRec.custId.get());
+        custOutRec.custName.set(custInRec.custName.get());
+
+        // DISPLAY CUST-ID OF CUST-OUT-REC "|["
+        //         CUST-NAME OF CUST-OUT-REC "]|"
+        //         CUST-STATUS
+        System.out.println(
+                custOutRec.custId
+                + "|["
+                + custOutRec.custName
+                + "]|"
+                + custOutRec.custStatus);
+    }
+}
+```
+
+**Section C: Migration Notes**
+
+- **COPY CUSTREC not supplied**: The copybook source was not provided. The record layouts for `CUST-IN-REC` and `CUST-OUT-REC` above are **assumed** based on the fields referenced in the PROCEDURE DIVISION (`CUST-ID`, `CUST-NAME`, `CUST-INTERNAL`, `CUST-STATUS`). Field widths (`PIC 9(4)`, `PIC X(20)`, `PIC X(4)`, `PIC X(1)`) and offsets are **guesses** and must be reconciled against the actual copybook before use. **Requires manual review.**
+- **`MOVE CORRESPONDING` semantics**: Translated to explicit per-field moves for the two matching names (`CUST-ID`, `CUST-NAME`). `CUST-INTERNAL` (present only in `CUST-IN-REC`) and `CUST-STATUS` (present only in `CUST-OUT-REC`) are correctly excluded. If the real copybook contains additional matching fields, they must be added to the corresponding-move block. **Requires manual review.**
+- **`CUST-STATUS` initial value**: Assumed to be a `PIC X` field initialized to spaces (COBOL default for `WORKING-STORAGE`). The `DISPLAY` therefore emits a trailing space after `]|`. If `CUST-STATUS` has a `VALUE` clause or is a numeric field, the output differs. **Requires manual review.**
+- **`CUST-INTERNAL` is written but never read**: It is set to `"SEC1"` but not displayed and not moved to the output record. Preserved as-is for fidelity; may indicate dead code or a field consumed elsewhere in the real program.
+- **`DISPLAY` formatting**: COBOL `DISPLAY` of a numeric field emits its display-formatted digits (e.g., `4021`), and of an alphanumeric field emits its full fixed width including trailing spaces. `CobolInteger.toString()` and `CobolString.toString()` reproduce this. The `CUST-NAME` value `"KALALA"` is right-padded to 20 characters, so the output line contains `KALALA` followed by 14 spaces before `]|`.
+- **No 88-level condition names, EVALUATE/WHEN, REDEFINES, OCCURS, or file I/O** were encountered in this program.
+- **No `PERFORM VARYING` loops** present; no ODO tables involved.
+- **`STOP RUN`** translated to normal `main` return.

@@ -1,0 +1,39 @@
+```java
+public class L1bPas03 {
+    public static void main(String[] args) {
+        // Pascal string[10] is a fixed-length string capped at 10 characters;
+        // assignment from a longer AnsiString truncates to the declared length.
+        String S10;
+        String FullText;
+
+        FullText = "JOKALALA-MIGRATION-TEST";
+        // S10 := FullText;  -- truncate to 10 chars to emulate string[10]
+        S10 = FullText.length() > 10 ? FullText.substring(0, 10) : FullText;
+        System.out.println(S10.length() + "|[" + S10 + "]");
+    }
+}
+```
+
+---MIGRATION_METADATA---
+{
+  "constructMap": [
+    {"source": "program L1bPas03", "target": "public class L1bPas03 with main", "lines": [1, 2]},
+    {"source": "var S10: string[10]", "target": "String S10 with manual truncation to 10 chars", "lines": [3, 9]},
+    {"source": "var FullText: AnsiString", "target": "String FullText", "lines": [4, 8]},
+    {"source": "S10 := FullText", "target": "substring truncation assignment", "lines": [9]},
+    {"source": "WriteLn(Length(S10), '|[', S10, ']')", "target": "System.out.println with concatenation", "lines": [10]}
+  ],
+  "assumptionsMade": [
+    "CLI / BATCH context detected (no HTTP/browser markers) — translated as a standard main entry point",
+    "Pascal string[10] is a fixed-length string; assignment from a longer AnsiString truncates to 10 characters, emulated via substring",
+    "Length(S10) returns the current string length (10 after truncation), mapped to String.length()",
+    "WriteLn multiple arguments are concatenated without separators, matching Pascal behavior"
+  ],
+  "manualReviewRequired": [
+    "Confirm truncation semantics: Pascal string[10] truncates on assignment; verify this matches intended behavior for all inputs",
+    "AnsiString is byte-oriented (code page dependent); Java String is UTF-16 — behavior may differ for non-ASCII input",
+    "Length() on a Pascal fixed-length string returns the logical length, not the declared capacity — verify this matches String.length() for edge cases (e.g., trailing spaces)"
+  ],
+  "librariesRequired": [],
+  "confidence": 92
+}

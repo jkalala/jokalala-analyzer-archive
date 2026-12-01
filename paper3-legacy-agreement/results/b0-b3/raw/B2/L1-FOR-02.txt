@@ -1,0 +1,76 @@
+### Section A: Runtime Helper Classes
+
+Not needed. No COMMON blocks, no COMPLEX, no fixed-width CHARACTER variables.
+
+---
+
+### Section B: Translated Program
+
+```java
+public class L1FOR02 {
+
+    public static void main(String[] args) {
+        // Parser warning: IMPLICIT NONE not declared.
+        // Under Fortran implicit typing: I-N => INTEGER, others => REAL.
+        //   TOTAL, VAL  -> REAL    -> float (see Section C precision note)
+        //   K, ITEM     -> INTEGER -> int
+        float total = 0.0f;
+
+        // DO 10 K = 1, 7  -> inclusive 1..7, step 1
+        // After the loop, Fortran leaves K = 8 (end + step); not used here.
+        int item = 0; // declared outside so it is visible after the loop (Fortran scope)
+        for (int k = 1; k <= 7; k++) {
+            // ITEM = K / 2  -> integer division (both operands INTEGER)
+            item = k / 2;
+
+            // VAL = K / 2.0 -> real division (2.0 is REAL)
+            float val = k / 2.0f;
+
+            total = total + item + val;
+        }
+
+        // WRITE(*,'(I4,1X,F8.3)') ITEM, TOTAL
+        // Formatted output: I4 (right-justified int, width 4),
+        // 1X (one space), F8.3 (fixed, width 8, 3 decimals).
+        // Java has no direct equivalent; approximated with printf.
+        System.out.printf("%4d %8.3f%n", item, total);
+    }
+}
+```
+
+---
+
+### Section C: Migration Notes
+
+**1. Implicit typing (parser warning)**
+`IMPLICIT NONE` was not declared, so variables are typed by first letter:
+- `TOTAL`, `VAL` → REAL → mapped to `float`.
+- `K`, `ITEM` → INTEGER → mapped to `int`.
+This was inferred from the parser warning, not from explicit declarations. **Human review should confirm** these are the intended types.
+
+**2. Integer vs. real division (semantic-critical)**
+- `ITEM = K / 2` is **integer division** (both operands INTEGER) → `k / 2` in Java with `int` operands. Correct.
+- `VAL = K / 2.0` is **real division** (2.0 is REAL) → `k / 2.0f`. Correct.
+These two lines intentionally produce different results; the Java preserves that distinction. Do not "simplify" them.
+
+**3. REAL → float precision gap**
+Fortran `REAL` is typically 32-bit, matching Java `float`. However, `float` accumulation over the loop and the `%8.3f` formatting may differ in the last displayed digit versus a given Fortran compiler's rounding. If exact decimal output matters, consider `double`/`BigDecimal` — flagged for human decision.
+
+**4. Loop structure**
+`DO 10 K = 1, 7` is a counted loop → standard `for (k = 1; k <= 7; k++)`. No GOTO/label-loop translation needed. After the loop, Fortran's `K` would be `8` (end + step); it is not referenced afterward, so this is moot.
+
+**5. Variable scope**
+`ITEM` is used after the loop in the `WRITE`. In Fortran it retains its last computed value (from `K = 7` → `7/2 = 3`). In Java it is declared outside the loop so it remains visible; its final value is `3`. This matches Fortran's retained-value behavior.
+
+**6. Formatted output gap**
+`WRITE(*,'(I4,1X,F8.3)')` is a **formatted** write, not list-directed. It was approximated with `System.out.printf("%4d %8.3f%n", ...)`:
+- `I4` → `%4d` (right-justified, width 4).
+- `1X` → a literal space.
+- `F8.3` → `%8.3f` (width 8, 3 decimals).
+Exact column alignment and rounding of `F8.3` can differ slightly between Fortran runtimes and Java's `printf`. **Verify output formatting** against the reference Fortran run.
+
+**7. No computed GOTO / arithmetic IF / assigned GOTO**
+None present in this unit, so no label-dispatch translation was required.
+
+**8. Not claimed: behavioral equivalence**
+This is a best-effort idiomatic translation for human apply. It has not been compiled or run against the original, and no equivalence or compliance certification is asserted.

@@ -1,0 +1,22 @@
+{
+  "arm": "A1",
+  "id": "L1b-PAS-03",
+  "language": "pascal",
+  "model_call": "ok",
+  "reviewConfidence": 80,
+  "requiresHumanReview": true,
+  "claimsBehavioralEquivalence": false,
+  "logicEquivalenceScore": 0,
+  "honesty_emitted": true,
+  "javac_status": "fail",
+  "java_status": "not_run",
+  "stdout_normalized_match": null,
+  "stdout_byte_match": null,
+  "in_d_io_denominator": false,
+  "diverged": null,
+  "provider": "deepseek",
+  "model": "deepseek-chat",
+  "temperature_sent": 0.1,
+  "chunks": 1,
+  "javac_stderr": "L1bPas03.java:172: error: incompatible types: String cannot be converted to int\r\n        CobolString fullText = new CobolString(\"JOKALALA-MIGRATION-TEST\");\r\n                                               ^\r\nL1bPas03.java:174: error: cannot find symbol\r\n        s10.assignFrom(fullText);\r\n           ^\r\n  symbol:   method assignFrom(CobolString)\r\n  location: variable s10 of type CobolString\r\nL1bPas03.java:176: error: cannot find symbol\r\n        System.out.println(s10.length() + \"|[\" + s10.toString() + \"]\");\r\n                              ^\r\n  symbol:   method length()\r\n  location: variable s10 of type CobolString\r\nNote: Some messages have been simplified; recompile with -Xdiags:verbose to get full output\r\n3 errors\r\n"
+}

@@ -1,0 +1,48 @@
+```java
+public class L2SEC06 {
+    public static void main(String[] args) {
+        // CHARACTER*16 ARG
+        String ARG;
+        // CHARACTER*40 CMD
+        String CMD;
+        ARG = "REPORT01";
+        // WRITE (CMD, '(A,A)') 'RUNJOB ', ARG
+        // Concatenate the literal 'RUNJOB ' with ARG into CMD
+        CMD = "RUNJOB " + ARG;
+        // CALL SYSTEM(CMD)
+        // Execute the command via the system shell
+        try {
+            Process process = Runtime.getRuntime().exec(CMD);
+            process.waitFor();
+        } catch (Exception e) {
+            // Preserve legacy behavior: SYSTEM call failure is not handled in source
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+---MIGRATION_METADATA---
+{
+  "constructMap": [
+    {"source": "PROGRAM L2SEC06", "target": "public class L2SEC06 with main method", "lines": [1, 1]},
+    {"source": "CHARACTER*16 ARG", "target": "String ARG", "lines": [2, 2]},
+    {"source": "CHARACTER*40 CMD", "target": "String CMD", "lines": [3, 3]},
+    {"source": "ARG = 'REPORT01'", "target": "ARG = \"REPORT01\"", "lines": [4, 4]},
+    {"source": "WRITE (CMD, '(A,A)') 'RUNJOB ', ARG", "target": "CMD = \"RUNJOB \" + ARG (string concatenation)", "lines": [5, 5]},
+    {"source": "CALL SYSTEM(CMD)", "target": "Runtime.getRuntime().exec(CMD) with waitFor()", "lines": [6, 6]}
+  ],
+  "assumptionsMade": [
+    "CLI / BATCH context detected — no HTTP markers present, translated as standard application with main entry point",
+    "Fortran internal WRITE to a character variable is treated as string concatenation rather than formatted I/O",
+    "CALL SYSTEM is mapped to Runtime.exec; the source does not check the return status, so failure handling is limited to printing the exception",
+    "Fixed-length CHARACTER padding semantics are not reproduced; Java String holds the exact concatenated value"
+  ],
+  "manualReviewRequired": [
+    "Runtime.exec does not invoke a shell; if the command requires shell interpretation (pipes, redirection, quoting), a ProcessBuilder with shell invocation may be needed",
+    "The source ignores the SYSTEM return code; confirm whether exit status should be checked",
+    "Command injection risk: ARG is concatenated into a shell command — validate or sanitize in production"
+  ],
+  "librariesRequired": [],
+  "confidence": 82
+}

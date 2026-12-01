@@ -1,0 +1,15 @@
+{
+  "arm": "A4",
+  "id": "L2-SEC-01",
+  "language": "cobol",
+  "model_call": "ok",
+  "temperature_sent": 0.1,
+  "reviewConfidence": 50,
+  "requiresHumanReview": true,
+  "claimsBehavioralEquivalence": false,
+  "logicEquivalenceScore": 0,
+  "javac_status": "fail",
+  "sarif_status": "ok",
+  "cwes": [],
+  "javac_stderr": "L2Sec01.java:11: error: unclosed comment\r\n    /**\r\n    ^\r\nL2Sec01.java:73: error: reached end of file while parsing\r\n2 errors\r\n"
+}

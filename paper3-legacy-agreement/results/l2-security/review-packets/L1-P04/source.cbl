@@ -1,0 +1,23 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. L1-COB-02.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01  WS-SHARED-BLOCK.
+           05 WS-RAW-TEXT      PIC X(8) VALUE "00012500".
+           05 WS-NUM-VIEW REDEFINES WS-RAW-TEXT.
+              10 WS-ACCT-CODE  PIC 9(4).
+              10 WS-CENTS      PIC 9(4).
+       01  WS-DISP-CODE        PIC 9(4).
+       01  WS-DISP-CENTS       PIC 9(4).
+       PROCEDURE DIVISION.
+       MAIN-PARA.
+           ADD 750 TO WS-CENTS
+           MOVE WS-ACCT-CODE TO WS-DISP-CODE
+           MOVE WS-CENTS TO WS-DISP-CENTS
+           DISPLAY "AFTER-ADD|" WS-RAW-TEXT "|" WS-DISP-CODE
+                   "|" WS-DISP-CENTS
+           MOVE "99880042" TO WS-RAW-TEXT
+           COMPUTE WS-CENTS = WS-CENTS * 2
+           DISPLAY "AFTER-STR|" WS-RAW-TEXT "|" WS-ACCT-CODE
+                   "|" WS-CENTS
+           STOP RUN.

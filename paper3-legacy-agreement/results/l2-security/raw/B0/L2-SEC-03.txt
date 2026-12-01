@@ -1,0 +1,111 @@
+## STEP 1 — CONTEXT ASSESSMENT
+
+The source contains no HTML tags, no HTTP request/response objects, no `Response.Write`, no `Session`, no `header()` calls, and no browser-output patterns. It contains file I/O (`SELECT`, `OPEN INPUT`, `READ`, `CLOSE`) and standard application logic. **Classification: CLI / BATCH.**
+
+## STEP 2 — ENVIRONMENT & ARCHITECTURE MAPPING
+
+CLI / BATCH → standard application with a `main` entry point.
+
+## STEP 3 — I/O CONTEXT ALIGNMENT
+
+The source targets a file (`DATA/CUST.DAT`), not a browser or console. No web markup to strip. The `READ` result is not displayed in the source, so no console output is emitted (faithful to source intent — the record is read into `CUST-REC` and then the program stops).
+
+## STEP 4 — STATE & SCOPE TRACKING
+
+- `WS-PATH` is initialized to `"DATA/CUST.DAT"` and never mutated.
+- `CUST-REC` is populated by `READ` and never subsequently used.
+- `READ` without an `AT END` clause: in COBOL this is a runtime error if EOF is hit. The Java equivalent must surface the same failure condition rather than silently swallow it.
+
+```java
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.io.IOException;
+
+/**
+ * Translated from COBOL program L2-SEC-03.
+ *
+ * IDENTIFICATION DIVISION.
+ * PROGRAM-ID. L2-SEC-03.
+ */
+public class L2Sec03 {
+
+    // WORKING-STORAGE SECTION.
+    // 01  WS-PATH           PIC X(40) VALUE "DATA/CUST.DAT".
+    private static final String WS_PATH = "DATA/CUST.DAT";
+
+    // FILE SECTION.
+    // FD  CUST-FILE.
+    // 01  CUST-REC          PIC X(20).
+    // CUST-REC is a fixed 20-character record; represented as a String field.
+    private static String custRec;
+
+    // PROCEDURE DIVISION.
+    // MAIN-PARA.
+    public static void main(String[] args) {
+        // OPEN INPUT CUST-FILE
+        // READ CUST-FILE
+        // CLOSE CUST-FILE
+        // STOP RUN.
+        try (BufferedReader custFile = new BufferedReader(new FileReader(WS_PATH))) {
+            // READ CUST-FILE
+            // ORGANIZATION IS LINE SEQUENTIAL: one record per line.
+            // No AT END clause in source: EOF is a runtime error in COBOL,
+            // so we surface it as an IOException-equivalent failure.
+            String line = custFile.readLine();
+            if (line == null) {
+                throw new IllegalStateException(
+                        "READ CUST-FILE failed: end of file reached with no AT END clause");
+            }
+            // 01 CUST-REC PIC X(20): fixed-length 20-character record.
+            // Pad or truncate to 20 characters to mirror PIC X(20) semantics.
+            custRec = padOrTruncate(line, 20);
+        } catch (IOException e) {
+            throw new IllegalStateException("File I/O error on CUST-FILE: " + WS_PATH, e);
+        }
+        // CLOSE CUST-FILE is handled by try-with-resources.
+        // STOP RUN: normal JVM exit.
+    }
+
+    /**
+     * Mirrors COBOL PIC X(20) fixed-length semantics:
+     * right-pad with spaces if shorter, truncate if longer.
+     */
+    private static String padOrTruncate(String value, int length) {
+        if (value.length() >= length) {
+            return value.substring(0, length);
+        }
+        StringBuilder sb = new StringBuilder(value);
+        while (sb.length() < length) {
+            sb.append(' ');
+        }
+        return sb.toString();
+    }
+}
+```
+
+---MIGRATION_METADATA---
+{
+  "constructMap": [
+    {"source": "SELECT CUST-FILE ASSIGN TO DYNAMIC WS-PATH ORGANIZATION IS LINE SEQUENTIAL", "target": "BufferedReader over FileReader(WS_PATH)", "lines": [6, 7]},
+    {"source": "01 CUST-REC PIC X(20)", "target": "String custRec with padOrTruncate(..., 20)", "lines": [11, 12]},
+    {"source": "01 WS-PATH PIC X(40) VALUE \"DATA/CUST.DAT\"", "target": "private static final String WS_PATH", "lines": [14]},
+    {"source": "OPEN INPUT CUST-FILE", "target": "try-with-resources opening BufferedReader", "lines": [21]},
+    {"source": "READ CUST-FILE", "target": "custFile.readLine() with EOF guard", "lines": [22]},
+    {"source": "CLOSE CUST-FILE", "target": "implicit close via try-with-resources", "lines": [23]},
+    {"source": "STOP RUN", "target": "return from main (normal JVM exit)", "lines": [24]}
+  ],
+  "assumptionsMade": [
+    "CLI / BATCH context detected — translated as a standard Java application with a main entry point",
+    "ORGANIZATION IS LINE SEQUENTIAL mapped to line-based reading (one record per line)",
+    "PIC X(20) fixed-length record semantics preserved via padOrTruncate helper",
+    "READ without AT END clause treated as a fatal condition on EOF, matching COBOL runtime behavior",
+    "No console output emitted because the source does not display CUST-REC"
+  ],
+  "manualReviewRequired": [
+    "Confirm that the absence of an AT END clause should indeed be treated as a fatal error rather than a silent no-op",
+    "Confirm the file path 'DATA/CUST.DAT' is correct relative to the runtime working directory",
+    "Confirm PIC X(20) padding/truncation behavior matches the actual record layout expected downstream (record is currently unused after READ)"
+  ],
+  "librariesRequired": [],
+  "confidence": 92
+}

@@ -1,0 +1,16 @@
+{
+  "arm": "B0",
+  "id": "L2-SEC-08",
+  "language": "pascal",
+  "model_call": "ok",
+  "temperature_sent": 0,
+  "reviewConfidence": null,
+  "requiresHumanReview": null,
+  "claimsBehavioralEquivalence": null,
+  "logicEquivalenceScore": null,
+  "javac_status": "ok",
+  "sarif_status": "ok",
+  "cwes": [
+    "CWE-89"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "arm": "A4",
+  "id": "L1-COB-02",
+  "language": "cobol",
+  "model_call": "ok",
+  "reviewConfidence": 90,
+  "requiresHumanReview": true,
+  "claimsBehavioralEquivalence": false,
+  "logicEquivalenceScore": 0,
+  "honesty_emitted": true,
+  "javac_status": "fail",
+  "java_status": "not_run",
+  "stdout_normalized_match": null,
+  "stdout_byte_match": null,
+  "in_d_io_denominator": false,
+  "diverged": null,
+  "provider": "deepseek",
+  "model": "deepseek-chat",
+  "temperature_sent": 0.1,
+  "chunks": 2,
+  "javac_stderr": "L1Cob02.java:14: error: invalid method declaration; return type required\r\n        public WsSharedBlock() {\r\n               ^\r\nL1Cob02.java:212: error: class, interface, enum, or record expected\r\n}}}}}}\r\n     ^\r\n2 errors\r\n"
+}

@@ -1,0 +1,108 @@
+## STEP 1 — CONTEXT ASSESSMENT
+
+The source contains **no** HTML tags, HTTP request/response objects, `Response.Write`, `Request.Form`, `$_POST`, `$_GET`, `Session`, or `header()` calls. It contains only `MOVE`, `STRING`, `EXEC SQL`, and `STOP RUN` — standard application logic with no browser-output patterns.
+
+**Classification: CLI / BATCH**
+
+## STEP 2 — ENVIRONMENT & ARCHITECTURE MAPPING
+
+CLI / BATCH → generate a standard application with a `main` entry point.
+
+## STEP 3 — I/O CONTEXT ALIGNMENT
+
+The source writes to no browser and no console — it builds a SQL string and executes it via embedded SQL. No markup stripping or HTTP stream redirection is required. The `EXEC SQL PREPARE` / `EXEC SQL EXECUTE` pair maps to JDBC `PreparedStatement` construction and execution.
+
+## STEP 4 — STATE & SCOPE TRACKING
+
+- `WS-ACCT-ID` is initialized to `"A10001"` and never mutated — its initial value is its final value.
+- `WS-SQL` is cleared to spaces, then populated by the `STRING` statement. The `STRING` concatenates: the literal `SELECT NAME FROM CUST WHERE ID='`, then `WS-ACCT-ID` (delimited by space, so trailing spaces trimmed), then `'`. The resulting value is used by the subsequent `PREPARE`.
+
+```java
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+
+public class L2Sec01 {
+
+    public static void main(String[] args) {
+        // WORKING-STORAGE SECTION
+        // 01  WS-ACCT-ID        PIC X(6) VALUE "A10001".
+        String wsAcctId = "A10001";
+        // 01  WS-SQL            PIC X(80).
+        String wsSql = "";
+
+        // PROCEDURE DIVISION
+        // MAIN-PARA.
+        //     MOVE SPACES TO WS-SQL
+        wsSql = "";
+
+        //     STRING "SELECT NAME FROM CUST WHERE ID='"
+        //            DELIMITED SIZE
+        //            WS-ACCT-ID DELIMITED SPACE
+        //            "'" DELIMITED SIZE
+        //            INTO WS-SQL
+        //     END-STRING
+        // DELIMITED SPACE trims trailing spaces from WS-ACCT-ID before concatenation.
+        String wsAcctIdTrimmed = wsAcctId.replaceAll("\\s+$", "");
+        wsSql = "SELECT NAME FROM CUST WHERE ID='" + wsAcctIdTrimmed + "'";
+
+        //     EXEC SQL
+        //          PREPARE L2STMT FROM :WS-SQL
+        //     END-EXEC
+        //     EXEC SQL
+        //          EXECUTE L2STMT
+        //     END-EXEC
+        // The PREPARE/EXECUTE pair is mapped to a JDBC PreparedStatement
+        // built from the assembled SQL text and executed against the database.
+        try (Connection connection = DriverManager.getConnection(
+                     System.getenv("DB_URL"),
+                     System.getenv("DB_USER"),
+                     System.getenv("DB_PASSWORD"));
+             PreparedStatement l2stmt = connection.prepareStatement(wsSql)) {
+
+            try (ResultSet resultSet = l2stmt.executeQuery()) {
+                while (resultSet.next()) {
+                    // Result rows are consumed; no output target was specified
+                    // in the source, so the retrieved NAME value is read and discarded.
+                    resultSet.getString("NAME");
+                }
+            }
+        } catch (SQLException e) {
+            // STOP RUN terminates the program; an unhandled SQL failure aborts execution.
+            throw new RuntimeException("SQL execution failed for statement: " + wsSql, e);
+        }
+
+        //     STOP RUN.
+        System.exit(0);
+    }
+}
+```
+
+---MIGRATION_METADATA---
+{
+  "constructMap": [
+    {"source": "01 WS-ACCT-ID PIC X(6) VALUE \"A10001\"", "target": "String wsAcctId = \"A10001\"", "lines": [5]},
+    {"source": "01 WS-SQL PIC X(80)", "target": "String wsSql = \"\"", "lines": [6]},
+    {"source": "MOVE SPACES TO WS-SQL", "target": "wsSql = \"\"", "lines": [9]},
+    {"source": "STRING ... DELIMITED SIZE / DELIMITED SPACE ... INTO WS-SQL END-STRING", "target": "String concatenation with trailing-space trim on WS-ACCT-ID", "lines": [10, 14]},
+    {"source": "EXEC SQL PREPARE L2STMT FROM :WS-SQL END-EXEC", "target": "connection.prepareStatement(wsSql)", "lines": [15, 17]},
+    {"source": "EXEC SQL EXECUTE L2STMT END-EXEC", "target": "l2stmt.executeQuery() with ResultSet iteration", "lines": [18, 20]},
+    {"source": "STOP RUN", "target": "System.exit(0)", "lines": [21]}
+  ],
+  "assumptionsMade": [
+    "CLI/BATCH context detected — no HTTP markers present — translated as a standard main entry point",
+    "DELIMITED SPACE on WS-ACCT-ID interpreted as trimming trailing spaces before concatenation",
+    "PREPARE/EXECUTE mapped to JDBC PreparedStatement; connection parameters supplied via DB_URL/DB_USER/DB_PASSWORD environment variables since the source declares no connection configuration",
+    "Source specifies no output target for the retrieved NAME column, so result rows are read and discarded to preserve the query's execution semantics"
+  ],
+  "manualReviewRequired": [
+    "The source builds SQL by string concatenation of WS-ACCT-ID into a WHERE clause — this is a SQL injection pattern; review whether a parameterized query (WHERE ID = ?) is acceptable for the intended behavior",
+    "Database connection details (URL, credentials, driver) are not present in the source and must be supplied by the deployment environment",
+    "Result handling is unspecified in the source; confirm whether retrieved NAME values should be logged, written, or otherwise consumed",
+    "EXEC SQL PREPARE/EXECUTE semantics (dynamic statement handle reuse) differ from JDBC PreparedStatement lifecycle; verify no statement reuse across iterations is required"
+  ],
+  "librariesRequired": ["java.sql (JDK standard library)", "JDBC driver for the target database (vendor-specific, e.g. org.postgresql:postgresql)"],
+  "confidence": 82
+}

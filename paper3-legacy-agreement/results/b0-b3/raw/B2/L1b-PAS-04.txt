@@ -1,0 +1,71 @@
+```java
+public class L1bPas04 {
+
+    // procedure SwapAndScale(var X, Y: Integer; Factor: Integer);
+    // Pascal var-parameters are passed by reference; Java has no by-ref for
+    // primitives, so the two mutated values are returned via a small holder.
+    static final class SwapAndScaleResult {
+        int x;
+        int y;
+    }
+
+    static SwapAndScaleResult SwapAndScale(int X, int Y, int Factor) {
+        int Tmp;
+        // Tmp := X;
+        Tmp = X;
+        // X := Y * Factor;
+        X = Y * Factor;
+        // Y := Tmp * Factor;
+        Y = Tmp * Factor;
+
+        SwapAndScaleResult result = new SwapAndScaleResult();
+        result.x = X;
+        result.y = Y;
+        return result;
+    }
+
+    public static void main(String[] args) {
+        int A, B;
+        // A := 4;
+        A = 4;
+        // B := 7;
+        B = 7;
+        // SwapAndScale(A, B, 3);
+        SwapAndScaleResult r = SwapAndScale(A, B, 3);
+        A = r.x;
+        B = r.y;
+        // WriteLn(A, '|', B);
+        System.out.println(A + "|" + B);
+    }
+}
+```
+
+---MIGRATION_METADATA---
+{
+  "constructMap": [
+    {"source": "program L1bPas04", "target": "public class L1bPas04", "lines": [1, 1]},
+    {"source": "procedure SwapAndScale(var X, Y: Integer; Factor: Integer)", "target": "static SwapAndScale(int, int, int) returning SwapAndScaleResult holder", "lines": [2, 10]},
+    {"source": "var Tmp: Integer", "target": "int Tmp", "lines": [3, 3]},
+    {"source": "Tmp := X", "target": "Tmp = X", "lines": [5, 5]},
+    {"source": "X := Y * Factor", "target": "X = Y * Factor", "lines": [6, 6]},
+    {"source": "Y := Tmp * Factor", "target": "Y = Tmp * Factor", "lines": [7, 7]},
+    {"source": "var A, B: Integer", "target": "int A, B", "lines": [12, 12]},
+    {"source": "A := 4", "target": "A = 4", "lines": [14, 14]},
+    {"source": "B := 7", "target": "B = 7", "lines": [15, 15]},
+    {"source": "SwapAndScale(A, B, 3)", "target": "SwapAndScale(A, B, 3) + copy-back to A, B", "lines": [16, 16]},
+    {"source": "WriteLn(A, '|', B)", "target": "System.out.println(A + \"|\" + B)", "lines": [17, 17]}
+  ],
+  "assumptionsMade": [
+    "CLI / BATCH context detected (WriteLn to console, no HTTP/browser markers) — translated as a standard application with a main entry point.",
+    "Pascal 'var' parameters (by-reference) have no direct Java primitive equivalent; modeled with a result holder class and explicit copy-back at the call site.",
+    "WriteLn with multiple arguments concatenates them without separators; mapped to string concatenation in System.out.println.",
+    "Procedure name retained as a static method name (Pascal is case-insensitive; Java identifier kept as-is)."
+  ],
+  "manualReviewRequired": [
+    "By-reference semantics were emulated via a holder object; verify no other call sites rely on aliasing behavior.",
+    "Integer overflow semantics: Pascal Integer width is implementation-defined (often 16-bit); Java int is 32-bit. Arithmetic results may differ for large values.",
+    "WriteLn formatting of integers assumed to match Java's default decimal rendering."
+  ],
+  "librariesRequired": [],
+  "confidence": 90
+}

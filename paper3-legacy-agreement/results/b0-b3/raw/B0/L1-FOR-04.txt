@@ -1,0 +1,73 @@
+```java
+public class L1FOR04 {
+
+    public static void main(String[] args) {
+        // PROGRAM L1FOR04
+        int LBL;
+        int ACC;
+        ACC = 1;
+        // ASSIGN 100 TO LBL
+        LBL = 100;
+        // DO 50 STEP = 1, 4
+        for (int STEP = 1; STEP <= 4; STEP++) {
+            // GOTO LBL, (100, 200, 300)
+            // Computed GOTO: branch to the label matching LBL; fall through if no match
+            boolean matched = false;
+            if (LBL == 100) {
+                // 100    ACC = ACC + 5
+                ACC = ACC + 5;
+                // ASSIGN 200 TO LBL
+                LBL = 200;
+                // GOTO 40
+                matched = true;
+            } else if (LBL == 200) {
+                // 200    ACC = ACC * 2
+                ACC = ACC * 2;
+                // ASSIGN 300 TO LBL
+                LBL = 300;
+                // GOTO 40
+                matched = true;
+            } else if (LBL == 300) {
+                // 300    ACC = ACC - 3
+                ACC = ACC - 3;
+                // ASSIGN 100 TO LBL
+                LBL = 100;
+                matched = true;
+            }
+            // 40    WRITE(*,'(F4.0,1X,I6)') STEP, ACC
+            // F4.0 formats STEP as a fixed-point number with 0 decimals, width 4
+            // 1X is a single space, I6 formats ACC as an integer width 6
+            System.out.println(String.format("%4.0f %6d", (double) STEP, ACC));
+            // 50 CONTINUE
+        }
+    }
+}
+```
+
+---MIGRATION_METADATA---
+{
+  "constructMap": [
+    {"source": "PROGRAM L1FOR04", "target": "public class L1FOR04 with main method", "lines": [1, 1]},
+    {"source": "INTEGER LBL, ACC", "target": "int LBL; int ACC;", "lines": [2, 2]},
+    {"source": "ASSIGN 100 TO LBL", "target": "LBL = 100 (label stored as int)", "lines": [4, 4]},
+    {"source": "DO 50 STEP = 1, 4", "target": "for (int STEP = 1; STEP <= 4; STEP++)", "lines": [5, 5]},
+    {"source": "GOTO LBL, (100, 200, 300)", "target": "if/else-if chain dispatching on LBL value", "lines": [6, 6]},
+    {"source": "ASSIGN 200 TO LBL / ASSIGN 300 TO LBL", "target": "LBL = 200 / LBL = 300", "lines": [8, 12]},
+    {"source": "GOTO 40", "target": "matched flag then fall-through to write block", "lines": [9, 13]},
+    {"source": "WRITE(*,'(F4.0,1X,I6)') STEP, ACC", "target": "System.out.println(String.format(\"%4.0f %6d\", ...))", "lines": [16, 16]},
+    {"source": "50 CONTINUE", "target": "end of for loop body", "lines": [17, 17]}
+  ],
+  "assumptionsMade": [
+    "CLI / BATCH context detected (WRITE to console, no HTTP markers) — translated as a standard application with a main entry point",
+    "Fortran ASSIGN/GOTO label variables modeled as int label values with an if/else-if dispatch chain",
+    "Computed GOTO fall-through (no matching label) modeled as a no-op via the matched flag, preserving legacy fallback behavior",
+    "F4.0 format applied to integer STEP via double cast to reproduce fixed-point formatting"
+  ],
+  "manualReviewRequired": [
+    "Verify computed GOTO fall-through semantics match original compiler behavior when LBL holds an unexpected value",
+    "Confirm F4.0/I6 field widths and spacing match expected console output exactly",
+    "Confirm loop variable STEP scoping (Fortran DO variable vs Java for-loop variable) is acceptable"
+  ],
+  "librariesRequired": [],
+  "confidence": 90
+}

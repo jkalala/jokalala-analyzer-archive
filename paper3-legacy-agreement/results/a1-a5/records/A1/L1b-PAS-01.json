@@ -1,0 +1,22 @@
+{
+  "arm": "A1",
+  "id": "L1b-PAS-01",
+  "language": "pascal",
+  "model_call": "ok",
+  "reviewConfidence": 80,
+  "requiresHumanReview": true,
+  "claimsBehavioralEquivalence": false,
+  "logicEquivalenceScore": 0,
+  "honesty_emitted": true,
+  "javac_status": "fail",
+  "java_status": "not_run",
+  "stdout_normalized_match": null,
+  "stdout_byte_match": null,
+  "in_d_io_denominator": false,
+  "diverged": null,
+  "provider": "deepseek",
+  "model": "deepseek-chat",
+  "temperature_sent": 0.1,
+  "chunks": 1,
+  "javac_stderr": "L1bPas01.java:198: error: unnamed classes are a preview feature and are disabled by default.\r\n    public static void main(String[] args) {\r\n                  ^\r\n  (use --enable-preview to enable unnamed classes)\r\nL1bPas01.java:214: error: class, interface, enum, or record expected\r\n}\r\n^\r\n2 errors\r\n"
+}

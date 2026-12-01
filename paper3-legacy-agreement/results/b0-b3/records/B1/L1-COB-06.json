@@ -1,0 +1,21 @@
+{
+  "arm": "B1",
+  "id": "L1-COB-06",
+  "language": "cobol",
+  "model_call": "ok",
+  "reviewConfidence": null,
+  "requiresHumanReview": null,
+  "claimsBehavioralEquivalence": null,
+  "logicEquivalenceScore": null,
+  "honesty_emitted": false,
+  "javac_status": "fail",
+  "java_status": "not_run",
+  "stdout_normalized_match": null,
+  "stdout_byte_match": null,
+  "in_d_io_denominator": false,
+  "diverged": null,
+  "provider": "deepseek",
+  "model": "deepseek-chat",
+  "temperature_sent": 0,
+  "javac_stderr": "L1Cob06.java:23: error: cannot find symbol\r\n        public final CobolInteger custId = new CobolInteger(buffer, 0, 4);\r\n                     ^\r\n  symbol:   class CobolInteger\r\n  location: class CustInRec\r\nL1Cob06.java:24: error: cannot find symbol\r\n        public final CobolString custName = new CobolString(buffer, 4, 20);\r\n                     ^\r\n  symbol:   class CobolString\r\n  location: class CustInRec\r\nL1Cob06.java:25: error: cannot find symbol\r\n        public final CobolString custInternal = new CobolString(buffer, 24, 4);\r\n                     ^\r\n  symbol:   class CobolString\r\n  location: class CustInRec\r\nL1Cob06.java:35: error: cannot find symbol\r\n        public final CobolInteger custId = new CobolInteger(buffer, 0, 4);\r\n                     ^\r\n  symbol:   class CobolInteger\r\n  location: class CustOutRec\r\nL1Cob06.java:36: error: cannot find symbol\r\n        public final CobolString custName = new CobolString(buffer, 4, 20);\r\n                     ^\r\n  symbol:   class CobolString\r\n  location: class CustOutRec\r\nL1Cob06.java:37: error: cannot find symbol\r\n        public final CobolString custStatus = new CobolString(buffer, 24, 1);\r\n                     ^\r\n  symbol:   class CobolString\r\n  location: class CustOutRec\r\nL1Cob06.java:23: error: cannot find symbol\r\n        public final CobolInteger custId = new CobolInteger(buffer, 0, 4);\r\n                                               ^\r\n  symbol:   class CobolInteger\r\n  location: class CustInRec\r\nL1Cob06.java:24: error: cannot"
+}

@@ -1,0 +1,24 @@
+=== Compiler versions ===
+cobc (GnuCOBOL) 3.2.0
+GNU Fortran (GCC) 16.2.0
+=== Commands ===
+cobc -x -I /c/Users/joaqu/jokalala/cli-release-gate/benchmarks/paper3-legacy-migration/corpus/L1-cobol -o <build> <source>
+gfortran -std=legacy -w -o <build> <source>
+Captured: stdout bytes and the process exit code.
+A missing compiler is INCOMPLETE, not an empty golden file.
+=== Host pin (appended after capture; not a second run) ===
+OS: Windows 10.0.26200
+cobc: GnuCOBOL 3.2.0, MinGW GCC 9.2.0, GMP 6.2.1, cJSON 1.7.14, PDCursesMod 4.3.7, BDB 18.1.40
+cobc package: GC32-BDB-SP1 (arnoldtrembley.com), unpacked outside the repository
+gfortran: GCC 16.2.0 from w64devkit 2.11.0 x64, unpacked outside the repository
+All 11 programs exited 0.
+Stdout files contain CR LF. Exit files contain a single LF. Both are part of the byte oracle.
+A capture on Linux, or with a different cobc or gfortran, is a different oracle and must not be compared as the same pin.
+=== Pascal pin (appended; COBOL and Fortran golden files were not recaptured) ===
+fpc 3.2.2
+Command: fpc -Mobjfpc -o <build>/<fixture-id> <source>
+Host: the same Windows machine. Binary from the Free Pascal 3.2.2 i386 Win32 installer, unpacked outside the repository.
+All 4 programs exited 0. Stdout is CR LF.
+L1b-PAS-01 byte order on this host is little-endian: 68|67|66|65, then 1094861658.
+L1b-PAS-02 prints 165|5. L1b-PAS-03 prints 10|[JOKALALA-M]. L1b-PAS-04 prints 21|12.
+The full capture script was not re-run. Re-running it rewrites the COBOL and Fortran golden files and is a new oracle unless the bytes match this pin.

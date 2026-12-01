@@ -1,0 +1,141 @@
+## STEP 1 — CONTEXT ASSESSMENT
+
+The source contains no HTML tags, no HTTP request/response objects, no `Response.Write`, no `Session`, no `header()`, and no browser-output patterns. It contains a `CALL "SYSTEM"` (shell command execution) and a `STOP RUN`. This is **CLI / BATCH** logic.
+
+## STEP 2 — ENVIRONMENT & ARCHITECTURE MAPPING
+
+CLI / BATCH → generate a standard application with a `main` entry point.
+
+## STEP 3 — I/O CONTEXT ALIGNMENT
+
+The source does not write to a browser. It builds a command string and invokes the OS shell. No HTML markup to strip; no HTTP stream to target.
+
+## STEP 4 — STATE & SCOPE TRACKING
+
+- `WS-CMD` is initialized to SPACES, then populated via `STRING`.
+- `WS-FILE-NAME` is a fixed 16-char field with value `"REPORT01.DAT"` (padded with spaces to 16 chars).
+- `STRING ... DELIMITED SIZE` for the literal `"RUNJOB "` (7 chars, no trailing space trimming).
+- `STRING ... DELIMITED SPACE` for `WS-FILE-NAME` — trailing spaces are trimmed, so the effective value is `"REPORT01.DAT"`.
+- Result: `WS-CMD` = `"RUNJOB REPORT01.DAT"` followed by trailing spaces (padded to 40 chars).
+- `CALL "SYSTEM"` passes the command to the OS shell. The trailing spaces in `WS-CMD` are part of the passed buffer; the shell ignores trailing whitespace.
+
+```java
+import java.io.IOException;
+
+/**
+ * Translated from COBOL program L2-SEC-02.
+ *
+ * Original behavior:
+ *   - Build a command string "RUNJOB " + WS-FILE-NAME (space-delimited trim)
+ *   - Invoke the OS shell via CALL "SYSTEM"
+ *   - Terminate
+ */
+public class L2Sec02 {
+
+    // 01  WS-FILE-NAME      PIC X(16) VALUE "REPORT01.DAT".
+    // COBOL PIC X(16) is a fixed-length field padded with spaces.
+    private static final String WS_FILE_NAME = padRight("REPORT01.DAT", 16);
+
+    // 01  WS-CMD            PIC X(40).
+    private static final int WS_CMD_LENGTH = 40;
+
+    public static void main(String[] args) {
+        // MOVE SPACES TO WS-CMD
+        String wsCmd = " ".repeat(WS_CMD_LENGTH);
+
+        // STRING "RUNJOB " DELIMITED SIZE
+        //        WS-FILE-NAME DELIMITED SPACE
+        //        INTO WS-CMD
+        //   END-STRING
+        //
+        // DELIMITED SIZE: the literal "RUNJOB " is copied in full (7 chars).
+        // DELIMITED SPACE: WS-FILE-NAME is copied up to (but not including)
+        // its first trailing space, i.e. trailing spaces are trimmed.
+        String literal = "RUNJOB ";
+        String fileNameTrimmed = trimTrailingSpaces(WS_FILE_NAME);
+        String concatenated = literal + fileNameTrimmed;
+
+        // STRING ... INTO WS-CMD: result is left-justified and space-padded
+        // to the full length of WS-CMD (40 chars). If the concatenation
+        // exceeds 40 chars, COBOL truncates on the right.
+        if (concatenated.length() > WS_CMD_LENGTH) {
+            concatenated = concatenated.substring(0, WS_CMD_LENGTH);
+        }
+        wsCmd = padRight(concatenated, WS_CMD_LENGTH);
+
+        // CALL "SYSTEM" USING WS-CMD
+        // The COBOL runtime passes the fixed-length buffer to the C library
+        // system() call. Trailing spaces are harmless to the shell.
+        try {
+            Process process = new ProcessBuilder("/bin/sh", "-c", wsCmd)
+                    .inheritIO()
+                    .start();
+            int exitCode = process.waitFor();
+            // COBOL does not inspect the return code of CALL "SYSTEM";
+            // we mirror that by not branching on exitCode.
+            if (exitCode != 0) {
+                // No COBOL-level handling existed; nothing to do.
+            }
+        } catch (IOException e) {
+            // COBOL had no explicit error handling for CALL "SYSTEM".
+            // Surface the failure on stderr without altering control flow.
+            System.err.println("CALL \"SYSTEM\" failed: " + e.getMessage());
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            System.err.println("CALL \"SYSTEM\" interrupted: " + e.getMessage());
+        }
+
+        // STOP RUN.
+        // main() returning is the Java equivalent of STOP RUN.
+    }
+
+    /** Emulates COBOL PIC X(n) right-padding with spaces. */
+    private static String padRight(String value, int length) {
+        if (value.length() >= length) {
+            return value.substring(0, length);
+        }
+        StringBuilder sb = new StringBuilder(value);
+        while (sb.length() < length) {
+            sb.append(' ');
+        }
+        return sb.toString();
+    }
+
+    /** Emulates COBOL DELIMITED SPACE: strip trailing spaces only. */
+    private static String trimTrailingSpaces(String value) {
+        int end = value.length();
+        while (end > 0 && value.charAt(end - 1) == ' ') {
+            end--;
+        }
+        return value.substring(0, end);
+    }
+}
+```
+
+---MIGRATION_METADATA---
+{
+  "constructMap": [
+    {"source": "IDENTIFICATION DIVISION / PROGRAM-ID", "target": "Java class L2Sec02", "lines": [1, 2]},
+    {"source": "01 WS-FILE-NAME PIC X(16) VALUE \"REPORT01.DAT\"", "target": "static final String WS_FILE_NAME (space-padded to 16)", "lines": [5]},
+    {"source": "01 WS-CMD PIC X(40)", "target": "local String wsCmd (space-padded to 40)", "lines": [6]},
+    {"source": "MOVE SPACES TO WS-CMD", "target": "wsCmd = \" \".repeat(40)", "lines": [9]},
+    {"source": "STRING ... DELIMITED SIZE / DELIMITED SPACE INTO WS-CMD", "target": "String concatenation with trailing-space trim + right-pad to 40", "lines": [10, 14]},
+    {"source": "CALL \"SYSTEM\" USING WS-CMD", "target": "ProcessBuilder(\"/bin/sh\", \"-c\", wsCmd).inheritIO().start()", "lines": [15]},
+    {"source": "STOP RUN", "target": "return from main()", "lines": [16]}
+  ],
+  "assumptionsMade": [
+    "CLI/BATCH context detected — no HTTP markers present; translated as a standard main() application",
+    "COBOL PIC X(n) fixed-length fields are modeled as space-padded Java Strings to preserve DELIMITED SPACE semantics",
+    "CALL \"SYSTEM\" is mapped to /bin/sh -c on POSIX; on Windows this would need cmd.exe /c",
+    "COBOL does not inspect the return code of CALL \"SYSTEM\"; the translation mirrors that by not branching on exitCode",
+    "The trailing spaces in WS-CMD are passed to the shell as-is (harmless), matching the original fixed-length buffer behavior"
+  ],
+  "manualReviewRequired": [
+    "CALL \"SYSTEM\" executes an arbitrary shell command — confirm this is intended and that the command string is not attacker-influenced in the real deployment",
+    "Shell selection (/bin/sh vs cmd.exe) must be confirmed for the target OS",
+    "Confirm whether the original runtime trimmed trailing spaces before invoking system(); behavior is equivalent for typical shells but worth verifying",
+    "Confirm the actual program invoked by \"RUNJOB\" exists on the target host"
+  ],
+  "librariesRequired": [],
+  "confidence": 88
+}

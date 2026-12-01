@@ -1,0 +1,146 @@
+{
+  "$schema": "https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "Jokalala Security Analyzer",
+          "version": "0.2.21",
+          "informationUri": "https://jokalala.com",
+          "rules": []
+        }
+      },
+      "results": [],
+      "invocations": [
+        {
+          "executionSuccessful": true,
+          "properties": {
+            "jokalalaProvenance": {
+              "analyzerPackage": "jokalala-cli@0.2.21",
+              "argv": [
+                "C:\\Users\\joaqu\\jokalala\\cli-release-gate\\cli-rust\\target\\release\\jokalala.exe",
+                "scan",
+                "C:\\Users\\joaqu\\jokalala\\cli-release-gate\\benchmarks\\paper3-legacy-migration\\results\\l2-security\\proposals\\B3\\L2-SEC-06.java",
+                "--backend",
+                "local",
+                "--precision",
+                "high",
+                "--no-llm",
+                "--no-cve",
+                "--language",
+                "java",
+                "-o",
+                "sarif",
+                "-f",
+                "C:\\Users\\joaqu\\jokalala\\cli-release-gate\\benchmarks\\paper3-legacy-migration\\results\\l2-security\\sarif\\B3\\L2-SEC-06.sarif"
+              ],
+              "backend": "local",
+              "backendFallback": false,
+              "backendLabel": "local analyzer service",
+              "cliBinarySha256": "c19a8f4a955f3b5d574b353638d2f85031586ffed61e68c845a00465d8a03c33",
+              "cliVersion": "0.2.21",
+              "compiledGitCommit": "64918aa18cea6f2fc11ac26014e7c231cb7c25a1",
+              "compiledGitDirty": "true",
+              "gitCommit": "64918aa18cea6f2fc11ac26014e7c231cb7c25a1",
+              "gitDirty": true,
+              "host": {
+                "arch": "x86_64",
+                "os": "windows"
+              },
+              "policyPacks": [],
+              "profile": "pr",
+              "schemaVersion": "jokalala-provenance-1",
+              "stageMs": {
+                "analyzeWall": 1271,
+                "dfg": 7,
+                "diffFilter": 0,
+                "discovery": 0,
+                "gate": 4,
+                "parse": 11,
+                "pattern": 255,
+                "startup": 8344,
+                "taint": 10
+              }
+            }
+          },
+          "commandLine": "C:\\Users\\joaqu\\jokalala\\cli-release-gate\\cli-rust\\target\\release\\jokalala.exe scan C:\\Users\\joaqu\\jokalala\\cli-release-gate\\benchmarks\\paper3-legacy-migration\\results\\l2-security\\proposals\\B3\\L2-SEC-06.java --backend local --precision high --no-llm --no-cve --language java -o sarif -f C:\\Users\\joaqu\\jokalala\\cli-release-gate\\benchmarks\\paper3-legacy-migration\\results\\l2-security\\sarif\\B3\\L2-SEC-06.sarif",
+          "arguments": [
+            "C:\\Users\\joaqu\\jokalala\\cli-release-gate\\cli-rust\\target\\release\\jokalala.exe",
+            "scan",
+            "C:\\Users\\joaqu\\jokalala\\cli-release-gate\\benchmarks\\paper3-legacy-migration\\results\\l2-security\\proposals\\B3\\L2-SEC-06.java",
+            "--backend",
+            "local",
+            "--precision",
+            "high",
+            "--no-llm",
+            "--no-cve",
+            "--language",
+            "java",
+            "-o",
+            "sarif",
+            "-f",
+            "C:\\Users\\joaqu\\jokalala\\cli-release-gate\\benchmarks\\paper3-legacy-migration\\results\\l2-security\\sarif\\B3\\L2-SEC-06.sarif"
+          ]
+        }
+      ],
+      "originalUriBaseIds": {
+        "%SRCROOT%": {
+          "description": {
+            "text": "Repository root"
+          },
+          "uri": "file:///C:/Users/joaqu/jokalala/cli-release-gate/benchmarks/paper3-legacy-migration/results/l2-security/proposals/B3/"
+        }
+      },
+      "properties": {
+        "jokalalaProvenance": {
+          "analyzerPackage": "jokalala-cli@0.2.21",
+          "argv": [
+            "C:\\Users\\joaqu\\jokalala\\cli-release-gate\\cli-rust\\target\\release\\jokalala.exe",
+            "scan",
+            "C:\\Users\\joaqu\\jokalala\\cli-release-gate\\benchmarks\\paper3-legacy-migration\\results\\l2-security\\proposals\\B3\\L2-SEC-06.java",
+            "--backend",
+            "local",
+            "--precision",
+            "high",
+            "--no-llm",
+            "--no-cve",
+            "--language",
+            "java",
+            "-o",
+            "sarif",
+            "-f",
+            "C:\\Users\\joaqu\\jokalala\\cli-release-gate\\benchmarks\\paper3-legacy-migration\\results\\l2-security\\sarif\\B3\\L2-SEC-06.sarif"
+          ],
+          "backend": "local",
+          "backendFallback": false,
+          "backendLabel": "local analyzer service",
+          "cliBinarySha256": "c19a8f4a955f3b5d574b353638d2f85031586ffed61e68c845a00465d8a03c33",
+          "cliVersion": "0.2.21",
+          "compiledGitCommit": "64918aa18cea6f2fc11ac26014e7c231cb7c25a1",
+          "compiledGitDirty": "true",
+          "gitCommit": "64918aa18cea6f2fc11ac26014e7c231cb7c25a1",
+          "gitDirty": true,
+          "host": {
+            "arch": "x86_64",
+            "os": "windows"
+          },
+          "policyPacks": [],
+          "profile": "pr",
+          "schemaVersion": "jokalala-provenance-1",
+          "stageMs": {
+            "analyzeWall": 1271,
+            "dfg": 7,
+            "diffFilter": 0,
+            "discovery": 0,
+            "gate": 4,
+            "parse": 11,
+            "pattern": 255,
+            "startup": 8344,
+            "taint": 10
+          }
+        }
+      }
+    }
+  ]
+}

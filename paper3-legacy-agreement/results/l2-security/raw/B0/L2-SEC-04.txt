@@ -1,0 +1,72 @@
+## STEP 1 — CONTEXT ASSESSMENT
+
+The source contains only `DISPLAY` statements (console output), no HTML tags, no HTTP request/response objects, no session/header patterns. It is a pure procedural comparison program.
+
+**Classification: CLI / BATCH**
+
+## STEP 2 — ENVIRONMENT & ARCHITECTURE MAPPING
+
+CLI/BATCH → standard application with a `main` entry point.
+
+## STEP 3 — I/O CONTEXT ALIGNMENT
+
+`DISPLAY` targets the console → map to `System.out.println`. No web markup to strip.
+
+## STEP 4 — STATE & SCOPE TRACKING
+
+- `WS-BALANCE` = 1000000000 (initial, never mutated)
+- `WS-LIMIT` = 3000000000 (initial, never mutated)
+- `WS-FLAG` is set by the IF/ELSE branch: since `1000000000 > 3000000000` is false, the ELSE branch runs → `WS-FLAG = "UNDER"`.
+- `PIC 9(12)` holds up to 12 digits; `3000000000` fits in a Java `long` (and even in `long`-safe range). Use `long` to avoid `int` overflow (3,000,000,000 > `Integer.MAX_VALUE`).
+
+```java
+public class L2SEC04 {
+
+    public static void main(String[] args) {
+        // WORKING-STORAGE SECTION
+        long wsBalance = 1000000000L;   // 01 WS-BALANCE PIC 9(12) VALUE 1000000000
+        long wsLimit   = 3000000000L;   // 01 WS-LIMIT   PIC 9(12) VALUE 3000000000
+        String wsFlag;                  // 01 WS-FLAG    PIC X(5)
+
+        // MAIN-PARA
+        if (wsBalance > wsLimit) {
+            wsFlag = "OVER";
+        } else {
+            wsFlag = "UNDER";
+        }
+
+        // DISPLAY "BAL|" WS-BALANCE "|LIM|" WS-LIMIT "|" WS-FLAG
+        System.out.println("BAL|" + wsBalance + "|LIM|" + wsLimit + "|" + wsFlag);
+
+        // STOP RUN
+        System.exit(0);
+    }
+}
+```
+
+---MIGRATION_METADATA---
+{
+  "constructMap": [
+    {"source": "WORKING-STORAGE 01 WS-BALANCE PIC 9(12) VALUE 1000000000", "target": "long wsBalance = 1000000000L", "lines": [5]},
+    {"source": "WORKING-STORAGE 01 WS-LIMIT PIC 9(12) VALUE 3000000000", "target": "long wsLimit = 3000000000L", "lines": [6]},
+    {"source": "WORKING-STORAGE 01 WS-FLAG PIC X(5)", "target": "String wsFlag", "lines": [7]},
+    {"source": "IF WS-BALANCE > WS-LIMIT ... ELSE ... END-IF", "target": "if/else block", "lines": [10, 14]},
+    {"source": "MOVE \"OVER\" TO WS-FLAG", "target": "wsFlag = \"OVER\"", "lines": [11]},
+    {"source": "MOVE \"UNDER\" TO WS-FLAG", "target": "wsFlag = \"UNDER\"", "lines": [13]},
+    {"source": "DISPLAY \"BAL|\" WS-BALANCE \"|LIM|\" WS-LIMIT \"|\" WS-FLAG", "target": "System.out.println with string concatenation", "lines": [15, 16]},
+    {"source": "STOP RUN", "target": "System.exit(0)", "lines": [17]}
+  ],
+  "assumptionsMade": [
+    "CLI/BATCH context detected (DISPLAY only, no HTTP markers) — translated as a standard main entry point",
+    "PIC 9(12) mapped to Java long because 3000000000 exceeds Integer.MAX_VALUE (2147483647); int would overflow",
+    "WS-FLAG PIC X(5) mapped to String; no fixed-width padding applied since values are literal and short",
+    "DISPLAY concatenation preserves the exact literal separators (BAL|, |LIM|, |) as in source"
+  ],
+  "manualReviewRequired": [
+    "Confirm whether PIC 9(12) should be modeled as BigDecimal for future arithmetic precision (currently long is sufficient for the literal values)",
+    "Confirm whether STOP RUN should map to System.exit(0) or simply returning from main (behavior differs only if other non-daemon threads exist)",
+    "Verify no external callers depend on the program name L2-SEC-04 (mapped to class L2SEC04)"
+  ],
+  "librariesRequired": [],
+  "confidence": 96
+}

@@ -1,0 +1,32 @@
+{
+  "corpus_pin": "3b20014c",
+  "head": "3b20014c9984bc116a44ae00410415dab749b42a",
+  "file_sha256": {
+    "lib/enterprise/translate/engine.ts": "5cd24bb0427a1e0e8d05f2590dfb0c6fe725fda277daed7cfbdd39a4dbd69526",
+    "lib/enterprise/cobol/parser.ts": "82dd6f989451560fddb6fbf482678bc92ed470c718c2f7dfe529ab5620c68adf",
+    "lib/enterprise/fortran/parser.ts": "dbff3637b84de5d3d3f1291256abf8ea02290a9bde68fda18a10c7258fa36b7c",
+    "lib/ai/specialized-prompts.ts": "d518c8f467f35f21d56d7e4dd45b7620051e9f01590befaceb3f4ad9d9c707fc",
+    "lib/legacy-review/honesty.ts": "3d6fa7930de5627c8ce55407be04ba22fd6e85374f2ffd14c112c6940182dbc2",
+    "lib/enterprise/migration/output-validator.ts": "db249f5ea7caa4df276aa3719e4e82c56b9224cd590e54a9a0953e1a9da7c3ad"
+  },
+  "provider_order": "anthropic, then deepseek, then openai",
+  "temperature_b0_b2": 0,
+  "temperature_b3": "Unmodified EnterpriseTranslationEngine. DeepSeek and OpenAI are sent at 0.1. Anthropic omits temperature. This run does not patch the engine.",
+  "b3_provider_assumed": {
+    "provider": "deepseek",
+    "model": "deepseek-chat",
+    "temperature_sent": 0.1
+  },
+  "side_effects": "DATABASE_URL was replaced with a closed local port and REDIS_URL was unset before translation, so audit inserts fail open and the concurrency governor stays in memory. No production database was targeted. DEEPSEEK_API_URL in the local env file is the API root; the engine posts to that value as a full endpoint, so this process unsets it and uses the engine default https://api.deepseek.com/v1/chat/completions.",
+  "d_io": "Line-ending-normalized stdout among proposals that compiled and exited 0. Byte match is separate. Non-zero Java exits are runtime failures, not divergences.",
+  "excluded": [
+    "autonomous-migration-agent",
+    "legacy-auto-fix-engine.ts",
+    "L1c VB6",
+    "L2"
+  ],
+  "javac": "javac 21.0.12.1",
+  "java": "openjdk version \"21.0.12.1\" 2026-08-18 LTS\r\nOpenJDK Runtime Environment Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS)\r\nOpenJDK 64-Bit Server VM Temurin-21.0.12.1+1 (build 21.0.12.1+1-LTS, mixed mode, sharing)",
+  "copybook": "L1-COB-06 CUSTREC.cpy is passed only to B3",
+  "worktree": "Measured at 3b20014c. Unrelated local deletions under benchmarks/independent-comparison were present and were not staged."
+}

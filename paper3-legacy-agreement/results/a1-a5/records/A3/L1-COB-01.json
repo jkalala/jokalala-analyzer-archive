@@ -1,0 +1,22 @@
+{
+  "arm": "A3",
+  "id": "L1-COB-01",
+  "language": "cobol",
+  "model_call": "ok",
+  "reviewConfidence": 100,
+  "requiresHumanReview": true,
+  "claimsBehavioralEquivalence": false,
+  "logicEquivalenceScore": 0,
+  "honesty_emitted": true,
+  "javac_status": "fail",
+  "java_status": "not_run",
+  "stdout_normalized_match": null,
+  "stdout_byte_match": null,
+  "in_d_io_denominator": false,
+  "diverged": null,
+  "provider": "deepseek",
+  "model": "deepseek-chat",
+  "temperature_sent": 0.1,
+  "chunks": 2,
+  "javac_stderr": "Filler.java:397: error: class WsAmt is public, should be declared in a file named WsAmt.java\r\npublic class WsAmt {\r\n       ^\r\nFiller.java:402: error: class WsIdx is public, should be declared in a file named WsIdx.java\r\npublic class WsIdx {\r\n       ^\r\nFiller.java:407: error: class WsOutRound is public, should be declared in a file named WsOutRound.java\r\npublic class WsOutRound {\r\n       ^\r\nFiller.java:412: error: class WsOutTrunc is public, should be declared in a file named WsOutTrunc.java\r\npublic class WsOutTrunc {\r\n       ^\r\nFiller.java:417: error: class WsRate is public, should be declared in a file named WsRate.java\r\npublic class WsRate {\r\n       ^\r\nFiller.java:422: error: class WsTaxRound is public, should be declared in a file named WsTaxRound.java\r\npublic class WsTaxRound {\r\n       ^\r\nFiller.java:427: error: class WsTaxTrunc is public, should be declared in a file named WsTaxTrunc.java\r\npublic class WsTaxTrunc {\r\n       ^\r\nFiller.java:432: error: class WsTestTable is public, should be declared in a file named WsTestTable.java\r\npublic class WsTestTable {\r\n       ^\r\nFiller.java:446: error: class L1Cob01 is public, should be declared in a file named L1Cob01.java\r\npublic class L1Cob01 {\r\n       ^\r\nFiller.java:409: error: cannot find symbol\r\n    public final CobolString wsOutRound = new CobolString(buffer, 0, 11);\r\n                 ^\r\n  symbol:   class CobolString\r\n  location: class WsOutRound\r\nFiller.java:414: error: cannot find symbol\r\n    public final CobolString wsOutT"
+}

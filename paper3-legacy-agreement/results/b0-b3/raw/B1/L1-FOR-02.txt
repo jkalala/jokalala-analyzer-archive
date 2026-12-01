@@ -1,0 +1,80 @@
+### Section A: Runtime Helper Classes
+
+Not needed. No COMMON blocks, no COMPLEX, no fixed-width CHARACTER.
+
+### Section B: Translated Program
+
+```java
+public class L1FOR02 {
+
+    public static void main(String[] args) {
+        // Fortran: TOTAL = 0.0  (REAL -> float; see Section C for precision note)
+        float total = 0.0f;
+
+        // Fortran: DO 10 K = 1, 7
+        // ITEM and VAL are declared outside the loop because Fortran (without
+        // IMPLICIT NONE) implicitly declares them at program scope, and ITEM is
+        // referenced after the loop in the WRITE statement.
+        int item = 0;
+        float val = 0.0f;
+
+        for (int k = 1; k <= 7; k++) {
+            // Fortran integer division: K / 2 truncates toward zero.
+            item = k / 2;
+
+            // Fortran: K / 2.0 -> real division (K promoted to REAL).
+            val = k / 2.0f;
+
+            total = total + item + val;
+
+            // 10 CONTINUE -> no-op label target, discarded.
+        }
+
+        // Fortran: WRITE(*,'(I4,1X,F8.3)') ITEM, TOTAL
+        // I4 = right-justified integer in width 4; 1X = one space;
+        // F8.3 = fixed-point, width 8, 3 decimals.
+        System.out.println(String.format("%4d %8.3f", item, total));
+    }
+}
+```
+
+### Section C: Migration Notes
+
+**Loop structure**
+- `DO 10 K = 1, 7` is a counted loop with step 1, translated to a standard `for (int k = 1; k <= 7; k++)`. No GOTO/CONTINUE loop pattern was present, so no `do-while` conversion was needed.
+- The `10 CONTINUE` is a no-op label target and was discarded (Rule 6).
+- After the loop, Fortran leaves `K` implementation-defined (typically `8`). `K` is not referenced after the loop, so this is moot here.
+
+**Type mapping / precision**
+- `TOTAL` and `VAL` are Fortran `REAL` → Java `float`. This preserves the single-precision arithmetic of the original. If this were financial code, `double` or `BigDecimal` would be advisable; it is not, so `float` is retained to match runtime intent.
+- `ITEM` is Fortran `INTEGER` → Java `int`.
+- **Integer division**: `K / 2` in Fortran truncates toward zero for positive operands; Java `int / int` does the same. Behavior matches for the positive range used here. (Note: Fortran and Java both truncate toward zero, so even negative operands would agree — but this program only uses positives.)
+- **Mixed-mode division**: `K / 2.0` promotes `K` to real before dividing. Translated as `k / 2.0f` to force floating-point division. Using `k / 2` would have been wrong (integer division).
+
+**Variable scope**
+- `ITEM` and `VAL` are declared outside the loop because Fortran implicitly scopes them to the program unit and `ITEM` is read after the loop in the `WRITE`. Declaring them inside the loop would not compile against the post-loop reference.
+
+**Output formatting**
+- The original uses an explicit format `'(I4,1X,F8.3)'`, not list-directed `PRINT *`. This is translated with `String.format("%4d %8.3f", ...)`:
+  - `I4` → `%4d` (right-justified, width 4)
+  - `1X` → a literal space
+  - `F8.3` → `%8.3f` (width 8, 3 decimals, right-justified)
+- **Gap**: Fortran `F8.3` and Java `%8.3f` both round half-up-ish but can differ in edge rounding and in how they pad when the value exceeds the field width (Fortran prints asterisks `****`; Java expands the field). For the values produced here (small positive numbers) the output should match, but this is not guaranteed in general.
+- **Gap**: Fortran `I4` prints `****` if the integer overflows the field width; Java `%4d` widens the field instead. Not triggered here (`ITEM` is small).
+
+**Expected result (for human verification, not a correctness claim)**
+- Loop accumulates `ITEM + VAL` for `K = 1..7`:
+  - K=1: item=0, val=0.5
+  - K=2: item=1, val=1.0
+  - K=3: item=1, val=1.5
+  - K=4: item=2, val=2.0
+  - K=5: item=2, val=2.5
+  - K=6: item=3, val=3.0
+  - K=7: item=3, val=3.5
+- Sum of items = 12; sum of vals = 14.0; `TOTAL` ≈ 26.0.
+- Final `ITEM` = 3 (from K=7).
+- Output line approximately: `   3   26.000`.
+
+**Manual review items**
+- None requiring label-dispatch (no assigned GOTO, no computed GOTO, no arithmetic IF).
+- Confirm the `float` choice is acceptable for the intended use; if downstream consumers expect `double`, widen `total`/`val` and adjust the format accordingly.

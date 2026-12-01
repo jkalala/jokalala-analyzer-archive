@@ -1,0 +1,89 @@
+## STEP 1 — CONTEXT ASSESSMENT
+
+The source contains only `WriteLn` console output, a `program` header, and no HTTP/request/response/browser markers. Classification: **CLI / BATCH**.
+
+## STEP 2 — ENVIRONMENT & ARCHITECTURE MAPPING
+
+CLI/BATCH → standard Java application with a `main` entry point.
+
+## STEP 3 — I/O CONTEXT ALIGNMENT
+
+`WriteLn` targets the console → `System.out.println`. No HTML markup present to strip.
+
+## STEP 4 — STATE & SCOPE TRACKING
+
+The Pascal `record` with a `case` variant is a **union**: `IntVal` and `Bytes` share the same 4 bytes of storage. This is the crux of the program — writing `$41424344` to `IntVal` and then reading `Bytes[0..3]` exposes the little-endian byte layout, and writing `$5A` to `Bytes[0]` mutates the low byte of `IntVal`. Java has no native union, so the shared storage must be modeled explicitly (a single `int` backing store with byte accessors), not as two independent fields.
+
+```java
+public class L1bPas01 {
+
+    // Models the Pascal variant record TDataUnion: IntVal and Bytes share
+    // the same 4 bytes of storage. Backed by a single int; byte access
+    // uses little-endian layout to match the original x86 Pascal behavior.
+    static class TDataUnion {
+        // Tag field of the variant record (1 = IntVal active, 2 = Bytes active)
+        int Tag;
+
+        // Shared 4-byte storage
+        private int storage;
+
+        // Variant 1: IntVal (LongInt)
+        void setIntVal(int v) {
+            this.storage = v;
+        }
+
+        int getIntVal() {
+            return this.storage;
+        }
+
+        // Variant 2: Bytes[0..3] — little-endian view of the shared storage
+        int getByte(int index) {
+            return (this.storage >>> (8 * index)) & 0xFF;
+        }
+
+        void setByte(int index, int value) {
+            int shift = 8 * index;
+            int mask = 0xFF << shift;
+            this.storage = (this.storage & ~mask) | ((value & 0xFF) << shift);
+        }
+    }
+
+    public static void main(String[] args) {
+        TDataUnion U = new TDataUnion();
+
+        U.Tag = 1;
+        U.setIntVal(0x41424344);
+        System.out.println(U.getByte(0) + "|" + U.getByte(1) + "|" + U.getByte(2) + "|" + U.getByte(3));
+        U.setByte(0, 0x5A);
+        System.out.println(U.getIntVal());
+    }
+}
+```
+
+---MIGRATION_METADATA---
+{
+  "constructMap": [
+    {"source": "program L1bPas01", "target": "public class L1bPas01 with main", "lines": [1, 1]},
+    {"source": "record with case Tag of (variant/union record)", "target": "static class TDataUnion with shared int backing store and byte accessors", "lines": [3, 8]},
+    {"source": "IntVal: LongInt", "target": "int storage via setIntVal/getIntVal", "lines": [5, 5]},
+    {"source": "Bytes: array[0..3] of Byte", "target": "getByte/setByte little-endian views over shared int", "lines": [6, 6]},
+    {"source": "U.Tag := 1", "target": "U.Tag = 1", "lines": [12, 12]},
+    {"source": "U.IntVal := $41424344", "target": "U.setIntVal(0x41424344)", "lines": [13, 13]},
+    {"source": "WriteLn(U.Bytes[0], '|', ...)", "target": "System.out.println(U.getByte(0) + \"|\" + ...)", "lines": [14, 14]},
+    {"source": "U.Bytes[0] := $5A", "target": "U.setByte(0, 0x5A)", "lines": [15, 15]},
+    {"source": "WriteLn(U.IntVal)", "target": "System.out.println(U.getIntVal())", "lines": [16, 16]}
+  ],
+  "assumptionsMade": [
+    "CLI/BATCH context detected — translated as a standard Java application with a main entry point",
+    "The Pascal variant record is a true union (IntVal and Bytes alias the same 4 bytes); modeled with a single shared int backing store rather than two independent fields",
+    "Byte ordering assumed little-endian (typical x86 Pascal target), so Bytes[0] is the least-significant byte of IntVal",
+    "WriteLn of Byte values prints their numeric value (0..255), matching Pascal's default integer formatting for Byte"
+  ],
+  "manualReviewRequired": [
+    "Byte order is an assumption: on a big-endian Pascal target the byte output order would differ; confirm the original platform's endianness",
+    "Pascal WriteLn of a Byte may format differently than Java's int concatenation in some dialects; verify expected output format",
+    "The Tag field is set but never read in the original; retained for fidelity but has no behavioral effect"
+  ],
+  "librariesRequired": [],
+  "confidence": 88
+}

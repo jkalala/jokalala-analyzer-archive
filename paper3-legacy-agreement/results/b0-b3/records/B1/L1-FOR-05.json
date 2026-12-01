@@ -1,0 +1,22 @@
+{
+  "arm": "B1",
+  "id": "L1-FOR-05",
+  "language": "fortran",
+  "model_call": "ok",
+  "reviewConfidence": null,
+  "requiresHumanReview": null,
+  "claimsBehavioralEquivalence": null,
+  "logicEquivalenceScore": null,
+  "honesty_emitted": false,
+  "javac_status": "ok",
+  "java_status": "fail",
+  "stdout_normalized_match": null,
+  "stdout_byte_match": null,
+  "in_d_io_denominator": false,
+  "diverged": null,
+  "provider": "deepseek",
+  "model": "deepseek-chat",
+  "temperature_sent": 0,
+  "java_exit": 1,
+  "java_stderr": "Error: Could not find or load main class L1FOR05\nCaused by: java.lang.NoClassDefFoundError: L1FOR05 (wrong name: jakarta/legacy/L1FOR05)\r\n"
+}

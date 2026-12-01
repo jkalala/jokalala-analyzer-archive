@@ -1,0 +1,150 @@
+## STEP 1 — CONTEXT ASSESSMENT
+
+The source contains **no** HTML tags, HTTP request/response objects, `Response.Write`, `Request.Form`, `Session`, `header()`, or any browser-output patterns. It uses `DISPLAY` (console output), `PERFORM VARYING` (loop), and standard working-storage data manipulation. This is a **CLI / BATCH** program.
+
+## STEP 2 — ENVIRONMENT & ARCHITECTURE MAPPING
+
+CLI / BATCH → standard application with a `main` entry point.
+
+## STEP 3 — I/O CONTEXT ALIGNMENT
+
+`DISPLAY` targets the console. Output uses `System.out.println` with native line breaks. No HTML markup to strip.
+
+## STEP 4 — STATE & SCOPE TRACKING
+
+- `WS-IDX` is a loop counter from 1 to 10 (inclusive), incremented by 1.
+- `WS-AMT` is reassigned each iteration from `WS-INPUT-AMT(WS-IDX)`.
+- `WS-TAX-ROUND` uses `ROUNDED` (round-half-up to 2 decimal places, per COBOL default rounding).
+- `WS-TAX-TRUNC` uses truncation (no `ROUNDED` keyword → truncation toward zero at the receiving field's scale).
+- `WS-OUT-ROUND` / `WS-OUT-TRUNC` are edited `PIC -ZZZZZZ9.99` fields: leading zeros suppressed, sign as leading `-` or space, decimal point, 2 decimals.
+- `WS-RATE` = 0.0825 (PIC S9(1)V9(4) COMP-3).
+
+Note on COBOL arithmetic: `COMPUTE ... ROUNDED` rounds the intermediate result to the receiving field's decimal places using round-half-away-from-zero. Without `ROUNDED`, the result is truncated toward zero. `BigDecimal` with `RoundingMode.HALF_UP` and `RoundingMode.DOWN` (for positive) — but COBOL truncation is toward zero, so `RoundingMode.DOWN` is correct for both signs (DOWN = toward zero in `BigDecimal`).
+
+```java
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+
+public class L1Cob01 {
+
+    // 01 WS-IDX PIC 9(2) VALUE 0.
+    private static int wsIdx = 0;
+
+    // 01 WS-AMT PIC S9(7)V99 COMP-3 VALUE 0.
+    private static BigDecimal wsAmt = new BigDecimal("0.00");
+
+    // 01 WS-RATE PIC S9(1)V9(4) COMP-3 VALUE 0.0825.
+    private static BigDecimal wsRate = new BigDecimal("0.0825");
+
+    // 01 WS-TAX-ROUND PIC S9(7)V99 COMP-3 VALUE 0.
+    private static BigDecimal wsTaxRound = new BigDecimal("0.00");
+
+    // 01 WS-TAX-TRUNC PIC S9(7)V99 COMP-3 VALUE 0.
+    private static BigDecimal wsTaxTrunc = new BigDecimal("0.00");
+
+    // 01 WS-OUT-ROUND PIC -ZZZZZZ9.99.
+    private static String wsOutRound = "";
+
+    // 01 WS-OUT-TRUNC PIC -ZZZZZZ9.99.
+    private static String wsOutTrunc = "";
+
+    // 01 WS-TEST-TABLE.
+    //    05 FILLER PIC S9(7)V99 COMP-3 VALUE ... (10 entries)
+    // 01 FILLER REDEFINES WS-TEST-TABLE.
+    //    05 WS-INPUT-AMT PIC S9(7)V99 COMP-3 OCCURS 10 TIMES.
+    private static final BigDecimal[] wsInputAmt = new BigDecimal[] {
+        new BigDecimal("100.00"),
+        new BigDecimal("10.06"),
+        new BigDecimal("10.18"),
+        new BigDecimal("-10.06"),
+        new BigDecimal("-10.18"),
+        new BigDecimal("0.00"),
+        new BigDecimal("0.06"),
+        new BigDecimal("999999.99"),
+        new BigDecimal("-999999.99"),
+        new BigDecimal("33.33")
+    };
+
+    // PROCEDURE DIVISION.
+    // MAIN-PARA.
+    public static void main(String[] args) {
+        // PERFORM VARYING WS-IDX FROM 1 BY 1 UNTIL WS-IDX > 10
+        for (wsIdx = 1; wsIdx <= 10; wsIdx++) {
+            // MOVE WS-INPUT-AMT(WS-IDX) TO WS-AMT
+            wsAmt = wsInputAmt[wsIdx - 1];
+
+            // COMPUTE WS-TAX-ROUND ROUNDED = WS-AMT * WS-RATE
+            wsTaxRound = wsAmt.multiply(wsRate).setScale(2, RoundingMode.HALF_UP);
+
+            // COMPUTE WS-TAX-TRUNC = WS-AMT * WS-RATE
+            wsTaxTrunc = wsAmt.multiply(wsRate).setScale(2, RoundingMode.DOWN);
+
+            // MOVE WS-TAX-ROUND TO WS-OUT-ROUND
+            wsOutRound = formatEdited(wsTaxRound);
+
+            // MOVE WS-TAX-TRUNC TO WS-OUT-TRUNC
+            wsOutTrunc = formatEdited(wsTaxTrunc);
+
+            // DISPLAY WS-IDX "|" WS-OUT-ROUND "|" WS-OUT-TRUNC
+            System.out.println(wsIdx + "|" + wsOutRound + "|" + wsOutTrunc);
+        }
+        // STOP RUN.
+    }
+
+    /**
+     * Emulates PIC -ZZZZZZ9.99 editing:
+     *  - leading zeros suppressed (Z)
+     *  - sign as leading '-' for negative, space for positive/zero
+     *  - decimal point and exactly 2 decimal digits
+     *  - integer part width up to 7 digits
+     */
+    private static String formatEdited(BigDecimal value) {
+        BigDecimal scaled = value.setScale(2, RoundingMode.DOWN);
+        boolean negative = scaled.signum() < 0;
+        BigDecimal abs = scaled.abs();
+
+        // Integer part with leading-zero suppression (Z editing)
+        String intPart = abs.toBigInteger().toString();
+        // Fractional part, always 2 digits
+        String fracPart = abs.subtract(new BigDecimal(abs.toBigInteger()))
+                .setScale(2, RoundingMode.DOWN)
+                .toPlainString()
+                .substring(2); // strip "0."
+
+        // Sign character: '-' if negative, space otherwise
+        String sign = negative ? "-" : " ";
+
+        return sign + intPart + "." + fracPart;
+    }
+}
+```
+
+---MIGRATION_METADATA---
+{
+  "constructMap": [
+    {"source": "PERFORM VARYING WS-IDX FROM 1 BY 1 UNTIL WS-IDX > 10", "target": "for loop (wsIdx = 1; wsIdx <= 10; wsIdx++)", "lines": [30, 30]},
+    {"source": "MOVE WS-INPUT-AMT(WS-IDX) TO WS-AMT", "target": "wsAmt = wsInputAmt[wsIdx - 1]", "lines": [31, 31]},
+    {"source": "COMPUTE WS-TAX-ROUND ROUNDED = WS-AMT * WS-RATE", "target": "BigDecimal.multiply().setScale(2, RoundingMode.HALF_UP)", "lines": [32, 32]},
+    {"source": "COMPUTE WS-TAX-TRUNC = WS-AMT * WS-RATE", "target": "BigDecimal.multiply().setScale(2, RoundingMode.DOWN)", "lines": [33, 33]},
+    {"source": "MOVE WS-TAX-ROUND TO WS-OUT-ROUND", "target": "formatEdited(wsTaxRound) — emulates PIC -ZZZZZZ9.99", "lines": [34, 34]},
+    {"source": "MOVE WS-TAX-TRUNC TO WS-OUT-TRUNC", "target": "formatEdited(wsTaxTrunc) — emulates PIC -ZZZZZZ9.99", "lines": [35, 35]},
+    {"source": "DISPLAY WS-IDX \"|\" WS-OUT-ROUND \"|\" WS-OUT-TRUNC", "target": "System.out.println(wsIdx + \"|\" + wsOutRound + \"|\" + wsOutTrunc)", "lines": [36, 36]},
+    {"source": "STOP RUN", "target": "end of main()", "lines": [37, 37]},
+    {"source": "01 FILLER REDEFINES WS-TEST-TABLE / OCCURS 10 TIMES", "target": "BigDecimal[] wsInputAmt (10 elements)", "lines": [17, 27]}
+  ],
+  "assumptionsMade": [
+    "CLI/BATCH context detected (DISPLAY + PERFORM loop, no HTTP markers) — translated as a standard main() application",
+    "COBOL COMPUTE without ROUNDED truncates toward zero at the receiving field's scale — mapped to RoundingMode.DOWN (BigDecimal DOWN = toward zero)",
+    "COBOL COMPUTE ... ROUNDED uses round-half-away-from-zero — mapped to RoundingMode.HALF_UP",
+    "PIC -ZZZZZZ9.99 editing: leading zeros suppressed, sign as leading '-' or space, exactly 2 decimal digits — implemented in formatEdited()",
+    "WS-TEST-TABLE FILLER entries are accessed only via the REDEFINES OCCURS view (WS-INPUT-AMT), so the table is represented directly as the array",
+    "PIC S9(7)V99 COMP-3 mapped to BigDecimal with scale 2; PIC S9(1)V9(4) mapped to BigDecimal with scale 4"
+  ],
+  "manualReviewRequired": [
+    "Verify COBOL truncation semantics for negative values match RoundingMode.DOWN (toward zero) — confirm against the specific compiler's behavior",
+    "Verify edited PIC -ZZZZZZ9.99 output for zero value (COBOL typically prints '      0.00' with leading space sign) matches formatEdited()",
+    "Confirm the exact rounding mode used by the source compiler for ROUNDED (some compilers differ on tie-breaking)"
+  ],
+  "librariesRequired": [],
+  "confidence": 88
+}

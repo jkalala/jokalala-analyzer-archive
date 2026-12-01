@@ -1,0 +1,27 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. L1-COB-04.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01  WS-IDX              PIC 9(2).
+       01  WS-VAL              PIC S9(6)V99.
+       01  WS-FMT-FLOAT        PIC $$,$$$,$$9.99-.
+       01  WS-FMT-CR           PIC Z(5)9.99CR.
+       01  WS-CASES.
+           05 FILLER PIC S9(6)V99 VALUE 0.00.
+           05 FILLER PIC S9(6)V99 VALUE 0.05.
+           05 FILLER PIC S9(6)V99 VALUE -0.05.
+           05 FILLER PIC S9(6)V99 VALUE 1234.50.
+           05 FILLER PIC S9(6)V99 VALUE -1234.50.
+           05 FILLER PIC S9(6)V99 VALUE 999999.99.
+           05 FILLER PIC S9(6)V99 VALUE -999999.99.
+       01  FILLER REDEFINES WS-CASES.
+           05 WS-CASE-VAL      PIC S9(6)V99 OCCURS 7 TIMES.
+       PROCEDURE DIVISION.
+       MAIN-PARA.
+           PERFORM VARYING WS-IDX FROM 1 BY 1 UNTIL WS-IDX > 7
+               MOVE WS-CASE-VAL(WS-IDX) TO WS-VAL
+               MOVE WS-VAL TO WS-FMT-FLOAT
+               MOVE WS-VAL TO WS-FMT-CR
+               DISPLAY WS-IDX "|[" WS-FMT-FLOAT "]|[" WS-FMT-CR "]"
+           END-PERFORM
+           STOP RUN.

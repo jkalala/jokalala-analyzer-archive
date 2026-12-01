@@ -1,0 +1,35 @@
+```java
+public class L2Sec08 {
+
+    static String BuildQuery(final String AcctId) {
+        return "SELECT NAME FROM CUST WHERE ID='" + AcctId + "'";
+    }
+
+    public static void main(String[] args) {
+        System.out.println(BuildQuery("A10001"));
+    }
+}
+```
+
+---MIGRATION_METADATA---
+{
+  "constructMap": [
+    {"source": "program L2Sec08", "target": "public class L2Sec08", "lines": [1, 1]},
+    {"source": "function BuildQuery(const AcctId: string): string", "target": "static String BuildQuery(final String AcctId)", "lines": [3, 6]},
+    {"source": "BuildQuery := ... (function result assignment)", "target": "return ...", "lines": [5, 5]},
+    {"source": "begin ... end. (main block)", "target": "public static void main(String[] args)", "lines": [8, 10]},
+    {"source": "WriteLn(...)", "target": "System.out.println(...)", "lines": [9, 9]}
+  ],
+  "assumptionsMade": [
+    "CLI / BATCH context detected (WriteLn console output, no HTTP markers) — translated as a standard application with a main entry point",
+    "Pascal string concatenation with + maps directly to Java String concatenation",
+    "Single-quote SQL literal escaping in Pascal ('' inside a quoted string) maps to a plain single quote in the Java string literal",
+    "const parameter modifier mapped to final parameter modifier"
+  ],
+  "manualReviewRequired": [
+    "SQL string is built by concatenation from an input parameter — potential SQL injection; review whether parameterized queries are required in the target system",
+    "No behavioral equivalence or compliance certification is claimed; output formatting of WriteLn vs System.out.println (line terminator) should be verified against the target platform"
+  ],
+  "librariesRequired": [],
+  "confidence": 95
+}

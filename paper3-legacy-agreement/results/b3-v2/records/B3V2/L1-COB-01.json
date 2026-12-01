@@ -1,0 +1,22 @@
+{
+  "arm": "B3V2",
+  "id": "L1-COB-01",
+  "language": "cobol",
+  "model_call": "ok",
+  "reviewConfidence": 50,
+  "requiresHumanReview": true,
+  "claimsBehavioralEquivalence": false,
+  "logicEquivalenceScore": 0,
+  "honesty_emitted": true,
+  "javac_status": "fail",
+  "java_status": "not_run",
+  "stdout_normalized_match": null,
+  "stdout_byte_match": null,
+  "in_d_io_denominator": false,
+  "diverged": null,
+  "provider": "deepseek",
+  "model": "deepseek-chat",
+  "temperature_sent": 0.1,
+  "chunks": 2,
+  "javac_stderr": "L1Cob01.java:119: error: cannot find symbol\r\n        final CobolDecimal wsAmt = new CobolDecimal(buffer, 0, 5, 2, true, true);\r\n              ^\r\n  symbol:   class CobolDecimal\r\n  location: class WsAmt\r\nL1Cob01.java:122: error: cannot find symbol\r\n        final CobolDecimal wsRate = new CobolDecimal(buffer, 0, 3, 4, true, true);\r\n              ^\r\n  symbol:   class CobolDecimal\r\n  location: class WsRate\r\nL1Cob01.java:125: error: cannot find symbol\r\n        final CobolDecimal wsTaxRound = new CobolDecimal(buffer, 0, 5, 2, true, true);\r\n              ^\r\n  symbol:   class CobolDecimal\r\n  location: class WsTaxRound\r\nL1Cob01.java:128: error: cannot find symbol\r\n        final CobolDecimal wsTaxTrunc = new CobolDecimal(buffer, 0, 5, 2, true, true);\r\n              ^\r\n  symbol:   class CobolDecimal\r\n  location: class WsTaxTrunc\r\nL1Cob01.java:134: error: cannot find symbol\r\n        final CobolString wsOutTrunc = new CobolString(buffer, 0, 11);\r\n              ^\r\n  symbol:   class CobolString\r\n  location: class WsOutTrunc\r\nL1Cob01.java:137: error: cannot find symbol\r\n        final CobolTable<WsInputAmtElement> wsInputAmt = new CobolTable<>(\r\n              ^\r\n  symbol:   class CobolTable\r\n  location: class WsInputAmtTable\r\nL1Cob01.java:150: error: cannot find symbol\r\n            final CobolDecimal wsInputAmt = new CobolDecimal(buffer, baseOffset, 5, 2, true, true);\r\n                  ^\r\n  symbol:   class CobolDecimal\r\n  location: class WsInputAmtElement\r\nL1Cob01.java:60: error: cannot find "
+}

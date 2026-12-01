@@ -1,0 +1,21 @@
+{
+  "arm": "B2",
+  "id": "L1-COB-01",
+  "language": "cobol",
+  "model_call": "ok",
+  "reviewConfidence": null,
+  "requiresHumanReview": null,
+  "claimsBehavioralEquivalence": null,
+  "logicEquivalenceScore": null,
+  "honesty_emitted": false,
+  "javac_status": "fail",
+  "java_status": "not_run",
+  "stdout_normalized_match": null,
+  "stdout_byte_match": null,
+  "in_d_io_denominator": false,
+  "diverged": null,
+  "provider": "deepseek",
+  "model": "deepseek-chat",
+  "temperature_sent": 0,
+  "javac_stderr": "L1Cob01.java:13: error: cannot find symbol\r\n        final CobolInteger wsIdx = new CobolInteger(idxBuf, 0, 2);\r\n              ^\r\n  symbol:   class CobolInteger\r\n  location: class WorkingStorage\r\nL1Cob01.java:17: error: cannot find symbol\r\n        final CobolDecimal wsAmt = new CobolDecimal(amtBuf, 0, 5, 2, true, true);\r\n              ^\r\n  symbol:   class CobolDecimal\r\n  location: class WorkingStorage\r\nL1Cob01.java:21: error: cannot find symbol\r\n        final CobolDecimal wsRate = new CobolDecimal(rateBuf, 0, 3, 4, true, true);\r\n              ^\r\n  symbol:   class CobolDecimal\r\n  location: class WorkingStorage\r\nL1Cob01.java:25: error: cannot find symbol\r\n        final CobolDecimal wsTaxRound = new CobolDecimal(taxRoundBuf, 0, 5, 2, true, true);\r\n              ^\r\n  symbol:   class CobolDecimal\r\n  location: class WorkingStorage\r\nL1Cob01.java:29: error: cannot find symbol\r\n        final CobolDecimal wsTaxTrunc = new CobolDecimal(taxTruncBuf, 0, 5, 2, true, true);\r\n              ^\r\n  symbol:   class CobolDecimal\r\n  location: class WorkingStorage\r\nL1Cob01.java:35: error: cannot find symbol\r\n        final CobolString wsOutRound = new CobolString(outRoundBuf, 0, 12);\r\n              ^\r\n  symbol:   class CobolString\r\n  location: class WorkingStorage\r\nL1Cob01.java:39: error: cannot find symbol\r\n        final CobolString wsOutTrunc = new CobolString(outTruncBuf, 0, 12);\r\n              ^\r\n  symbol:   class CobolString\r\n  location: class WorkingStorage\r\nL1Cob01.java:45: error: cannot find s"
+}

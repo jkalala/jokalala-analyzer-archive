@@ -1,0 +1,22 @@
+{
+  "arm": "B1",
+  "id": "L1-FOR-01",
+  "language": "fortran",
+  "model_call": "ok",
+  "reviewConfidence": null,
+  "requiresHumanReview": null,
+  "claimsBehavioralEquivalence": null,
+  "logicEquivalenceScore": null,
+  "honesty_emitted": false,
+  "javac_status": "ok",
+  "java_status": "fail",
+  "stdout_normalized_match": null,
+  "stdout_byte_match": null,
+  "in_d_io_denominator": false,
+  "diverged": null,
+  "provider": "deepseek",
+  "model": "deepseek-chat",
+  "temperature_sent": 0,
+  "java_exit": 1,
+  "java_stderr": "Error: Could not find or load main class Blk1Common\nCaused by: java.lang.NoClassDefFoundError: Blk1Common (wrong name: legacy/Blk1Common)\r\n"
+}

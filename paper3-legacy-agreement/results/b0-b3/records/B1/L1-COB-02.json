@@ -1,0 +1,21 @@
+{
+  "arm": "B1",
+  "id": "L1-COB-02",
+  "language": "cobol",
+  "model_call": "ok",
+  "reviewConfidence": null,
+  "requiresHumanReview": null,
+  "claimsBehavioralEquivalence": null,
+  "logicEquivalenceScore": null,
+  "honesty_emitted": false,
+  "javac_status": "fail",
+  "java_status": "not_run",
+  "stdout_normalized_match": null,
+  "stdout_byte_match": null,
+  "in_d_io_denominator": false,
+  "diverged": null,
+  "provider": "deepseek",
+  "model": "deepseek-chat",
+  "temperature_sent": 0,
+  "javac_stderr": "L1Cob02.java:12: error: cannot find symbol\r\n        public final CobolString wsRawText = new CobolString(buffer, 0, 8);\r\n                     ^\r\n  symbol:   class CobolString\r\n  location: class WsSharedBlock\r\nL1Cob02.java:15: error: cannot find symbol\r\n        public final CobolInteger wsAcctCode = new CobolInteger(buffer, 0, 4);\r\n                     ^\r\n  symbol:   class CobolInteger\r\n  location: class WsSharedBlock\r\nL1Cob02.java:16: error: cannot find symbol\r\n        public final CobolInteger wsCents    = new CobolInteger(buffer, 4, 4);\r\n                     ^\r\n  symbol:   class CobolInteger\r\n  location: class WsSharedBlock\r\nL1Cob02.java:12: error: cannot find symbol\r\n        public final CobolString wsRawText = new CobolString(buffer, 0, 8);\r\n                                                 ^\r\n  symbol:   class CobolString\r\n  location: class WsSharedBlock\r\nL1Cob02.java:15: error: cannot find symbol\r\n        public final CobolInteger wsAcctCode = new CobolInteger(buffer, 0, 4);\r\n                                                   ^\r\n  symbol:   class CobolInteger\r\n  location: class WsSharedBlock\r\nL1Cob02.java:16: error: cannot find symbol\r\n        public final CobolInteger wsCents    = new CobolInteger(buffer, 4, 4);\r\n                                                   ^\r\n  symbol:   class CobolInteger\r\n  location: class WsSharedBlock\r\nL1Cob02.java:27: error: cannot find symbol\r\n        CobolInteger wsDispCode = new CobolInteger(0, 4);\r\n        ^\r\n  symbol:   class CobolInteg"
+}

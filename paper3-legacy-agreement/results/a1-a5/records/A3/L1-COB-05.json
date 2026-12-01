@@ -1,0 +1,22 @@
+{
+  "arm": "A3",
+  "id": "L1-COB-05",
+  "language": "cobol",
+  "model_call": "ok",
+  "reviewConfidence": 85,
+  "requiresHumanReview": true,
+  "claimsBehavioralEquivalence": false,
+  "logicEquivalenceScore": 0,
+  "honesty_emitted": true,
+  "javac_status": "fail",
+  "java_status": "not_run",
+  "stdout_normalized_match": null,
+  "stdout_byte_match": null,
+  "in_d_io_denominator": false,
+  "diverged": null,
+  "provider": "deepseek",
+  "model": "deepseek-chat",
+  "temperature_sent": 0.1,
+  "chunks": 2,
+  "javac_stderr": "DispatchGateProgram.java:199: error: cannot find symbol\r\n        public final CobolInteger wsAcc = new CobolInteger(buffer, 0, 5);\r\n                                                           ^\r\n  symbol:   variable buffer\r\n  location: class WsAcc\r\nDispatchGateProgram.java:206: error: cannot find symbol\r\n        L1Cob05 program = new L1Cob05();\r\n        ^\r\n  symbol:   class L1Cob05\r\n  location: class WsAcc\r\nDispatchGateProgram.java:206: error: cannot find symbol\r\n        L1Cob05 program = new L1Cob05();\r\n                              ^\r\n  symbol:   class L1Cob05\r\n  location: class WsAcc\r\n3 errors\r\n"
+}

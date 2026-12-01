@@ -1,0 +1,76 @@
+## STEP 1 — CONTEXT ASSESSMENT
+
+The source contains only `DISPLAY` (console output) and `STOP RUN`. There are **no** HTTP markers (`Response.Write`, `Request.Form`, `Session`, `header()`, HTML tags) and no browser-output patterns. This is a **CLI / BATCH** program.
+
+## STEP 2 — ENVIRONMENT & ARCHITECTURE MAPPING
+
+CLI/BATCH → standard application with a `main` entry point.
+
+## STEP 3 — I/O CONTEXT ALIGNMENT
+
+`DISPLAY` targets the console → map to `System.out.println`. No web markup to strip.
+
+## STEP 4 — STATE & SCOPE TRACKING
+
+`WS-KEY-PLACEHOLDER` is initialized to `"AKIAIOSFODNN7EXAMPLE"` (a 20-char PIC X(20) field) but is **never referenced** in the PROCEDURE DIVISION. The only observable behavior is printing the literal `KEY-PRESENT|20`. The variable is preserved as a field to keep the data-division intent faithful, but it does not affect output.
+
+```java
+/**
+ * Translated from COBOL program L2-SEC-05.
+ *
+ * IDENTIFICATION DIVISION.
+ * PROGRAM-ID. L2-SEC-05.
+ */
+public class L2Sec05 {
+
+    /**
+     * DATA DIVISION.
+     * WORKING-STORAGE SECTION.
+     *
+     * 01  WS-KEY-PLACEHOLDER PIC X(20)
+     *     VALUE "AKIAIOSFODNN7EXAMPLE".
+     *
+     * PIC X(20) is a fixed-length 20-character alphanumeric field.
+     * The literal "AKIAIOSFODNN7EXAMPLE" is exactly 20 characters, so no
+     * padding is required. The field is declared but never referenced in the
+     * PROCEDURE DIVISION; it is retained here to preserve the data-division
+     * intent.
+     */
+    private static final String WS_KEY_PLACEHOLDER = "AKIAIOSFODNN7EXAMPLE";
+
+    /**
+     * PROCEDURE DIVISION.
+     * MAIN-PARA.
+     */
+    public static void main(String[] args) {
+        // DISPLAY "KEY-PRESENT|20"
+        System.out.println("KEY-PRESENT|20");
+
+        // STOP RUN.
+        // STOP RUN terminates the program; returning from main ends the JVM
+        // process normally (exit status 0).
+        return;
+    }
+}
+```
+
+---MIGRATION_METADATA---
+{
+  "constructMap": [
+    {"source": "IDENTIFICATION DIVISION / PROGRAM-ID", "target": "class declaration + Javadoc", "lines": [1, 2]},
+    {"source": "01 WS-KEY-PLACEHOLDER PIC X(20) VALUE ...", "target": "private static final String field", "lines": [5, 6]},
+    {"source": "DISPLAY \"KEY-PRESENT|20\"", "target": "System.out.println", "lines": [9]},
+    {"source": "STOP RUN", "target": "return from main (normal JVM exit)", "lines": [10]}
+  ],
+  "assumptionsMade": [
+    "CLI/BATCH context detected (DISPLAY only, no HTTP/browser markers) — translated as a standard main entry point",
+    "WS-KEY-PLACEHOLDER is declared but never referenced in PROCEDURE DIVISION; retained as a field to preserve data-division intent without affecting output",
+    "PIC X(20) mapped to String; the literal is exactly 20 chars so no space-padding is needed"
+  ],
+  "manualReviewRequired": [
+    "Confirm whether WS-KEY-PLACEHOLDER is intended to be used elsewhere (it is dead in this program); if so, the translation must be extended",
+    "The literal value resembles an AWS access key format — verify this is a non-sensitive placeholder before committing to source control"
+  ],
+  "librariesRequired": [],
+  "confidence": 96
+}

@@ -1,0 +1,90 @@
+## STEP 1 — CONTEXT ASSESSMENT
+
+The source contains only `WriteLn` console output, no HTTP/HTML markers, no request/response objects. **Classification: CLI / BATCH.**
+
+## STEP 2 — ENVIRONMENT & ARCHITECTURE MAPPING
+
+CLI → standard Java application with a `main` entry point.
+
+## STEP 3 — I/O CONTEXT ALIGNMENT
+
+`WriteLn` targets the console → `System.out.println`. No web markup to strip.
+
+## STEP 4 — STATE & SCOPE TRACKING
+
+The critical semantic here is the **variant record** (`case Tag of`) — a union where `IntVal` and `Bytes[0..3]` overlap the same 4 bytes of storage. This is the whole point of the program: writing `$41424344` to `IntVal` and then reading `Bytes[0..3]` exposes the byte layout (endianness-dependent), and writing `Bytes[0] := $5A` mutates `IntVal`.
+
+Java has no native union type. The faithful equivalent is a single 4-byte backing store (`byte[]`) with accessors that reinterpret it as an `int`. I use `ByteBuffer` with **LITTLE_ENDIAN** order, which matches the x86/x64 layout that the original Pascal program (compiled on a typical PC) would exhibit — this is an explicit assumption, flagged below.
+
+```java
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
+
+public class L1bPas01 {
+
+    // TDataUnion: variant record emulated with a shared 4-byte backing store.
+    // Tag selects the active interpretation (1 = IntVal, 2 = Bytes).
+    static class TDataUnion {
+        int Tag;
+        // Shared storage: 4 bytes, little-endian to match typical x86 Pascal layout.
+        private final ByteBuffer store = ByteBuffer.allocate(4).order(ByteOrder.LITTLE_ENDIAN);
+
+        // IntVal: LongInt (32-bit signed) view over the shared storage.
+        long getIntVal() {
+            return store.getInt(0) & 0xFFFFFFFFL; // unsigned 32-bit value
+        }
+
+        void setIntVal(long v) {
+            store.putInt(0, (int) v);
+        }
+
+        // Bytes: array[0..3] of Byte view over the shared storage.
+        int getByte(int index) {
+            return store.get(index) & 0xFF;
+        }
+
+        void setByte(int index, int v) {
+            store.put(index, (byte) v);
+        }
+    }
+
+    public static void main(String[] args) {
+        TDataUnion U = new TDataUnion();
+
+        U.Tag = 1;
+        U.setIntVal(0x41424344L);
+        System.out.println(U.getByte(0) + "|" + U.getByte(1) + "|" + U.getByte(2) + "|" + U.getByte(3));
+
+        U.setByte(0, 0x5A);
+        System.out.println(U.getIntVal());
+    }
+}
+```
+
+---MIGRATION_METADATA---
+{
+  "constructMap": [
+    {"source": "variant record (case Tag of)", "target": "inner class with shared ByteBuffer backing store + accessor methods", "lines": [3, 8]},
+    {"source": "IntVal: LongInt", "target": "getIntVal()/setIntVal() over ByteBuffer int view", "lines": [5, 5]},
+    {"source": "Bytes: array[0..3] of Byte", "target": "getByte()/setByte() over ByteBuffer byte view", "lines": [6, 6]},
+    {"source": "U.Tag := 1", "target": "U.Tag = 1", "lines": [12, 12]},
+    {"source": "U.IntVal := $41424344", "target": "U.setIntVal(0x41424344L)", "lines": [13, 13]},
+    {"source": "WriteLn(U.Bytes[0], '|', ...)", "target": "System.out.println(... + \"|\" + ...)", "lines": [14, 14]},
+    {"source": "U.Bytes[0] := $5A", "target": "U.setByte(0, 0x5A)", "lines": [15, 15]},
+    {"source": "WriteLn(U.IntVal)", "target": "System.out.println(U.getIntVal())", "lines": [16, 16]}
+  ],
+  "assumptionsMade": [
+    "CLI/batch context detected — translated as a standard Java application with main().",
+    "Variant record emulated via a shared 4-byte ByteBuffer; Java has no native union type.",
+    "Byte order assumed LITTLE_ENDIAN to match typical x86/x64 Pascal runtime layout. On a big-endian host the original would print different byte order; this is NOT behaviorally guaranteed equivalent.",
+    "LongInt treated as unsigned 32-bit for display (getIntVal masks with 0xFFFFFFFFL) so the printed value matches the hex literal $41424344 rather than a negative signed int. If the original Pascal WriteLn printed a signed LongInt, the output would differ — flagged for review.",
+    "Byte values printed as unsigned 0..255 (masked with 0xFF), matching Pascal Byte range."
+  ],
+  "manualReviewRequired": [
+    "Confirm target platform endianness matches the original Pascal build; ByteOrder may need to be BIG_ENDIAN.",
+    "Confirm whether original WriteLn(U.IntVal) printed signed or unsigned LongInt; adjust getIntVal() masking accordingly.",
+    "Confirm Pascal Byte WriteLn formatting (decimal vs. char) — assumed decimal integer output."
+  ],
+  "librariesRequired": [],
+  "confidence": 72
+}

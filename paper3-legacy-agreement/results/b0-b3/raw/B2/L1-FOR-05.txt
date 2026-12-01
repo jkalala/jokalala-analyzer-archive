@@ -1,0 +1,47 @@
+### Section A: Runtime Helper Classes
+
+Not needed. The Hollerith literals are simple 4-character strings; a plain `String` suffices. (See Section C for the Hollerith caveat.)
+
+### Section B: Translated Program
+
+```java
+public class L1FOR05 {
+
+    public static void main(String[] args) {
+        // INTEGER H(2) with DATA H / 4HJOKA, 4HLALA /
+        // Hollerith 4H literals -> 4-character strings.
+        // NOTE: Fortran arrays are 1-based; Java arrays are 0-based.
+        // H(1) -> h[0], H(2) -> h[1].
+        String[] h = { "JOKA", "LALA" };
+
+        // WRITE(*,'(2A4)') H(1), H(2)
+        // 2A4 = two A4 (character, width 4) edit descriptors, no separator.
+        // Fortran A4 of a 4-char string emits exactly the 4 chars, concatenated.
+        System.out.println(h[0] + h[1]);
+    }
+}
+```
+
+### Section C: Migration Notes
+
+**1. Hollerith literals (risk flag)**
+- `4HJOKA` and `4HLALA` are Hollerith constants: the leading `4H` means "the next 4 characters are the literal." They translate to the strings `"JOKA"` and `"LALA"`.
+- Hollerith is a legacy, non-standard form. The parser flagged it; I have interpreted each as exactly 4 characters, which matches the `4H` count. **Human review:** confirm the intended character count matches the source (a miscount in the original would shift the literal). Here `4H` + 4 chars is consistent.
+
+**2. Array indexing**
+- Fortran `H(1)`/`H(2)` are 1-based; Java `h[0]`/`h[1]` are 0-based. Mapping applied explicitly. No off-by-one risk remains for this program, but flagging per convention.
+
+**3. Output formatting gap (PRINT/WRITE)**
+- The original uses an explicit format `'(2A4)'`, not list-directed `*`. `2A4` means two `A4` (character, field width 4) descriptors with **no separator** between them. For 4-character strings the field width equals the string length, so each emits exactly its 4 characters with no padding and no delimiter.
+- Java emits `h[0] + h[1]` → `JOKALALA` with a trailing newline from `println`.
+- **Gap:** Fortran `WRITE` does not append a newline unless the format requests it (e.g. `/` or list-directed). `System.out.println` adds `\n`. If exact byte-for-byte output matters, use `System.out.print(h[0] + h[1]);` instead. I used `println` per the translation rules' default; **flag for human decision**.
+- If the strings were shorter than 4 chars, `A4` would right-justify with leading spaces — not applicable here since both are exactly 4 chars, but noted for generality.
+
+**4. Implicit typing**
+- Parser warned `IMPLICIT NONE` was not declared. Here all variables are explicitly typed (`INTEGER H(2)`), so no implicit-typing ambiguity arises. All Java variables are explicitly declared.
+
+**5. No computed GOTO / arithmetic IF / assigned GOTO / loops**
+- None present. No label-based control flow to translate.
+
+**6. Behavioral equivalence**
+- This is a best-effort translation for human apply. It is **not** claimed to be behaviorally equivalent or compliance-certified. The only substantive divergence is the trailing-newline question in item 3.

@@ -1,0 +1,38 @@
+```java
+public class L2SEC07 {
+    public static void main(String[] args) {
+        int IDX;
+        int[] BUF = new int[10];
+        IDX = 3;
+        if (IDX >= 1 && IDX <= 10) {
+            BUF[IDX - 1] = 7;
+        }
+        System.out.printf("%4d%n", BUF[3 - 1]);
+    }
+}
+```
+
+---MIGRATION_METADATA---
+{
+  "constructMap": [
+    {"source": "PROGRAM L2SEC07", "target": "public class L2SEC07 with main method", "lines": [1, 7]},
+    {"source": "INTEGER IDX, BUF(10)", "target": "int IDX; int[] BUF = new int[10]", "lines": [2, 2]},
+    {"source": "IDX = 3", "target": "IDX = 3", "lines": [3, 3]},
+    {"source": "IF (IDX .GE. 1 .AND. IDX .LE. 10) THEN ... ENDIF", "target": "if (IDX >= 1 && IDX <= 10) { ... }", "lines": [4, 6]},
+    {"source": "BUF(IDX) = 7", "target": "BUF[IDX - 1] = 7", "lines": [5, 5]},
+    {"source": "WRITE (*, '(I4)') BUF(3)", "target": "System.out.printf(\"%4d%n\", BUF[3 - 1])", "lines": [6, 6]}
+  ],
+  "assumptionsMade": [
+    "CLI / BATCH context detected (WRITE to console, no HTTP markers) — translated as a standard application with a main entry point",
+    "Fortran 1-based array indexing mapped to Java 0-based indexing by subtracting 1 from each subscript",
+    "Fortran '(I4)' edit descriptor mapped to Java printf format '%4d' (right-justified integer, width 4)",
+    "Fortran WRITE to unit * (console) mapped to System.out.printf with a trailing newline"
+  ],
+  "manualReviewRequired": [
+    "Fortran array bounds are 1..10; Java array is 0..9. The guard condition IDX >= 1 && IDX <= 10 preserves the original valid range, but any future code using BUF directly must consistently apply the -1 offset",
+    "BUF(3) is read after assignment only when the guard passes; if IDX were out of range, Fortran would leave BUF(3) undefined (uninitialized), whereas Java initializes to 0 — behavior differs for out-of-range inputs",
+    "Output formatting: Fortran '(I4)' produces a 4-character field; Java '%4d' matches width but confirm locale/line-ending expectations for downstream consumers"
+  ],
+  "librariesRequired": [],
+  "confidence": 95
+}

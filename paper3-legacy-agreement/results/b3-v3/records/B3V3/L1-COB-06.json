@@ -1,0 +1,22 @@
+{
+  "arm": "B3V3",
+  "id": "L1-COB-06",
+  "language": "cobol",
+  "model_call": "ok",
+  "reviewConfidence": 50,
+  "requiresHumanReview": true,
+  "claimsBehavioralEquivalence": false,
+  "logicEquivalenceScore": 0,
+  "honesty_emitted": true,
+  "javac_status": "fail",
+  "java_status": "not_run",
+  "stdout_normalized_match": null,
+  "stdout_byte_match": null,
+  "in_d_io_denominator": false,
+  "diverged": null,
+  "provider": "deepseek",
+  "model": "deepseek-chat",
+  "temperature_sent": 0.1,
+  "chunks": 2,
+  "javac_stderr": "L1Cob06.java:23: error: cannot find symbol\r\n        this.custNameIn = padOrTruncate(custNameIn, 10);\r\n                          ^\r\n  symbol:   method padOrTruncate(String,int)\r\n  location: class L1Cob06\r\nL1Cob06.java:29: error: cannot find symbol\r\n        this.custInternal = padOrTruncate(custInternal, 4);\r\n                            ^\r\n  symbol:   method padOrTruncate(String,int)\r\n  location: class L1Cob06\r\nL1Cob06.java:35: error: cannot find symbol\r\n        this.custNameOut = padOrTruncate(custNameOut, 12);\r\n                           ^\r\n  symbol:   method padOrTruncate(String,int)\r\n  location: class L1Cob06\r\nL1Cob06.java:47: error: cannot find symbol\r\n        this.custStatus = padOrTruncate(custStatus, 3);\r\n                          ^\r\n  symbol:   method padOrTruncate(String,int)\r\n  location: class L1Cob06\r\nL1Cob06.java:98: error: cannot find symbol\r\n            this.custName = spaces(10);\r\n                            ^\r\n  symbol:   method spaces(int)\r\n  location: class CustInRec\r\nL1Cob06.java:99: error: cannot find symbol\r\n            this.custInternal = spaces(4);\r\n                                ^\r\n  symbol:   method spaces(int)\r\n  location: class CustInRec\r\n6 errors\r\n"
+}

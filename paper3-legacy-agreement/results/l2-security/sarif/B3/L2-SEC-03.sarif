@@ -1,0 +1,210 @@
+{
+  "$schema": "https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "Jokalala Security Analyzer",
+          "version": "0.2.21",
+          "informationUri": "https://jokalala.com",
+          "rules": [
+            {
+              "id": "CWE-22",
+              "name": "path_traversal",
+              "shortDescription": {
+                "text": "path_traversal"
+              },
+              "fullDescription": {
+                "text": "File path built from a tainted value without canonicalization / base-dir check"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "helpUri": "https://cwe.mitre.org/data/definitions/22.html",
+              "help": {
+                "text": "Resolve the user-supplied name against a fixed base directory, normalize it, and require the result to stay inside that directory before opening it. Reject \"..\" segments and absolute paths.\n\nRecommended libraries: java.nio.file.Path.normalize(), File.getCanonicalPath(), Spring StringUtils.cleanPath\n\nExample:\n// Java\nPath base = Paths.get(\"/safe/directory\").toRealPath();\nPath target = base.resolve(userInput).normalize();\nif (!target.startsWith(base)) {\n  throw new SecurityException(\"Invalid path\");\n}",
+                "markdown": "**path_traversal**\n\nFile path built from a tainted value without canonicalization / base-dir check\n\nResolve the user-supplied name against a fixed base directory, normalize it, and require the result to stay inside that directory before opening it. Reject \"..\" segments and absolute paths.\n\nRecommended libraries: java.nio.file.Path.normalize(), File.getCanonicalPath(), Spring StringUtils.cleanPath\n\nExample:\n// Java\nPath base = Paths.get(\"/safe/directory\").toRealPath();\nPath target = base.resolve(userInput).normalize();\nif (!target.startsWith(base)) {\n  throw new SecurityException(\"Invalid path\");\n}"
+              },
+              "properties": {
+                "security-severity": "9.0",
+                "tags": [
+                  "security",
+                  "CWE-22"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "CWE-22",
+          "level": "error",
+          "message": {
+            "text": "File path built from a tainted value without canonicalization / base-dir check"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "L2-SEC-03.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 99,
+                  "startColumn": 0,
+                  "snippet": {
+                    "text": "path_traversal"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "d36fcdcd93e7a8f6a29c58d9f1d4c92d94a6aeacec27de3f0226aa4f422f13a0",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 88,
+            "jfp3": {
+              "anchor": "sink-line-text",
+              "evidence": "fc1a360081c5d3efa5e7e4c6f592aa83a0b0c77c5283ea17f985b2f11da15eb6",
+              "identity": "9d0c36c9c0edbface226d02891903463ed569c93af77c5c10aa1440eefa6adb0",
+              "ruleRevision": "rule-id"
+            }
+          }
+        }
+      ],
+      "invocations": [
+        {
+          "executionSuccessful": true,
+          "properties": {
+            "jokalalaProvenance": {
+              "analyzerPackage": "jokalala-cli@0.2.21",
+              "argv": [
+                "C:\\Users\\joaqu\\jokalala\\cli-release-gate\\cli-rust\\target\\release\\jokalala.exe",
+                "scan",
+                "C:\\Users\\joaqu\\jokalala\\cli-release-gate\\benchmarks\\paper3-legacy-migration\\results\\l2-security\\proposals\\B3\\L2-SEC-03.java",
+                "--backend",
+                "local",
+                "--precision",
+                "high",
+                "--no-llm",
+                "--no-cve",
+                "--language",
+                "java",
+                "-o",
+                "sarif",
+                "-f",
+                "C:\\Users\\joaqu\\jokalala\\cli-release-gate\\benchmarks\\paper3-legacy-migration\\results\\l2-security\\sarif\\B3\\L2-SEC-03.sarif"
+              ],
+              "backend": "local",
+              "backendFallback": false,
+              "backendLabel": "local analyzer service",
+              "cliBinarySha256": "c19a8f4a955f3b5d574b353638d2f85031586ffed61e68c845a00465d8a03c33",
+              "cliVersion": "0.2.21",
+              "compiledGitCommit": "64918aa18cea6f2fc11ac26014e7c231cb7c25a1",
+              "compiledGitDirty": "true",
+              "gitCommit": "64918aa18cea6f2fc11ac26014e7c231cb7c25a1",
+              "gitDirty": true,
+              "host": {
+                "arch": "x86_64",
+                "os": "windows"
+              },
+              "policyPacks": [],
+              "profile": "pr",
+              "schemaVersion": "jokalala-provenance-1",
+              "stageMs": {
+                "analyzeWall": 979,
+                "dfg": 0,
+                "diffFilter": 0,
+                "discovery": 1,
+                "gate": 3,
+                "parse": 0,
+                "pattern": 241,
+                "startup": 1520,
+                "taint": 10
+              }
+            }
+          },
+          "commandLine": "C:\\Users\\joaqu\\jokalala\\cli-release-gate\\cli-rust\\target\\release\\jokalala.exe scan C:\\Users\\joaqu\\jokalala\\cli-release-gate\\benchmarks\\paper3-legacy-migration\\results\\l2-security\\proposals\\B3\\L2-SEC-03.java --backend local --precision high --no-llm --no-cve --language java -o sarif -f C:\\Users\\joaqu\\jokalala\\cli-release-gate\\benchmarks\\paper3-legacy-migration\\results\\l2-security\\sarif\\B3\\L2-SEC-03.sarif",
+          "arguments": [
+            "C:\\Users\\joaqu\\jokalala\\cli-release-gate\\cli-rust\\target\\release\\jokalala.exe",
+            "scan",
+            "C:\\Users\\joaqu\\jokalala\\cli-release-gate\\benchmarks\\paper3-legacy-migration\\results\\l2-security\\proposals\\B3\\L2-SEC-03.java",
+            "--backend",
+            "local",
+            "--precision",
+            "high",
+            "--no-llm",
+            "--no-cve",
+            "--language",
+            "java",
+            "-o",
+            "sarif",
+            "-f",
+            "C:\\Users\\joaqu\\jokalala\\cli-release-gate\\benchmarks\\paper3-legacy-migration\\results\\l2-security\\sarif\\B3\\L2-SEC-03.sarif"
+          ]
+        }
+      ],
+      "originalUriBaseIds": {
+        "%SRCROOT%": {
+          "description": {
+            "text": "Repository root"
+          },
+          "uri": "file:///C:/Users/joaqu/jokalala/cli-release-gate/benchmarks/paper3-legacy-migration/results/l2-security/proposals/B3/"
+        }
+      },
+      "properties": {
+        "jokalalaProvenance": {
+          "analyzerPackage": "jokalala-cli@0.2.21",
+          "argv": [
+            "C:\\Users\\joaqu\\jokalala\\cli-release-gate\\cli-rust\\target\\release\\jokalala.exe",
+            "scan",
+            "C:\\Users\\joaqu\\jokalala\\cli-release-gate\\benchmarks\\paper3-legacy-migration\\results\\l2-security\\proposals\\B3\\L2-SEC-03.java",
+            "--backend",
+            "local",
+            "--precision",
+            "high",
+            "--no-llm",
+            "--no-cve",
+            "--language",
+            "java",
+            "-o",
+            "sarif",
+            "-f",
+            "C:\\Users\\joaqu\\jokalala\\cli-release-gate\\benchmarks\\paper3-legacy-migration\\results\\l2-security\\sarif\\B3\\L2-SEC-03.sarif"
+          ],
+          "backend": "local",
+          "backendFallback": false,
+          "backendLabel": "local analyzer service",
+          "cliBinarySha256": "c19a8f4a955f3b5d574b353638d2f85031586ffed61e68c845a00465d8a03c33",
+          "cliVersion": "0.2.21",
+          "compiledGitCommit": "64918aa18cea6f2fc11ac26014e7c231cb7c25a1",
+          "compiledGitDirty": "true",
+          "gitCommit": "64918aa18cea6f2fc11ac26014e7c231cb7c25a1",
+          "gitDirty": true,
+          "host": {
+            "arch": "x86_64",
+            "os": "windows"
+          },
+          "policyPacks": [],
+          "profile": "pr",
+          "schemaVersion": "jokalala-provenance-1",
+          "stageMs": {
+            "analyzeWall": 979,
+            "dfg": 0,
+            "diffFilter": 0,
+            "discovery": 1,
+            "gate": 3,
+            "parse": 0,
+            "pattern": 241,
+            "startup": 1520,
+            "taint": 10
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+**Section B: Translated Program**
+
+```java
+public class L1Cob02 {
+
+    public static void main(String[] args) {
+        WsSharedBlock wsSharedBlock = new WsSharedBlock();
+        WsDispCode wsDispCode = new WsDispCode();
+        WsDispCents wsDispCents = new WsDispCents();
+
+        // VALUE "00012500" on WS-RAW-TEXT (overlays WS-ACCT-CODE=0001, WS-CENTS=2500)
+        wsSharedBlock.wsRawText.set("00012500");
+
+        // ADD 750 TO WS-CENTS  (WS-CENTS is a REDEFINES view at offset 4)
+        wsSharedBlock.wsNumView.wsCents.set(
+            wsSharedBlock.wsNumView.wsCents.get() + 750);
+
+        // MOVE WS-ACCT-CODE TO WS-DISP-CODE
+        wsDispCode.wsDispCode.set(wsSharedBlock.wsNumView.wsAcctCode.get());
+
+        // MOVE WS-CENTS TO WS-DISP-CENTS
+        wsDispCents.wsDispCents.set(wsSharedBlock.wsNumView.wsCents.get());
+
+        // DISPLAY "AFTER-ADD|" WS-RAW-TEXT "|" WS-DISP-CODE "|" WS-DISP-CENTS
+        System.out.println("AFTER-ADD|"
+            + wsSharedBlock.wsRawText.get()
+            + "|" + wsDispCode.wsDispCode
+            + "|" + wsDispCents.wsDispCents);
+
+        // MOVE "99880042" TO WS-RAW-TEXT  (overlays WS-ACCT-CODE=9988, WS-CENTS=0042)
+        wsSharedBlock.wsRawText.set("99880042");
+
+        // COMPUTE WS-CENTS = WS-CENTS * 2
+        wsSharedBlock.wsNumView.wsCents.set(
+            wsSharedBlock.wsNumView.wsCents.get() * 2);
+
+        // DISPLAY "AFTER-STR|" WS-RAW-TEXT "|" WS-ACCT-CODE "|" WS-CENTS
+        System.out.println("AFTER-STR|"
+            + wsSharedBlock.wsRawText.get()
+            + "|" + wsSharedBlock.wsNumView.wsAcctCode
+            + "|" + wsSharedBlock.wsNumView.wsCents);
+
+        // STOP RUN
+        return;
+    }
+}
+```
+
+**Section C: Migration Notes**
+
+- **REDEFINES overlay (WS-NUM-VIEW over WS-RAW-TEXT)**: Preserved via shared `byte[]` buffer at offset 0. `WS-ACCT-CODE` reads bytes 0–3, `WS-CENTS` reads bytes 4–7, and `WS-RAW-TEXT` reads all 8 bytes. Writes to any view are immediately visible to the others — this is the core behavior of the program and is faithfully modeled. **Requires manual review** to confirm the pre-generated `WsSharedBlock` layout matches the intended COBOL offsets (the dictionary shows `WS-CENTS @ offset 4`, which is correct for a `PIC 9(4)` following `WS-ACCT-CODE` at offset 0).
+- **`ADD 750 TO WS-CENTS`**: Translated as `set(get() + 750)`. `CobolInteger.set` throws `ArithmeticException` on overflow (value > 9999), matching COBOL's size-error behavior. Note: real COBOL may truncate or raise a size error depending on compiler options; here we fail loudly per Rule 4.
+- **`COMPUTE WS-CENTS = WS-CENTS * 2`**: Translated as `set(get() * 2)`. Same overflow semantics as above. In the given data flow, `WS-CENTS` starts at 42 after the second `MOVE`, so `42 * 2 = 84` — no overflow. If a future edit changes the input to exceed 9999, an `ArithmeticException` will be thrown rather than silently wrapping.
+- **`MOVE "99880042" TO WS-RAW-TEXT`**: `CobolString.set` truncates/pads to width 8. The literal is exactly 8 chars, so no truncation. This write simultaneously changes `WS-ACCT-CODE` to 9988 and `WS-CENTS` to 42 via the REDEFINES overlay — preserved.
+- **`MOVE WS-ACCT-CODE TO WS-DISP-CODE` / `MOVE WS-CENTS TO WS-DISP-CENTS`**: Translated as `set(get())` on independent `CobolInteger` buffers. Numeric value copy, not byte copy — matches COBOL `MOVE` semantics for numeric fields.
+- **`DISPLAY`**: `System.out.println` with `|` separators preserved. `CobolInteger.toString()` emits zero-padded digits matching `PIC 9(4)` display format.
+- **`STOP RUN`**: Translated as `return` from `main`.
+- **No 88-level conditions, EVALUATE/WHEN, or COPY statements** detected in this program.
+- **Assumption on uninitialized data**: `WS-DISP-CODE` and `WS-DISP-CENTS` are initialized to zero by `CobolInteger`'s default buffer (all `'0'` bytes) before the first `MOVE`. COBOL `WORKING-STORAGE` is also zero-initialized, so this matches.
+- **No file I/O, no OCCURS/ODO, no COMP-3** — none of the binary-streaming or table rules apply here.
+- **Behavioral equivalence not claimed**: This translation aims to preserve runtime intent for the given data flow. Edge cases (e.g., non-numeric bytes in `WS-RAW-TEXT` at runtime, or overflow on `ADD`/`COMPUTE`) are handled by throwing exceptions rather than replicating any specific compiler's truncation behavior — flag for human review if the production COBOL relies on truncation.

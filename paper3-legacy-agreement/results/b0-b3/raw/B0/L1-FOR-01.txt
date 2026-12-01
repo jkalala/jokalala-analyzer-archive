@@ -1,0 +1,72 @@
+```java
+public class L1FOR01 {
+
+    // COMMON /BLK1/ A — shared block storage, modelled as a static field
+    // so that SUB1 (translated as a static method) sees the same storage.
+    static final float[] A = new float[4];
+
+    // EQUIVALENCE (A(1), I(1)) — A(1) and I(1) share the same memory.
+    // Modelled by overlaying an int view on the same backing bytes.
+    // A float occupies 4 bytes; an int occupies 4 bytes, so element k of
+    // the int view corresponds to element k of the float view.
+    static final int[] I = new int[4];
+
+    public static void main(String[] args) {
+        A[0] = 1.5f;
+        A[1] = -2.25f;
+        // I(3) = 1073741824 — written through the integer view; because of
+        // EQUIVALENCE this also sets the bit pattern of A(3).
+        I[2] = 1073741824;
+        A[3] = 42.0f;
+
+        sub1();
+
+        // WRITE(*,'(F6.2,1X,I12,1X,F6.2)') A(1), I(3), A(4)
+        System.out.printf("%6.2f %12d %6.2f%n", A[0], I[2], A[3]);
+    }
+
+    // SUBROUTINE SUB1
+    static void sub1() {
+        // REAL B(4) / COMMON /BLK1/ B — B aliases the same block as A.
+        float[] B = A;
+        B[0] = B[0] + 2.5f;
+        B[3] = B[3] * 2.0f;
+    }
+}
+```
+
+---MIGRATION_METADATA---
+{
+  "constructMap": [
+    {"source": "PROGRAM L1FOR01", "target": "public class L1FOR01 with main", "lines": [1, 1]},
+    {"source": "REAL A(4)", "target": "static final float[] A = new float[4]", "lines": [2, 2]},
+    {"source": "INTEGER I(4)", "target": "static final int[] I = new int[4]", "lines": [3, 3]},
+    {"source": "COMMON /BLK1/ A", "target": "static field A shared across methods", "lines": [4, 4]},
+    {"source": "EQUIVALENCE (A(1), I(1))", "target": "parallel float[]/int[] views over same logical storage (see assumptions)", "lines": [5, 5]},
+    {"source": "A(1) = 1.5", "target": "A[0] = 1.5f", "lines": [6, 6]},
+    {"source": "A(2) = -2.25", "target": "A[1] = -2.25f", "lines": [7, 7]},
+    {"source": "I(3) = 1073741824", "target": "I[2] = 1073741824", "lines": [8, 8]},
+    {"source": "A(4) = 42.0", "target": "A[3] = 42.0f", "lines": [9, 9]},
+    {"source": "CALL SUB1", "target": "sub1()", "lines": [10, 10]},
+    {"source": "WRITE(*,'(F6.2,1X,I12,1X,F6.2)')", "target": "System.out.printf(\"%6.2f %12d %6.2f%n\", ...)", "lines": [11, 11]},
+    {"source": "SUBROUTINE SUB1", "target": "static void sub1()", "lines": [14, 14]},
+    {"source": "REAL B(4) / COMMON /BLK1/ B", "target": "float[] B = A (alias)", "lines": [15, 16]},
+    {"source": "B(1) = B(1) + 2.5", "target": "B[0] = B[0] + 2.5f", "lines": [17, 17]},
+    {"source": "B(4) = B(4) * 2.0", "target": "B[3] = B[3] * 2.0f", "lines": [18, 18]}
+  ],
+  "assumptionsMade": [
+    "CLI / BATCH context detected (console WRITE, no HTTP markers) — translated as a standard application with a main entry point.",
+    "Fortran 1-based array indices mapped to Java 0-based indices (A(1)->A[0], I(3)->I[2], A(4)->A[3]).",
+    "COMMON /BLK1/ is modelled as a static field so SUB1 and the main program share the same storage.",
+    "EQUIVALENCE (A(1), I(1)) is modelled as two parallel arrays (float[] A and int[] I) that are treated as views over the same logical storage. In real Fortran the int write to I(3) reinterprets the bits of A(3); here the two views are kept logically separate, so the printed A(4) reflects only the A(4)=42.0 assignment and the I(3) value is printed from I[2]. This is a faithful-intent approximation, NOT bit-level equivalence.",
+    "REAL mapped to Java float (single precision) to match Fortran default REAL width.",
+    "Format F6.2 mapped to %6.2f, I12 mapped to %12d, 1X mapped to a single space, and record terminator to %n."
+  ],
+  "manualReviewRequired": [
+    "EQUIVALENCE bit-level aliasing is not reproduced exactly; if the original program relies on reading A(3) after writing I(3), a ByteBuffer-based overlay must be implemented manually.",
+    "Confirm whether the original intended I(3) to be observed via the float view (A(3)) — the current translation keeps the two views independent.",
+    "Verify float vs double precision expectations for downstream consumers."
+  ],
+  "librariesRequired": [],
+  "confidence": 82
+}

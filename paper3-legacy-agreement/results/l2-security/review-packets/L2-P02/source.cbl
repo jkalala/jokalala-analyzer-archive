@@ -1,0 +1,15 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. L2-SEC-02.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01  WS-FILE-NAME      PIC X(16) VALUE "REPORT01.DAT".
+       01  WS-CMD            PIC X(40).
+       PROCEDURE DIVISION.
+       MAIN-PARA.
+           MOVE SPACES TO WS-CMD
+           STRING "RUNJOB " DELIMITED SIZE
+                  WS-FILE-NAME DELIMITED SPACE
+                  INTO WS-CMD
+           END-STRING
+           CALL "SYSTEM" USING WS-CMD
+           STOP RUN.

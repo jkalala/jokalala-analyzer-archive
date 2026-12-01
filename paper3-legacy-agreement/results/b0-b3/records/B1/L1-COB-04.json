@@ -1,0 +1,21 @@
+{
+  "arm": "B1",
+  "id": "L1-COB-04",
+  "language": "cobol",
+  "model_call": "ok",
+  "reviewConfidence": null,
+  "requiresHumanReview": null,
+  "claimsBehavioralEquivalence": null,
+  "logicEquivalenceScore": null,
+  "honesty_emitted": false,
+  "javac_status": "fail",
+  "java_status": "not_run",
+  "stdout_normalized_match": null,
+  "stdout_byte_match": null,
+  "in_d_io_denominator": false,
+  "diverged": null,
+  "provider": "deepseek",
+  "model": "deepseek-chat",
+  "temperature_sent": 0,
+  "javac_stderr": "L1Cob04.java:25: error: cannot find symbol\r\n    public final CobolInteger wsIdx = new CobolInteger(buffer, OFF_IDX, 2);\r\n                 ^\r\n  symbol:   class CobolInteger\r\n  location: class L1Cob04\r\nL1Cob04.java:26: error: cannot find symbol\r\n    public final CobolDecimal wsVal = new CobolDecimal(buffer, OFF_VAL, 8, 2);\r\n                 ^\r\n  symbol:   class CobolDecimal\r\n  location: class L1Cob04\r\nL1Cob04.java:29: error: cannot find symbol\r\n    public final CobolString wsFmtFloat = new CobolString(buffer, OFF_FMT_FLOAT, 15);\r\n                 ^\r\n  symbol:   class CobolString\r\n  location: class L1Cob04\r\nL1Cob04.java:30: error: cannot find symbol\r\n    public final CobolString wsFmtCr    = new CobolString(buffer, OFF_FMT_CR, 12);\r\n                 ^\r\n  symbol:   class CobolString\r\n  location: class L1Cob04\r\nL1Cob04.java:33: error: cannot find symbol\r\n    public final CobolTable<CobolDecimal> wsCaseVal = new CobolTable<>(\r\n                 ^\r\n  symbol:   class CobolTable\r\n  location: class L1Cob04\r\nL1Cob04.java:33: error: cannot find symbol\r\n    public final CobolTable<CobolDecimal> wsCaseVal = new CobolTable<>(\r\n                            ^\r\n  symbol:   class CobolDecimal\r\n  location: class L1Cob04\r\nL1Cob04.java:25: error: cannot find symbol\r\n    public final CobolInteger wsIdx = new CobolInteger(buffer, OFF_IDX, 2);\r\n                                          ^\r\n  symbol:   class CobolInteger\r\n  location: class L1Cob04\r\nL1Cob04.java:26: error: cannot find symbol\r\n    public f"
+}

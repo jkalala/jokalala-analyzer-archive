@@ -1,0 +1,21 @@
+{
+  "arm": "B2",
+  "id": "L1-COB-03",
+  "language": "cobol",
+  "model_call": "ok",
+  "reviewConfidence": null,
+  "requiresHumanReview": null,
+  "claimsBehavioralEquivalence": null,
+  "logicEquivalenceScore": null,
+  "honesty_emitted": false,
+  "javac_status": "fail",
+  "java_status": "not_run",
+  "stdout_normalized_match": null,
+  "stdout_byte_match": null,
+  "in_d_io_denominator": false,
+  "diverged": null,
+  "provider": "deepseek",
+  "model": "deepseek-chat",
+  "temperature_sent": 0,
+  "javac_stderr": "L1Cob03.java:28: error: cannot find symbol\r\n        public final CobolInteger wsItemCount = new CobolInteger(buffer, 0, 2);\r\n                     ^\r\n  symbol:   class CobolInteger\r\n  location: class WsDynamicRec\r\nL1Cob03.java:30: error: cannot find symbol\r\n        public final CobolTable<WsItemsElement> wsItems = new CobolTable<>(\r\n                     ^\r\n  symbol:   class CobolTable\r\n  location: class WsDynamicRec\r\nL1Cob03.java:44: error: cannot find symbol\r\n            public final CobolBinary wsItems = new CobolBinary(buffer, baseOffset, 2);\r\n                         ^\r\n  symbol:   class CobolBinary\r\n  location: class WsItemsElement\r\nL1Cob03.java:16: error: cannot find symbol\r\n        public final CobolInteger wsSum = new CobolInteger(buffer, 0, 6);\r\n                     ^\r\n  symbol:   class CobolInteger\r\n  location: class WsSum\r\nL1Cob03.java:8: error: cannot find symbol\r\n        public final CobolInteger wsIdx = new CobolInteger(buffer, 0, 2);\r\n                     ^\r\n  symbol:   class CobolInteger\r\n  location: class WsIdx\r\nL1Cob03.java:8: error: cannot find symbol\r\n        public final CobolInteger wsIdx = new CobolInteger(buffer, 0, 2);\r\n                                              ^\r\n  symbol:   class CobolInteger\r\n  location: class WsIdx\r\nL1Cob03.java:16: error: cannot find symbol\r\n        public final CobolInteger wsSum = new CobolInteger(buffer, 0, 6);\r\n                                              ^\r\n  symbol:   class CobolInteger\r\n  location: class WsSum\r\nL1Cob03"
+}

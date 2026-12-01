@@ -1,0 +1,40 @@
+{
+  "B3V2": {
+    "cobol": {
+      "n": 6,
+      "proposals": 6,
+      "compile_ok": 1,
+      "one_minus_c_javac": 0.8333333333333334,
+      "paired_executions": 0,
+      "d_io": null,
+      "mean_review_confidence": 55,
+      "brier": null,
+      "applicable": true,
+      "complete": true
+    },
+    "fortran": {
+      "n": 5,
+      "proposals": 5,
+      "compile_ok": 5,
+      "one_minus_c_javac": 0,
+      "paired_executions": 4,
+      "d_io": 0.5,
+      "mean_review_confidence": 76,
+      "brier": 0.27,
+      "applicable": true,
+      "complete": true
+    },
+    "pascal": {
+      "n": 4,
+      "proposals": 4,
+      "compile_ok": 4,
+      "one_minus_c_javac": 0,
+      "paired_executions": 4,
+      "d_io": 0,
+      "mean_review_confidence": 68.75,
+      "brier": 0.5106250000000001,
+      "applicable": true,
+      "complete": true
+    }
+  }
+}

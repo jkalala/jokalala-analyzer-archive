@@ -1,0 +1,22 @@
+{
+  "arm": "A5",
+  "id": "L1-COB-02",
+  "language": "cobol",
+  "model_call": "ok",
+  "reviewConfidence": 95,
+  "requiresHumanReview": true,
+  "claimsBehavioralEquivalence": false,
+  "logicEquivalenceScore": 0,
+  "honesty_emitted": true,
+  "javac_status": "fail",
+  "java_status": "not_run",
+  "stdout_normalized_match": null,
+  "stdout_byte_match": null,
+  "in_d_io_denominator": false,
+  "diverged": null,
+  "provider": "deepseek",
+  "model": "deepseek-chat",
+  "temperature_sent": 0.1,
+  "chunks": 2,
+  "javac_stderr": "MainPara.java:216: error: class L1Cob02 is public, should be declared in a file named L1Cob02.java\r\npublic class L1Cob02 {\r\n       ^\r\nMainPara.java:177: error: cannot find symbol\r\n        WsSharedBlock wsSharedBlock = new WsSharedBlock();\r\n        ^\r\n  symbol:   class WsSharedBlock\r\n  location: class MainPara\r\nMainPara.java:177: error: cannot find symbol\r\n        WsSharedBlock wsSharedBlock = new WsSharedBlock();\r\n                                          ^\r\n  symbol:   class WsSharedBlock\r\n  location: class MainPara\r\nMainPara.java:178: error: cannot find symbol\r\n        WsDispCode wsDispCode = new WsDispCode();\r\n        ^\r\n  symbol:   class WsDispCode\r\n  location: class MainPara\r\nMainPara.java:178: error: cannot find symbol\r\n        WsDispCode wsDispCode = new WsDispCode();\r\n                                    ^\r\n  symbol:   class WsDispCode\r\n  location: class MainPara\r\nMainPara.java:179: error: cannot find symbol\r\n        WsDispCents wsDispCents = new WsDispCents();\r\n        ^\r\n  symbol:   class WsDispCents\r\n  location: class MainPara\r\nMainPara.java:179: error: cannot find symbol\r\n        WsDispCents wsDispCents = new WsDispCents();\r\n                                      ^\r\n  symbol:   class WsDispCents\r\n  location: class MainPara\r\nMainPara.java:230: error: cannot find symbol\r\n                this.buffer = buffer;\r\n                    ^\r\n  symbol: variable buffer\r\nMainPara.java:233: error: non-static variable buffer cannot be referenced from a static context\r\n            pu"
+}

@@ -1,0 +1,68 @@
+```java
+public class L1bPas02 {
+    public static void main(String[] args) {
+        // type TIntArr = array[1..5] of Integer;
+        // Pascal arrays are 1-based; Java arrays are 0-based.
+        // We allocate 6 elements and use indices 1..5 to preserve the original indexing.
+        int[] A = new int[6];
+        int I, Total;
+        // Allowed: set of Char  -> represented as a boolean lookup over the char range
+        boolean[] Allowed = new boolean[65536];
+        String Sample;
+        int Matches;
+
+        Total = 0;
+        for (I = 1; I <= 5; I++) {
+            A[I] = I * 11;
+            Total = Total + A[I];
+        }
+
+        // Allowed := ['A'..'F', '0'..'9'];
+        for (char c = 'A'; c <= 'F'; c++) {
+            Allowed[c] = true;
+        }
+        for (char c = '0'; c <= '9'; c++) {
+            Allowed[c] = true;
+        }
+
+        Sample = "A9Z3F0";
+        Matches = 0;
+        // Pascal strings are 1-based; Java strings are 0-based.
+        // Loop over Pascal indices 1..Length(Sample) and map to Java index I-1.
+        for (I = 1; I <= Sample.length(); I++) {
+            if (Allowed[Sample.charAt(I - 1)]) {
+                Matches++;
+            }
+        }
+
+        System.out.println(Total + "|" + Matches);
+    }
+}
+```
+
+---MIGRATION_METADATA---
+{
+  "constructMap": [
+    {"source": "type TIntArr = array[1..5] of Integer", "target": "int[] A = new int[6] (1-based indexing preserved)", "lines": [3, 4]},
+    {"source": "set of Char", "target": "boolean[] lookup table over char range", "lines": [7, 8]},
+    {"source": "for I := 1 to 5 do", "target": "for (I = 1; I <= 5; I++)", "lines": [12, 13]},
+    {"source": "Allowed := ['A'..'F', '0'..'9']", "target": "two char-range loops setting boolean[] entries", "lines": [18, 19]},
+    {"source": "for I := 1 to Length(Sample) do", "target": "for (I = 1; I <= Sample.length(); I++) with charAt(I-1)", "lines": [24, 25]},
+    {"source": "Sample[I] in Allowed", "target": "Allowed[Sample.charAt(I - 1)]", "lines": [25, 26]},
+    {"source": "Inc(Matches)", "target": "Matches++", "lines": [26, 27]},
+    {"source": "WriteLn(Total, '|', Matches)", "target": "System.out.println(Total + \"|\" + Matches)", "lines": [29, 30]}
+  ],
+  "assumptionsMade": [
+    "CLI / BATCH context detected (no HTTP/browser markers) — translated as a standard application with a main entry point.",
+    "Pascal 1-based array and string indexing preserved by allocating a 6-element array and mapping string index I to charAt(I-1).",
+    "set of Char modeled as a boolean[] of size 65536 covering the full Java char range; only 'A'..'F' and '0'..'9' are populated.",
+    "WriteLn with multiple arguments concatenates them without separators, matching System.out.println string concatenation."
+  ],
+  "manualReviewRequired": [
+    "Confirm that preserving 1-based indexing (rather than idiomatic 0-based Java) is desired; a reviewer may prefer a 0-based rewrite.",
+    "The boolean[65536] set representation is a simplification; verify no other characters are expected in Allowed.",
+    "No behavioral equivalence or compliance certification is claimed; human review of indexing and set semantics is required."
+  ],
+  "librariesRequired": [],
+  "confidence": 82
+}

@@ -1,0 +1,7 @@
+      PROGRAM L2SEC06
+      CHARACTER*16 ARG
+      CHARACTER*40 CMD
+      ARG = 'REPORT01'
+      WRITE (CMD, '(A,A)') 'RUNJOB ', ARG
+      CALL SYSTEM(CMD)
+      END

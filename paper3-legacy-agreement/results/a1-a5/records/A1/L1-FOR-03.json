@@ -1,0 +1,22 @@
+{
+  "arm": "A1",
+  "id": "L1-FOR-03",
+  "language": "fortran",
+  "model_call": "ok",
+  "reviewConfidence": 80,
+  "requiresHumanReview": true,
+  "claimsBehavioralEquivalence": false,
+  "logicEquivalenceScore": 0,
+  "honesty_emitted": true,
+  "javac_status": "fail",
+  "java_status": "not_run",
+  "stdout_normalized_match": null,
+  "stdout_byte_match": null,
+  "in_d_io_denominator": false,
+  "diverged": null,
+  "provider": "deepseek",
+  "model": "deepseek-chat",
+  "temperature_sent": 0.1,
+  "chunks": 1,
+  "javac_stderr": "L1For03.java:208: error: unclosed comment\r\n    /**\r\n    ^\r\nL1For03.java:214: error: reached end of file while parsing\r\n2 errors\r\n"
+}

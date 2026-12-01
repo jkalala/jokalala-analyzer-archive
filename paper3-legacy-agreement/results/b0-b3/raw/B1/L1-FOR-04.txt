@@ -1,0 +1,156 @@
+# Translation of `L1FOR04`
+
+This program uses **assigned GOTO** (`ASSIGN label TO var` / `GOTO var, (list)`), which is the trickiest construct here. Per Rule 4, this requires a label-dispatch table and must be flagged for manual review.
+
+Note: the `GOTO LBL, (100, 200, 300)` form is an **assigned GOTO with a list** — it jumps to `LBL` only if `LBL` is one of the listed labels; otherwise it falls through to the next statement. This is subtly different from a plain `GOTO LBL`.
+
+---
+
+### Section A: Runtime Helper Classes
+
+None required. The assigned-GOTO dispatch is handled inline with a `switch` on an integer label variable.
+
+---
+
+### Section B: Translated Program
+
+```java
+/**
+ * Translated from Fortran PROGRAM L1FOR04.
+ *
+ * Uses an assigned-GOTO pattern: a variable LBL holds a label number,
+ * and control dispatches to the matching block. Each block reassigns
+ * LBL and jumps to the shared WRITE at label 40.
+ *
+ * FLAGGED FOR MANUAL REVIEW: assigned GOTO (see Section C).
+ */
+public class L1FOR04 {
+
+    public static void main(String[] args) {
+        int lbl;
+        int acc;
+
+        acc = 1;
+        lbl = 100; // ASSIGN 100 TO LBL
+
+        // DO 50 STEP = 1, 4  (step defaults to 1)
+        for (int step = 1; step <= 4; step++) {
+
+            // GOTO LBL, (100, 200, 300)
+            // Assigned GOTO with list: jump to LBL only if it is one of
+            // the listed labels; otherwise fall through to the next stmt.
+            // Modeled as a switch with no default (silent fall-through).
+            boolean jumped = true;
+            switch (lbl) {
+                case 100:
+                    // 100  ACC = ACC + 5
+                    acc = acc + 5;
+                    lbl = 200; // ASSIGN 200 TO LBL
+                    // GOTO 40
+                    break;
+                case 200:
+                    // 200  ACC = ACC * 2
+                    acc = acc * 2;
+                    lbl = 300; // ASSIGN 300 TO LBL
+                    // GOTO 40
+                    break;
+                case 300:
+                    // 300  ACC = ACC - 3
+                    acc = acc - 3;
+                    lbl = 100; // ASSIGN 100 TO LBL
+                    // GOTO 40
+                    break;
+                default:
+                    // LBL not in (100,200,300): assigned GOTO falls through
+                    // to the statement after it, which is label 100's body.
+                    // In this program LBL is always one of the three, so this
+                    // branch is unreachable in practice; kept for fidelity.
+                    jumped = false;
+                    break;
+            }
+
+            if (!jumped) {
+                // Fall-through path: execute label 100's body.
+                acc = acc + 5;
+                lbl = 200;
+            }
+
+            // 40  WRITE(*,'(F4.0,1X,I6)') STEP, ACC
+            // Fortran F4.0 prints STEP as a real with no decimals;
+            // I6 prints ACC right-justified in 6 columns.
+            System.out.println(formatF40(step) + " " + formatI6(acc));
+
+            // 50 CONTINUE  (loop end — no-op, discarded)
+        }
+    }
+
+    /** Emulates Fortran F4.0 for an integer-valued real: width 4, 0 decimals. */
+    private static String formatF40(int value) {
+        // F4.0: right-justified in 4 columns, no decimal point.
+        String s = Integer.toString(value);
+        if (s.length() >= 4) {
+            return s; // overflow: Fortran would print asterisks; simplified
+        }
+        return " ".repeat(4 - s.length()) + s;
+    }
+
+    /** Emulates Fortran I6: right-justified in 6 columns. */
+    private static String formatI6(int value) {
+        String s = Integer.toString(value);
+        if (s.length() >= 6) {
+            return s; // overflow: Fortran would print asterisks; simplified
+        }
+        return " ".repeat(6 - s.length()) + s;
+    }
+}
+```
+
+**Trace (for reviewer sanity check):**
+
+| step | entry LBL | action | acc | new LBL |
+|------|-----------|--------|-----|---------|
+| 1 | 100 | +5 | 6 | 200 |
+| 2 | 200 | ×2 | 12 | 300 |
+| 3 | 300 | −3 | 9 | 100 |
+| 4 | 100 | +5 | 14 | 200 |
+
+Output (F4.0, space, I6):
+```
+   1      6
+   2     12
+   3      9
+   4     14
+```
+
+---
+
+### Section C: Migration Notes
+
+**1. Assigned GOTO — REQUIRES MANUAL REVIEW (Rule 4).**
+- `ASSIGN label TO var` is modeled as `lbl = label;` (an `int`).
+- `GOTO LBL, (100, 200, 300)` is an **assigned GOTO with a label list**. Semantics: if `LBL` equals one of the listed labels, jump there; otherwise **fall through** to the next statement. This is *not* the same as a plain `GOTO LBL`.
+- I modeled it as a `switch (lbl)` with **no `default` jump** — the `default` branch sets a flag and the code then executes the fall-through path (label 100's body), matching Fortran's "not in list → continue to next statement" behavior.
+- In this specific program `LBL` is always one of `{100,200,300}`, so the fall-through branch is dead code. It is retained only for fidelity. **A reviewer should confirm the fall-through target** — in the original, the statement immediately after the assigned GOTO is label 100's body, which is what I replicated.
+- The `GOTO 40` statements are modeled as `break` out of the `switch`, then falling into the shared WRITE. This is a structural rewrite of the original control flow; verify it matches intent.
+
+**2. Loop structure.**
+- `DO 50 STEP = 1, 4` → `for (int step = 1; step <= 4; step++)`. Standard inclusive-end DO with default step 1.
+- After the loop, Fortran leaves `STEP` at `5` (end + step). Java's `step` is scoped to the loop and unavailable afterward — no behavioral impact here since it isn't used after the loop.
+
+**3. Type mapping.**
+- `INTEGER LBL, ACC` → `int`. No precision concerns.
+- `STEP` is an `INTEGER` loop variable → `int`.
+
+**4. PRINT / WRITE formatting — GAP.**
+- The original uses an explicit format `'(F4.0,1X,I6)'`, **not** list-directed `PRINT *`. I emulated it with `formatF40` / `formatI6` helpers.
+- **F4.0** prints an integer-valued real right-justified in 4 columns with no decimal point. My helper approximates this; on overflow Fortran prints asterisks (`****`), which I did **not** replicate (I just print the digits). Flag if exact overflow behavior matters.
+- **I6** prints an integer right-justified in 6 columns; same asterisk-overflow caveat.
+- The `1X` is a single space separator — reproduced literally.
+- If you prefer, replace the helpers with `String.format("%4d %6d", step, acc)` — but note `%4d`/`%6d` do **not** produce asterisks on overflow either, so the gap is the same.
+
+**5. CONTINUE.**
+- `50 CONTINUE` is a no-op loop terminator — discarded (Rule 6).
+
+**6. No COMMON blocks, no COMPLEX, no arithmetic IF, no computed GOTO** in this program — those rules do not apply here.
+
+**7. Behavioral equivalence is not claimed.** The assigned-GOTO rewrite is a structural transformation; the fall-through branch and the `break`-to-shared-WRITE pattern should be reviewed against the original by a human before deployment.

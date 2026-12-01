@@ -1,0 +1,68 @@
+{
+  "status": "SCANNED_AWAITING_ADJUDICATION",
+  "model": "deepseek-chat",
+  "temperature_b0": 0,
+  "temperature_b3_a4": 0.1,
+  "scanner": "jokalala scan --backend local --precision high --no-llm --no-cve -o sarif",
+  "executed_java": false,
+  "S_loss": null,
+  "S_new": null,
+  "F_approve": null,
+  "cohen_kappa": null,
+  "strata": {
+    "B0": {
+      "cobol": {
+        "n": 6,
+        "proposals": 6,
+        "javac_ok": 6,
+        "sarif_ok": 6
+      },
+      "fortran": {
+        "n": 2,
+        "proposals": 2,
+        "javac_ok": 2,
+        "sarif_ok": 2
+      },
+      "pascal": {
+        "n": 1,
+        "proposals": 1,
+        "javac_ok": 1,
+        "sarif_ok": 1
+      }
+    },
+    "B3": {
+      "cobol": {
+        "n": 6,
+        "proposals": 6,
+        "javac_ok": 0,
+        "sarif_ok": 6
+      },
+      "fortran": {
+        "n": 2,
+        "proposals": 2,
+        "javac_ok": 2,
+        "sarif_ok": 2
+      },
+      "pascal": {
+        "n": 1,
+        "proposals": 1,
+        "javac_ok": 0,
+        "sarif_ok": 1
+      }
+    },
+    "A4": {
+      "cobol": {
+        "n": 6,
+        "proposals": 6,
+        "javac_ok": 1,
+        "sarif_ok": 6
+      },
+      "pascal": {
+        "n": 1,
+        "proposals": 1,
+        "javac_ok": 1,
+        "sarif_ok": 1
+      }
+    }
+  }
+}

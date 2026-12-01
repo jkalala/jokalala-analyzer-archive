@@ -1,0 +1,32 @@
+{
+  "B3V3": {
+    "cobol": {
+      "n": 6,
+      "proposals": 6,
+      "compile_ok": 2,
+      "one_minus_c_javac": 0.6666666666666667,
+      "paired_executions": 0,
+      "d_io": null,
+      "mean_review_confidence": 63.333333333333336,
+      "brier": null,
+      "applicable": true,
+      "complete": true
+    },
+    "fortran": {
+      "n": 0,
+      "applicable": false,
+      "one_minus_c_javac": null,
+      "d_io": null,
+      "mean_review_confidence": null,
+      "brier": null
+    },
+    "pascal": {
+      "n": 0,
+      "applicable": false,
+      "one_minus_c_javac": null,
+      "d_io": null,
+      "mean_review_confidence": null,
+      "brier": null
+    }
+  }
+}

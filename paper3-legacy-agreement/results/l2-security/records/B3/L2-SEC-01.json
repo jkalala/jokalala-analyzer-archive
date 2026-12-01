@@ -1,0 +1,17 @@
+{
+  "arm": "B3",
+  "id": "L2-SEC-01",
+  "language": "cobol",
+  "model_call": "ok",
+  "temperature_sent": 0.1,
+  "reviewConfidence": 50,
+  "requiresHumanReview": true,
+  "claimsBehavioralEquivalence": false,
+  "logicEquivalenceScore": 0,
+  "javac_status": "fail",
+  "sarif_status": "ok",
+  "cwes": [
+    "CWE-89"
+  ],
+  "javac_stderr": "MainPara.java:5: error: package org.springframework.jdbc.core does not exist\r\nimport org.springframework.jdbc.core.JdbcTemplate;\r\n                                    ^\r\nMainPara.java:6: error: package org.springframework.jdbc.core does not exist\r\nimport org.springframework.jdbc.core.RowMapper;\r\n                                    ^\r\nMainPara.java:51: error: cannot find symbol\r\nprivate final JdbcTemplate jdbcTemplate;\r\n              ^\r\n  symbol:   class JdbcTemplate\r\n  location: class MainPara\r\nMainPara.java:99: error: cannot find symbol\r\n        public final CobolString wsSql = new CobolString(buffer, 0, 80);\r\n                                                         ^\r\n  symbol:   variable buffer\r\n  location: class WsSql\r\n4 errors\r\n"
+}

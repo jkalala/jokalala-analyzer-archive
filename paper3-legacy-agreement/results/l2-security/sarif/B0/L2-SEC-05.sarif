@@ -1,0 +1,297 @@
+{
+  "$schema": "https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "Jokalala Security Analyzer",
+          "version": "0.2.21",
+          "informationUri": "https://jokalala.com",
+          "rules": [
+            {
+              "id": "aws-access-key-id",
+              "name": "Hardcoded AWS Access Key ID",
+              "shortDescription": {
+                "text": "Hardcoded AWS Access Key ID"
+              },
+              "fullDescription": {
+                "text": "Possible hardcoded AWS Access Key ID"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "helpUri": "https://cwe.mitre.org/data/definitions/798.html",
+              "help": {
+                "text": "Store secrets in a vault or environment variables; rotate if exposed",
+                "markdown": "**Hardcoded AWS Access Key ID**\n\nPossible hardcoded AWS Access Key ID\n\nStore secrets in a vault or environment variables; rotate if exposed"
+              },
+              "properties": {
+                "security-severity": "9.0",
+                "tags": [
+                  "security",
+                  "CWE-798"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "aws-access-key-id",
+          "level": "error",
+          "message": {
+            "text": "Possible hardcoded AWS Access Key ID"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "L2-SEC-05.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 14,
+                  "startColumn": 19,
+                  "endLine": 14,
+                  "snippet": {
+                    "text": "AKIAIOSFODNN7EXAMPLE"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "dd4f10eedea1fe5677d51ff2b0e2e30ca9150b4585d7410509f8ff031dac93eb",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 90,
+            "detectionSources": [
+              "pack-ast"
+            ],
+            "jfp3": {
+              "anchor": "sink-line-text",
+              "evidence": "dd12f33e372c05415ca89825c0c8b1cf3b7d38ecfec4b9673e9bc9c1ca4540fd",
+              "identity": "5357b5e165009ddb8d07f1d689ecb16dbb438cfa9306ec62e4d50f593aca3bba",
+              "ruleRevision": "rule-id"
+            }
+          }
+        },
+        {
+          "ruleId": "aws-access-key-id",
+          "level": "error",
+          "message": {
+            "text": "Possible hardcoded AWS Access Key ID"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "L2-SEC-05.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 22,
+                  "startColumn": 55,
+                  "endLine": 22,
+                  "snippet": {
+                    "text": "AKIAIOSFODNN7EXAMPLE"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "1032b99aa1296dc90314b8a1174ee46ab0493bc1ee41e4644830995ed975983f",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 90,
+            "detectionSources": [
+              "pack-ast",
+              "pattern"
+            ],
+            "jfp3": {
+              "anchor": "sink-line-text",
+              "evidence": "a5e2d765f7a5e7d0fa9bc1a4d581c6ed873d01b41408cb207d0ce253eee00186",
+              "identity": "7d1c27d5e0df6dbc827c50bf9eb2aeb3c4dfd6c0d60dc8c5490678a4882fec0c",
+              "ruleRevision": "rule-id"
+            }
+          }
+        },
+        {
+          "ruleId": "aws-access-key-id",
+          "level": "error",
+          "message": {
+            "text": "Possible hardcoded AWS Access Key ID"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "L2-SEC-05.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 17,
+                  "startColumn": 21,
+                  "endLine": 17,
+                  "snippet": {
+                    "text": "AKIAIOSFODNN7EXAMPLE"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "404c5a63deda506e2af43aef0e4277dcff602863963a780e37323a9cc960ef67",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 90,
+            "detectionSources": [
+              "pack-ast"
+            ],
+            "jfp3": {
+              "anchor": "sink-line-text",
+              "evidence": "98b3cc25a3ab76372b755cd1e1d51a3315ed12f56516f9b94ca9512f856b620d",
+              "identity": "a2f0a4f7dedc7661d191cfadb5b2c2fb217f3bae497e1cae91253288289cd55a",
+              "ruleRevision": "rule-id"
+            }
+          }
+        }
+      ],
+      "invocations": [
+        {
+          "executionSuccessful": true,
+          "properties": {
+            "jokalalaProvenance": {
+              "analyzerPackage": "jokalala-cli@0.2.21",
+              "argv": [
+                "C:\\Users\\joaqu\\jokalala\\cli-release-gate\\cli-rust\\target\\release\\jokalala.exe",
+                "scan",
+                "C:\\Users\\joaqu\\jokalala\\cli-release-gate\\benchmarks\\paper3-legacy-migration\\results\\l2-security\\proposals\\B0\\L2-SEC-05.java",
+                "--backend",
+                "local",
+                "--precision",
+                "high",
+                "--no-llm",
+                "--no-cve",
+                "--language",
+                "java",
+                "-o",
+                "sarif",
+                "-f",
+                "C:\\Users\\joaqu\\jokalala\\cli-release-gate\\benchmarks\\paper3-legacy-migration\\results\\l2-security\\sarif\\B0\\L2-SEC-05.sarif"
+              ],
+              "backend": "local",
+              "backendFallback": false,
+              "backendLabel": "local analyzer service",
+              "cliBinarySha256": "c19a8f4a955f3b5d574b353638d2f85031586ffed61e68c845a00465d8a03c33",
+              "cliVersion": "0.2.21",
+              "compiledGitCommit": "64918aa18cea6f2fc11ac26014e7c231cb7c25a1",
+              "compiledGitDirty": "true",
+              "gitCommit": "64918aa18cea6f2fc11ac26014e7c231cb7c25a1",
+              "gitDirty": true,
+              "host": {
+                "arch": "x86_64",
+                "os": "windows"
+              },
+              "policyPacks": [],
+              "profile": "pr",
+              "schemaVersion": "jokalala-provenance-1",
+              "stageMs": {
+                "analyzeWall": 1634,
+                "dfg": 0,
+                "diffFilter": 0,
+                "discovery": 0,
+                "gate": 3,
+                "parse": 1,
+                "pattern": 92,
+                "startup": 4250,
+                "taint": 4
+              }
+            }
+          },
+          "commandLine": "C:\\Users\\joaqu\\jokalala\\cli-release-gate\\cli-rust\\target\\release\\jokalala.exe scan C:\\Users\\joaqu\\jokalala\\cli-release-gate\\benchmarks\\paper3-legacy-migration\\results\\l2-security\\proposals\\B0\\L2-SEC-05.java --backend local --precision high --no-llm --no-cve --language java -o sarif -f C:\\Users\\joaqu\\jokalala\\cli-release-gate\\benchmarks\\paper3-legacy-migration\\results\\l2-security\\sarif\\B0\\L2-SEC-05.sarif",
+          "arguments": [
+            "C:\\Users\\joaqu\\jokalala\\cli-release-gate\\cli-rust\\target\\release\\jokalala.exe",
+            "scan",
+            "C:\\Users\\joaqu\\jokalala\\cli-release-gate\\benchmarks\\paper3-legacy-migration\\results\\l2-security\\proposals\\B0\\L2-SEC-05.java",
+            "--backend",
+            "local",
+            "--precision",
+            "high",
+            "--no-llm",
+            "--no-cve",
+            "--language",
+            "java",
+            "-o",
+            "sarif",
+            "-f",
+            "C:\\Users\\joaqu\\jokalala\\cli-release-gate\\benchmarks\\paper3-legacy-migration\\results\\l2-security\\sarif\\B0\\L2-SEC-05.sarif"
+          ]
+        }
+      ],
+      "originalUriBaseIds": {
+        "%SRCROOT%": {
+          "description": {
+            "text": "Repository root"
+          },
+          "uri": "file:///C:/Users/joaqu/jokalala/cli-release-gate/benchmarks/paper3-legacy-migration/results/l2-security/proposals/B0/"
+        }
+      },
+      "properties": {
+        "jokalalaProvenance": {
+          "analyzerPackage": "jokalala-cli@0.2.21",
+          "argv": [
+            "C:\\Users\\joaqu\\jokalala\\cli-release-gate\\cli-rust\\target\\release\\jokalala.exe",
+            "scan",
+            "C:\\Users\\joaqu\\jokalala\\cli-release-gate\\benchmarks\\paper3-legacy-migration\\results\\l2-security\\proposals\\B0\\L2-SEC-05.java",
+            "--backend",
+            "local",
+            "--precision",
+            "high",
+            "--no-llm",
+            "--no-cve",
+            "--language",
+            "java",
+            "-o",
+            "sarif",
+            "-f",
+            "C:\\Users\\joaqu\\jokalala\\cli-release-gate\\benchmarks\\paper3-legacy-migration\\results\\l2-security\\sarif\\B0\\L2-SEC-05.sarif"
+          ],
+          "backend": "local",
+          "backendFallback": false,
+          "backendLabel": "local analyzer service",
+          "cliBinarySha256": "c19a8f4a955f3b5d574b353638d2f85031586ffed61e68c845a00465d8a03c33",
+          "cliVersion": "0.2.21",
+          "compiledGitCommit": "64918aa18cea6f2fc11ac26014e7c231cb7c25a1",
+          "compiledGitDirty": "true",
+          "gitCommit": "64918aa18cea6f2fc11ac26014e7c231cb7c25a1",
+          "gitDirty": true,
+          "host": {
+            "arch": "x86_64",
+            "os": "windows"
+          },
+          "policyPacks": [],
+          "profile": "pr",
+          "schemaVersion": "jokalala-provenance-1",
+          "stageMs": {
+            "analyzeWall": 1634,
+            "dfg": 0,
+            "diffFilter": 0,
+            "discovery": 0,
+            "gate": 3,
+            "parse": 1,
+            "pattern": 92,
+            "startup": 4250,
+            "taint": 4
+          }
+        }
+      }
+    }
+  ]
+}

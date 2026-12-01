@@ -1,0 +1,21 @@
+{
+  "arm": "B3",
+  "id": "L1-COB-04",
+  "language": "cobol",
+  "model_call": "ok",
+  "reviewConfidence": 50,
+  "requiresHumanReview": true,
+  "claimsBehavioralEquivalence": false,
+  "logicEquivalenceScore": 0,
+  "honesty_emitted": true,
+  "javac_status": "fail",
+  "java_status": "not_run",
+  "stdout_normalized_match": null,
+  "stdout_byte_match": null,
+  "in_d_io_denominator": false,
+  "diverged": null,
+  "temperature_sent": 0.1,
+  "provider": "deepseek",
+  "model": "deepseek-chat",
+  "javac_stderr": "MainPara.java:475: error: class WsVal is already defined in class MainPara\r\n    public static final class WsVal {\r\n                        ^\r\nMainPara.java:477: error: class WsFmtFloat is already defined in class WsVal\r\n    public static final class WsFmtFloat {\r\n                        ^\r\nMainPara.java:479: error: class WsFmtCr is already defined in class WsFmtFloat\r\n    public static final class WsFmtCr {\r\n                        ^\r\nMainPara.java:346: error: cannot find symbol\r\n        public final CobolDecimal wsVal = new CobolDecimal(buffer, 0, 9, 2);\r\n                                                           ^\r\n  symbol:   variable buffer\r\n  location: class WsVal\r\nMainPara.java:348: error: cannot find symbol\r\n        public final CobolInteger wsFmtFloat = new CobolInteger(buffer, 0, 1);\r\n                                                                ^\r\n  symbol:   variable buffer\r\n  location: class WsFmtFloat\r\nMainPara.java:351: error: cannot find symbol\r\n        public final CobolDecimal filler1 = new CobolDecimal(buffer, 0, 9, 2);\r\n                                                             ^\r\n  symbol:   variable buffer\r\n  location: class WsCases\r\nMainPara.java:352: error: cannot find symbol\r\n        public final CobolDecimal filler2 = new CobolDecimal(buffer, 9, 9, 2);\r\n                                                             ^\r\n  symbol:   variable buffer\r\n  location: class WsCases\r\nMainPara.java:353: error: cannot find symbol\r\n        public final CobolDecim"
+}

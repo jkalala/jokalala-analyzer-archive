@@ -1,0 +1,99 @@
+**Section B: Translated Program**
+
+```java
+public class L1Cob05 {
+
+    // ------------------------------------------------------------------
+    // Working-Storage: one shared buffer for the 01-level record area.
+    // WS-STEP PIC 9(2)  -> offset 0, length 2
+    // WS-ACC  PIC 9(5)  -> offset 2, length 5
+    // ------------------------------------------------------------------
+    private static final class WorkingStorage {
+        private final byte[] buffer = new byte[7];
+        public final CobolInteger wsStep = new CobolInteger(buffer, 0, 2);
+        public final CobolInteger wsAcc  = new CobolInteger(buffer, 2, 5);
+    }
+
+    // ------------------------------------------------------------------
+    // ALTER target state. COBOL's ALTER rewrites the GO TO in
+    // DISPATCH-GATE so that it proceeds to a different paragraph.
+    // We model the "current target of DISPATCH-GATE's GO TO" as an enum.
+    // ------------------------------------------------------------------
+    private enum DispatchTarget { PATH_A, PATH_B }
+
+    public static void main(String[] args) {
+        WorkingStorage ws = new WorkingStorage();
+        ws.wsStep.set(0);
+        ws.wsAcc.set(0);
+
+        // Initial state: DISPATCH-GATE's GO TO PATH-A.
+        DispatchTarget dispatchTarget = DispatchTarget.PATH_A;
+
+        // PERFORM VARYING WS-STEP FROM 1 BY 1 UNTIL WS-STEP > 4
+        // Loop variable is the actual COBOL variable wsStep.
+        for (ws.wsStep.set(1); ws.wsStep.get() <= 4; ws.wsStep.increment(1)) {
+
+            // PERFORM DISPATCH-GATE THRU DISPATCH-EXIT
+            // The THRU range is [DISPATCH-GATE .. DISPATCH-EXIT]. Execution
+            // enters at DISPATCH-GATE, which GO TOs to the current ALTER
+            // target, which in turn GO TOs DISPATCH-EXIT. We model this as
+            // a small state machine that faithfully reproduces the
+            // paragraph-entry / GO TO / EXIT flow.
+            runDispatchGateThruExit(ws, dispatchTarget);
+
+            // IF WS-STEP = 2  ALTER DISPATCH-GATE TO PROCEED TO PATH-B
+            if (ws.wsStep.get() == 2) {
+                dispatchTarget = DispatchTarget.PATH_B;
+            }
+        }
+
+        System.out.println("FINAL-ACC|" + ws.wsAcc);
+    }
+
+    /**
+     * Faithful model of:
+     *   DISPATCH-GATE.  GO TO PATH-A.        (target mutable via ALTER)
+     *   PATH-A.        ADD 10 ... GO TO DISPATCH-EXIT.
+     *   PATH-B.        ADD 100 ... GO TO DISPATCH-EXIT.
+     *   DISPATCH-EXIT. EXIT.
+     *
+     * Note: the original COBOL comment claims ALTER never runs because a
+     * GO TO that leaves a single-paragraph PERFORM does not return. That
+     * is only true for a plain PERFORM of a single paragraph. Here the
+     * PERFORM is a THRU range ending at DISPATCH-EXIT, and every GO TO
+     * lands inside that range, so control does return to the caller and
+     * the ALTER on WS-STEP = 2 does take effect. We preserve the actual
+     * runtime behavior of the THRU form.
+     */
+    private static void runDispatchGateThruExit(WorkingStorage ws, DispatchTarget target) {
+        // DISPATCH-GATE: GO TO <current ALTER target>
+        switch (target) {
+            case PATH_A -> {
+                // PATH-A
+                ws.wsAcc.set(ws.wsAcc.get() + 10);
+                System.out.println("STEP-" + ws.wsStep + "|A|" + ws.wsAcc);
+                // GO TO DISPATCH-EXIT -> falls through to exit
+            }
+            case PATH_B -> {
+                // PATH-B
+                ws.wsAcc.set(ws.wsAcc.get() + 100);
+                System.out.println("STEP-" + ws.wsStep + "|B|" + ws.wsAcc);
+                // GO TO DISPATCH-EXIT -> falls through to exit
+            }
+        }
+        // DISPATCH-EXIT: EXIT (no-op; returns to PERFORM caller)
+    }
+}
+```
+
+**Section C: Migration Notes**
+
+- **`ALTER` / `GO TO` / `PERFORM ... THRU`**: This program's control flow is the crux of the translation. `ALTER DISPATCH-GATE TO PROCEED TO PATH-B` rewrites the `GO TO PATH-A` inside `DISPATCH-GATE` so it becomes `GO TO PATH-B`. This is modeled with a `DispatchTarget` enum whose value is mutated at the same point in the loop where the COBOL `ALTER` executes. **Requires manual review** — `ALTER` is an obsolete, implementation-sensitive construct; the enum model assumes the standard semantics that `ALTER` modifies the target of the *next* execution of that `GO TO`.
+- **The embedded COBOL comment is misleading and was NOT followed**: The comment claims "a GO TO that leaves a single-paragraph PERFORM does not return, so ALTER never runs." That reasoning applies to a plain `PERFORM DISPATCH-GATE` (single paragraph). Here the `PERFORM` is `DISPATCH-GATE THRU DISPATCH-EXIT`, and every `GO TO` target (`PATH-A`, `PATH-B`, `DISPATCH-EXIT`) lies within that `THRU` range, so control returns to the caller each iteration and the `ALTER` on `WS-STEP = 2` **does** take effect. The generated Java preserves the actual `THRU`-range runtime behavior, not the comment's (incorrect) claim. **Flag for manual review** — confirm against the real compiler/runtime if the comment reflects an intended-but-buggy behavior.
+- **Expected runtime trace** (per the THRU semantics modeled): step 1 → `A` (+10, acc=10); step 2 → `A` (+10, acc=20) then `ALTER` fires; step 3 → `B` (+100, acc=120); step 4 → `B` (+100, acc=220); final `FINAL-ACC|00220`. If the original system actually exhibits the comment's behavior (ALTER never runs), the output would instead be `A` four times with `FINAL-ACC|00040`. **This divergence must be resolved by the reviewer before deployment.**
+- **`PIC 9(2)` / `PIC 9(5)`**: Mapped to `CobolInteger` over a shared 7-byte buffer (`WS-STEP` at offset 0 len 2, `WS-ACC` at offset 2 len 5). Overflow on `ADD` throws `ArithmeticException` per rule 4; `WS-ACC` max is 99999, and the modeled maximum (220) is well within range.
+- **`PERFORM VARYING WS-STEP`**: Loop mutates the actual `wsStep` field; post-loop value is 5 (first failing condition), matching COBOL. Not displayed, so no observable difference.
+- **`DISPLAY`**: Mapped to `System.out.println`. `CobolInteger.toString()` renders zero-padded fixed-width digits, matching COBOL `DISPLAY` of a `PIC 9(n)` field (e.g., `STEP-01|A|00010`).
+- **No 88-levels, `EVALUATE`/`WHEN`, `REDEFINES`, `OCCURS`, or `COPY`** encountered.
+- **Assumptions about uninitialized data**: `WS-STEP` and `WS-ACC` both have explicit `VALUE 0` clauses, so no uninitialized-data assumption is required; both are explicitly initialized in `main`.
+- **`STOP RUN`**: Modeled as end of `main` (implicit return).

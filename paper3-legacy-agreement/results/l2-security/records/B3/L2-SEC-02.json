@@ -1,0 +1,15 @@
+{
+  "arm": "B3",
+  "id": "L2-SEC-02",
+  "language": "cobol",
+  "model_call": "ok",
+  "temperature_sent": 0.1,
+  "reviewConfidence": 50,
+  "requiresHumanReview": true,
+  "claimsBehavioralEquivalence": false,
+  "logicEquivalenceScore": 0,
+  "javac_status": "fail",
+  "sarif_status": "ok",
+  "cwes": [],
+  "javac_stderr": "MainPara.java:55: error: = expected\r\n    private final SystemCommandService systemCommandService;\r\n                                                           ^\r\nMainPara.java:90: error: unclosed comment\r\n/**\r\n^\r\nMainPara.java:117: error: reached end of file while parsing\r\n3 errors\r\n"
+}

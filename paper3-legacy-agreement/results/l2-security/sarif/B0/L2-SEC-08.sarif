@@ -1,0 +1,213 @@
+{
+  "$schema": "https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "Jokalala Security Analyzer",
+          "version": "0.2.21",
+          "informationUri": "https://jokalala.com",
+          "rules": [
+            {
+              "id": "CWE-89",
+              "name": "SQL Injection",
+              "shortDescription": {
+                "text": "SQL Injection"
+              },
+              "fullDescription": {
+                "text": "Untrusted data used in SQL query (Detected by 2 patterns)"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "helpUri": "https://cwe.mitre.org/data/definitions/89.html",
+              "help": {
+                "text": "Use parameterized queries so user input is bound, never concatenated into the SQL text: PreparedStatement for JDBC, ? or named parameters with JdbcTemplate / NamedParameterJdbcTemplate, or named parameters in JPA/Hibernate. Prefer Spring Data derived queries where possible.\n\nRecommended libraries: PreparedStatement (JDBC), JdbcTemplate / NamedParameterJdbcTemplate (Spring), Hibernate / JPA named parameters\n\nExample:\n// Java (JDBC)\nString sql = \"SELECT * FROM users WHERE id = ?\";\ntry (PreparedStatement ps = conn.prepareStatement(sql)) {\n  ps.setLong(1, userId);\n  try (ResultSet rs = ps.executeQuery()) { /* ... */ }\n}",
+                "markdown": "**SQL Injection**\n\nUntrusted data used in SQL query (Detected by 2 patterns)\n\nUse parameterized queries so user input is bound, never concatenated into the SQL text: PreparedStatement for JDBC, ? or named parameters with JdbcTemplate / NamedParameterJdbcTemplate, or named parameters in JPA/Hibernate. Prefer Spring Data derived queries where possible.\n\nRecommended libraries: PreparedStatement (JDBC), JdbcTemplate / NamedParameterJdbcTemplate (Spring), Hibernate / JPA named parameters\n\nExample:\n// Java (JDBC)\nString sql = \"SELECT * FROM users WHERE id = ?\";\ntry (PreparedStatement ps = conn.prepareStatement(sql)) {\n  ps.setLong(1, userId);\n  try (ResultSet rs = ps.executeQuery()) { /* ... */ }\n}"
+              },
+              "properties": {
+                "security-severity": "9.0",
+                "tags": [
+                  "security",
+                  "CWE-89"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "CWE-89",
+          "level": "error",
+          "message": {
+            "text": "Untrusted data used in SQL query (Detected by 2 patterns)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "L2-SEC-08.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 4,
+                  "startColumn": 16,
+                  "snippet": {
+                    "text": "\"SELECT NAME FROM CUST WHERE ID='\" +"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "ce2dc09d3a605d15974198dcfc7f7863d10f4d23b05b3927a8c744575e86b09f",
+            "jokalalaFingerprintVersion": "jfp2"
+          },
+          "properties": {
+            "confidence": 76,
+            "detectionSources": [
+              "pattern"
+            ],
+            "jfp3": {
+              "anchor": "sink-line-text",
+              "evidence": "4dac79b7b3a7760c69f4480db14f127f5b0cfd60efab7f02bf00861e1853e7bc",
+              "identity": "c2860bebc9eeb7e659d1c5952d0d6ee6895b156e520c1fd41c719a66fa1281ee",
+              "ruleRevision": "rule-id"
+            }
+          }
+        }
+      ],
+      "invocations": [
+        {
+          "executionSuccessful": true,
+          "properties": {
+            "jokalalaProvenance": {
+              "analyzerPackage": "jokalala-cli@0.2.21",
+              "argv": [
+                "C:\\Users\\joaqu\\jokalala\\cli-release-gate\\cli-rust\\target\\release\\jokalala.exe",
+                "scan",
+                "C:\\Users\\joaqu\\jokalala\\cli-release-gate\\benchmarks\\paper3-legacy-migration\\results\\l2-security\\proposals\\B0\\L2-SEC-08.java",
+                "--backend",
+                "local",
+                "--precision",
+                "high",
+                "--no-llm",
+                "--no-cve",
+                "--language",
+                "java",
+                "-o",
+                "sarif",
+                "-f",
+                "C:\\Users\\joaqu\\jokalala\\cli-release-gate\\benchmarks\\paper3-legacy-migration\\results\\l2-security\\sarif\\B0\\L2-SEC-08.sarif"
+              ],
+              "backend": "local",
+              "backendFallback": false,
+              "backendLabel": "local analyzer service",
+              "cliBinarySha256": "c19a8f4a955f3b5d574b353638d2f85031586ffed61e68c845a00465d8a03c33",
+              "cliVersion": "0.2.21",
+              "compiledGitCommit": "64918aa18cea6f2fc11ac26014e7c231cb7c25a1",
+              "compiledGitDirty": "true",
+              "gitCommit": "64918aa18cea6f2fc11ac26014e7c231cb7c25a1",
+              "gitDirty": true,
+              "host": {
+                "arch": "x86_64",
+                "os": "windows"
+              },
+              "policyPacks": [],
+              "profile": "pr",
+              "schemaVersion": "jokalala-provenance-1",
+              "stageMs": {
+                "analyzeWall": 956,
+                "dfg": 1,
+                "diffFilter": 0,
+                "discovery": 0,
+                "gate": 3,
+                "parse": 1,
+                "pattern": 36,
+                "startup": 1781,
+                "taint": 1
+              }
+            }
+          },
+          "commandLine": "C:\\Users\\joaqu\\jokalala\\cli-release-gate\\cli-rust\\target\\release\\jokalala.exe scan C:\\Users\\joaqu\\jokalala\\cli-release-gate\\benchmarks\\paper3-legacy-migration\\results\\l2-security\\proposals\\B0\\L2-SEC-08.java --backend local --precision high --no-llm --no-cve --language java -o sarif -f C:\\Users\\joaqu\\jokalala\\cli-release-gate\\benchmarks\\paper3-legacy-migration\\results\\l2-security\\sarif\\B0\\L2-SEC-08.sarif",
+          "arguments": [
+            "C:\\Users\\joaqu\\jokalala\\cli-release-gate\\cli-rust\\target\\release\\jokalala.exe",
+            "scan",
+            "C:\\Users\\joaqu\\jokalala\\cli-release-gate\\benchmarks\\paper3-legacy-migration\\results\\l2-security\\proposals\\B0\\L2-SEC-08.java",
+            "--backend",
+            "local",
+            "--precision",
+            "high",
+            "--no-llm",
+            "--no-cve",
+            "--language",
+            "java",
+            "-o",
+            "sarif",
+            "-f",
+            "C:\\Users\\joaqu\\jokalala\\cli-release-gate\\benchmarks\\paper3-legacy-migration\\results\\l2-security\\sarif\\B0\\L2-SEC-08.sarif"
+          ]
+        }
+      ],
+      "originalUriBaseIds": {
+        "%SRCROOT%": {
+          "description": {
+            "text": "Repository root"
+          },
+          "uri": "file:///C:/Users/joaqu/jokalala/cli-release-gate/benchmarks/paper3-legacy-migration/results/l2-security/proposals/B0/"
+        }
+      },
+      "properties": {
+        "jokalalaProvenance": {
+          "analyzerPackage": "jokalala-cli@0.2.21",
+          "argv": [
+            "C:\\Users\\joaqu\\jokalala\\cli-release-gate\\cli-rust\\target\\release\\jokalala.exe",
+            "scan",
+            "C:\\Users\\joaqu\\jokalala\\cli-release-gate\\benchmarks\\paper3-legacy-migration\\results\\l2-security\\proposals\\B0\\L2-SEC-08.java",
+            "--backend",
+            "local",
+            "--precision",
+            "high",
+            "--no-llm",
+            "--no-cve",
+            "--language",
+            "java",
+            "-o",
+            "sarif",
+            "-f",
+            "C:\\Users\\joaqu\\jokalala\\cli-release-gate\\benchmarks\\paper3-legacy-migration\\results\\l2-security\\sarif\\B0\\L2-SEC-08.sarif"
+          ],
+          "backend": "local",
+          "backendFallback": false,
+          "backendLabel": "local analyzer service",
+          "cliBinarySha256": "c19a8f4a955f3b5d574b353638d2f85031586ffed61e68c845a00465d8a03c33",
+          "cliVersion": "0.2.21",
+          "compiledGitCommit": "64918aa18cea6f2fc11ac26014e7c231cb7c25a1",
+          "compiledGitDirty": "true",
+          "gitCommit": "64918aa18cea6f2fc11ac26014e7c231cb7c25a1",
+          "gitDirty": true,
+          "host": {
+            "arch": "x86_64",
+            "os": "windows"
+          },
+          "policyPacks": [],
+          "profile": "pr",
+          "schemaVersion": "jokalala-provenance-1",
+          "stageMs": {
+            "analyzeWall": 956,
+            "dfg": 1,
+            "diffFilter": 0,
+            "discovery": 0,
+            "gate": 3,
+            "parse": 1,
+            "pattern": 36,
+            "startup": 1781,
+            "taint": 1
+          }
+        }
+      }
+    }
+  ]
+}

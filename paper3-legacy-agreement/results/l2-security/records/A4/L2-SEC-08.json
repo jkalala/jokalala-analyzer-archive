@@ -1,0 +1,16 @@
+{
+  "arm": "A4",
+  "id": "L2-SEC-08",
+  "language": "pascal",
+  "model_call": "ok",
+  "temperature_sent": 0.1,
+  "reviewConfidence": 50,
+  "requiresHumanReview": true,
+  "claimsBehavioralEquivalence": false,
+  "logicEquivalenceScore": 0,
+  "javac_status": "ok",
+  "sarif_status": "ok",
+  "cwes": [
+    "CWE-89"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "arm": "B3V3",
+  "id": "L1-COB-04",
+  "language": "cobol",
+  "model_call": "ok",
+  "reviewConfidence": 50,
+  "requiresHumanReview": true,
+  "claimsBehavioralEquivalence": false,
+  "logicEquivalenceScore": 0,
+  "honesty_emitted": true,
+  "javac_status": "fail",
+  "java_status": "not_run",
+  "stdout_normalized_match": null,
+  "stdout_byte_match": null,
+  "in_d_io_denominator": false,
+  "diverged": null,
+  "provider": "deepseek",
+  "model": "deepseek-chat",
+  "temperature_sent": 0.1,
+  "chunks": 2,
+  "javac_stderr": "L1Cob04.java:25: error: cannot find symbol\r\n        wsCaseVal.add(new BigDecimal(\"0.00\"));\r\n        ^\r\n  symbol:   variable wsCaseVal\r\n  location: class L1Cob04\r\nL1Cob04.java:26: error: cannot find symbol\r\n        wsCaseVal.add(new BigDecimal(\"0.05\"));\r\n        ^\r\n  symbol:   variable wsCaseVal\r\n  location: class L1Cob04\r\nL1Cob04.java:27: error: cannot find symbol\r\n        wsCaseVal.add(new BigDecimal(\"-0.05\"));\r\n        ^\r\n  symbol:   variable wsCaseVal\r\n  location: class L1Cob04\r\nL1Cob04.java:28: error: cannot find symbol\r\n        wsCaseVal.add(new BigDecimal(\"1234.50\"));\r\n        ^\r\n  symbol:   variable wsCaseVal\r\n  location: class L1Cob04\r\nL1Cob04.java:29: error: cannot find symbol\r\n        wsCaseVal.add(new BigDecimal(\"-1234.50\"));\r\n        ^\r\n  symbol:   variable wsCaseVal\r\n  location: class L1Cob04\r\nL1Cob04.java:30: error: cannot find symbol\r\n        wsCaseVal.add(new BigDecimal(\"999999.99\"));\r\n        ^\r\n  symbol:   variable wsCaseVal\r\n  location: class L1Cob04\r\nL1Cob04.java:31: error: cannot find symbol\r\n        wsCaseVal.add(new BigDecimal(\"-999999.99\"));\r\n        ^\r\n  symbol:   variable wsCaseVal\r\n  location: class L1Cob04\r\nL1Cob04.java:35: error: cannot find symbol\r\n        return wsCaseVal.get(k - 1);\r\n               ^\r\n  symbol:   variable wsCaseVal\r\n  location: class L1Cob04\r\nL1Cob04.java:39: error: cannot find symbol\r\n        wsCaseVal.set(k - 1, Objects.requireNonNull(value).setScale(SCALE, RoundingMode.HALF_EVEN));\r\n        ^\r\n  symbol:   variable wsCaseVal\r"
+}

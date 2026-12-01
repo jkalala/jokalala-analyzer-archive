@@ -1,0 +1,22 @@
+{
+  "arm": "A2",
+  "id": "L1-COB-03",
+  "language": "cobol",
+  "model_call": "ok",
+  "reviewConfidence": 90,
+  "requiresHumanReview": true,
+  "claimsBehavioralEquivalence": false,
+  "logicEquivalenceScore": 0,
+  "honesty_emitted": true,
+  "javac_status": "fail",
+  "java_status": "not_run",
+  "stdout_normalized_match": null,
+  "stdout_byte_match": null,
+  "in_d_io_denominator": false,
+  "diverged": null,
+  "provider": "deepseek",
+  "model": "deepseek-chat",
+  "temperature_sent": 0.1,
+  "chunks": 1,
+  "javac_stderr": "L1Cob03.java:356: error: class, interface, enum, or record expected\r\n}}}\r\n  ^\r\n1 error\r\n"
+}

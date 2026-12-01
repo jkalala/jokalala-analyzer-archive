@@ -1,0 +1,23 @@
+{
+  "arm": "B3V3",
+  "id": "L1-COB-05",
+  "language": "cobol",
+  "model_call": "ok",
+  "reviewConfidence": 90,
+  "requiresHumanReview": true,
+  "claimsBehavioralEquivalence": false,
+  "logicEquivalenceScore": 0,
+  "honesty_emitted": true,
+  "javac_status": "ok",
+  "java_status": "fail",
+  "stdout_normalized_match": null,
+  "stdout_byte_match": null,
+  "in_d_io_denominator": false,
+  "diverged": null,
+  "provider": "deepseek",
+  "model": "deepseek-chat",
+  "temperature_sent": 0.1,
+  "chunks": 2,
+  "java_exit": 1,
+  "java_stderr": "Error: Main method not found in class L1Cob05, please define the main method as:\n   public static void main(String[] args)\nor a JavaFX application class must extend javafx.application.Application\r\n"
+}

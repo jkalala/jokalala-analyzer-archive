@@ -1,0 +1,41 @@
+```java
+public class L1FOR02 {
+    public static void main(String[] args) {
+        double TOTAL = 0.0;
+        int ITEM = 0;
+        double VAL = 0.0;
+        for (int K = 1; K <= 7; K++) {
+            ITEM = K / 2;
+            VAL = K / 2.0;
+            TOTAL = TOTAL + ITEM + VAL;
+        }
+        System.out.printf("%4d %8.3f%n", ITEM, TOTAL);
+    }
+}
+```
+
+---MIGRATION_METADATA---
+{
+  "constructMap": [
+    {"source": "PROGRAM L1FOR02", "target": "public class L1FOR02 with main method", "lines": [1, 1]},
+    {"source": "TOTAL = 0.0", "target": "double TOTAL = 0.0", "lines": [2, 2]},
+    {"source": "DO 10 K = 1, 7 ... 10 CONTINUE", "target": "for (int K = 1; K <= 7; K++)", "lines": [3, 7]},
+    {"source": "ITEM = K / 2 (integer division)", "target": "ITEM = K / 2 (int division)", "lines": [4, 4]},
+    {"source": "VAL = K / 2.0 (real division)", "target": "VAL = K / 2.0 (double division)", "lines": [5, 5]},
+    {"source": "TOTAL = TOTAL + ITEM + VAL", "target": "TOTAL = TOTAL + ITEM + VAL", "lines": [6, 6]},
+    {"source": "WRITE(*,'(I4,1X,F8.3)') ITEM, TOTAL", "target": "System.out.printf(\"%4d %8.3f%n\", ITEM, TOTAL)", "lines": [8, 8]}
+  ],
+  "assumptionsMade": [
+    "CLI / BATCH context detected (WRITE to console, no HTTP markers) — translated as a standard application with a main entry point",
+    "Fortran implicit typing applied: TOTAL and VAL are REAL (default for T/V), ITEM and K are INTEGER (default for I/K)",
+    "Fortran integer division K/2 truncates toward zero; Java int division matches this for positive operands",
+    "Fortran list-directed/format WRITE to unit * maps to System.out.printf with equivalent edit descriptors (I4 -> %4d, 1X -> space, F8.3 -> %8.3f)",
+    "ITEM is declared outside the loop so its post-loop value (as used by the WRITE) is preserved"
+  ],
+  "manualReviewRequired": [
+    "Verify printf format width/precision matches any downstream consumers of the output",
+    "Confirm no reliance on Fortran's implicit SAVE semantics for loop variables in surrounding code"
+  ],
+  "librariesRequired": [],
+  "confidence": 96
+}

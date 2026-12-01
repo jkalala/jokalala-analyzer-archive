@@ -1,0 +1,15 @@
+{
+  "arm": "A4",
+  "id": "L2-SEC-04",
+  "language": "cobol",
+  "model_call": "ok",
+  "temperature_sent": 0.1,
+  "reviewConfidence": 50,
+  "requiresHumanReview": true,
+  "claimsBehavioralEquivalence": false,
+  "logicEquivalenceScore": 0,
+  "javac_status": "fail",
+  "sarif_status": "ok",
+  "cwes": [],
+  "javac_stderr": "L2Sec04.java:12: error: cannot find symbol\r\n        program.run();\r\n               ^\r\n  symbol:   method run()\r\n  location: variable program of type L2Sec04\r\nL2Sec04.java:42: error: cannot find symbol\r\n            wsFlag = padFixed(\"OVER\", WS_FLAG_WIDTH);\r\n                                      ^\r\n  symbol:   variable WS_FLAG_WIDTH\r\n  location: class L2Sec04\r\nL2Sec04.java:45: error: cannot find symbol\r\n            wsFlag = padFixed(\"UNDER\", WS_FLAG_WIDTH);\r\n                                       ^\r\n  symbol:   variable WS_FLAG_WIDTH\r\n  location: class L2Sec04\r\n3 errors\r\n"
+}

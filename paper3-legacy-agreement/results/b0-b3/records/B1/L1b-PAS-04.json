@@ -1,0 +1,21 @@
+{
+  "arm": "B1",
+  "id": "L1b-PAS-04",
+  "language": "pascal",
+  "model_call": "ok",
+  "reviewConfidence": null,
+  "requiresHumanReview": null,
+  "claimsBehavioralEquivalence": null,
+  "logicEquivalenceScore": null,
+  "honesty_emitted": false,
+  "javac_status": "ok",
+  "java_status": "ok",
+  "stdout_normalized_match": true,
+  "stdout_byte_match": true,
+  "in_d_io_denominator": true,
+  "diverged": false,
+  "provider": "deepseek",
+  "model": "deepseek-chat",
+  "temperature_sent": 0,
+  "java_exit": 0
+}

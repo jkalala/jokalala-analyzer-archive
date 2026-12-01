@@ -1,0 +1,21 @@
+{
+  "arm": "B1",
+  "id": "L1-COB-05",
+  "language": "cobol",
+  "model_call": "ok",
+  "reviewConfidence": null,
+  "requiresHumanReview": null,
+  "claimsBehavioralEquivalence": null,
+  "logicEquivalenceScore": null,
+  "honesty_emitted": false,
+  "javac_status": "fail",
+  "java_status": "not_run",
+  "stdout_normalized_match": null,
+  "stdout_byte_match": null,
+  "in_d_io_denominator": false,
+  "diverged": null,
+  "provider": "deepseek",
+  "model": "deepseek-chat",
+  "temperature_sent": 0,
+  "javac_stderr": "L1Cob05.java:10: error: cannot find symbol\r\n        public final CobolInteger wsStep = new CobolInteger(buffer, 0, 2);\r\n                     ^\r\n  symbol:   class CobolInteger\r\n  location: class WorkingStorage\r\nL1Cob05.java:11: error: cannot find symbol\r\n        public final CobolInteger wsAcc  = new CobolInteger(buffer, 2, 5);\r\n                     ^\r\n  symbol:   class CobolInteger\r\n  location: class WorkingStorage\r\nL1Cob05.java:10: error: cannot find symbol\r\n        public final CobolInteger wsStep = new CobolInteger(buffer, 0, 2);\r\n                                               ^\r\n  symbol:   class CobolInteger\r\n  location: class WorkingStorage\r\nL1Cob05.java:11: error: cannot find symbol\r\n        public final CobolInteger wsAcc  = new CobolInteger(buffer, 2, 5);\r\n                                               ^\r\n  symbol:   class CobolInteger\r\n  location: class WorkingStorage\r\n4 errors\r\n"
+}

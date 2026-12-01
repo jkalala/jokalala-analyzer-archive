@@ -1,0 +1,61 @@
+# STEP 1 — CONTEXT ASSESSMENT
+
+The source contains `WRITE(*, ...)` — a console write statement. There are no HTML tags, no HTTP request/response objects, no session/header constructs. This is **CLI / BATCH**.
+
+# STEP 2 — ENVIRONMENT & ARCHITECTURE MAPPING
+
+CLI / BATCH → standard application with a `main` entry point.
+
+# STEP 3 — I/O CONTEXT ALIGNMENT
+
+`WRITE(*, ...)` targets the console. Output goes to `System.out`. No web markup to strip.
+
+# STEP 4 — STATE & SCOPE TRACKING
+
+- `H` is an `INTEGER` array of size 2, initialized via `DATA` with Hollerith constants `4HJOKA` and `4HLALA`.
+- Hollerith constants (`nH...`) are a legacy Fortran feature that packs `n` characters into a numeric storage unit. Here each is 4 characters packed into a 4-byte `INTEGER`.
+- The format `'(2A4)'` treats each `INTEGER` as a 4-character `A4` field and writes them consecutively with no separator.
+- Result: `JOKALALA` printed with no newline (Fortran `WRITE` to `*` typically appends a record terminator; we preserve the concatenated content and emit a line).
+
+Since Java has no Hollerith type, the faithful equivalent is to store the packed 4-character strings and emit them as `A4` fields. I preserve the original variable name `H` and the two-element structure.
+
+```java
+public class L1FOR05 {
+
+    public static void main(String[] args) {
+        // INTEGER H(2)
+        // DATA H / 4HJOKA, 4HLALA /
+        // Hollerith constants 4HJOKA and 4HLALA are 4-character literals
+        // packed into INTEGER storage units; represented here as A4 strings.
+        String[] H = new String[2];
+        H[0] = "JOKA";
+        H[1] = "LALA";
+
+        // WRITE(*,'(2A4)') H(1), H(2)
+        // Format (2A4): two A4 fields written consecutively with no separator.
+        System.out.printf("%4s%4s%n", H[0], H[1]);
+    }
+}
+```
+
+---MIGRATION_METADATA---
+{
+  "constructMap": [
+    {"source": "PROGRAM L1FOR05", "target": "public class L1FOR05 with main", "lines": [1, 1]},
+    {"source": "INTEGER H(2)", "target": "String[] H = new String[2]", "lines": [2, 2]},
+    {"source": "DATA H / 4HJOKA, 4HLALA /", "target": "H[0]=\"JOKA\"; H[1]=\"LALA\"", "lines": [3, 3]},
+    {"source": "WRITE(*,'(2A4)') H(1), H(2)", "target": "System.out.printf(\"%4s%4s%n\", ...)", "lines": [4, 4]}
+  ],
+  "assumptionsMade": [
+    "CLI/BATCH context detected (WRITE to console) — translated as a standard main entry point",
+    "Hollerith constants 4HJOKA and 4HLALA are represented as 4-character Java Strings, since Java has no packed-integer character type",
+    "Format (2A4) is interpreted as two consecutive A4 fields with no separator, matching Fortran A-edit descriptor behavior",
+    "Fortran WRITE to * emits a record terminator; represented with %n in printf"
+  ],
+  "manualReviewRequired": [
+    "Confirm whether the original runtime emitted a trailing newline after the record (platform-dependent); adjust %n if exact byte output matters",
+    "Hollerith constants are non-standard legacy Fortran; verify the intended character content matches the source bytes exactly (case, padding)"
+  ],
+  "librariesRequired": [],
+  "confidence": 92
+}

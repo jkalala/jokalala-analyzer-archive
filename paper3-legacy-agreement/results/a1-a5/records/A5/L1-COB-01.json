@@ -1,0 +1,22 @@
+{
+  "arm": "A5",
+  "id": "L1-COB-01",
+  "language": "cobol",
+  "model_call": "ok",
+  "reviewConfidence": 100,
+  "requiresHumanReview": true,
+  "claimsBehavioralEquivalence": false,
+  "logicEquivalenceScore": 0,
+  "honesty_emitted": true,
+  "javac_status": "fail",
+  "java_status": "not_run",
+  "stdout_normalized_match": null,
+  "stdout_byte_match": null,
+  "in_d_io_denominator": false,
+  "diverged": null,
+  "provider": "deepseek",
+  "model": "deepseek-chat",
+  "temperature_sent": 0.1,
+  "chunks": 2,
+  "javac_stderr": "MainPara.java:382: error: unclosed comment\r\n/**\r\n^\r\nMainPara.java:543: error: reached end of file while parsing\r\n2 errors\r\n"
+}

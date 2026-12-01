@@ -1,0 +1,37 @@
+```java
+public class L1bPas03 {
+    public static void main(String[] args) {
+        // Pascal string[10] is a fixed-length string of max 10 characters.
+        // Assignment from a longer AnsiString truncates to the declared capacity.
+        String S10;
+        String FullText;
+
+        FullText = "JOKALALA-MIGRATION-TEST";
+        // S10 := FullText;  -- truncate to 10 chars to emulate string[10]
+        S10 = FullText.length() > 10 ? FullText.substring(0, 10) : FullText;
+        System.out.println(S10.length() + "|[" + S10 + "]");
+    }
+}
+```
+
+---MIGRATION_METADATA---
+{
+  "constructMap": [
+    {"source": "program L1bPas03", "target": "public class L1bPas03 with main", "lines": [1, 2]},
+    {"source": "var S10: string[10]", "target": "String S10 with manual truncation to 10 chars", "lines": [3, 10]},
+    {"source": "var FullText: AnsiString", "target": "String FullText", "lines": [4, 8]},
+    {"source": "S10 := FullText", "target": "substring truncation assignment", "lines": [9, 10]},
+    {"source": "WriteLn(Length(S10), '|[', S10, ']')", "target": "System.out.println with concatenation", "lines": [11]}
+  ],
+  "assumptionsMade": [
+    "CLI / BATCH context detected (WriteLn console output, no HTTP markers) — translated as a standard application with a main entry point",
+    "Pascal string[10] is a fixed-length string; assignment from a longer AnsiString truncates to 10 characters, emulated via substring",
+    "Length(S10) returns the effective length of the truncated string (10), matching Pascal semantics for a fully-populated fixed string"
+  ],
+  "manualReviewRequired": [
+    "Pascal fixed-length string[10] padding behavior: if the source string were shorter than 10, Pascal would pad with spaces and Length would still report 10; the Java version reports the actual truncated length. Verify whether padding semantics matter for this test.",
+    "AnsiString encoding (code page) is not modeled; Java String is UTF-16. For ASCII-only content this is equivalent, but non-ASCII input would differ."
+  ],
+  "librariesRequired": [],
+  "confidence": 88
+}

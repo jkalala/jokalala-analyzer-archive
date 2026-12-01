@@ -1,0 +1,5 @@
+1|NEG
+2|ZERO
+3|POS
+4|NEG
+5|POS

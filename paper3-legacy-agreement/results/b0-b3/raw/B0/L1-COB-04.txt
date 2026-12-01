@@ -1,0 +1,137 @@
+## STEP 1 — CONTEXT ASSESSMENT
+
+The source contains only `DISPLAY` statements (console output), `PERFORM VARYING` loops, and `WORKING-STORAGE` data — **no** HTML tags, HTTP request/response objects, `Response.Write`, `Session`, or browser-output patterns. This is a **CLI / BATCH** program.
+
+## STEP 2 — ENVIRONMENT & ARCHITECTURE MAPPING
+
+CLI/BATCH → standard application with a `main` entry point.
+
+## STEP 3 — I/O CONTEXT ALIGNMENT
+
+`DISPLAY` targets the console → `System.out.println`. No web markup to strip.
+
+## STEP 4 — STATE & SCOPE TRACKING
+
+`WS-IDX` is a `PERFORM VARYING` loop counter from 1 to 7 (inclusive). `WS-CASE-VAL(WS-IDX)` is 1-based; Java arrays are 0-based, so index `WS-IDX - 1`. The `REDEFINES` overlays `WS-CASE-VAL` on the `WS-CASES` group — in Java this is simply the array of case values. The two edited-picture formats (`$$,$$$,$$9.99-` and `Z(5)9.99CR`) are reproduced with manual formatting logic since Java has no native COBOL edited-picture support.
+
+```java
+public class L1Cob04 {
+
+    // 01 WS-CASES / FILLER REDEFINES WS-CASES -> WS-CASE-VAL OCCURS 7 TIMES
+    // Values are PIC S9(6)V99, i.e. two implied decimal places.
+    private static final double[] WS_CASE_VAL = {
+         0.00,
+         0.05,
+        -0.05,
+      1234.50,
+     -1234.50,
+    999999.99,
+   -999999.99
+    };
+
+    public static void main(String[] args) {
+        // 01 WS-IDX PIC 9(2).
+        int wsIdx;
+        // 01 WS-VAL PIC S9(6)V99.
+        double wsVal;
+        // 01 WS-FMT-FLOAT PIC $$,$$$,$$9.99-.
+        String wsFmtFloat;
+        // 01 WS-FMT-CR PIC Z(5)9.99CR.
+        String wsFmtCr;
+
+        // PERFORM VARYING WS-IDX FROM 1 BY 1 UNTIL WS-IDX > 7
+        for (wsIdx = 1; wsIdx <= 7; wsIdx++) {
+            // MOVE WS-CASE-VAL(WS-IDX) TO WS-VAL
+            wsVal = WS_CASE_VAL[wsIdx - 1];
+            // MOVE WS-VAL TO WS-FMT-FLOAT
+            wsFmtFloat = formatFloat(wsVal);
+            // MOVE WS-VAL TO WS-FMT-CR
+            wsFmtCr = formatCr(wsVal);
+            // DISPLAY WS-IDX "|[" WS-FMT-FLOAT "]|[" WS-FMT-CR "]"
+            System.out.println(wsIdx + "|[" + wsFmtFloat + "]|[" + wsFmtCr + "]");
+        }
+        // STOP RUN.
+    }
+
+    /**
+     * Emulates PIC $$,$$$,$$9.99- (floating currency sign, comma grouping,
+     * two decimals, trailing minus for negatives).
+     * Picture: $$,$$$,$$9.99-  -> up to 9 integer digits, 2 decimals.
+     */
+    private static String formatFloat(double value) {
+        boolean negative = value < 0;
+        double abs = Math.abs(value);
+        // Round to 2 decimal places (COBOL rounds on MOVE to edited field).
+        long cents = Math.round(abs * 100.0);
+        long intPart = cents / 100;
+        long fracPart = cents % 100;
+
+        String intStr = Long.toString(intPart);
+        // Group integer digits with commas.
+        StringBuilder grouped = new StringBuilder();
+        int len = intStr.length();
+        for (int i = 0; i < len; i++) {
+            if (i > 0 && (len - i) % 3 == 0) {
+                grouped.append(',');
+            }
+            grouped.append(intStr.charAt(i));
+        }
+        String fracStr = String.format("%02d", fracPart);
+        String body = grouped.toString() + "." + fracStr;
+        // Trailing minus sign for negatives.
+        return negative ? body + "-" : body + " ";
+    }
+
+    /**
+     * Emulates PIC Z(5)9.99CR (zero-suppressed integer part, two decimals,
+     * CR suffix for negatives, blank suffix for positives/zero).
+     * Picture: Z(5)9.99CR -> up to 6 integer digits, 2 decimals.
+     */
+    private static String formatCr(double value) {
+        boolean negative = value < 0;
+        double abs = Math.abs(value);
+        long cents = Math.round(abs * 100.0);
+        long intPart = cents / 100;
+        long fracPart = cents % 100;
+
+        String intStr = Long.toString(intPart);
+        // Zero-suppress leading integer digits (Z editing).
+        intStr = intStr.replaceFirst("^0+(?=\\d)", "");
+        if (intStr.isEmpty()) {
+            intStr = "0";
+        }
+        String fracStr = String.format("%02d", fracPart);
+        String body = intStr + "." + fracStr;
+        // CR suffix for negatives, blanks otherwise.
+        return negative ? body + "CR" : body + "  ";
+    }
+}
+```
+
+---MIGRATION_METADATA---
+{
+  "constructMap": [
+    {"source": "IDENTIFICATION DIVISION / PROGRAM-ID", "target": "Java class L1Cob04", "lines": [1, 2]},
+    {"source": "01 WS-CASES with FILLER REDEFINES -> WS-CASE-VAL OCCURS 7 TIMES", "target": "static final double[] WS_CASE_VAL", "lines": [8, 15]},
+    {"source": "PERFORM VARYING WS-IDX FROM 1 BY 1 UNTIL WS-IDX > 7", "target": "for loop (1..7 inclusive)", "lines": [19, 24]},
+    {"source": "MOVE WS-CASE-VAL(WS-IDX) TO WS-VAL", "target": "array access with 0-based index (wsIdx - 1)", "lines": [20, 20]},
+    {"source": "MOVE WS-VAL TO WS-FMT-FLOAT (PIC $$,$$$,$$9.99-)", "target": "formatFloat() manual edited-picture emulation", "lines": [21, 21]},
+    {"source": "MOVE WS-VAL TO WS-FMT-CR (PIC Z(5)9.99CR)", "target": "formatCr() manual edited-picture emulation", "lines": [22, 22]},
+    {"source": "DISPLAY WS-IDX \"|[\" WS-FMT-FLOAT \"]|[\" WS-FMT-CR \"]\"", "target": "System.out.println with string concatenation", "lines": [23, 23]},
+    {"source": "STOP RUN", "target": "end of main method", "lines": [25, 25]}
+  ],
+  "assumptionsMade": [
+    "CLI/BATCH context detected (DISPLAY only, no HTTP/browser markers) — translated as a standard main entry point",
+    "COBOL PIC S9(6)V99 values mapped to Java double; exact decimal semantics would require BigDecimal for strict fidelity",
+    "REDEFINES overlay of WS-CASE-VAL on WS-CASES treated as a single array of the 7 case values",
+    "Edited-picture formats ($$,$$$,$$9.99- and Z(5)9.99CR) reproduced via manual formatting; exact COBOL editing edge cases (e.g. floating currency sign suppression, all-blank zero suppression) approximated",
+    "COBOL MOVE to edited field rounds to 2 decimals; Java uses Math.round on scaled cents"
+  ],
+  "manualReviewRequired": [
+    "Verify edited-picture output matches COBOL exactly for all 7 cases (floating $ suppression, CR vs blank suffix, trailing minus placement)",
+    "Confirm rounding behavior (COBOL default rounding vs Math.round half-up) for values with more than 2 decimals",
+    "Consider BigDecimal for exact decimal fidelity if downstream consumers depend on precise formatting"
+  ],
+  "librariesRequired": [],
+  "confidence": 82
+}

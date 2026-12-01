@@ -1,0 +1,76 @@
+**Section B: Translated Program**
+
+```java
+public class L1Cob02 {
+
+    /**
+     * WS-SHARED-BLOCK — 8-byte shared buffer.
+     * WS-RAW-TEXT (PIC X(8)) and WS-NUM-VIEW (REDEFINES) overlay the same bytes.
+     * WS-ACCT-CODE (PIC 9(4)) at offset 0, WS-CENTS (PIC 9(4)) at offset 4.
+     */
+    private static final class WsSharedBlock {
+        private final byte[] buffer = new byte[8];
+
+        // WS-RAW-TEXT PIC X(8) VALUE "00012500"
+        public final CobolString wsRawText = new CobolString(buffer, 0, 8);
+
+        // WS-NUM-VIEW REDEFINES WS-RAW-TEXT — same offset 0, no new storage
+        public final CobolInteger wsAcctCode = new CobolInteger(buffer, 0, 4);
+        public final CobolInteger wsCents    = new CobolInteger(buffer, 4, 4);
+
+        WsSharedBlock() {
+            wsRawText.set("00012500");
+        }
+    }
+
+    public static void main(String[] args) {
+        WsSharedBlock wsSharedBlock = new WsSharedBlock();
+
+        // 01 WS-DISP-CODE PIC 9(4)  (standalone, own buffer)
+        CobolInteger wsDispCode = new CobolInteger(0, 4);
+        // 01 WS-DISP-CENTS PIC 9(4) (standalone, own buffer)
+        CobolInteger wsDispCents = new CobolInteger(0, 4);
+
+        // MAIN-PARA
+        // ADD 750 TO WS-CENTS
+        wsSharedBlock.wsCents.set(wsSharedBlock.wsCents.get() + 750);
+
+        // MOVE WS-ACCT-CODE TO WS-DISP-CODE
+        wsDispCode.set(wsSharedBlock.wsAcctCode.get());
+
+        // MOVE WS-CENTS TO WS-DISP-CENTS
+        wsDispCents.set(wsSharedBlock.wsCents.get());
+
+        // DISPLAY "AFTER-ADD|" WS-RAW-TEXT "|" WS-DISP-CODE "|" WS-DISP-CENTS
+        System.out.println("AFTER-ADD|" + wsSharedBlock.wsRawText.get()
+                + "|" + wsDispCode
+                + "|" + wsDispCents);
+
+        // MOVE "99880042" TO WS-RAW-TEXT
+        wsSharedBlock.wsRawText.set("99880042");
+
+        // COMPUTE WS-CENTS = WS-CENTS * 2
+        wsSharedBlock.wsCents.set(wsSharedBlock.wsCents.get() * 2);
+
+        // DISPLAY "AFTER-STR|" WS-RAW-TEXT "|" WS-ACCT-CODE "|" WS-CENTS
+        System.out.println("AFTER-STR|" + wsSharedBlock.wsRawText.get()
+                + "|" + wsSharedBlock.wsAcctCode
+                + "|" + wsSharedBlock.wsCents);
+
+        // STOP RUN
+        return;
+    }
+}
+```
+
+**Section C: Migration Notes**
+
+- **REDEFINES (WS-NUM-VIEW REDEFINES WS-RAW-TEXT) — requires manual review.** Modeled as two `CobolInteger` views (`wsAcctCode` at offset 0, `wsCents` at offset 4) sharing the same 8-byte buffer as `wsRawText`. Writes through `wsRawText.set(...)` are immediately visible through the numeric views and vice-versa, matching COBOL overlay semantics. Verify that no downstream code assumes the numeric views are independent storage.
+- **Initial VALUE "00012500"**: Applied in the `WsSharedBlock` constructor via `wsRawText.set("00012500")`. Because the numeric views overlay the same bytes, `wsAcctCode` reads `125` (leading zeros dropped by `CobolInteger.get()`) and `wsCents` reads `0` at construction — consistent with COBOL's byte-level initialization.
+- **`ADD 750 TO WS-CENTS`**: Translated as `wsCents.set(wsCents.get() + 750)`. `CobolInteger` throws `ArithmeticException` on overflow of the 4-digit field, matching COBOL's size-error behavior (COBOL would truncate on `ON SIZE ERROR`-less arithmetic; here we fail loudly per Rule 4/10 — flag if the original relied on silent truncation).
+- **`COMPUTE WS-CENTS = WS-CENTS * 2`**: Same overflow caveat as above. After `MOVE "99880042"`, `wsCents` reads `42`; doubling yields `84`, which fits in `PIC 9(4)`.
+- **`MOVE WS-ACCT-CODE TO WS-DISP-CODE`**: `CobolInteger`-to-`CobolInteger` copy via `get()`/`set()`. Both are `PIC 9(4)`, so no truncation. If the source had a wider `PIC`, `set()` would throw on overflow rather than truncate — flag if truncation was intended.
+- **`DISPLAY` concatenation**: `CobolInteger.toString()` renders the zero-padded 4-digit form (e.g., `"0125"`), matching COBOL's display of `PIC 9(4)` fields. `CobolString.get()` returns the full 8-byte field including any trailing spaces (none here since the literal is exactly 8 chars).
+- **No 88-level condition names, EVALUATE/WHEN, OCCURS/ODO, COMP-3, or file I/O** encountered in this program — no binary-streaming or table-wrapper concerns apply.
+- **`STOP RUN`** translated to `return` at end of `main`; no `GOBACK`/paragraph-return semantics needed since `MAIN-PARA` is the only paragraph.
+- **Assumption**: `WS-DISP-CODE` and `WS-DISP-CENTS` are standalone `01`-level items with no `VALUE` clause, so they are initialized to zero via `new CobolInteger(0, 4)`. COBOL would leave them uninitialized (undefined) until the first `MOVE`; the explicit zero-init is a safe superset since both are assigned before first `DISPLAY`.

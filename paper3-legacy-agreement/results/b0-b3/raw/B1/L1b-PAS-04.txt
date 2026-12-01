@@ -1,0 +1,50 @@
+```java
+public class L1bPas04 {
+
+    // Pascal var parameters (X, Y) are emulated with a mutable holder so that
+    // the procedure can write back to the caller's variables.
+    static final class IntRef {
+        int value;
+        IntRef(int value) {
+            this.value = value;
+        }
+    }
+
+    static void SwapAndScale(IntRef X, IntRef Y, int Factor) {
+        int Tmp;
+        Tmp = X.value;
+        X.value = Y.value * Factor;
+        Y.value = Tmp * Factor;
+    }
+
+    public static void main(String[] args) {
+        IntRef A = new IntRef(0);
+        IntRef B = new IntRef(0);
+        A.value = 4;
+        B.value = 7;
+        SwapAndScale(A, B, 3);
+        System.out.println(A.value + "|" + B.value);
+    }
+}
+```
+
+---MIGRATION_METADATA---
+{
+  "constructMap": [
+    {"source": "procedure SwapAndScale(var X, Y: Integer; Factor: Integer)", "target": "static void SwapAndScale(IntRef X, IntRef Y, int Factor)", "lines": [2, 9]},
+    {"source": "var parameter (X, Y)", "target": "IntRef holder class with mutable value field", "lines": [2, 9]},
+    {"source": "Tmp := X; X := Y * Factor; Y := Tmp * Factor;", "target": "Tmp = X.value; X.value = Y.value * Factor; Y.value = Tmp * Factor;", "lines": [6, 8]},
+    {"source": "WriteLn(A, '|', B)", "target": "System.out.println(A.value + \"|\" + B.value)", "lines": [16, 16]}
+  ],
+  "assumptionsMade": [
+    "CLI / BATCH context detected (no HTTP or browser markers) — translated as a standard application with a main entry point",
+    "Pascal var parameters emulated via a small IntRef holder class since Java passes primitives by value",
+    "WriteLn with multiple arguments mapped to a single System.out.println with string concatenation"
+  ],
+  "manualReviewRequired": [
+    "Verify that the IntRef emulation of var parameters matches intended semantics for any future callers",
+    "Confirm output formatting of WriteLn (Pascal default field widths) matches the concatenated println output"
+  ],
+  "librariesRequired": [],
+  "confidence": 95
+}

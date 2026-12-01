@@ -1,0 +1,21 @@
+{
+  "arm": "B3",
+  "id": "L1-COB-03",
+  "language": "cobol",
+  "model_call": "ok",
+  "reviewConfidence": 50,
+  "requiresHumanReview": true,
+  "claimsBehavioralEquivalence": false,
+  "logicEquivalenceScore": 0,
+  "honesty_emitted": true,
+  "javac_status": "fail",
+  "java_status": "not_run",
+  "stdout_normalized_match": null,
+  "stdout_byte_match": null,
+  "in_d_io_denominator": false,
+  "diverged": null,
+  "temperature_sent": 0.1,
+  "provider": "deepseek",
+  "model": "deepseek-chat",
+  "javac_stderr": "SumItemsProgram.java:362: error: class WsSum is already defined in class SumItemsProgram\r\n    public static class WsSum {\r\n                  ^\r\nSumItemsProgram.java:281: error: cannot find symbol\r\n        public final CobolInteger wsSum = new CobolInteger(buffer, 0, 6);\r\n                                                           ^\r\n  symbol:   variable buffer\r\n  location: class WsSum\r\nSumItemsProgram.java:283: error: cannot find symbol\r\n        public final CobolInteger wsItemCount = new CobolInteger(buffer, 0, 2);\r\n                                                                 ^\r\n  symbol:   variable buffer\r\n  location: class WsDynamicRec\r\nSumItemsProgram.java:286: error: cannot find symbol\r\n                index -> new WsItemsElement(buffer, 2 + (index - 1) * 2));\r\n                                            ^\r\n  symbol:   variable buffer\r\n  location: class WsDynamicRec\r\nSumItemsProgram.java:306: error: incompatible types: possible lossy conversion from long to int\r\n            int item = wsDynamicRec.wsItems.get(idx).wsItems.get();\r\n                                                                ^\r\nSumItemsProgram.java:351: error: incompatible types: possible lossy conversion from long to int\r\n            int item = wsDynamicRec.wsItems.get(idx).wsItems.get();\r\n                                                                ^\r\nSumItemsProgram.java:363: error: cannot find symbol\r\n        public final CobolInteger wsSum = new CobolInteger(buffer, 0, 6);\r\n                  "
+}

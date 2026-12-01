@@ -1,0 +1,45 @@
+```java
+public class L1bPas04 {
+
+    // Pascal var-parameters (pass-by-reference) are emulated by passing a
+    // single-element int[] holder so that mutations are visible to the caller.
+    static void SwapAndScale(int[] X, int[] Y, int Factor) {
+        int Tmp;
+        Tmp = X[0];
+        X[0] = Y[0] * Factor;
+        Y[0] = Tmp * Factor;
+    }
+
+    public static void main(String[] args) {
+        int[] A = new int[1];
+        int[] B = new int[1];
+        A[0] = 4;
+        B[0] = 7;
+        SwapAndScale(A, B, 3);
+        System.out.println(A[0] + "|" + B[0]);
+    }
+}
+```
+
+---MIGRATION_METADATA---
+{
+  "constructMap": [
+    {"source": "procedure SwapAndScale(var X, Y: Integer; Factor: Integer)", "target": "static void SwapAndScale(int[] X, int[] Y, int Factor) with single-element array holders for var-parameters", "lines": [2, 9]},
+    {"source": "Tmp := X; X := Y * Factor; Y := Tmp * Factor;", "target": "int Tmp = X[0]; X[0] = Y[0] * Factor; Y[0] = Tmp * Factor;", "lines": [6, 8]},
+    {"source": "var A, B: Integer;", "target": "int[] A = new int[1]; int[] B = new int[1];", "lines": [11, 12]},
+    {"source": "A := 4; B := 7;", "target": "A[0] = 4; B[0] = 7;", "lines": [14, 15]},
+    {"source": "SwapAndScale(A, B, 3);", "target": "SwapAndScale(A, B, 3);", "lines": [16, 16]},
+    {"source": "WriteLn(A, '|', B);", "target": "System.out.println(A[0] + \"|\" + B[0]);", "lines": [17, 17]}
+  ],
+  "assumptionsMade": [
+    "CLI / BATCH context detected (WriteLn console output, no HTTP markers) — translated as a standard application with a main entry point.",
+    "Pascal var-parameters (pass-by-reference) have no direct Java equivalent; emulated with single-element int[] holders to preserve caller-visible mutation semantics.",
+    "WriteLn's default field formatting for integers is treated as plain decimal output; no width/padding specifiers were present in the source."
+  ],
+  "manualReviewRequired": [
+    "Verify that the int[] holder idiom for var-parameters is acceptable for the surrounding codebase; an alternative is returning a result object or using a mutable wrapper class.",
+    "Confirm expected output formatting: source WriteLn(A, '|', B) produces '12|21' after SwapAndScale(A, B, 3); verify no locale-specific number formatting is expected."
+  ],
+  "librariesRequired": [],
+  "confidence": 96
+}

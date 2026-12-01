@@ -1,0 +1,112 @@
+## STEP 1 — CONTEXT ASSESSMENT
+
+The source contains only `DISPLAY` statements (console output), `MOVE` operations, and `STOP RUN`. There are **no** HTTP markers (`Response.Write`, `Request.Form`, `Session`, `header()`, HTML tags). This is a **CLI / BATCH** program.
+
+## STEP 2 — ENVIRONMENT & ARCHITECTURE MAPPING
+
+CLI/BATCH → standard application with a `main` entry point.
+
+## STEP 3 — I/O CONTEXT ALIGNMENT
+
+`DISPLAY` targets the console → `System.out.println`. No web markup to strip.
+
+## STEP 4 — STATE & SCOPE TRACKING
+
+The `COPY CUSTREC` copybook is not provided. I must reconstruct the record layout from usage. The program references:
+- `CUST-IN-REC` with fields `CUST-ID`, `CUST-NAME`, `CUST-INTERNAL`
+- `CUST-OUT-REC` with fields `CUST-ID`, `CUST-NAME`, `CUST-STATUS`
+- `CUST-STATUS` (referenced unqualified in the DISPLAY — resolves to `CUST-OUT-REC`'s field given the surrounding context)
+
+`MOVE CORRESPONDING CUST-IN-REC TO CUST-OUT-REC` copies matching-named fields (`CUST-ID`, `CUST-NAME`) and leaves non-matching fields (`CUST-STATUS`) untouched. `CUST-INTERNAL` has no counterpart in the out record, so it is not copied.
+
+```java
+/**
+ * Translated from COBOL program L1-COB-06.
+ *
+ * The original uses COPY CUSTREC. The copybook was not supplied, so the
+ * record layouts below are reconstructed from field usage in the PROCEDURE
+ * DIVISION. Field names and semantics are preserved.
+ */
+public class L1Cob06 {
+
+    /**
+     * Reconstructed from CUSTREC copybook usage.
+     * CUST-IN-REC: CUST-ID, CUST-NAME, CUST-INTERNAL
+     */
+    static class CustInRec {
+        int custId;          // CUST-ID OF CUST-IN-REC
+        String custName;     // CUST-NAME OF CUST-IN-REC
+        String custInternal; // CUST-INTERNAL
+    }
+
+    /**
+     * Reconstructed from CUSTREC copybook usage.
+     * CUST-OUT-REC: CUST-ID, CUST-NAME, CUST-STATUS
+     */
+    static class CustOutRec {
+        int custId;          // CUST-ID OF CUST-OUT-REC
+        String custName;     // CUST-NAME OF CUST-OUT-REC
+        String custStatus;   // CUST-STATUS
+    }
+
+    public static void main(String[] args) {
+        CustInRec custInRec = new CustInRec();
+        CustOutRec custOutRec = new CustOutRec();
+
+        // MAIN-PARA.
+        // MOVE 4021 TO CUST-ID OF CUST-IN-REC
+        custInRec.custId = 4021;
+        // MOVE "KALALA" TO CUST-NAME OF CUST-IN-REC
+        custInRec.custName = "KALALA";
+        // MOVE "SEC1" TO CUST-INTERNAL
+        custInRec.custInternal = "SEC1";
+
+        // MOVE CORRESPONDING CUST-IN-REC TO CUST-OUT-REC
+        // Copies only fields whose names match between the two records:
+        // CUST-ID and CUST-NAME. CUST-INTERNAL has no counterpart in
+        // CUST-OUT-REC, and CUST-STATUS has no source, so both are left
+        // as-is (CUST-STATUS remains its default, uninitialized value).
+        custOutRec.custId = custInRec.custId;
+        custOutRec.custName = custInRec.custName;
+
+        // DISPLAY CUST-ID OF CUST-OUT-REC "|["
+        //         CUST-NAME OF CUST-OUT-REC "]|"
+        //         CUST-STATUS
+        System.out.println(
+                custOutRec.custId + "|["
+                + custOutRec.custName + "]|"
+                + custOutRec.custStatus);
+
+        // STOP RUN.
+        // (main returns; no explicit action required)
+    }
+}
+```
+
+---MIGRATION_METADATA---
+{
+  "constructMap": [
+    {"source": "COPY CUSTREC", "target": "reconstructed CustInRec / CustOutRec inner classes", "lines": [5, 5]},
+    {"source": "MOVE 4021 TO CUST-ID OF CUST-IN-REC", "target": "custInRec.custId = 4021", "lines": [9, 9]},
+    {"source": "MOVE \"KALALA\" TO CUST-NAME OF CUST-IN-REC", "target": "custInRec.custName = \"KALALA\"", "lines": [10, 10]},
+    {"source": "MOVE \"SEC1\" TO CUST-INTERNAL", "target": "custInRec.custInternal = \"SEC1\"", "lines": [11, 11]},
+    {"source": "MOVE CORRESPONDING CUST-IN-REC TO CUST-OUT-REC", "target": "field-by-field assignment of matching names (custId, custName)", "lines": [12, 12]},
+    {"source": "DISPLAY ...", "target": "System.out.println(...)", "lines": [13, 15]},
+    {"source": "STOP RUN", "target": "return from main", "lines": [16, 16]}
+  ],
+  "assumptionsMade": [
+    "CLI/BATCH context detected (DISPLAY only, no HTTP markers) — translated as a standard main entry point",
+    "COPY CUSTREC copybook was not provided; record layouts reconstructed from field usage in PROCEDURE DIVISION",
+    "CUST-ID assumed numeric (int); CUST-NAME, CUST-INTERNAL, CUST-STATUS assumed alphanumeric (String)",
+    "Unqualified CUST-STATUS in DISPLAY assumed to resolve to CUST-OUT-REC.CUST-STATUS based on surrounding context",
+    "MOVE CORRESPONDING copies only same-named fields (CUST-ID, CUST-NAME); CUST-STATUS left at default (null) since no source field exists"
+  ],
+  "manualReviewRequired": [
+    "Verify reconstructed CUSTREC layout (field names, types, PIC clauses, lengths) against the actual copybook",
+    "Confirm CUST-STATUS default value — COBOL would initialize to spaces; Java leaves it null, which prints as 'null'",
+    "Confirm CUST-ID numeric type and any PIC 9(n) width/zero-padding semantics",
+    "Confirm unqualified CUST-STATUS reference resolves to CUST-OUT-REC in the original"
+  ],
+  "librariesRequired": [],
+  "confidence": 72
+}

@@ -1,0 +1,70 @@
+```java
+public class L1bPas02 {
+    public static void main(String[] args) {
+        // type TIntArr = array[1..5] of Integer;
+        // Pascal arrays are 1-based; Java arrays are 0-based.
+        // We allocate 6 elements and use indices 1..5 to preserve the original indexing.
+        int[] A = new int[6];
+        int I, Total;
+        // Allowed: set of Char; represented as a boolean lookup over the char range.
+        boolean[] Allowed = new boolean[65536];
+        String Sample;
+        int Matches;
+
+        Total = 0;
+        for (I = 1; I <= 5; I++) {
+            A[I] = I * 11;
+            Total = Total + A[I];
+        }
+
+        // Allowed := ['A'..'F', '0'..'9'];
+        for (char c = 'A'; c <= 'F'; c++) {
+            Allowed[c] = true;
+        }
+        for (char c = '0'; c <= '9'; c++) {
+            Allowed[c] = true;
+        }
+
+        Sample = "A9Z3F0";
+        Matches = 0;
+        // for I := 1 to Length(Sample) do
+        // Pascal strings are 1-based; Java strings are 0-based.
+        for (I = 1; I <= Sample.length(); I++) {
+            // if Sample[I] in Allowed then
+            if (Allowed[Sample.charAt(I - 1)]) {
+                // Inc(Matches);
+                Matches++;
+            }
+        }
+
+        // WriteLn(Total, '|', Matches);
+        System.out.println(Total + "|" + Matches);
+    }
+}
+```
+
+---MIGRATION_METADATA---
+{
+  "constructMap": [
+    {"source": "type TIntArr = array[1..5] of Integer", "target": "int[] A = new int[6] (1-based indexing preserved)", "lines": [3, 6]},
+    {"source": "set of Char", "target": "boolean[] lookup table over char range", "lines": [7, 9]},
+    {"source": "for I := 1 to 5 do", "target": "for (I = 1; I <= 5; I++)", "lines": [13, 17]},
+    {"source": "Allowed := ['A'..'F', '0'..'9']", "target": "char-range loops setting boolean[] entries", "lines": [19, 24]},
+    {"source": "for I := 1 to Length(Sample) do", "target": "for (I = 1; I <= Sample.length(); I++)", "lines": [28, 33]},
+    {"source": "Sample[I] in Allowed", "target": "Allowed[Sample.charAt(I - 1)]", "lines": [30, 31]},
+    {"source": "Inc(Matches)", "target": "Matches++", "lines": [32, 32]},
+    {"source": "WriteLn(Total, '|', Matches)", "target": "System.out.println(Total + \"|\" + Matches)", "lines": [35, 35]}
+  ],
+  "assumptionsMade": [
+    "CLI / BATCH context detected (WriteLn to console, no HTTP markers) — translated as a standard application with a main entry point.",
+    "Pascal 1-based array and string indexing preserved by allocating a 6-element array and offsetting string access by -1.",
+    "set of Char modeled as a boolean[] of size 65536 covering the full Java char range; only 'A'..'F' and '0'..'9' are populated.",
+    "WriteLn with multiple arguments concatenates them without separators, matching System.out.println of a concatenated string."
+  ],
+  "manualReviewRequired": [
+    "Confirm that the boolean[65536] set representation is acceptable versus a Set<Character>; behavior for the given input is identical.",
+    "Verify that no Pascal-specific string semantics (e.g., non-ASCII char handling) affect the 'in Allowed' membership test."
+  ],
+  "librariesRequired": [],
+  "confidence": 95
+}

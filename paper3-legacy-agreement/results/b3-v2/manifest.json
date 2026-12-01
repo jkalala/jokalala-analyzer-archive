@@ -1,0 +1,42 @@
+{
+  "baseline_commit": "95e8cd31",
+  "head": "a92502945476bc584aa4cc708320f7f172729d31",
+  "model": "deepseek-chat",
+  "temperature_sent": 0.1,
+  "temperature_note": "Ablations call the unmodified provider path, which sends 0.1 for DeepSeek. B0–B2 in 95e8cd31 were sent at 0.",
+  "file_sha256": {
+    "lib/enterprise/translate/engine.ts": "3220a0c861624dd2ad4ad1b0fa8ab53b677c99cd874fa904ea54a12b858dc270",
+    "lib/enterprise/cobol/parser.ts": "82dd6f989451560fddb6fbf482678bc92ed470c718c2f7dfe529ab5620c68adf",
+    "lib/enterprise/fortran/parser.ts": "dbff3637b84de5d3d3f1291256abf8ea02290a9bde68fda18a10c7258fa36b7c",
+    "lib/ai/specialized-prompts.ts": "d518c8f467f35f21d56d7e4dd45b7620051e9f01590befaceb3f4ad9d9c707fc",
+    "lib/legacy-review/honesty.ts": "3d6fa7930de5627c8ce55407be04ba22fd6e85374f2ffd14c112c6940182dbc2",
+    "lib/enterprise/migration/output-validator.ts": "db249f5ea7caa4df276aa3719e4e82c56b9224cd590e54a9a0953e1a9da7c3ad"
+  },
+  "flags": {
+    "A1": {
+      "stripContext": true
+    },
+    "A2": {
+      "windowChunks": true
+    },
+    "A3": {
+      "genericPrompt": true
+    },
+    "A4": {
+      "omitCobolRuntime": true
+    },
+    "A5": {
+      "skipValidation": true
+    },
+    "B3V2": {
+      "b3v2": true
+    }
+  },
+  "a2": "COBOL only. Fortran and Pascal are not applicable.",
+  "a4": "Stitch does not inject COBOL runtime templates. The prompt tells the model to use BigDecimal and String instead of CobolDecimal, CobolInteger, CobolTable, and CobolString.",
+  "b3v2": "Separate post-diagnostic arm. JDK BigDecimal/long/String when runtime templates are omitted, one top-level class, unclosed comments closed, short Pascal/VB6 files are not window-chunked, javac missing or failing caps review confidence at 50, and CALL SYSTEM / EXEC SQL must become ProcessBuilder / PreparedStatement. Not pooled with B3.",
+  "a1_note": "Fortran and Pascal have no COBOL data dictionary. A1 still runs, and its context delta is empty for those languages.",
+  "javac": "javac 21.0.12.1",
+  "side_effects": "DATABASE_URL points at a closed local port. REDIS_URL and DEEPSEEK_API_URL are unset. The engine default DeepSeek URL is used.",
+  "d_io": "Line-ending-normalized stdout among proposals that compiled and exited 0. A non-zero Java exit is a runtime failure, not a divergence."
+}

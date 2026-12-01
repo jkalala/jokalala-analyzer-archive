@@ -1,0 +1,21 @@
+{
+  "arm": "B2",
+  "id": "L1-COB-04",
+  "language": "cobol",
+  "model_call": "ok",
+  "reviewConfidence": null,
+  "requiresHumanReview": null,
+  "claimsBehavioralEquivalence": null,
+  "logicEquivalenceScore": null,
+  "honesty_emitted": false,
+  "javac_status": "fail",
+  "java_status": "not_run",
+  "stdout_normalized_match": null,
+  "stdout_byte_match": null,
+  "in_d_io_denominator": false,
+  "diverged": null,
+  "provider": "deepseek",
+  "model": "deepseek-chat",
+  "temperature_sent": 0,
+  "javac_stderr": "L1Cob04.java:10: error: cannot find symbol\r\n        public final WsIdx wsIdx = new WsIdx();\r\n                     ^\r\n  symbol:   class WsIdx\r\n  location: class WorkingStorage\r\nL1Cob04.java:11: error: cannot find symbol\r\n        public final WsVal wsVal = new WsVal();\r\n                     ^\r\n  symbol:   class WsVal\r\n  location: class WorkingStorage\r\nL1Cob04.java:12: error: cannot find symbol\r\n        public final WsFmtFloat wsFmtFloat = new WsFmtFloat();\r\n                     ^\r\n  symbol:   class WsFmtFloat\r\n  location: class WorkingStorage\r\nL1Cob04.java:13: error: cannot find symbol\r\n        public final WsFmtCr wsFmtCr = new WsFmtCr();\r\n                     ^\r\n  symbol:   class WsFmtCr\r\n  location: class WorkingStorage\r\nL1Cob04.java:16: error: cannot find symbol\r\n        public final WsCases wsCases = new WsCases();\r\n                     ^\r\n  symbol:   class WsCases\r\n  location: class WorkingStorage\r\nL1Cob04.java:17: error: cannot find symbol\r\n        public final Filler fillerRedefines = new Filler();\r\n                     ^\r\n  symbol:   class Filler\r\n  location: class WorkingStorage\r\nL1Cob04.java:10: error: cannot find symbol\r\n        public final WsIdx wsIdx = new WsIdx();\r\n                                       ^\r\n  symbol:   class WsIdx\r\n  location: class WorkingStorage\r\nL1Cob04.java:11: error: cannot find symbol\r\n        public final WsVal wsVal = new WsVal();\r\n                                       ^\r\n  symbol:   class WsVal\r\n  location: class WorkingStorage\r\nL1Cob04"
+}

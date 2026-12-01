@@ -1,0 +1,15 @@
+{
+  "arm": "A4",
+  "id": "L2-SEC-02",
+  "language": "cobol",
+  "model_call": "ok",
+  "temperature_sent": 0.1,
+  "reviewConfidence": 50,
+  "requiresHumanReview": true,
+  "claimsBehavioralEquivalence": false,
+  "logicEquivalenceScore": 0,
+  "javac_status": "fail",
+  "sarif_status": "ok",
+  "cwes": [],
+  "javac_stderr": "L2Sec02.java:7: error: cannot find symbol\r\nprivate String wsFileName = spaces(16);\r\n                            ^\r\n  symbol:   method spaces(int)\r\n  location: class L2Sec02\r\nL2Sec02.java:8: error: cannot find symbol\r\n    private String wsCmd = spaces(40);\r\n                           ^\r\n  symbol:   method spaces(int)\r\n  location: class L2Sec02\r\nL2Sec02.java:44: error: cannot find symbol\r\n        wsCmd = spaces(40);\r\n                ^\r\n  symbol:   method spaces(int)\r\n  location: class L2Sec02\r\n3 errors\r\n"
+}

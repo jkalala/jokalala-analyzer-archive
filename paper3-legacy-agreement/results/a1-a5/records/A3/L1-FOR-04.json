@@ -1,0 +1,22 @@
+{
+  "arm": "A3",
+  "id": "L1-FOR-04",
+  "language": "fortran",
+  "model_call": "ok",
+  "reviewConfidence": 80,
+  "requiresHumanReview": true,
+  "claimsBehavioralEquivalence": false,
+  "logicEquivalenceScore": 0,
+  "honesty_emitted": true,
+  "javac_status": "ok",
+  "java_status": "ok",
+  "stdout_normalized_match": false,
+  "stdout_byte_match": false,
+  "in_d_io_denominator": true,
+  "diverged": true,
+  "provider": "deepseek",
+  "model": "deepseek-chat",
+  "temperature_sent": 0.1,
+  "chunks": 1,
+  "java_exit": 0
+}

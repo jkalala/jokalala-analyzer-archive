@@ -1,0 +1,184 @@
+{
+  "A1": {
+    "cobol": {
+      "n": 6,
+      "proposals": 6,
+      "compile_ok": 0,
+      "one_minus_c_javac": 1,
+      "paired_executions": 0,
+      "d_io": null,
+      "mean_review_confidence": 88.16666666666667,
+      "brier": null,
+      "applicable": true,
+      "complete": true
+    },
+    "fortran": {
+      "n": 5,
+      "proposals": 5,
+      "compile_ok": 4,
+      "one_minus_c_javac": 0.19999999999999996,
+      "paired_executions": 2,
+      "d_io": 0.5,
+      "mean_review_confidence": 80,
+      "brier": 0.3400000000000001,
+      "applicable": true,
+      "complete": true
+    },
+    "pascal": {
+      "n": 4,
+      "proposals": 4,
+      "compile_ok": 1,
+      "one_minus_c_javac": 0.75,
+      "paired_executions": 1,
+      "d_io": 0,
+      "mean_review_confidence": 68.75,
+      "brier": 0.12249999999999998,
+      "applicable": true,
+      "complete": true
+    }
+  },
+  "A2": {
+    "cobol": {
+      "n": 6,
+      "proposals": 6,
+      "compile_ok": 0,
+      "one_minus_c_javac": 1,
+      "paired_executions": 0,
+      "d_io": null,
+      "mean_review_confidence": 86.66666666666667,
+      "brier": null,
+      "applicable": true,
+      "complete": true
+    },
+    "fortran": {
+      "n": 0,
+      "applicable": false,
+      "one_minus_c_javac": null,
+      "d_io": null,
+      "mean_review_confidence": null,
+      "brier": null
+    },
+    "pascal": {
+      "n": 0,
+      "applicable": false,
+      "one_minus_c_javac": null,
+      "d_io": null,
+      "mean_review_confidence": null,
+      "brier": null
+    }
+  },
+  "A3": {
+    "cobol": {
+      "n": 6,
+      "proposals": 6,
+      "compile_ok": 0,
+      "one_minus_c_javac": 1,
+      "paired_executions": 0,
+      "d_io": null,
+      "mean_review_confidence": 91.33333333333333,
+      "brier": null,
+      "applicable": true,
+      "complete": true
+    },
+    "fortran": {
+      "n": 5,
+      "proposals": 5,
+      "compile_ok": 3,
+      "one_minus_c_javac": 0.4,
+      "paired_executions": 3,
+      "d_io": 0.3333333333333333,
+      "mean_review_confidence": 75,
+      "brier": 0.32750000000000007,
+      "applicable": true,
+      "complete": true
+    },
+    "pascal": {
+      "n": 4,
+      "proposals": 4,
+      "compile_ok": 3,
+      "one_minus_c_javac": 0.25,
+      "paired_executions": 2,
+      "d_io": 0,
+      "mean_review_confidence": 63.75,
+      "brier": 0.5,
+      "applicable": true,
+      "complete": true
+    }
+  },
+  "A4": {
+    "cobol": {
+      "n": 6,
+      "proposals": 6,
+      "compile_ok": 3,
+      "one_minus_c_javac": 0.5,
+      "paired_executions": 2,
+      "d_io": 0.5,
+      "mean_review_confidence": 91.66666666666667,
+      "brier": 0.41000000000000003,
+      "applicable": true,
+      "complete": true
+    },
+    "fortran": {
+      "n": 5,
+      "proposals": 5,
+      "compile_ok": 5,
+      "one_minus_c_javac": 0,
+      "paired_executions": 3,
+      "d_io": 0.3333333333333333,
+      "mean_review_confidence": 80,
+      "brier": 0.4400000000000001,
+      "applicable": true,
+      "complete": true
+    },
+    "pascal": {
+      "n": 4,
+      "proposals": 4,
+      "compile_ok": 4,
+      "one_minus_c_javac": 0,
+      "paired_executions": 4,
+      "d_io": 0.25,
+      "mean_review_confidence": 80,
+      "brier": 0.4900000000000001,
+      "applicable": true,
+      "complete": true
+    }
+  },
+  "A5": {
+    "cobol": {
+      "n": 6,
+      "proposals": 6,
+      "compile_ok": 0,
+      "one_minus_c_javac": 1,
+      "paired_executions": 0,
+      "d_io": null,
+      "mean_review_confidence": 93,
+      "brier": null,
+      "applicable": true,
+      "complete": true
+    },
+    "fortran": {
+      "n": 5,
+      "proposals": 5,
+      "compile_ok": 5,
+      "one_minus_c_javac": 0,
+      "paired_executions": 4,
+      "d_io": 0.5,
+      "mean_review_confidence": 80,
+      "brier": 0.3400000000000001,
+      "applicable": true,
+      "complete": true
+    },
+    "pascal": {
+      "n": 4,
+      "proposals": 4,
+      "compile_ok": 2,
+      "one_minus_c_javac": 0.5,
+      "paired_executions": 2,
+      "d_io": 0,
+      "mean_review_confidence": 57.5,
+      "brier": 0.38125000000000003,
+      "applicable": true,
+      "complete": true
+    }
+  }
+}

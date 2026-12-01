@@ -1,0 +1,22 @@
+{
+  "arm": "B3V3",
+  "id": "L1-COB-02",
+  "language": "cobol",
+  "model_call": "ok",
+  "reviewConfidence": 50,
+  "requiresHumanReview": true,
+  "claimsBehavioralEquivalence": false,
+  "logicEquivalenceScore": 0,
+  "honesty_emitted": true,
+  "javac_status": "fail",
+  "java_status": "not_run",
+  "stdout_normalized_match": null,
+  "stdout_byte_match": null,
+  "in_d_io_denominator": false,
+  "diverged": null,
+  "provider": "deepseek",
+  "model": "deepseek-chat",
+  "temperature_sent": 0.1,
+  "chunks": 2,
+  "javac_stderr": "L1Cob02.java:25: error: variable wsDispCode is already defined in class L1Cob02\r\n    private int wsDispCode;\r\n                ^\r\nL1Cob02.java:27: error: variable wsDispCents is already defined in class L1Cob02\r\n    private int wsDispCents;\r\n                ^\r\nL1Cob02.java:32: error: method getWsAcctCode() is already defined in class L1Cob02\r\n    public int getWsAcctCode() {\r\n               ^\r\nL1Cob02.java:22: error: cannot find symbol\r\n        return decodeDigits(wsRawText, 0, 4);\r\n                            ^\r\n  symbol:   variable wsRawText\r\n  location: class L1Cob02\r\nL1Cob02.java:33: error: cannot find symbol\r\n        return parseZonedDigits(wsRawText, 0, NUM_VIEW_LENGTH);\r\n                                ^\r\n  symbol:   variable wsRawText\r\n  location: class L1Cob02\r\nL1Cob02.java:36: error: cannot find symbol\r\n        wsRawText = encodeDigits(value, 4) + wsRawText.substring(4);\r\n        ^\r\n  symbol:   variable wsRawText\r\n  location: class L1Cob02\r\nL1Cob02.java:36: error: cannot find symbol\r\n        wsRawText = encodeDigits(value, 4) + wsRawText.substring(4);\r\n                                             ^\r\n  symbol:   variable wsRawText\r\n  location: class L1Cob02\r\nL1Cob02.java:39: error: cannot find symbol\r\n        return decodeDigits(wsRawText, 4, 4);\r\n                            ^\r\n  symbol:   variable wsRawText\r\n  location: class L1Cob02\r\nL1Cob02.java:42: error: cannot find symbol\r\n        wsRawText = wsRawText.substring(0, 4) + encodeDigits(value, 4);\r\n        ^\r\n  symb"
+}

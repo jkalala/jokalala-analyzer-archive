@@ -1,0 +1,22 @@
+{
+  "arm": "A1",
+  "id": "L1-COB-03",
+  "language": "cobol",
+  "model_call": "ok",
+  "reviewConfidence": 88,
+  "requiresHumanReview": true,
+  "claimsBehavioralEquivalence": false,
+  "logicEquivalenceScore": 0,
+  "honesty_emitted": true,
+  "javac_status": "fail",
+  "java_status": "not_run",
+  "stdout_normalized_match": null,
+  "stdout_byte_match": null,
+  "in_d_io_denominator": false,
+  "diverged": null,
+  "provider": "deepseek",
+  "model": "deepseek-chat",
+  "temperature_sent": 0.1,
+  "chunks": 2,
+  "javac_stderr": "ItemsSum.java:297: error: illegal start of expression\r\n    public static void main(String[] args) {\r\n    ^\r\nItemsSum.java:347: error: unclosed comment\r\n/**\r\n^\r\nItemsSum.java:376: error: reached end of file while parsing\r\n3 errors\r\n"
+}

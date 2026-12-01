@@ -1,0 +1,78 @@
+## STEP 1 — CONTEXT ASSESSMENT
+
+The source contains only `DISPLAY` statements (console output), no HTTP request/response objects, no HTML, no session/header handling. → **CLI / BATCH**.
+
+## STEP 2 — ENVIRONMENT & ARCHITECTURE MAPPING
+
+CLI/BATCH → standard application with a `main` entry point.
+
+## STEP 3 — I/O CONTEXT ALIGNMENT
+
+`DISPLAY` targets a console → `System.out.println`. No web markup to strip.
+
+## STEP 4 — STATE & SCOPE TRACKING
+
+`WS-CODE` is initialized to `"A01"` and never mutated. The 88-level condition `CODE-ALLOWED` is a named condition that is true when `WS-CODE` equals any of `"A01"`, `"B02"`, `"C03"`. `WS-NAME` is set to `"ALLOWED"` or `"BLOCKED"` accordingly, then both are printed.
+
+```java
+public class L2Sec09 {
+
+    public static void main(String[] args) {
+        // WORKING-STORAGE SECTION
+        // 01 WS-CODE PIC X(3) VALUE "A01".
+        String wsCode = "A01";
+        // 88 CODE-ALLOWED VALUE "A01" "B02" "C03".
+        // (88-level condition represented as a helper predicate below)
+
+        // 01 WS-NAME PIC X(8).
+        String wsName;
+
+        // MAIN-PARA.
+        // IF CODE-ALLOWED
+        if (codeAllowed(wsCode)) {
+            // MOVE "ALLOWED" TO WS-NAME
+            wsName = "ALLOWED";
+        } else {
+            // MOVE "BLOCKED" TO WS-NAME
+            wsName = "BLOCKED";
+        }
+        // END-IF
+
+        // DISPLAY "CODE|" WS-CODE "|LOOKUP|" WS-NAME
+        System.out.println("CODE|" + wsCode + "|LOOKUP|" + wsName);
+
+        // STOP RUN.
+        // (main returns; JVM exits)
+    }
+
+    // 88 CODE-ALLOWED VALUE "A01" "B02" "C03".
+    private static boolean codeAllowed(String wsCode) {
+        return "A01".equals(wsCode) || "B02".equals(wsCode) || "C03".equals(wsCode);
+    }
+}
+```
+
+---MIGRATION_METADATA---
+{
+  "constructMap": [
+    {"source": "01 WS-CODE PIC X(3) VALUE \"A01\"", "target": "String wsCode = \"A01\"", "lines": [5]},
+    {"source": "88 CODE-ALLOWED VALUE \"A01\" \"B02\" \"C03\"", "target": "private static boolean codeAllowed(String) predicate", "lines": [6]},
+    {"source": "01 WS-NAME PIC X(8)", "target": "String wsName", "lines": [7]},
+    {"source": "IF CODE-ALLOWED / ELSE / END-IF", "target": "if (codeAllowed(wsCode)) { ... } else { ... }", "lines": [10, 15]},
+    {"source": "MOVE \"ALLOWED\"/\"BLOCKED\" TO WS-NAME", "target": "wsName = \"ALLOWED\"/\"BLOCKED\"", "lines": [11, 13]},
+    {"source": "DISPLAY \"CODE|\" WS-CODE \"|LOOKUP|\" WS-NAME", "target": "System.out.println(\"CODE|\" + wsCode + \"|LOOKUP|\" + wsName)", "lines": [17]},
+    {"source": "STOP RUN", "target": "return from main", "lines": [19]}
+  ],
+  "assumptionsMade": [
+    "CLI/BATCH context detected (DISPLAY only, no HTTP markers) — translated as a standard main entry point",
+    "88-level condition CODE-ALLOWED modeled as a private static predicate method rather than a field, since it is a named condition over WS-CODE",
+    "PIC X(3)/X(8) fixed-width padding is not enforced; values are short enough that trailing-space semantics do not affect the DISPLAY output",
+    "WS-CODE is never mutated, so the 88-level condition is evaluated once against its initial value"
+  ],
+  "manualReviewRequired": [
+    "Confirm that fixed-width PIC X padding (trailing spaces) is not relied upon by any downstream consumer of the DISPLAY line",
+    "Confirm no external caller expects the program to be invoked as a subprogram (CALL) rather than as a standalone batch job"
+  ],
+  "librariesRequired": [],
+  "confidence": 96
+}

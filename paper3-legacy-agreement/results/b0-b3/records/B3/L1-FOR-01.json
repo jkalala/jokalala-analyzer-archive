@@ -1,0 +1,23 @@
+{
+  "arm": "B3",
+  "id": "L1-FOR-01",
+  "language": "fortran",
+  "model_call": "ok",
+  "reviewConfidence": 50,
+  "requiresHumanReview": true,
+  "claimsBehavioralEquivalence": false,
+  "logicEquivalenceScore": 0,
+  "honesty_emitted": true,
+  "javac_status": "ok",
+  "java_status": "fail",
+  "stdout_normalized_match": null,
+  "stdout_byte_match": null,
+  "in_d_io_denominator": false,
+  "diverged": null,
+  "temperature_sent": 0.1,
+  "provider": "deepseek",
+  "model": "deepseek-chat",
+  "javac_stderr": "CobolString.java:175: error: class Blk1Storage is public, should be declared in a file named Blk1Storage.java\r\npublic final class Blk1Storage {\r\n             ^\r\n1 error\r\n",
+  "java_exit": 1,
+  "java_stderr": "Error: Could not find or load main class Blk1Storage\nCaused by: java.lang.NoClassDefFoundError: Blk1Storage (wrong name: legacy/Blk1Storage)\r\n"
+}

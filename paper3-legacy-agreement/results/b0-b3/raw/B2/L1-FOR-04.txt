@@ -1,0 +1,145 @@
+# Translation: L1FOR04
+
+> ⚠️ **High-risk translation.** This program uses `ASSIGN`/assigned-`GOTO` (self-modifying control flow). The translation below is a **best-effort approximation** and **must be reviewed by a human** before use. Behavioral equivalence is **not** claimed.
+
+---
+
+## Section A: Runtime Helper Classes
+
+None required. The assigned-`GOTO` dispatch is handled inline via a small `switch` on an integer label variable (see Section B and Section C).
+
+---
+
+## Section B: Translated Program
+
+```java
+/**
+ * Translation of Fortran PROGRAM L1FOR04.
+ *
+ * WARNING: Original uses ASSIGN / assigned-GOTO (self-modifying control flow).
+ * This translation models the label variable as an int and dispatches via switch.
+ * Human review required — see Section C.
+ */
+public class L1FOR04 {
+
+    public static void main(String[] args) {
+
+        // INTEGER LBL, ACC  (IMPLICIT NONE not declared; both names start with L/A
+        // -> would be INTEGER by first-letter rule only for I-N; L and A are REAL
+        // by default. However the program's usage (label target, integer arithmetic
+        // with F4.0/I6 formatting) clearly intends INTEGER. Declared as int here.)
+        int lbl;
+        int acc;
+
+        acc = 1;
+
+        // ASSIGN 100 TO LBL
+        lbl = 100;
+
+        // DO 50 STEP = 1, 4
+        // STEP starts with 'S' -> REAL by implicit typing, but used as DO index
+        // 1..4 with integer semantics; declared int here.
+        for (int step = 1; step <= 4; step++) {
+
+            // GOTO LBL, (100, 200, 300)
+            // Assigned-GOTO: dispatch on the current value of lbl.
+            // NOTE: Fortran assigned-GOTO only permits the labels in the list;
+            // any other value is undefined behavior. We model the three valid
+            // targets and treat anything else as a no-op (defensive).
+            switch (lbl) {
+                case 100: {
+                    // 100  ACC = ACC + 5
+                    acc = acc + 5;
+                    // ASSIGN 200 TO LBL
+                    lbl = 200;
+                    // GOTO 40
+                    // fall through to label 40 (the WRITE below)
+                    break;
+                }
+                case 200: {
+                    // 200  ACC = ACC * 2
+                    acc = acc * 2;
+                    // ASSIGN 300 TO LBL
+                    lbl = 300;
+                    // GOTO 40
+                    break;
+                }
+                case 300: {
+                    // 300  ACC = ACC - 3
+                    acc = acc - 3;
+                    // ASSIGN 100 TO LBL
+                    lbl = 100;
+                    // GOTO 40
+                    break;
+                }
+                default:
+                    // Unreachable in the original program's control flow.
+                    // No-op to preserve "silent skip" semantics rather than throw.
+                    break;
+            }
+
+            // 40  WRITE(*,'(F4.0,1X,I6)') STEP, ACC
+            // Fortran formatted output: F4.0 for STEP, one space, I6 for ACC.
+            // Java equivalent using String.format to approximate the field widths.
+            System.out.println(String.format("%4.0f %6d", (double) step, acc));
+
+            // 50 CONTINUE  -> loop end (handled by for-loop)
+        }
+    }
+}
+```
+
+---
+
+## Section C: Migration Notes
+
+### 1. Assigned-GOTO (the critical risk)
+- The original uses `ASSIGN n TO LBL` followed by `GOTO LBL, (100, 200, 300)`. This is **self-modifying control flow**: the value of `LBL` is a *label*, not a number, and the `GOTO LBL, (...)` is an **assigned-GOTO** restricted to the listed labels.
+- **Translation approach:** `LBL` is modeled as an `int` holding the label number (100/200/300). The assigned-GOTO becomes a `switch (lbl)` with cases `100`, `200`, `300`.
+- **Out-of-range / invalid label handling:** In Fortran, an assigned-GOTO to a label not in the list is *undefined behavior*. The `default` branch here is a **no-op** (silent skip) rather than a throw, to avoid introducing a crash that the original would not have. This is a **defensive choice, not a guarantee** — a human must confirm the original never reaches an invalid label. In this program, the `ASSIGN` statements always set `LBL` to one of the three valid labels, so the `default` is unreachable in practice.
+- **`GOTO 40`** (unconditional) is translated as `break` out of the `switch`, falling through to the `WRITE` at label 40. This is correct because label 40 immediately follows the dispatch block.
+
+### 2. Loop structure
+- `DO 50 STEP = 1, 4` → standard `for (int step = 1; step <= 4; step++)`. No `do-while` needed; the loop is a counted DO.
+- **Post-loop value of `STEP`:** In Fortran, after a DO loop the index is typically `end + step` (here `5`). The Java `for` loop's `step` is scoped to the loop and not visible afterward. If downstream code depended on `STEP == 5` after the loop, that would need to be hoisted — **not applicable here** since the program ends immediately after the loop.
+
+### 3. Type mapping
+- `LBL`, `ACC`, `STEP` are declared `INTEGER` in the source, but **`IMPLICIT NONE` is not declared**. By first-letter implicit typing, `L` and `A` (not I–N) would default to `REAL`, and `S` (not I–N) would also be `REAL`. The program's usage (label targets, integer arithmetic, `I6` format for `ACC`) clearly intends **INTEGER**. I have declared them `int`. **Human must confirm** the original compiler's implicit typing did not actually treat these as `REAL` — if it did, the arithmetic and formatting would differ (e.g., `ACC` would be a real and `I6` would be a format error). This is a **precision/typing gap**.
+- No `REAL`/`DOUBLE`/`COMPLEX`/`CHARACTER` fields present.
+
+### 4. PRINT / WRITE formatting
+- Original: `WRITE(*,'(F4.0,1X,I6)') STEP, ACC` — formatted output, **not** list-directed.
+  - `F4.0`: real, width 4, 0 decimals → e.g. `"   1"`, `"   2"`.
+  - `1X`: one space.
+  - `I6`: integer, width 6, right-justified → e.g. `"     6"`.
+- Java: `String.format("%4.0f %6d", (double) step, acc)`.
+  - `%4.0f` on a `double` reproduces `F4.0` for small integers (rounds to 0 decimals, width 4).
+  - `%6d` reproduces `I6`.
+  - **Gap:** Fortran `F4.0` on a value that overflows width 4 prints asterisks (`****`); Java `%4.0f` does **not** — it widens. For the values here (1–4) this does not occur, but it is a **formatting divergence** to note.
+  - **Gap:** Fortran `I6` on overflow prints asterisks; Java `%6d` widens. `ACC` values here stay small (max ~? — see below), so no overflow, but flagged.
+- **No leading-space list-directed behavior** applies here because the WRITE is formatted, not list-directed.
+
+### 5. Trace of `ACC` (for reviewer sanity check)
+| step | entry lbl | action | acc after | lbl after |
+|------|-----------|--------|-----------|-----------|
+| 1 | 100 | +5 | 6 | 200 |
+| 2 | 200 | *2 | 12 | 300 |
+| 3 | 300 | −3 | 9 | 100 |
+| 4 | 100 | +5 | 14 | 200 |
+
+Expected output (Fortran `F4.0,1X,I6`):
+```
+   1      6
+   2     12
+   3      9
+   4     14
+```
+The Java `String.format("%4.0f %6d", ...)` produces the same visible text for these values. **Human should verify against actual Fortran output**, since `F4.0`/`I6` edge behavior and the implicit-typing question above could shift results.
+
+### 6. Items requiring manual review
+1. **Assigned-GOTO semantics** — confirm the `switch`-on-int model matches the original compiler's assigned-GOTO (especially the invalid-label case).
+2. **Implicit typing** — confirm `LBL`, `ACC`, `STEP` were truly `INTEGER` in the original build (no `IMPLICIT NONE` present).
+3. **Formatted output edge cases** — asterisk-overflow behavior of `F4.0`/`I6` is not reproduced.
+4. **`STEP` post-loop value** — not used here, but noted for completeness.
+
+**No behavioral equivalence is claimed. This is a best-effort translation for human review and application.**

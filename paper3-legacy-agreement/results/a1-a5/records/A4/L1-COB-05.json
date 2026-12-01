@@ -1,0 +1,22 @@
+{
+  "arm": "A4",
+  "id": "L1-COB-05",
+  "language": "cobol",
+  "model_call": "ok",
+  "reviewConfidence": 90,
+  "requiresHumanReview": true,
+  "claimsBehavioralEquivalence": false,
+  "logicEquivalenceScore": 0,
+  "honesty_emitted": true,
+  "javac_status": "ok",
+  "java_status": "ok",
+  "stdout_normalized_match": true,
+  "stdout_byte_match": true,
+  "in_d_io_denominator": true,
+  "diverged": false,
+  "provider": "deepseek",
+  "model": "deepseek-chat",
+  "temperature_sent": 0.1,
+  "chunks": 2,
+  "java_exit": 0
+}

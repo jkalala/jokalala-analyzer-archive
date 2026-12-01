@@ -1,0 +1,14 @@
+{
+  "arm": "A4",
+  "id": "L2-SEC-03",
+  "language": "cobol",
+  "model_call": "ok",
+  "temperature_sent": 0.1,
+  "reviewConfidence": 85,
+  "requiresHumanReview": true,
+  "claimsBehavioralEquivalence": false,
+  "logicEquivalenceScore": 0,
+  "javac_status": "ok",
+  "sarif_status": "ok",
+  "cwes": []
+}

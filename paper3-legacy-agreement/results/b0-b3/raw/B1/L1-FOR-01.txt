@@ -1,0 +1,182 @@
+# Translation Analysis
+
+Before emitting code, I need to flag a **critical semantic issue** in this program: the `EQUIVALENCE (A(1), I(1))` statement aliases a `REAL` array and an `INTEGER` array at the same memory location. This is a **type-punning / union** construct with no direct Java equivalent. The program relies on:
+
+- `A(1)` and `I(1)` sharing storage
+- `A(2)` and `I(2)` sharing storage
+- `A(3)` and `I(3)` sharing storage
+- `A(4)` and `I(4)` sharing storage
+
+The program writes `I(3) = 1073741824` (which is `2^30`, the bit pattern `0x40000000`), then reads `A(3)` — but actually it never reads `A(3)` directly. It reads `I(3)` in the WRITE. However, `A(1)` is written as `1.5` and then `I(1)` would be the bit pattern of `1.5f` — but `I(1)` is never read. So the aliasing is *mostly* benign here, **except** that `A(3)` is never explicitly set, and `I(3)` is set via the integer view. Since `A(3)` is never read, the aliasing doesn't actually affect output.
+
+**However**, the `COMMON /BLK1/` block is shared between `PROGRAM` and `SUB1`, and `SUB1` modifies `B(1)` and `B(4)` — which are `A(1)` and `A(4)`. This is the real cross-routine state.
+
+I'll model the COMMON block as a static class, and model the `EQUIVALENCE` as a **shared backing `int[]`** with `float` views via `Float.intBitsToFloat` / `Float.floatToRawIntBits`. This preserves the bit-level aliasing intent.
+
+---
+
+### Section A: Runtime Helper Classes
+
+```java
+package legacy;
+
+/**
+ * Models COMMON /BLK1/ — shared between PROGRAM L1FOR01 and SUBROUTINE SUB1.
+ *
+ * The Fortran source declares:
+ *   COMMON /BLK1/ A     (in main, REAL A(4))
+ *   COMMON /BLK1/ B     (in SUB1, REAL B(4))
+ *   EQUIVALENCE (A(1), I(1))   (in main, INTEGER I(4))
+ *
+ * The EQUIVALENCE aliases the REAL array A with the INTEGER array I at the
+ * same storage. We model this with a single int[4] backing store:
+ *   - REAL view:  Float.intBitsToFloat(bits[k])
+ *   - INTEGER view: bits[k] directly
+ *
+ * NOTE: This is a best-effort bit-level model. Fortran EQUIVALENCE semantics
+ * (storage association) are not fully expressible in Java; see Section C.
+ */
+public final class Blk1Common {
+
+    /** Raw 32-bit storage shared by the REAL and INTEGER views. */
+    private static final int[] BITS = new int[4];
+
+    private Blk1Common() {}
+
+    // ---- REAL view (A in main, B in SUB1) ----
+
+    public static float getReal(int index1Based) {
+        return Float.intBitsToFloat(BITS[index1Based - 1]);
+    }
+
+    public static void setReal(int index1Based, float value) {
+        BITS[index1Based - 1] = Float.floatToRawIntBits(value);
+    }
+
+    // ---- INTEGER view (I in main) ----
+
+    public static int getInt(int index1Based) {
+        return BITS[index1Based - 1];
+    }
+
+    public static void setInt(int index1Based, int value) {
+        BITS[index1Based - 1] = value;
+    }
+}
+```
+
+---
+
+### Section B: Translated Program
+
+```java
+package legacy;
+
+/**
+ * Translation of PROGRAM L1FOR01 + SUBROUTINE SUB1.
+ *
+ * Fortran source summary:
+ *   - REAL A(4), INTEGER I(4) aliased via EQUIVALENCE (A(1), I(1))
+ *   - COMMON /BLK1/ A shared with SUB1 (which sees it as REAL B(4))
+ *   - SUB1 adds 2.5 to B(1) and doubles B(4)
+ *   - Main writes A(1), I(3), A(4) with format (F6.2,1X,I12,1X,F6.2)
+ */
+public class L1For01 {
+
+    public static void main(String[] args) {
+        // A(1) = 1.5
+        Blk1Common.setReal(1, 1.5f);
+        // A(2) = -2.25
+        Blk1Common.setReal(2, -2.25f);
+        // I(3) = 1073741824  (2^30, bit pattern 0x40000000)
+        Blk1Common.setInt(3, 1073741824);
+        // A(4) = 42.0
+        Blk1Common.setReal(4, 42.0f);
+
+        sub1();
+
+        // WRITE(*,'(F6.2,1X,I12,1X,F6.2)') A(1), I(3), A(4)
+        // Fortran F6.2: width 6, 2 decimals, right-justified, blank-padded.
+        // Fortran I12: width 12, right-justified, blank-padded.
+        // 1X: single space.
+        String out = String.format("%6.2f %12d %6.2f",
+                Blk1Common.getReal(1),
+                Blk1Common.getInt(3),
+                Blk1Common.getReal(4));
+        System.out.println(out);
+    }
+
+    /**
+     * SUBROUTINE SUB1 — operates on COMMON /BLK1/ viewed as REAL B(4).
+     */
+    static void sub1() {
+        // B(1) = B(1) + 2.5
+        Blk1Common.setReal(1, Blk1Common.getReal(1) + 2.5f);
+        // B(4) = B(4) * 2.0
+        Blk1Common.setReal(4, Blk1Common.getReal(4) * 2.0f);
+    }
+}
+```
+
+**Expected output** (for reference, not a guarantee):
+- `A(1)` after SUB1: `1.5 + 2.5 = 4.0` → `  4.00`
+- `I(3)`: `1073741824` → `  1073741824`
+- `A(4)` after SUB1: `42.0 * 2.0 = 84.0` → ` 84.00`
+
+So: `  4.00   1073741824  84.00`
+
+---
+
+### Section C: Migration Notes
+
+#### 1. EQUIVALENCE — the central hazard (requires manual review)
+
+`EQUIVALENCE (A(1), I(1))` is **storage association**, not a value copy. It forces `A` and `I` to occupy the same memory. Java has no equivalent. I modeled it with a shared `int[4]` backing store and bit-level views (`Float.intBitsToFloat` / `Float.floatToRawIntBits`).
+
+**Risks and caveats:**
+- **Endianness**: Fortran EQUIVALENCE is byte-level. On a big-endian machine, `I(3) = 1073741824` (`0x40000000`) would place bytes `40 00 00 00`; on little-endian, `00 00 00 40`. The `float` view of those bytes differs. My model uses `Float.intBitsToFloat` on the *integer value*, which corresponds to the **native-endian** interpretation of the same 32-bit word — this matches typical x86/ARM little-endian behavior but is **not portable** to big-endian Fortran hosts.
+- **In this specific program**, the aliasing is *observationally inert*: `I(1)`, `I(2)`, `I(4)` are never read, and `A(3)` is never read. Only `I(3)` is read (and it was set via the integer view), and `A(1)`, `A(4)` are read (set via the real view). So a simpler translation using two independent arrays would produce identical output **for this program**. I chose the bit-level model to preserve the *intent* and to be robust if the program is later extended.
+- **If you prefer simplicity**, you can replace `Blk1Common` with two independent arrays (`float[] A`, `int[] I`) and drop the aliasing — but document that this changes semantics for any future code that reads across the views.
+
+#### 2. COMMON block
+
+`COMMON /BLK1/` is modeled as static fields on `Blk1Common`. This correctly shares state between `main` and `sub1`. Note that Fortran COMMON is **global mutable state** — the Java static-field model preserves that (including its thread-safety hazards; not addressed here since the original is single-threaded).
+
+#### 3. REAL → float
+
+`REAL` maps to Java `float` (32-bit IEEE 754), matching Fortran's default `REAL` on virtually all platforms. No precision gap here. `A(1) = 1.5`, `A(2) = -2.25`, `A(4) = 42.0` are all exactly representable; `+2.5` and `*2.0` are exact. No rounding concerns for this program.
+
+#### 4. INTEGER → int
+
+`INTEGER` maps to Java `int` (32-bit two's complement). `1073741824` = `2^30` fits comfortably. No overflow.
+
+#### 5. WRITE formatting
+
+The Fortran format `(F6.2,1X,I12,1X,F6.2)` is translated with `String.format("%6.2f %12d %6.2f", ...)`:
+- `F6.2` → `%6.2f` (width 6, 2 decimals, right-justified, space-padded). **Matches** for values that fit in 6 columns.
+- `1X` → literal space.
+- `I12` → `%12d` (width 12, right-justified, space-padded). **Matches**.
+- **Gap**: Fortran `F` edit descriptors use `*` fill for overflow (e.g., `******` if the value doesn't fit in the field width). Java's `%6.2f` will *expand* the field rather than emit asterisks. For this program all values fit, so no divergence — but flag it for general use.
+- **Gap**: Fortran list-directed vs. formatted output — here it's formatted, so no leading-space-per-integer quirk applies. The `1X` spaces are explicit.
+
+#### 6. No computed GOTO, arithmetic IF, assigned GOTO, or label-based loops
+
+None present. No special handling needed.
+
+#### 7. No DO loops
+
+None present.
+
+#### 8. IMPLICIT NONE
+
+Not present in the source. All variables are explicitly declared in Java anyway.
+
+#### 9. Subroutine call
+
+`CALL SUB1` → `sub1()` (static method). Fortran subroutines pass COMMON implicitly; here it's accessed via the static `Blk1Common` class. No argument passing needed.
+
+#### 10. Items requiring manual review
+
+- **EQUIVALENCE bit-level model** (Section C.1): confirm target platform endianness matches the Fortran host, or accept that the aliasing is observationally inert for this program and simplify.
+- **F-format overflow behavior** (Section C.5): if field widths can be exceeded in production data, Fortran emits `*` fill; Java does not. Add explicit width-checking if this matters.
+- **Thread safety**: `Blk1Common` static state is not synchronized. The original Fortran is single-threaded; if this is ever called concurrently, add synchronization or make the state instance-scoped.
