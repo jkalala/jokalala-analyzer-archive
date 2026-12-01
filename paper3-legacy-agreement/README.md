@@ -32,7 +32,7 @@ The script reads the JSON only. It does not call a model.
 
 ## Archive
 
-This directory is deposited with the analyzer archive. The concept DOI https://doi.org/10.5281/zenodo.24644980 points at the latest version. `v1.18.0-paper3` is https://doi.org/10.5281/zenodo.24732973.
+This directory is deposited with the analyzer archive. The version that contains this rebuild command is https://doi.org/10.5281/zenodo.24733300 (`v1.19.0-paper3-rebuild`). The concept DOI https://doi.org/10.5281/zenodo.24644980 points at the latest version.
 
 ## License
 
