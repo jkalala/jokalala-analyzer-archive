@@ -854,7 +854,7 @@ One explicit skip does not replace that series.
 \toprule
 RQ & Primary endpoint & Result \\
 \midrule
-1 & Matched and native-policy \(P\), \(R\), and \(F_1\); fresh Java tracks & Counts in Tables~\ref{tab:prbag} and~\ref{tab:later}. Confirmatory CodeQL alert counts are in Table~\ref{tab:codeql-confirmatory}. Vul4J file-set alert counts are in Table~\ref{tab:vul4j-files}. Mall production-Java alert counts are in Table~\ref{tab:mall}. Juliet file-list alert counts are in Table~\ref{tab:juliet}. CodeQL alert counts on that file list are in Table~\ref{tab:juliet-codeql}. Mall CodeQL alert counts are in Table~\ref{tab:mall-codeql}. \(P\), \(R\), and \(F_1\) remain NR. \\
+1 & Matched and native-policy \(P\), \(R\), and \(F_1\); fresh Java tracks & Counts in Tables~\ref{tab:prbag} and~\ref{tab:later}. Confirmatory CodeQL alert counts are in Table~\ref{tab:codeql-confirmatory}. Vul4J file-set alert counts are in Table~\ref{tab:vul4j-files}. Mall production-Java alert counts are in Table~\ref{tab:mall}. Juliet file-list alert counts are in Table~\ref{tab:juliet}. CodeQL alert counts on that file list are in Table~\ref{tab:juliet-codeql}. Mall CodeQL alert counts are in Table~\ref{tab:mall-codeql}. Vul4J CodeQL alert counts are in Table~\ref{tab:vul4j-codeql}. \(P\), \(R\), and \(F_1\) remain NR. \\
 2 & Paired pull-request latency and recall by scope & Section~\ref{sec:pilot}. Recall undefined. \\
 3 & True and false positives removed by ablation & NR \\
 4 & History stability, inheritance, and resurfacing & NR \\
@@ -1112,6 +1112,51 @@ Rule id & \(n\) \\
 \bottomrule
 \end{tabular}
 \end{table}
+CodeQL 2.27.5 was run on a copy of each of the fifteen Vul4J diff-tree file sets, parent and patch.
+The pack is \path{codeql/java-queries} 1.12.1 and the suite is \path{java-security-extended.qls}.
+Each create passed \texttt{--build-mode=none}, and each create log ran \path{autobuild.cmd}.
+All thirty creates exited 0 and all thirty analyzes exited 0.
+Every SARIF has \texttt{executionSuccessful} true.
+No analyze log contains an error line.
+The database and the copied source were removed after each SARIF file was saved.
+Table~\ref{tab:vul4j-codeql} gives the result counts.
+A count of 0 is a finished SARIF.
+VUL4J-5 parent has one result, rule id \texttt{java/partial-path-traversal}. Its patch has 0.
+VUL4J-6 parent has one result, rule id \texttt{java/comparison-with-wider-type}. Its patch has 0.
+Each VUL4J-11 copy has one result, rule id \texttt{java/implicit-cast-in-compound-assignment}.
+Each VUL4J-19 copy has five results: four \texttt{java/static-initialization-vector} and one \texttt{java/weak-cryptographic-algorithm}.
+The other twenty-four copies have 0 results.
+Those counts are not precision, recall, or \(F_1\).
+They are not pooled with the 27~November Vul4J CodeQL rows.
+Free space fell during the series. Finished databases had already been removed. The remaining sides were run after that stop. Each wall in the table is that side's own create or analyze time.
+
+\begin{table}[htbp]
+\centering
+\caption{CodeQL 2.27.5 alert counts on the fifteen Vul4J diff-tree file sets. Not precision or recall.}
+\label{tab:vul4j-codeql}
+\scriptsize
+\begin{tabular}{lrrrrrr}
+\toprule
+Id & Parent \(n\) & Patch \(n\) & Parent create & Patch create & Parent analyze & Patch analyze \\
+\midrule
+VUL4J-1 & 0 & 0 & 166.479 & 255.745 & 142.25 & 149.259 \\
+VUL4J-2 & 0 & 0 & 222.876 & 167.626 & 147.844 & 332.218 \\
+VUL4J-3 & 0 & 0 & 284.862 & 171.911 & 80.816 & 112.524 \\
+VUL4J-4 & 0 & 0 & 342.296 & 263.214 & 133.521 & 99.967 \\
+VUL4J-5 & 1 & 0 & 267.055 & 141.304 & 119.325 & 121.235 \\
+VUL4J-6 & 1 & 0 & 270.707 & 253.772 & 147.535 & 163.738 \\
+VUL4J-8 & 0 & 0 & 169.988 & 231.372 & 248.556 & 175.175 \\
+VUL4J-9 & 0 & 0 & 186.205 & 188.198 & 167.384 & 187.88 \\
+VUL4J-11 & 1 & 1 & 174.72 & 351.011 & 321.764 & 147.72 \\
+VUL4J-12 & 0 & 0 & 140.615 & 178.054 & 94.71 & 149.82 \\
+VUL4J-14 & 0 & 0 & 207.402 & 163.689 & 153.602 & 135.81 \\
+VUL4J-16 & 0 & 0 & 269.867 & 156.757 & 91.087 & 96.486 \\
+VUL4J-17 & 0 & 0 & 107.134 & 98.066 & 80.819 & 80.356 \\
+VUL4J-18 & 0 & 0 & 125.732 & 131.478 & 84.833 & 84.73 \\
+VUL4J-19 & 5 & 5 & 162.735 & 182.807 & 93.441 & 218.935 \\
+\bottomrule
+\end{tabular}
+\end{table}
 \texttt{cli-rust/build.rs} already embeds \texttt{git rev-parse HEAD} as \texttt{GIT\_COMMIT} and records whether the work tree was dirty.
 The public archive is \url{https://doi.org/10.5281/zenodo.24644980}.
 That identifier resolves to the latest version.
@@ -1204,7 +1249,7 @@ The local archive index is \path{benchmarks/archive/README.md}.
 The public archive is \url{https://doi.org/10.5281/zenodo.24644980}.
 It holds a later source snapshot, corpus manifests, raw SARIF, logs, scripts, and protocol deviations.
 It does not hold reviewer labels.
-This commit of the archive holds the confirmatory binary, the confirmatory SARIF and logs, the empty review sheets, the fifteen Vul4J diff-tree file sets, the mall production-Java scan, the Juliet3 file-list scan, the CodeQL scan of that file list, and the CodeQL scan of the mall production Java files.
+This commit of the archive holds the confirmatory binary, the confirmatory SARIF and logs, the empty review sheets, the fifteen Vul4J diff-tree file sets, the mall production-Java scan, the Juliet3 file-list scan, the CodeQL scan of that file list, and the CodeQL scans of the mall production Java files and the fifteen Vul4J file sets.
 It does not hold a completed label file.
 Zenodo version \texttt{v1.7.0-ablation}, \url{https://doi.org/10.5281/zenodo.24696667}, records the freeze and Gate C arms A--F.
 Zenodo version \texttt{v1.8.0-codeql-rerun}, \url{https://doi.org/10.5281/zenodo.24698383}, records the confirmatory CodeQL alert counts.

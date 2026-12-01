@@ -1,0 +1,14 @@
+codeql=C:\Users\joaqu\codeql-tools\codeql\codeql.exe
+version=2.27.5
+pack=codeql/java-queries 1.12.1
+suite=codeql/java-queries:codeql-suites/java-security-extended.qls
+id=VUL4J-18
+side=patch
+source=C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\independent-comparison\round3-freeze\vul4j-filesets\VUL4J-18\patch
+java_files=2
+build_mode=none
+free_bytes=1552986112
+create=database create db --language=java --source-root <file set copy> --build-mode=none
+analyze=database analyze db codeql/java-queries:codeql-suites/java-security-extended.qls --format=sarif-latest --output=run.sarif --threads=0
+started_utc=2026-12-01T09:39:49.493Z
+notNovember=Not pooled with the 27 November Vul4J CodeQL rows.

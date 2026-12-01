@@ -1,0 +1,2 @@
+removed after SARIF was saved
+src copy removed after SARIF was saved

@@ -1,0 +1,14 @@
+Initializing database at C:\Users\joaqu\jokalala\sprint-p2-wt\docs\papers\confirmatory\runs\2026-11-30\vul4j-codeql\VUL4J-19\parent\db.
+Running build command: []
+Running command in C:\Users\joaqu\jokalala\sprint-p2-wt\docs\papers\confirmatory\runs\2026-11-30\vul4j-codeql\VUL4J-19\parent\src: [C:\Users\joaqu\codeql-tools\codeql\java\tools\autobuild.cmd]
+Finalizing database at C:\Users\joaqu\jokalala\sprint-p2-wt\docs\papers\confirmatory\runs\2026-11-30\vul4j-codeql\VUL4J-19\parent\db.
+Running pre-finalize script C:\Users\joaqu\codeql-tools\codeql\java\tools\pre-finalize.cmd in C:\Users\joaqu\jokalala\sprint-p2-wt\docs\papers\confirmatory\runs\2026-11-30\vul4j-codeql\VUL4J-19\parent\src.
+Running command in C:\Users\joaqu\jokalala\sprint-p2-wt\docs\papers\confirmatory\runs\2026-11-30\vul4j-codeql\VUL4J-19\parent\src: [C:\Users\joaqu\codeql-tools\codeql\java\tools\pre-finalize.cmd]
+Pre-finalize script C:\Users\joaqu\codeql-tools\codeql\java\tools\pre-finalize.cmd completed in 9257 ms.
+Running TRAP import for CodeQL database at C:\Users\joaqu\jokalala\sprint-p2-wt\docs\papers\confirmatory\runs\2026-11-30\vul4j-codeql\VUL4J-19\parent\db...
+Importing TRAP files
+Merging relations
+Finished writing database (relations: 780.45 KiB; string pool: 2.78 MiB).
+TRAP import complete (53.5s).
+Finished zipping source archive (8.70 KiB).
+Successfully created database at C:\Users\joaqu\jokalala\sprint-p2-wt\docs\papers\confirmatory\runs\2026-11-30\vul4j-codeql\VUL4J-19\parent\db.
