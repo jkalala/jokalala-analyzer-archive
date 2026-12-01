@@ -1,0 +1,14 @@
+codeql=C:\Users\joaqu\codeql-tools\codeql\codeql.exe
+version=2.27.5
+pack=codeql/java-queries 1.12.1
+suite=codeql/java-queries:codeql-suites/java-security-extended.qls
+source=C:\Users\joaqu\jokalala\sprint-p2-wt\docs\papers\confirmatory\runs\2026-11-30\juliet\src
+java_files=188
+list_sha256=ec1439e1139aefd4418f1e652e5e60e3fd65e890f32d98e2ae4773241c696ead
+build_mode=none
+free_bytes=8290037760
+create=database create db --language=java --source-root <juliet3 copy> --build-mode=none
+analyze=database analyze db codeql/java-queries:codeql-suites/java-security-extended.qls --format=sarif-latest --output=run.sarif --threads=0
+started_utc=2026-12-01T00:18:48.523Z
+notNovember=Not pooled with the 27 November Juliet CodeQL run.
+notScoredFromFilenames=Alert counts only.
