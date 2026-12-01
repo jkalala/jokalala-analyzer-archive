@@ -26,6 +26,7 @@ The DOI that always points at the latest version is [10.5281/zenodo.24644980](ht
 | `v1.14.0-juliet-codeql` | [10.5281/zenodo.24702489](https://doi.org/10.5281/zenodo.24702489) |
 | `v1.15.0-mall-codeql` | [10.5281/zenodo.24703005](https://doi.org/10.5281/zenodo.24703005) |
 | `v1.16.0-vul4j-codeql` | [10.5281/zenodo.24713301](https://doi.org/10.5281/zenodo.24713301) |
+| `v1.17.0-four-repo` | [10.5281/zenodo.24724485](https://doi.org/10.5281/zenodo.24724485) |
 
 `LICENSE` is the MIT license of the analyzer source and of the text written for this archive. Third-party trees under `paper1-buildless-taint/corpora/` keep the license in their own directory.
 
