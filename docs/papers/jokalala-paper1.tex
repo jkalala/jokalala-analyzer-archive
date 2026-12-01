@@ -854,7 +854,7 @@ One explicit skip does not replace that series.
 \toprule
 RQ & Primary endpoint & Result \\
 \midrule
-1 & Matched and native-policy \(P\), \(R\), and \(F_1\); fresh Java tracks & Counts in Tables~\ref{tab:prbag} and~\ref{tab:later}. Confirmatory CodeQL alert counts are in Table~\ref{tab:codeql-confirmatory}. Vul4J file-set alert counts are in Table~\ref{tab:vul4j-files}. Mall production-Java alert counts are in Table~\ref{tab:mall}. Juliet file-list alert counts are in Table~\ref{tab:juliet}. CodeQL alert counts on that file list are in Table~\ref{tab:juliet-codeql}. Mall CodeQL alert counts are in Table~\ref{tab:mall-codeql}. Vul4J CodeQL alert counts are in Table~\ref{tab:vul4j-codeql}. \(P\), \(R\), and \(F_1\) remain NR. \\
+1 & Matched and native-policy \(P\), \(R\), and \(F_1\); fresh Java tracks & Counts in Tables~\ref{tab:prbag} and~\ref{tab:later}. Four-repository freeze-binary alert counts are in Table~\ref{tab:four-repo}. Confirmatory CodeQL alert counts are in Table~\ref{tab:codeql-confirmatory}. Vul4J file-set alert counts are in Table~\ref{tab:vul4j-files}. Mall production-Java alert counts are in Table~\ref{tab:mall}. Juliet file-list alert counts are in Table~\ref{tab:juliet}. CodeQL alert counts on that file list are in Table~\ref{tab:juliet-codeql}. Mall CodeQL alert counts are in Table~\ref{tab:mall-codeql}. Vul4J CodeQL alert counts are in Table~\ref{tab:vul4j-codeql}. \(P\), \(R\), and \(F_1\) remain NR. \\
 2 & Paired pull-request latency and recall by scope & Section~\ref{sec:pilot}. Recall undefined. \\
 3 & True and false positives removed by ablation & NR \\
 4 & History stability, inheritance, and resurfacing & NR \\
@@ -875,7 +875,44 @@ The first Juice Shop trace-aware invocation failed because \texttt{git show} rep
 A retry with long paths enabled wrote a SARIF file, reported no high-severity finding, and exited 1 because 294 files had incomplete coverage.
 Those logs are alert counts, exits, and wall times.
 They are not precision, recall, or \(F_1\).
+Table~\ref{tab:four-repo} gives them.
+The command did not pass \texttt{--precision high}.
+Sink-only and trace-aware used the parent commits \texttt{266448aba68c} for Juice Shop, \texttt{2330bca77f9a} for Immich, \texttt{405f43b6f3c1} for WebGoat, and \texttt{0d064b04958d} for PetClinic.
+Exit 1 on a full-tree row is the CLI high-severity gate.
+Immich sink-only and Immich trace-aware also exit 1 because each SARIF has one high finding.
+PetClinic trace-aware exits 1 because 17 files had incomplete coverage.
+WebGoat trace-aware exits 1 because 141 files had incomplete coverage.
+The Juice Shop trace-aware row is the long-path retry.
+It exits 1 because 294 files had incomplete coverage.
+A count of 0 is a finished SARIF.
+The Juice Shop sink-only row wrote no SARIF.
+These rows are not pooled with the November offline bag.
 Both reviewer columns for that SARIF are empty.
+
+\begin{table}[htbp]
+\centering
+\caption{Freeze-binary alert counts on the four pins. Not precision or recall.}
+\label{tab:four-repo}
+\scriptsize
+\begin{tabular}{llrrrrrrrc}
+\toprule
+Repository & Scope & \(n\) & Crit. & High & Med. & Low & Files & Wall (s) & Exit \\
+\midrule
+Juice Shop & full-tree & 3{,}032 & 92 & 432 & 2{,}500 & 8 & 1{,}445 & 1788.953 & 1 \\
+Juice Shop & sink-only & --- & --- & --- & --- & --- & --- & 7.118 & 0 \\
+Juice Shop & trace-aware & 0 & 0 & 0 & 0 & 0 & 1{,}445 & 2930.779 & 1 \\
+Immich & full-tree & 7{,}814 & 76 & 232 & 7{,}491 & 15 & 3{,}595 & 1117.177 & 1 \\
+Immich & sink-only & 9 & 0 & 1 & 8 & 0 & 15 & 72.611 & 1 \\
+Immich & trace-aware & 9 & 0 & 1 & 8 & 0 & 3{,}595 & 2477.646 & 1 \\
+WebGoat & full-tree & 612 & 105 & 137 & 370 & 0 & 1{,}054 & 792.7 & 1 \\
+WebGoat & sink-only & 0 & 0 & 0 & 0 & 0 & 1 & 22.174 & 0 \\
+WebGoat & trace-aware & 0 & 0 & 0 & 0 & 0 & 1{,}054 & 909.402 & 1 \\
+PetClinic & full-tree & 46 & 7 & 6 & 26 & 7 & 142 & 117.109 & 1 \\
+PetClinic & sink-only & 0 & 0 & 0 & 0 & 0 & 4 & 16.167 & 0 \\
+PetClinic & trace-aware & 0 & 0 & 0 & 0 & 0 & 142 & 123.977 & 1 \\
+\bottomrule
+\end{tabular}
+\end{table}
 Table~\ref{tab:ablation-cli} records the finished Gate C arms A--F.
 It does not report true or false positives removed, so research question 3 stays NR.
 CodeQL 2.27.5 was run again on the same four pins.
