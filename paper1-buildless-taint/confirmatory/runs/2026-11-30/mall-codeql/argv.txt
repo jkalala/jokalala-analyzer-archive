@@ -1,0 +1,15 @@
+codeql=C:\Users\joaqu\codeql-tools\codeql\codeql.exe
+version=2.27.5
+pack=codeql/java-queries 1.12.1
+suite=codeql/java-queries:codeql-suites/java-security-extended.qls
+mall=C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\independent-comparison\round3-2026-11-26\mall
+mallHead=dcaa93b3150352e5044708d7211b5bed0af4509f
+scope=production Java under src/main/java; document/ excluded
+java_files=519
+build_mode=none
+free_bytes=7191179264
+create=database create db --language=java --source-root <seven src/main/java copies> --build-mode=none
+analyze=database analyze db codeql/java-queries:codeql-suites/java-security-extended.qls --format=sarif-latest --output=run.sarif --threads=0
+started_utc=2026-12-01T00:36:02.228Z
+notRound2=The Round 2 mall commit was not recorded. This pin is dcaa93b3150352e5044708d7211b5bed0af4509f.
+notNovember=Not pooled with the November mall offline-fallback run.

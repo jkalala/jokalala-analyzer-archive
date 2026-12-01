@@ -1,0 +1,14 @@
+Initializing database at C:\Users\joaqu\jokalala\sprint-p2-wt\docs\papers\confirmatory\runs\2026-11-30\mall-codeql\db.
+Running build command: []
+Running command in C:\Users\joaqu\jokalala\sprint-p2-wt\docs\papers\confirmatory\runs\2026-11-30\mall-codeql\src: [C:\Users\joaqu\codeql-tools\codeql\java\tools\autobuild.cmd]
+Finalizing database at C:\Users\joaqu\jokalala\sprint-p2-wt\docs\papers\confirmatory\runs\2026-11-30\mall-codeql\db.
+Running pre-finalize script C:\Users\joaqu\codeql-tools\codeql\java\tools\pre-finalize.cmd in C:\Users\joaqu\jokalala\sprint-p2-wt\docs\papers\confirmatory\runs\2026-11-30\mall-codeql\src.
+Running command in C:\Users\joaqu\jokalala\sprint-p2-wt\docs\papers\confirmatory\runs\2026-11-30\mall-codeql\src: [C:\Users\joaqu\codeql-tools\codeql\java\tools\pre-finalize.cmd]
+Pre-finalize script C:\Users\joaqu\codeql-tools\codeql\java\tools\pre-finalize.cmd completed in 10432 ms.
+Running TRAP import for CodeQL database at C:\Users\joaqu\jokalala\sprint-p2-wt\docs\papers\confirmatory\runs\2026-11-30\mall-codeql\db...
+Importing TRAP files
+Merging relations
+Finished writing database (relations: 9.25 MiB; string pool: 11.03 MiB).
+TRAP import complete (5m34s).
+Finished zipping source archive (640.52 KiB).
+Successfully created database at C:\Users\joaqu\jokalala\sprint-p2-wt\docs\papers\confirmatory\runs\2026-11-30\mall-codeql\db.

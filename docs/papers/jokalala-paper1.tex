@@ -854,7 +854,7 @@ One explicit skip does not replace that series.
 \toprule
 RQ & Primary endpoint & Result \\
 \midrule
-1 & Matched and native-policy \(P\), \(R\), and \(F_1\); fresh Java tracks & Counts in Tables~\ref{tab:prbag} and~\ref{tab:later}. Confirmatory CodeQL alert counts are in Table~\ref{tab:codeql-confirmatory}. Vul4J file-set alert counts are in Table~\ref{tab:vul4j-files}. Mall production-Java alert counts are in Table~\ref{tab:mall}. Juliet file-list alert counts are in Table~\ref{tab:juliet}. CodeQL alert counts on that file list are in Table~\ref{tab:juliet-codeql}. \(P\), \(R\), and \(F_1\) remain NR. \\
+1 & Matched and native-policy \(P\), \(R\), and \(F_1\); fresh Java tracks & Counts in Tables~\ref{tab:prbag} and~\ref{tab:later}. Confirmatory CodeQL alert counts are in Table~\ref{tab:codeql-confirmatory}. Vul4J file-set alert counts are in Table~\ref{tab:vul4j-files}. Mall production-Java alert counts are in Table~\ref{tab:mall}. Juliet file-list alert counts are in Table~\ref{tab:juliet}. CodeQL alert counts on that file list are in Table~\ref{tab:juliet-codeql}. Mall CodeQL alert counts are in Table~\ref{tab:mall-codeql}. \(P\), \(R\), and \(F_1\) remain NR. \\
 2 & Paired pull-request latency and recall by scope & Section~\ref{sec:pilot}. Recall undefined. \\
 3 & True and false positives removed by ablation & NR \\
 4 & History stability, inheritance, and resurfacing & NR \\
@@ -1066,6 +1066,52 @@ Juliet3 & 115 & 446.214 & 215.23 & 0 & 0 \\
 \bottomrule
 \end{tabular}
 \end{table}
+CodeQL 2.27.5 was run on a copy of the 519 mall production Java files.
+The copy contains the seven \path{src/main/java} directories. \texttt{document/} was not copied.
+The mall checkout stayed at \texttt{dcaa93b3150352e5044708d7211b5bed0af4509f}, and its work tree stayed clean.
+The pack is \path{codeql/java-queries} 1.12.1 and the suite is \path{java-security-extended.qls}.
+Create passed \texttt{--build-mode=none}. The create log ran \path{autobuild.cmd}.
+Create exited 0 in 1{,}536.349\,s. Analyze exited 0 in 167.269\,s.
+The SARIF has 19 results and \texttt{executionSuccessful} true.
+Table~\ref{tab:mall-codeql-rules} gives the rule-id counts.
+Analyze logged five errors for \path{java/csrf-unprotected-request-type}.
+Three name the start node \texttt{delete}. One names \texttt{deleteBrand}. One names \texttt{updateQuantity}.
+Each says that start node does not appear in the path graph.
+The database and the copied source were removed after the SARIF file was saved.
+Those counts are not precision, recall, or \(F_1\).
+This run is not the unrecorded Round 2 mall tree.
+It is not pooled with the November mall run, which fell back to the offline pattern engine and reported 1{,}657 results, all rule id \texttt{CWE-89}.
+
+\begin{table}[htbp]
+\centering
+\caption{CodeQL 2.27.5 alert counts on mall production Java. Not precision or recall. Not the unrecorded Round 2 commit.}
+\label{tab:mall-codeql}
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+Pin & Results & Create (s) & Analyze (s) & Create exit & Analyze exit \\
+\midrule
+\texttt{dcaa93b3} & 19 & 1{,}536.349 & 167.269 & 0 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Rule ids in the mall CodeQL SARIF. Not a score.}
+\label{tab:mall-codeql-rules}
+\scriptsize
+\begin{tabular}{lr}
+\toprule
+Rule id & \(n\) \\
+\midrule
+\texttt{java/tainted-arithmetic} & 9 \\
+\texttt{java/log-injection} & 7 \\
+\texttt{java/sensitive-log} & 2 \\
+\texttt{java/spring-disabled-csrf-protection} & 1 \\
+\bottomrule
+\end{tabular}
+\end{table}
 \texttt{cli-rust/build.rs} already embeds \texttt{git rev-parse HEAD} as \texttt{GIT\_COMMIT} and records whether the work tree was dirty.
 The public archive is \url{https://doi.org/10.5281/zenodo.24644980}.
 That identifier resolves to the latest version.
@@ -1158,7 +1204,7 @@ The local archive index is \path{benchmarks/archive/README.md}.
 The public archive is \url{https://doi.org/10.5281/zenodo.24644980}.
 It holds a later source snapshot, corpus manifests, raw SARIF, logs, scripts, and protocol deviations.
 It does not hold reviewer labels.
-This commit of the archive holds the confirmatory binary, the confirmatory SARIF and logs, the empty review sheets, the fifteen Vul4J diff-tree file sets, the mall production-Java scan, the Juliet3 file-list scan, and the CodeQL scan of that file list.
+This commit of the archive holds the confirmatory binary, the confirmatory SARIF and logs, the empty review sheets, the fifteen Vul4J diff-tree file sets, the mall production-Java scan, the Juliet3 file-list scan, the CodeQL scan of that file list, and the CodeQL scan of the mall production Java files.
 It does not hold a completed label file.
 Zenodo version \texttt{v1.7.0-ablation}, \url{https://doi.org/10.5281/zenodo.24696667}, records the freeze and Gate C arms A--F.
 Zenodo version \texttt{v1.8.0-codeql-rerun}, \url{https://doi.org/10.5281/zenodo.24698383}, records the confirmatory CodeQL alert counts.
