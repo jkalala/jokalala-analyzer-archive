@@ -1,11 +1,22 @@
 \documentclass[11pt]{article}
 
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
 \newtheorem{requirement}{Requirement}
 \usepackage{booktabs,tabularx,array}
 \usepackage{xurl}
+\Urlmuskip=0mu
 \usepackage[hidelinks]{hyperref}
+\input{glyphtounicode}
+\pdfgentounicode=1
+% Keep "zenodo." and the record number in one box so a line break is not a space in the link.
+\newcommand{\zenodolink}[1]{\href{https://doi.org/10.5281/#1}{https://doi.org/10.5281/\mbox{#1}}}
+\makeatletter
+\newcommand{\fpath}[1]{{\ttfamily\fpath@scan#1/\fpath@end}}
+\def\fpath@scan#1/#2\fpath@end{#1\ifx\relax#2\relax\else/\allowbreak\fpath@scan#2\fpath@end\fi}
+\makeatother
 
 \DeclareUrlCommand{\code}{\urlstyle{tt}}
 \setlength{\emergencystretch}{3em}
@@ -33,6 +44,8 @@ An omitted list builds no record, so the default configuration still never autho
 Duplicate collapse and the noise rule run before the model and do not read its output.
 A drop from the reviewed set requires a capability that \texttt{mintRemovalCapability} inserts into a live set only when the predicate accepts.
 A copied object with the same fields is refused.
+Systems such as IRIS, LLift, and LLM4SA use a model verdict to infer a specification or to discard an alert.
+The predicate here is the other problem: a model failure, forged JSON, a severity downgrade, or an indirect prompt injection does not authorize a removal.
 A pre-filter reply does not skip Stage-1.
 \texttt{adjustSeverity} stores a suggestion, and the exit filter reads the Stage-1 severity.
 Arms B--G were not run as scanner configurations.
@@ -111,7 +124,8 @@ The stage described here invents no specifications.
 It adjudicates findings the deterministic analyzer already emitted, and it is forbidden to delete a finding when retrieval or the model fails.
 The closest neighbor is an LLM pass that discards static alerts.
 LLift asks a model whether a use-before-initialization alert is feasible and drops alerts the model rules out, keeping uncertain cases~\cite{li2023llift}.
-That design gives the model a discard.
+LLM4SA inspects static warnings and removes those the model classifies as false alarms~\cite{wen2024llm4sa}.
+Those designs give the model a discard.
 This note does not.
 The difference is the point of the predicate: a verdict is an annotation, and production code has no caller that turns it into a removal.
 Ullah et al.\ find that strong models change vulnerability judgments when identifiers are renamed, and that the written reasoning often fails to support the label~\cite{ullah2024secllmholmes}.
@@ -131,7 +145,11 @@ An instruction hierarchy trains the model to prefer a privileged instruction ove
 StruQ separates the instruction channel from the data channel in the prompt format~\cite{chen2025struq}.
 Willison's dual-LLM pattern keeps a quarantined model, which may read untrusted text, from driving the tools of a privileged model~\cite{willison2023dualllm}.
 CaMeL instantiates that split: a privileged model writes a plan, a quarantined model parses untrusted data, and capabilities block a tool call whose data flow is not allowed~\cite{debenedetti2026camel}.
-The post-processor here resembles that boundary in one respect.
+Progent checks each tool call against a symbolic privilege policy, and an expansion of that policy requires approval~\cite{shi2025progent}.
+IPIGuard plans a tool-dependency graph before it reads untrusted data and refuses a tool call the plan did not contain~\cite{an2025ipiguard}.
+DRIFT builds a function trajectory and a parameter checklist from the user query, then isolates injected instructions in the memory stream~\cite{li2025drift}.
+Those three still obtain the allowed set from a model.
+The post-processor here resembles the CaMeL boundary in one respect.
 Model output is parsed into a verdict that cannot authorize removal, because the parser copies no suppression record.
 It is weaker than CaMeL.
 The authorizing booleans are supplied by a caller.
@@ -141,6 +159,15 @@ They are not derived from the trace and they are not checked against a base-bran
 Pearce et al.\ find that zero-shot repairs of real vulnerabilities often fail functional checks even when the edit looks plausible~\cite{pearce2023repair}.
 Vul4J supplies Java repair tasks with known fixes and tests~\cite{bui2022vul4j}.
 That suite was not executed here, so a scanner label of \texttt{cleared} is not an independent repair success.
+
+\paragraph{Position.}
+IRIS, LLift, and LLM4SA use a model to infer a missing specification or to discard an alert.
+This note does not measure that kind of triage.
+It specifies a fail-closed gate.
+A model failure, a forged JSON verdict, a severity downgrade, and an indirect prompt injection are not inputs that can authorize a removal.
+\texttt{mintRemovalCapability} places a capability in a live \texttt{WeakSet} only when the deterministic predicate accepts, and a copied object with the same fields is refused.
+The predicate and the regression fixtures check that gate.
+They are not a theorem about the pipeline, not a triage improvement, and not a dual-model planner.
 
 \section{Threat model}
 \label{sec:threat}
@@ -225,7 +252,7 @@ That threshold is the analyzer's own confidence, not a calibrated probability.
 The finding stays in the output.
 For each \(f \in U\), Stage-2 returns
 \begin{equation}
-d(f) = \big(\mathrm{status} \in \{\texttt{active}, \texttt{suppressed}, \texttt{degraded}\},\; C_{\mathrm{cited}},\; \mathrm{reason}\big).
+d(f) = \big(\mathrm{status} \in \{\text{active}, \text{suppressed}, \text{degraded}\},\; C_{\mathrm{cited}},\; \mathrm{reason}\big).
 \end{equation}
 
 \subsection{The removal predicate}
@@ -402,11 +429,12 @@ The same check shows that a capability minted for a sanitized finding on the hos
 \label{sec:fixtures}
 \subsection{Setup}
 Measurements of citation, injection, repair, and the in-process timer come from \texttt{npx tsx scripts/paper2-fixture-evidence.ts}, run on 27 November 2026.
-The record is \path{docs/papers/paper2-fixture-evidence.json}.
-The census, the poisoning check, and the fallback alarm are unit tests in \path{tests/static-analyzer/rag-grounding.test.ts}.
+The record is \fpath{docs/papers/paper2-fixture-evidence.json}.
+The census, the poisoning check, and the fallback alarm are unit tests in \fpath{tests/static-analyzer/rag-grounding.test.ts}.
 The retrieval generator is \texttt{buildGoldenRetrievalSet}.
-The public archive is \url{https://doi.org/10.5281/zenodo.24644980}.
-Version \texttt{v1.5.0-paper2-scripts} is \url{https://doi.org/10.5281/zenodo.24657759}.
+The public archive is \zenodolink{zenodo.24644980}.
+The 27 November fixture record is version \texttt{v1.5.0-paper2-scripts}, \zenodolink{zenodo.24657759}.
+The 2 December detect-to-fix record is version \texttt{v1.20.0-paper2-fix}, \zenodolink{zenodo.24742131}.
 The fixture script and the sandbox script in that version match commit \texttt{94a86879ae5dd48a2822965a46d5c9351f154669}.
 They are not in the analyzer source snapshot \texttt{db0bbae16a5ce600a91dc110cbdbcd9a7dc123e4}.
 The unit test at the snapshot and the unit test at the script commit differ, and both are in the archive.
@@ -517,6 +545,7 @@ This is not a repair result.
 \texttt{textContent} changes behavior when the string held markup, and SHA-256 changes any comparison against a stored digest.
 The mechanical step labels both: textContent does not parse markup, and SHA-256 does not match a stored MD5 or SHA-1 digest.
 It leaves the line unchanged when the matched name sits in a comment, a string literal, a property read, a method call, or on a different receiver.
+The same skip covers \texttt{eval} of a JSON literal and \texttt{yaml.load}.
 The label is not a passing repair test.
 Three hand-built graphs return the three scanner labels, which checks that the classifier returns the labels it was built to return.
 Two tasks from the frozen fifteen separate the parent from the human patch in a JDK~8 container.
@@ -547,6 +576,30 @@ Intention-to-treat success is 0 because the tests still fail, and success condit
 The model arm was not called.
 No scanner result was used as the oracle.
 Regression is not measured, because the full test suite was not run.
+A separate check on 2 December 2026 is commit \texttt{dfa4b7ee00c56c267726d7a9a135b6715755abfb}.
+The test is \fpath{tests/paper2/fix-workflow.test.ts}.
+The log is \fpath{benchmarks/paper2-fail-closed/results/fix-workflow-verification.json}.
+It is a command and classifier record for Hazard~4, not a repair result.
+\texttt{jokalala scan} reported the seeded \texttt{innerHTML} finding and left the file hash and \texttt{git status --porcelain} empty.
+\texttt{jokalala fix} printed the diff and did not write until a choice was given.
+Skip, apply without a commit, apply and commit, apply-all, chat, and quit each left the tree in the state that choice names.
+With \texttt{--auto}, a pack fix at confidence 85 was written.
+A mechanical finding labeled 69 and a hardcoded-secret fix that is not auto-applicable were not written.
+A run without \texttt{--auto} did not write.
+The editor tool returned \texttt{pending\_approval} and did not write the file.
+The ladder returned a pack fix and the four mechanical rewrites with no model call.
+The \texttt{textContent} and SHA-256 results carry the behavior labels above.
+Comments, string literals, a property read, a method call, and a hash call on a different receiver were left unchanged.
+The AST, language-aware, and CVE-template results were not auto-applicable.
+A snippet that missed those tiers called a mocked provider once, and the same snippet with the model tier off called it zero times.
+On an edited file plus one caller and one callee, the scoped classifier returned \texttt{cleared}, \texttt{partial}, and \texttt{regressed}.
+Those are the classifier's labels, not an exploit proof.
+On the VUL4J-14 and VUL4J-11 parent production files the ladder again returned no patch, so the number of patches emitted is 0.
+Maven was not run again, and Table~\ref{tab:repair} is unchanged.
+Two conditions belong with the commit.
+The current offline binary reports no findings unless \texttt{JOKALALA\_OFFLINE\_HEURISTICS=1}.
+The shipped 0.2.1 binary reports the finding without that variable.
+A pipe is not a terminal, so the six menu actions were passed with \texttt{JOKALALA\_FIX\_CHOICES}, and the chat action did not open a browser (\texttt{JOKALALA\_CHAT\_OPEN=0}).
 
 \begin{table}[ht]
 \centering
@@ -631,7 +684,7 @@ Zero suppressions in six phrase-matched trials.
 One-sided upper bound \(0.393\).
 One canary is redacted on the way out and in stored text. \\
 Are deterministic repairs correct? &
-Abstention on one task &
+Abstention on two tasks &
 VUL4J-14 and VUL4J-11 fail on the parent with the patch test file and pass on the human patch.
 The ladder produces no patch.
 VUL4J-1 timed out on the vulnerable revision.
@@ -696,8 +749,8 @@ G & F, with a simulated outage or adversarial context & NR \\
 \end{tabular}
 \end{table}
 
-The path-only record is \path{docs/papers/arms-reviewer-1.json}, \path{docs/papers/arms-reviewer-2.json}, and \path{docs/papers/arms-agreement.json}.
-The source-window record is \path{docs/papers/arms-source-reviewer-1.json}, \path{docs/papers/arms-source-reviewer-2.json}, and \path{docs/papers/arms-source-agreement.json}.
+The path-only record is \fpath{docs/papers/arms-reviewer-1.json}, \fpath{docs/papers/arms-reviewer-2.json}, and \fpath{docs/papers/arms-agreement.json}.
+The source-window record is \fpath{docs/papers/arms-source-reviewer-1.json}, \fpath{docs/papers/arms-source-reviewer-2.json}, and \fpath{docs/papers/arms-source-agreement.json}.
 No consensus pass was run on either pair.
 
 \paragraph{Primary endpoint.}
@@ -767,7 +820,8 @@ Two proof-of-vulnerability pairs were executed, VUL4J-14 and VUL4J-11.
 VUL4J-1 timed out on the vulnerable revision.
 VUL4J-17 executed zero tests there.
 Eleven frozen tasks are not in the record yet, and the full suite was not run, so regression is not measured.
-The fixture script and the tests are in the tree and are not on a published tag, so the numbers are not yet independently fetchable.
+The fixture script and the detect-to-fix check are in the public archive named in the reproducibility note.
+The detect-to-fix test runs in the analyzer tree at commit \texttt{dfa4b7ee00c56c267726d7a9a135b6715755abfb}, not from the unpacked archive alone.
 No safety claim follows from a finite fixture.
 
 \section{Conclusion}
@@ -788,21 +842,25 @@ The source-window \(\kappa\) of \(0.509\) is not that adjudication.
 Those cells are empty here.
 
 \section*{Reproducibility}
-The fixture script is \path{scripts/paper2-fixture-evidence.ts}.
-It writes \path{docs/papers/paper2-fixture-evidence.json}.
+The fixture script is \fpath{scripts/paper2-fixture-evidence.ts}.
+It writes \fpath{docs/papers/paper2-fixture-evidence.json}.
+The detect-to-fix test is \fpath{tests/paper2/fix-workflow.test.ts} at commit \texttt{dfa4b7ee00c56c267726d7a9a135b6715755abfb}.
+Its log is \fpath{benchmarks/paper2-fail-closed/results/fix-workflow-verification.json}.
 Held-out queries are those with \(n \bmod 5 = 0\).
 \(\theta\) is the 10th percentile of development relevant-pair scores and is not refit on the held-out split.
 The census, the poisoning check, and the alarm check are the tests named in Section~\ref{sec:fixtures}.
-The Vul4J sandbox is \path{scripts/vul4j-repair-sandbox.mjs}.
-Its record for VUL4J-14 is \path{docs/papers/paper2-vul4j-repair.json}.
-The subagent labels and \(\kappa\) are \path{docs/papers/arms-source-agreement.json}.
-The earlier path-only pass is \path{docs/papers/arms-agreement.json}.
-The archive tag that contains these scripts is \texttt{v1.5.0-paper2-scripts}, \url{https://doi.org/10.5281/zenodo.24657759}.
+The Vul4J sandbox is \fpath{scripts/vul4j-repair-sandbox.mjs}.
+Its record for VUL4J-14 is \fpath{docs/papers/paper2-vul4j-repair.json}.
+The subagent labels and \(\kappa\) are \fpath{docs/papers/arms-source-agreement.json}.
+The earlier path-only pass is \fpath{docs/papers/arms-agreement.json}.
+The earlier script deposit is \texttt{v1.5.0-paper2-scripts}, \zenodolink{zenodo.24657759}.
+The detect-to-fix files are archive version \texttt{v1.20.0-paper2-fix}, \zenodolink{zenodo.24742131}.
+The concept DOI is \zenodolink{zenodo.24644980}.
 
 \section*{Competing interest}
 The author develops the analyzer described here.
 Drafting of this manuscript was assisted by a language model.
-The fixture script, \path{paper2-fixture-evidence.json}, and the unit tests are the check on the claims above.
+The fixture script, \fpath{paper2-fixture-evidence.json}, and the unit tests are the check on the claims above.
 
 \appendix
 \section{Retrieval fixtures: a negative result}
@@ -814,15 +872,15 @@ A strictly higher similarity stays ahead of a KEV record.
 KEV and EPSS describe the retrieved CVE, not the local finding.
 For a relevant set \(R_q\) and a ranked list \(L_q = (d_1,\ldots,d_m)\), \(m \le K\),
 \begin{equation}
-\mathrm{Recall@}K = \frac{|L_q \cap R_q|}{|R_q|},
+\text{Recall@}K = \frac{|L_q \cap R_q|}{|R_q|},
 \quad
-\mathrm{Precision@}K = \frac{|L_q \cap R_q|}{K},
+\text{Precision@}K = \frac{|L_q \cap R_q|}{K},
 \quad
-\mathrm{nDCG@}K = \frac{1}{\mathrm{IDCG@}K}
+\text{nDCG@}K = \frac{1}{\text{IDCG@}K}
 \sum_{i=1}^{m} \frac{\mathbb{I}[d_i \in R_q]}{\log_2(i+1)}.
 \end{equation}
 Precision keeps \(K\) in the denominator when the list is short.
-With one relevant document, \(\mathrm{IDCG@}K = 1/\log_2 2 = 1\), and Precision@5 \(= 0.2\) is the maximum.
+With one relevant document, \(\text{IDCG@}K = 1/\log_2 2 = 1\), and Precision@5 \(= 0.2\) is the maximum.
 The general \(\mathrm{IDCG}\) is the same sum on the ideal order.
 Queries with an empty relevance set, the lookalikes, are reported separately.
 Tie width is the number of documents whose score equals the best score.
