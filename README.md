@@ -29,6 +29,7 @@ The DOI that always points at the latest version is [10.5281/zenodo.24644980](ht
 | `v1.17.0-four-repo` | [10.5281/zenodo.24724485](https://doi.org/10.5281/zenodo.24724485) |
 | `v1.18.0-paper3` | [10.5281/zenodo.24732973](https://doi.org/10.5281/zenodo.24732973) |
 | `v1.19.0-paper3-rebuild` | [10.5281/zenodo.24733300](https://doi.org/10.5281/zenodo.24733300) |
+| `v1.20.0-paper2-fix` | pending |
 
 `LICENSE` is the MIT license of the analyzer source and of the text written for this archive. Third-party trees under `paper1-buildless-taint/corpora/` keep the license in their own directory.
 
@@ -37,7 +38,7 @@ This repository is not a source for a Paper 1 or Paper 2 number. Those tables ca
 | Path | What is here |
 | --- | --- |
 | `paper1-buildless-taint/` | The Paper 1 source snapshot, the one release file still on disk, the corpora, the SARIF and logs, the CodeQL databases that fit under the file limit, the empty label templates, and the scripts. |
-| `paper2-fail-closed-postprocessor/` | The Paper 2 JSON records, the two scripts from commit `94a86879`, and the two committed copies of `rag-grounding.test.ts`. |
+| `paper2-fail-closed-postprocessor/` | The Paper 2 JSON records, the two scripts from commit `94a86879`, the two committed copies of `rag-grounding.test.ts`, and the detect-to-fix test and log from commit `dfa4b7ee`. |
 | `paper3-legacy-agreement/` | The Paper 3 corpus, frozen proposal logs, rebuild script, and manuscript. The blinding key is not included. The tables can be rebuilt from the JSON in that directory. |
 | `docs/REPRODUCTION.md` | Which commands exist, and which tables cannot be rebuilt. |
 | `common/` | No shared rule packs were copied. They are in the extension repository. |

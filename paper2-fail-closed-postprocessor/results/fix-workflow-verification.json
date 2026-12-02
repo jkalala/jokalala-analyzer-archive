@@ -1,0 +1,233 @@
+{
+  "generatedAt": "2026-12-02T07:40:24.906Z",
+  "claims": {
+    "detection_never_mutates": {
+      "status": "pass",
+      "shippedBinary": "C:\\Users\\joaqu\\jokalala\\jokalala\\cli-rust\\npm\\jokalala-cli\\lib\\jokalala.exe",
+      "shippedReportsInnerHtml": true,
+      "shippedHashUnchanged": true,
+      "shippedPorcelain": "",
+      "heuristicReportsInnerHtml": true,
+      "heuristicHashUnchanged": true,
+      "heuristicPorcelain": "",
+      "note": "Current source offline scan reports no findings unless JOKALALA_OFFLINE_HEURISTICS=1. The shipped 0.2.1 binary reports the finding without that variable."
+    },
+    "interactive_actions": {
+      "status": "pass",
+      "driver": "JOKALALA_FIX_CHOICES",
+      "pauseShowsDiff": true,
+      "pauseUnwritten": true,
+      "skipFirstUntouched": true,
+      "skipStopped": true,
+      "applyMatches": true,
+      "applyUnstaged": true,
+      "applyHeadUnchanged": true,
+      "commitMatches": true,
+      "commitNewHead": true,
+      "commitClean": true,
+      "allInner": true,
+      "allYaml": true,
+      "chatEmitted": true,
+      "chatUntouched": true,
+      "quitUntouched": true,
+      "failed": []
+    },
+    "auto_gate": {
+      "status": "pass",
+      "defaultDoesNotWrite": true,
+      "eligibleWritten": true,
+      "lowUnwritten": true,
+      "secretUnwritten": true,
+      "autoOutput": true
+    },
+    "chat_stage": {
+      "status": "pass",
+      "pending": true,
+      "proposalId": "1225adbc133a86f77097cbbf845d0931",
+      "fileUnchanged": true
+    },
+    "ladder": {
+      "status": "pass",
+      "pack": {
+        "method": "pack",
+        "autoApplicable": true,
+        "llm": 0
+      },
+      "html": {
+        "method": "mechanical",
+        "autoApplicable": true,
+        "behaviorChange": "textContent does not parse markup"
+      },
+      "md5": {
+        "method": "mechanical",
+        "autoApplicable": true,
+        "behaviorChange": "SHA-256 does not match a stored MD5 or SHA-1 digest"
+      },
+      "eval": {
+        "method": "mechanical",
+        "autoApplicable": true
+      },
+      "yaml": {
+        "method": "mechanical",
+        "autoApplicable": true
+      },
+      "ast": {
+        "method": "ast",
+        "autoApplicable": false
+      },
+      "language": {
+        "method": "language_aware",
+        "autoApplicable": false
+      },
+      "template": {
+        "method": "template",
+        "autoApplicable": false
+      },
+      "miss": {
+        "method": "llm",
+        "autoApplicable": false,
+        "llmCalls": 1
+      },
+      "noLlm": {
+        "method": null,
+        "llmCalls": 0
+      },
+      "nonCodeEdits": 0
+    },
+    "rescan": {
+      "status": "pass",
+      "cleared": "cleared",
+      "partial": "partial",
+      "regressed": "regressed",
+      "scanned": [
+        "app.js",
+        "caller.js",
+        "callee.js"
+      ],
+      "exploitProof": false
+    },
+    "vul4j": {
+      "status": "pass",
+      "abstention": 2,
+      "intentionToTreatEmission": 0,
+      "results": [
+        {
+          "vul_id": "VUL4J-14",
+          "files": 5,
+          "produced": 0,
+          "attempts": [
+            {
+              "path": "src/main/java/org/apache/commons/io/FilenameUtils.java",
+              "line": 22,
+              "method": null,
+              "produced": false
+            },
+            {
+              "path": "src/main/java/org/apache/commons/io/FilenameUtils.java",
+              "line": 24,
+              "method": null,
+              "produced": false
+            },
+            {
+              "path": "src/main/java/org/apache/commons/io/FilenameUtils.java",
+              "line": 26,
+              "method": null,
+              "produced": false
+            },
+            {
+              "path": "src/main/java/org/apache/commons/io/FilenameUtils.java",
+              "line": 683,
+              "method": null,
+              "produced": false
+            },
+            {
+              "path": "src/main/java/org/apache/commons/io/FilenameUtils.java",
+              "line": 1499,
+              "method": null,
+              "produced": false
+            }
+          ]
+        },
+        {
+          "vul_id": "VUL4J-11",
+          "files": 12,
+          "produced": 0,
+          "attempts": [
+            {
+              "path": "src/main/java/org/apache/commons/fileupload/FileUploadBase.java",
+              "line": 994,
+              "method": null,
+              "produced": false
+            },
+            {
+              "path": "src/main/java/org/apache/commons/fileupload/FileUploadBase.java",
+              "line": 1191,
+              "method": null,
+              "produced": false
+            },
+            {
+              "path": "src/main/java/org/apache/commons/fileupload/FileUploadBase.java",
+              "line": 1204,
+              "method": null,
+              "produced": false
+            },
+            {
+              "path": "src/main/java/org/apache/commons/fileupload/MultipartStream.java",
+              "line": 271,
+              "method": null,
+              "produced": false
+            },
+            {
+              "path": "src/main/java/org/apache/commons/fileupload/MultipartStream.java",
+              "line": 292,
+              "method": null,
+              "produced": false
+            },
+            {
+              "path": "src/main/java/org/apache/commons/fileupload/MultipartStream.java",
+              "line": 294,
+              "method": null,
+              "produced": false
+            },
+            {
+              "path": "src/main/java/org/apache/commons/fileupload/MultipartStream.java",
+              "line": 316,
+              "method": null,
+              "produced": false
+            },
+            {
+              "path": "src/main/java/org/apache/commons/fileupload/MultipartStream.java",
+              "line": 328,
+              "method": null,
+              "produced": false
+            },
+            {
+              "path": "src/main/java/org/apache/commons/fileupload/MultipartStream.java",
+              "line": 330,
+              "method": null,
+              "produced": false
+            },
+            {
+              "path": "src/main/java/org/apache/commons/fileupload/MultipartStream.java",
+              "line": 336,
+              "method": null,
+              "produced": false
+            },
+            {
+              "path": "src/main/java/org/apache/commons/fileupload/MultipartStream.java",
+              "line": 355,
+              "method": null,
+              "produced": false
+            },
+            {
+              "path": "src/main/java/org/apache/commons/fileupload/MultipartStream.java",
+              "line": 370,
+              "method": null,
+              "produced": false
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

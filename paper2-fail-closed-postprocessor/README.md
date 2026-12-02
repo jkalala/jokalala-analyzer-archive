@@ -14,5 +14,8 @@ The JSON records that were on disk are in `evidence/`.
 | `tests/static-analyzer/rag-grounding-94a86879.test.ts` | The same path at the script commit. It is a different file. |
 | `fixtures/vul4j_dataset.csv` | The CSV the sandbox reads. Same bytes as the Paper 1 copy. |
 | `fixtures/vul4j-fifteen.json` | The fifteen-id manifest the sandbox reads. Same bytes as the Paper 1 copy. |
+| `tests/fix-workflow.test.ts` | The detect-to-fix test at analyzer commit `dfa4b7ee00c56c267726d7a9a135b6715755abfb`. Source path: `tests/paper2/fix-workflow.test.ts`. |
+| `results/fix-workflow-verification.json` | The log that test wrote on 2 December 2026. All seven checks passed. |
+| `patches/dfa4b7ee-fix-workflow.patch` | The same commit's test and the CLI edits, including the Windows `\\?\` staging fix. |
 
 `arms-source-packet.json` was not copied. It contains private-key text.
