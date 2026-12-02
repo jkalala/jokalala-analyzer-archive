@@ -17,5 +17,6 @@ The JSON records that were on disk are in `evidence/`.
 | `tests/fix-workflow.test.ts` | The detect-to-fix test at analyzer commit `dfa4b7ee00c56c267726d7a9a135b6715755abfb`. Source path: `tests/paper2/fix-workflow.test.ts`. |
 | `results/fix-workflow-verification.json` | The log that test wrote on 2 December 2026. All seven checks passed. |
 | `patches/dfa4b7ee-fix-workflow.patch` | The same commit's test and the CLI edits, including the Windows `\\?\` staging fix. |
+| `cli-gate-1ff9617d/` | The local import closure of `tests/paper2/cli-gate-check.test.ts` at analyzer commit `1ff9617d7ee05dbac16e7f4cdf9a0c940e3543a1`. It runs in that directory after `npm install --ignore-scripts`. It is not the private analyzer tree. |
 
 `arms-source-packet.json` was not copied. It contains private-key text.

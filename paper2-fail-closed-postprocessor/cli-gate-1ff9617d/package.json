@@ -1,0 +1,10 @@
+{
+  "name": "cli-gate-snapshot",
+  "private": true,
+  "description": "Source snapshot for tests/paper2/cli-gate-check.test.ts at analyzer commit 1ff9617d7ee05dbac16e7f4cdf9a0c940e3543a1.",
+  "devDependencies": {
+    "jest": "^30.0.5",
+    "ts-jest": "^29.4.1",
+    "typescript": "^5"
+  }
+}
