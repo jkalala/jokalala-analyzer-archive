@@ -854,7 +854,7 @@ One explicit skip does not replace that series.
 \toprule
 RQ & Primary endpoint & Result \\
 \midrule
-1 & Matched and native-policy \(P\), \(R\), and \(F_1\); fresh Java tracks & Counts in Tables~\ref{tab:prbag} and~\ref{tab:later}. Four-repository freeze-binary alert counts are in Table~\ref{tab:four-repo}. Confirmatory CodeQL alert counts are in Table~\ref{tab:codeql-confirmatory}. Vul4J file-set alert counts are in Table~\ref{tab:vul4j-files}. Mall production-Java alert counts are in Table~\ref{tab:mall}. Juliet file-list alert counts are in Table~\ref{tab:juliet}. CodeQL alert counts on that file list are in Table~\ref{tab:juliet-codeql}. Mall CodeQL alert counts are in Table~\ref{tab:mall-codeql}. Vul4J CodeQL alert counts are in Table~\ref{tab:vul4j-codeql}. \(P\), \(R\), and \(F_1\) remain NR. \\
+1 & Matched and native-policy \(P\), \(R\), and \(F_1\); fresh Java tracks & Counts in Tables~\ref{tab:prbag} and~\ref{tab:later}. Four-repository freeze-binary alert counts are in Table~\ref{tab:four-repo}. Confirmatory Semgrep alert counts are in Table~\ref{tab:semgrep-confirmatory}. Confirmatory CodeQL alert counts are in Table~\ref{tab:codeql-confirmatory}. Vul4J file-set alert counts are in Table~\ref{tab:vul4j-files}. Mall production-Java alert counts are in Table~\ref{tab:mall}. Juliet file-list alert counts are in Table~\ref{tab:juliet}. CodeQL alert counts on that file list are in Table~\ref{tab:juliet-codeql}. Mall CodeQL alert counts are in Table~\ref{tab:mall-codeql}. Vul4J CodeQL alert counts are in Table~\ref{tab:vul4j-codeql}. \(P\), \(R\), and \(F_1\) remain NR. \\
 2 & Paired pull-request latency and recall by scope & Section~\ref{sec:pilot}. Recall undefined. \\
 3 & True and false positives removed by ablation & NR \\
 4 & History stability, inheritance, and resurfacing & NR \\
@@ -942,6 +942,34 @@ Juice Shop & 93 & 268.626 & 366.156 & 0 & 0 \\
 Immich & 24 & 384.937 & 543.055 & 0 & 0 \\
 WebGoat & 72 & 1{,}101.875 & 201.610 & 0 & 0 \\
 PetClinic & 0 & 1{,}087.093 & 277.406 & 0 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+Semgrep 1.173.0 was run on the same four pins.
+The command was \texttt{scan --config p/default --metrics=off --sarif}.
+The recorded rows set \texttt{PYTHONUTF8=1}.
+An earlier PetClinic invocation wrote no SARIF: the writer raised \texttt{UnicodeEncodeError} under the cp1252 console encoding.
+That invocation is not a row below.
+Every recorded SARIF has \texttt{executionSuccessful} true, and every recorded process exited 0.
+Table~\ref{tab:semgrep-confirmatory} gives the result counts.
+Those counts are not precision, recall, or \(F_1\).
+They are not pooled with the 26~November Semgrep rows.
+Each pin stayed clean.
+The Immich SARIF contains a private-key body and is not in the public archive.
+
+\begin{table}[htbp]
+\centering
+\caption{Semgrep 1.173.0 confirmatory alert counts on the four pins. Not precision or recall.}
+\label{tab:semgrep-confirmatory}
+\small
+\begin{tabular}{lrrr}
+\toprule
+Repository & Results & Wall (s) & Exit \\
+\midrule
+Juice Shop & 71 & 103.802 & 0 \\
+Immich & 42 & 328.855 & 0 \\
+WebGoat & 210 & 71.858 & 0 \\
+PetClinic & 16 & 20.134 & 0 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -1286,7 +1314,8 @@ The local archive index is \path{benchmarks/archive/README.md}.
 The public archive is \url{https://doi.org/10.5281/zenodo.24644980}.
 It holds a later source snapshot, corpus manifests, raw SARIF, logs, scripts, and protocol deviations.
 It does not hold reviewer labels.
-This commit of the archive holds the confirmatory binary, the confirmatory SARIF and logs, the empty review sheets, the fifteen Vul4J diff-tree file sets, the mall production-Java scan, the Juliet3 file-list scan, the CodeQL scan of that file list, and the CodeQL scans of the mall production Java files and the fifteen Vul4J file sets.
+This commit of the archive holds the confirmatory binary, the confirmatory SARIF and logs, the empty review sheets, the fifteen Vul4J diff-tree file sets, the mall production-Java scan, the Juliet3 file-list scan, the CodeQL scan of that file list, and the CodeQL scans of the mall production Java files and the fifteen Vul4J file sets, and the Semgrep scans of the four pins.
+The Immich Semgrep SARIF contains a private-key body and is not in the archive.
 It does not hold a completed label file.
 Zenodo version \texttt{v1.7.0-ablation}, \url{https://doi.org/10.5281/zenodo.24696667}, records the freeze and Gate C arms A--F.
 Zenodo version \texttt{v1.8.0-codeql-rerun}, \url{https://doi.org/10.5281/zenodo.24698383}, records the confirmatory CodeQL alert counts.

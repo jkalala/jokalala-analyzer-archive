@@ -1,0 +1,4 @@
+semgrep=C:\Users\joaqu\AppData\Local\Programs\Python\Python313\Scripts\semgrep.exe
+commit=500158f732419217507c7656904b8e6aa1bcc0d6
+cwd=C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\petclinic
+argv=scan --config p/default --metrics=off --sarif --output C:\Users\joaqu\jokalala\sprint-p2-wt\docs\papers\confirmatory\runs\2026-12-03\semgrep\petclinic\run.sarif .

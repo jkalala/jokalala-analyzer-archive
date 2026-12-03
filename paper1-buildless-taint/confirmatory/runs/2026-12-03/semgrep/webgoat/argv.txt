@@ -1,0 +1,6 @@
+semgrep=C:\Users\joaqu\AppData\Local\Programs\Python\Python313\Scripts\semgrep.exe
+commit=4e98f1cbbf896fdd06edcc9930515ebe0ade7c69
+cwd=C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\webgoat
+argv=scan --config p/default --metrics=off --sarif --output C:\Users\joaqu\jokalala\sprint-p2-wt\docs\papers\confirmatory\runs\2026-12-03\semgrep\webgoat\run.sarif .
+PYTHONUTF8=1
+PYTHONIOENCODING=utf-8

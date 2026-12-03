@@ -1,0 +1,42 @@
+               
+               
+┌─────────────┐
+│ Scan Status │
+└─────────────┘
+  Scanning 102 files tracked by git with 1074 Code rules:
+                                                                                
+  Language      Rules   Files          Origin      Rules                        
+ ─────────────────────────────        ───────────────────                       
+  <multilang>      61     102          Community    1074                        
+  java            118      30                                                   
+  html              1      12                                                   
+  yaml             35       8                                                   
+  bash              4       2                                                   
+  dockerfile        6       1                                                   
+  json              4       1                                                   
+                                                                                
+'charmap' codec can't encode character '\U0001f48e' in position 17223: character maps to <undefined>
+Traceback (most recent call last):
+  File "C:\Users\joaqu\AppData\Local\Programs\Python\Python313\Lib\site-packages\semgrep\commands\wrapper.py", line 49, in wrapper
+    func(*args, **kwargs)
+    ~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\joaqu\AppData\Local\Programs\Python\Python313\Lib\site-packages\semgrep\commands\scan.py", line 1193, in scan
+    output_handler.output(
+    ~~~~~~~~~~~~~~~~~~~~~^
+        filtered_matches_by_rule.kept,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<11 lines>...
+        all_subprojects=_all_subprojects,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\joaqu\AppData\Local\Programs\Python\Python313\Lib\site-packages\semgrep\output.py", line 500, in output
+    self._save_output(output_destination, output)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\joaqu\AppData\Local\Programs\Python\Python313\Lib\site-packages\semgrep\output.py", line 619, in _save_output
+    fout.write(output)
+    ~~~~~~~~~~^^^^^^^^
+  File "C:\Users\joaqu\AppData\Local\Programs\Python\Python313\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\U0001f48e' in position 17223: character maps to <undefined>

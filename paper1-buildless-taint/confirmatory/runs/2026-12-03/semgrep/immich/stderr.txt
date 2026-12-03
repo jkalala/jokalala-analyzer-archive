@@ -1,0 +1,45 @@
+               
+               
+┌─────────────┐
+│ Scan Status │
+└─────────────┘
+  Scanning 3006 files tracked by git with 1074 Code rules:
+                                                                                
+  Language      Rules   Files          Origin      Rules                        
+ ─────────────────────────────        ───────────────────                       
+  <multilang>      66    3006          Community    1074                        
+  ts              163    1025                                                   
+  json              5     176                                                   
+  yaml             38      58                                                   
+  python          243      39                                                   
+  kotlin           17      37                                                   
+  swift             2      30                                                   
+  bash              4      20                                                   
+  rust              4      20                                                   
+  js              153      19                                                   
+  terraform       101      16                                                   
+  dockerfile        6       4                                                   
+  c                 5       1                                                   
+  html              1       1                                                   
+                                                                                
+                
+                
+┌──────────────┐
+│ Scan Summary │
+└──────────────┘
+✅ Scan completed successfully.
+ • Findings: 42 (42 blocking)
+ • Rules run: 647
+ • Targets scanned: 3006
+ • Parsed lines: ~99.9%
+ • Scan skipped: 
+   ◦ Files larger than  files 1.0 MB: 24
+   ◦ Files matching .semgrepignore patterns: 416
+ • Scan was limited to files tracked by git
+ • For a detailed list of skipped files and lines, run semgrep with the --verbose flag
+Ran 647 rules on 3006 files: 42 findings.
+
+A new version of Semgrep is available. See https://semgrep.dev/docs/upgrading
+
+📢 Too many findings? Try Semgrep Pro for more powerful queries and less noise.
+   See https://sg.run/false-positives.

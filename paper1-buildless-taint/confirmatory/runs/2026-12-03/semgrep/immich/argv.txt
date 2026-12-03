@@ -1,0 +1,6 @@
+semgrep=C:\Users\joaqu\AppData\Local\Programs\Python\Python313\Scripts\semgrep.exe
+commit=eb97880e569b7f614261efa62e2512a0bac50d71
+cwd=C:\Users\joaqu\jokalala\sprint-p2-wt\benchmarks\engine-comparison\checkouts\immich
+argv=scan --config p/default --metrics=off --sarif --output C:\Users\joaqu\jokalala\sprint-p2-wt\docs\papers\confirmatory\runs\2026-12-03\semgrep\immich\run.sarif .
+PYTHONUTF8=1
+PYTHONIOENCODING=utf-8

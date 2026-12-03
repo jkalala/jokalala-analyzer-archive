@@ -1,0 +1,1 @@
+The Immich SARIF was not published because it contains a private-key body. The result count is in Paper 1.
