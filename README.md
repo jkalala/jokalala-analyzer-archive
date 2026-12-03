@@ -39,8 +39,9 @@ This repository is not a source for a Paper 1 or Paper 2 number. Those tables ca
 
 | Path | What is here |
 | --- | --- |
-| `paper1-buildless-taint/` | The Paper 1 source snapshot, the one release file still on disk, the corpora, the SARIF and logs, the CodeQL databases that fit under the file limit, the empty label templates, and the scripts. |
-| `paper2-fail-closed-postprocessor/` | The Paper 2 JSON records, the two scripts from commit `94a86879`, the two committed copies of `rag-grounding.test.ts`, the detect-to-fix test and log from commit `dfa4b7ee`, and the CLI gate snapshot from commit `1ff9617d`. The manuscript and PDF are in `docs/papers/`. |
-| `paper3-legacy-agreement/` | The Paper 3 corpus, frozen proposal logs, rebuild script, and manuscript. The blinding key is not included. The tables can be rebuilt from the JSON in that directory. |
+| `docs/papers/` | The three manuscripts. Paper 1 is `jokalala-paper1.pdf`. Paper 2 is `jokalala-paper2.pdf`. Paper 3 is `jokalala-paper3.pdf`. The directory README names the TeX source for each one. |
+| `paper1-buildless-taint/` | The Paper 1 source snapshot, the one release file still on disk, the corpora, the SARIF and logs, the CodeQL databases that fit under the file limit, the empty label templates, and the scripts. The Paper 1 manuscript is `docs/papers/jokalala-paper1.pdf`, not a file in this directory. |
+| `paper2-fail-closed-postprocessor/` | The Paper 2 JSON records, the two scripts from commit `94a86879`, the two committed copies of `rag-grounding.test.ts`, the detect-to-fix test and log from commit `dfa4b7ee`, and the CLI gate snapshot from commit `1ff9617d`. The Paper 2 manuscript is `docs/papers/jokalala-paper2.pdf`. |
+| `paper3-legacy-agreement/` | The Paper 3 corpus, frozen proposal logs, rebuild script, and manuscript. The blinding key is not included. The tables can be rebuilt from the JSON in that directory. `docs/papers/jokalala-paper3.pdf` is a copy of `manuscript/paper3.pdf`. |
 | `docs/REPRODUCTION.md` | Which commands exist, and which tables cannot be rebuilt. |
 | `common/` | No shared rule packs were copied. They are in the extension repository. |
