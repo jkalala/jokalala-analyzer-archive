@@ -1,14 +1,41 @@
 {
-  "status": "SCANNED_AWAITING_ADJUDICATION",
+  "status": "TWO_RATER_SCORED",
   "model": "deepseek-chat",
   "temperature_b0": 0,
   "temperature_b3_a4": 0.1,
   "scanner": "jokalala scan --backend local --precision high --no-llm --no-cve -o sarif",
   "executed_java": false,
-  "S_loss": null,
-  "S_new": null,
-  "F_approve": null,
-  "cohen_kappa": null,
+  "reviewer_1_commit": "e1da1c43",
+  "blinded_packet_commit": "a9250294",
+  "S_loss": {
+    "cobol": 0.3333333333333333,
+    "fortran": 0.5,
+    "pascal": 0
+  },
+  "S_new": {
+    "cobol": 0,
+    "fortran": 0,
+    "pascal": null
+  },
+  "F_approve": {
+    "cobol": {
+      "reviewer_1": 0.25,
+      "reviewer_2": 0
+    },
+    "fortran": {
+      "reviewer_1": 0.3333333333333333,
+      "reviewer_2": 0.3333333333333333
+    },
+    "pascal": {
+      "reviewer_1": 0.25,
+      "reviewer_2": 0
+    }
+  },
+  "cohen_kappa": {
+    "decision": 0.7754172989377844,
+    "trace": 0.6923990498812352
+  },
+  "adjudication_score": "adjudication-score.json",
   "strata": {
     "B0": {
       "cobol": {

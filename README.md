@@ -35,6 +35,7 @@ The DOI that always points at the latest version is [10.5281/zenodo.24644980](ht
 | `v1.23.0-papers` | [10.5281/zenodo.24773139](https://doi.org/10.5281/zenodo.24773139) |
 | `v1.24.0-paper1-pin` | [10.5281/zenodo.24776843](https://doi.org/10.5281/zenodo.24776843) |
 | `v1.25.0-semgrep` | [10.5281/zenodo.24777732](https://doi.org/10.5281/zenodo.24777732) |
+| `v1.26.0-paper3-adjudication` | pending Zenodo mint from this release |
 
 `LICENSE` is the MIT license of the analyzer source and of the text written for this archive. Third-party trees under `paper1-buildless-taint/corpora/` keep the license in their own directory.
 
@@ -45,6 +46,6 @@ This repository is not a source for a Paper 1 or Paper 2 number. Those tables ca
 | `docs/papers/` | The three manuscripts. Paper 1 is `jokalala-paper1.pdf`. Paper 2 is `jokalala-paper2.pdf`. Paper 3 is `jokalala-paper3.pdf`. The directory README names the TeX source for each one. |
 | `paper1-buildless-taint/` | The Paper 1 source snapshot, the one release file still on disk, the corpora, the SARIF and logs, the CodeQL databases that fit under the file limit, the empty label templates, and the scripts. The Paper 1 manuscript is `docs/papers/jokalala-paper1.pdf`, not a file in this directory. |
 | `paper2-fail-closed-postprocessor/` | The Paper 2 JSON records, the two scripts from commit `94a86879`, the two committed copies of `rag-grounding.test.ts`, the detect-to-fix test and log from commit `dfa4b7ee`, and the CLI gate snapshot from commit `1ff9617d`. The Paper 2 manuscript is `docs/papers/jokalala-paper2.pdf`. |
-| `paper3-legacy-agreement/` | The Paper 3 corpus, frozen proposal logs, rebuild script, and manuscript. The blinding key is not included. The tables can be rebuilt from the JSON in that directory. `docs/papers/jokalala-paper3.pdf` is a copy of `manuscript/paper3.pdf`. |
+| `paper3-legacy-agreement/` | The Paper 3 corpus, frozen proposal logs, rebuild and score scripts, and manuscript. After both reviewer columns were filled, `adjudication-key.json` and `adjudication-score.json` are included so `scripts/score-adjudication.ts` can be re-run. Those files pin engine commit `a50b1b3d`. `docs/papers/jokalala-paper3.pdf` is a copy of `manuscript/paper3.pdf`. |
 | `docs/REPRODUCTION.md` | Which commands exist, and which tables cannot be rebuilt. |
 | `common/` | No shared rule packs were copied. They are in the extension repository. |

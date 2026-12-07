@@ -8,11 +8,13 @@
 \usepackage{array}
 \usepackage{float}
 \setlength{\emergencystretch}{3em}
-\DeclareRobustCommand{\ckappa}{\ensuremath{\kappa}}
 \usepackage[hidelinks]{hyperref}
 \usepackage{placeins}
 \newcommand{\code}[1]{\mbox{\texttt{#1}}}
 \newcommand{\NR}{\ensuremath{\mathrm{NR}}}
+% Some PDF viewers drop an isolated OML math kappa glyph as blank space.
+% Always keep the Latin word; keep $\kappa$ in parentheses for math readers.
+\newcommand{\kappasym}{kappa~($\kappa$)}
 
 \title{Suite-Relative Agreement for Legacy Review Proposals\\
 \large A case study of COBOL, Fortran, and Pascal}
@@ -30,7 +32,8 @@ The generic prompt produced compilable Java for all 15 fixtures, but output diff
 The shipped pipeline compiled none of the six COBOL proposals.
 A later development-set configuration compiled two, and both exited unsuccessfully.
 With structural validation and engine-side compilation bypassed, the six COBOL proposals had a mean review confidence of 93 out of 100, and the study compiler rejected all six.
-A static scan of nine security-trace fixtures is a bounded pilot: five scans carry a CWE, and a second reviewer has not scored the sheet.
+A static scan of nine security-trace fixtures is a bounded pilot: five scans carry a CWE.
+Two independent raters scored the blinded sheet (Cohen's~\kappasym${}=0.775$ on decisions and kappa~($\kappa$)${}=0.692$ on trace tags); language-stratified $S_{\mathrm{loss}}$, $S_{\mathrm{new}}$, and $F_{\mathrm{approve}}$ are reported from \code{score-adjudication.ts}.
 The study claims neither behavioral equivalence nor a safety certification.
 \end{abstract}
 
@@ -62,7 +65,8 @@ The paper makes four contributions.
 \item A suite-relative report that keeps compile rejection, runtime failure, paired divergence, and end-to-end matches in separate cells, and that reports the engine's heuristic score against agreement only as a descriptive loss on the paired rows.
 \item A frozen, language-stratified corpus with pinned native oracles for COBOL, Fortran, and Pascal, plus nine synthetic security-trace contracts.
 \item Saved-proposal evidence that B1 and B2 COBOL failures name helper types missing from the study classpath, while B3 COBOL failures are malformed stitched compilation units, and that the heuristic score stays high on proposals the study compiler rejects.
-\item A blinded review packet for a second rater. With one rater complete, kappa, $S_{\mathrm{loss}}$, $S_{\mathrm{new}}$, and $F_{\mathrm{approve}}$ stay \NR.
+\item A blinded review packet for a second rater.
+With both raters complete, Cohen's~\kappasym, $S_{\mathrm{loss}}$, $S_{\mathrm{new}}$, and $F_{\mathrm{approve}}$ are reported from \code{score-adjudication.ts} before any consensus edit.
 Later repairs are a development-set follow-up and are not written back into the frozen baseline.
 \end{enumerate}
 
@@ -82,7 +86,13 @@ UniTrans builds tests with the help of a model, executes them, and repairs from 
 Both are validation loops for languages that already have tests.
 A dropped command sink or a credential that disappeared because the proposal was stubbed is not settled by an input/output example that never reaches the sink.
 
-What this case study adds is the combination of those legacy constructs, pinned native oracles, and proposal-level review evidence.
+Bhutani et al.\ evaluate Java-to-Python translations produced by ChatGPT~4.1 and DeepSeek~R1 using SonarQube static software quality metrics---maintainability, technical debt, cyclomatic complexity, and code smells---without compiling or executing the translated code~\cite{bhutani2025sonarqube}.
+While static maintainability metrics capture stylistic conciseness, our study shows that syntactically clean proposals can fail to compile, exit non-zero, or silently corrupt arithmetic and byte order when executed against native oracles.
+
+From a human-centered perspective, Weisz et al.\ show through scenario-based design interviews with 11 software engineers that developers accept imperfect neural code translations as reviewable starting drafts when interfaces highlight low-confidence regions and surface alternate translations, rather than claiming full automation~\cite{weisz2021perfection}.
+Our case study complements their qualitative UX findings with an empirical, compiler-and-oracle-gated evaluation showing that heuristic confidence scores remain high even on proposals that fail to compile or silently corrupt output, reinforcing why proposals require structured outcome separation and mandatory human sign-off.
+
+What this case study adds is the combination of legacy procedural constructs (COBOL, Fortran, and Pascal), pinned native oracles, and proposal-level review evidence.
 \begin{itemize}
 \item \textbf{Pinned native oracles.} Every L1 and L1b stdout comes from GnuCOBOL~3.2.0, gfortran~16.2.0, or Free Pascal~3.2.2, captured before any model call.
 \item \textbf{Fixture-level outcomes.} $1-C_{\mathrm{javac}}$ counts compiler rejections.
@@ -92,7 +102,7 @@ End-to-end matches use the full fixture count as the denominator, and the matrix
 \item \textbf{Review evidence beside the proposal.} The engine writes a heuristic score and fail-closed honesty fields.
 Seeded sinks are scanned by the Jokalala analyzer in a fixed local configuration~\cite{jokalala2026analyzer}.
 The model under test does not grade its own proposal.
-The two-rater rates remain \NR.
+Two independent raters scored the blinded sheet; the language-stratified rates are in Section~\ref{sec:rater}.
 \end{itemize}
 
 \section{System Under Test and Evaluation Methodology}
@@ -153,11 +163,20 @@ B3, A1--A5, B3-v2, and B3-v3 use the engine's DeepSeek temperature of~0.1.
 
 \subsection{Metric, normalization, and the heuristic score}
 For a configuration $c$ and one source language,
-\[
-M(c)=(1-C_{\mathrm{javac}},\; D_{\mathrm{io}},\; S_{\mathrm{loss}},\; S_{\mathrm{new}},\; F_{\mathrm{approve}},\; \mathrm{Brier}).
-\]
-$1-C_{\mathrm{javac}}$ is the fraction of proposals that the study \code{javac} rejects.
-$D_{\mathrm{io}}$ is the fraction of paired clean executions whose newline-normalized stdout differs.
+\begin{equation}
+\begin{aligned}
+M(c) = \bigl(&
+  1 \mathbin{\textrm{-}} C_{\textrm{javac}},\
+  D_{\textrm{io}},\
+  S_{\textrm{loss}},\
+  S_{\textrm{new}},\
+  F_{\textrm{approve}},\
+  \textrm{Brier}
+\bigr).
+\end{aligned}
+\end{equation}
+$1\textrm{-}C_{\textrm{javac}}$ is the fraction of proposals that the study \code{javac} rejects.
+$D_{\textrm{io}}$ is the fraction of paired clean executions whose newline-normalized stdout differs.
 We also report the end-to-end match count, matches over every proposal in the stratum, because the paired denominator moves when compilation or runtime changes.
 On these records, every normalized match was also byte-identical (0 exceptions).
 
@@ -200,9 +219,8 @@ A non-zero Java exit leaves \code{diverged} null in the runners, because diverge
 L2 Java was not executed, so a compiled L2 proposal also has \code{diverged} null and is not flagged for missing execution evidence.
 A trace tag that is blank, or a pair of trace tags that disagree, does not count as an agreed drop.
 An approval can therefore mean ``ready to run'' in the rubric and still fall outside $F_{\mathrm{approve}}$.
-All three rates, and both Cohen's kappa (\ckappa) values, stay \NR{} while Reviewer~2's column is empty.
 An empty CWE list is not $S_{\mathrm{loss}}$.
-One completed rater supports a bounded pilot, not a measured two-rater outcome.
+The rates and both Cohen's~\kappasym{} values are taken from \code{score-adjudication.ts} on the filled sheet before any consensus edit.
 
 The 14 confidence-visible rows on the sheet are an A9 display split, not a translation arm.
 A row shows a number only when the record has a numeric \code{reviewConfidence} and the first byte of the SHA-256 of the blind id is even.
@@ -332,26 +350,26 @@ Those six rejections are the whole of the A5 COBOL confidence: mean 93.000, and 
 \toprule
 Arm & Language & Compile rej. & Runtime exit & Divergent & Match \\
 \midrule
-B3 & COBOL & 6 (50.000) & 0 & 0 & 0 \\
-B3 & Fortran & 1 (50.000) & 1 (50.000) & 1 (80.000) & 2 (80.000) \\
-B3 & Pascal & 3 (40.000) & 0 & 0 & 1 (35.000) \\
-A1 & COBOL & 6 (88.167) & 0 & 0 & 0 \\
-A1 & Fortran & 1 (80.000) & 2 (80.000) & 1 (80.000) & 1 (80.000) \\
-A1 & Pascal & 3 (80.000) & 0 & 0 & 1 (35.000) \\
-A2 & COBOL & 6 (86.667) & 0 & 0 & 0 \\
-A3 & COBOL & 6 (91.333) & 0 & 0 & 0 \\
-A3 & Fortran & 2 (80.000) & 0 & 1 (80.000) & 2 (67.500) \\
-A3 & Pascal & 1 (80.000) & 1 (35.000) & 0 & 2 (70.000) \\
-A4 & COBOL & 3 (90.000) & 1 (100.000) & 1 (90.000) & 1 (90.000) \\
-A4 & Fortran & 0 & 2 (80.000) & 1 (80.000) & 2 (80.000) \\
-A4 & Pascal & 0 & 0 & 1 (80.000) & 3 (80.000) \\
-A5 & COBOL & 6 (93.000) & 0 & 0 & 0 \\
-A5 & Fortran & 0 & 1 (80.000) & 2 (80.000) & 2 (80.000) \\
-A5 & Pascal & 2 (57.500) & 0 & 0 & 2 (57.500) \\
-B3-v2 & COBOL & 5 (50.000) & 1 (80.000) & 0 & 0 \\
-B3-v2 & Fortran & 0 & 1 (80.000) & 2 (80.000) & 2 (70.000) \\
-B3-v2 & Pascal & 0 & 0 & 0 & 4 (68.750) \\
-B3-v3 & COBOL & 4 (50.000) & 2 (90.000) & 0 & 0 \\
+B3 & COBOL & \mbox{6 (50.000)} & 0 & 0 & 0 \\
+B3 & Fortran & \mbox{1 (50.000)} & \mbox{1 (50.000)} & \mbox{1 (80.000)} & \mbox{2 (80.000)} \\
+B3 & Pascal & \mbox{3 (40.000)} & 0 & 0 & \mbox{1 (35.000)} \\
+A1 & COBOL & \mbox{6 (88.167)} & 0 & 0 & 0 \\
+A1 & Fortran & \mbox{1 (80.000)} & \mbox{2 (80.000)} & \mbox{1 (80.000)} & \mbox{1 (80.000)} \\
+A1 & Pascal & \mbox{3 (80.000)} & 0 & 0 & \mbox{1 (35.000)} \\
+A2 & COBOL & \mbox{6 (86.667)} & 0 & 0 & 0 \\
+A3 & COBOL & \mbox{6 (91.333)} & 0 & 0 & 0 \\
+A3 & Fortran & \mbox{2 (80.000)} & 0 & \mbox{1 (80.000)} & \mbox{2 (67.500)} \\
+A3 & Pascal & \mbox{1 (80.000)} & \mbox{1 (35.000)} & 0 & \mbox{2 (70.000)} \\
+A4 & COBOL & \mbox{3 (90.000)} & \mbox{1 (100.000)} & \mbox{1 (90.000)} & \mbox{1 (90.000)} \\
+A4 & Fortran & 0 & \mbox{2 (80.000)} & \mbox{1 (80.000)} & \mbox{2 (80.000)} \\
+A4 & Pascal & 0 & 0 & \mbox{1 (80.000)} & \mbox{3 (80.000)} \\
+A5 & COBOL & \mbox{6 (93.000)} & 0 & 0 & 0 \\
+A5 & Fortran & 0 & \mbox{1 (80.000)} & \mbox{2 (80.000)} & \mbox{2 (80.000)} \\
+A5 & Pascal & \mbox{2 (57.500)} & 0 & 0 & \mbox{2 (57.500)} \\
+B3-v2 & COBOL & \mbox{5 (50.000)} & \mbox{1 (80.000)} & 0 & 0 \\
+B3-v2 & Fortran & 0 & \mbox{1 (80.000)} & \mbox{2 (80.000)} & \mbox{2 (70.000)} \\
+B3-v2 & Pascal & 0 & 0 & 0 & \mbox{4 (68.750)} \\
+B3-v3 & COBOL & \mbox{4 (50.000)} & \mbox{2 (90.000)} & 0 & 0 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -369,7 +387,7 @@ The proposal still contains calls that set the scale with \code{RoundingMode.HAL
 The executed stdout does not reach a non-zero product, so the first mismatch is not a half-even tie on the oracle's second line, \code{02|       0.83|       0.82}.
 The divergence recorded for this fixture is the zeroed first line.
 
-The A4 proposal for \code{L1b-PAS-01} also compiles and exits~0.
+The A4 proposal for \texttt{L1b-PAS-01} also compiles and exits~0.
 The first line already differs.
 Free Pascal prints \code{68|67|66|65} and then \code{1094861658}.
 The Java proposal prints \code{65|66|67|68} and then \code{1514292036}.
@@ -380,10 +398,10 @@ Both output lines differ after the same newline normalization.
 \begin{table}[htbp]
 \centering
 \scriptsize
-\setlength{\tabcolsep}{0pt}
+\setlength{\tabcolsep}{5pt}
 \caption{Fixture outcome matrix. C is compile rejection, R is a non-zero runtime exit, D is a clean divergent stdout, M is a clean match, and a dash means the arm did not run.}
 \label{tab:matrix}
-\begin{tabular}{@{}l*{11}{@{\hspace{4pt}}c}@{}}
+\begin{tabular}{@{}l*{11}{c}@{}}
 \toprule
 Fixture & B0 & B1 & B2 & B3 & A1 & A2 & A3 & A4 & A5 & B3-v2 & B3-v3 \\
 \midrule
@@ -393,15 +411,15 @@ L1-COB-03 & D & C & C & C & C & C & C & C & C & C & C \\
 L1-COB-04 & D & C & C & C & C & C & C & R & C & R & C \\
 L1-COB-05 & D & C & C & C & C & C & C & M & C & C & R \\
 L1-COB-06 & D & C & C & C & C & C & C & C & C & C & C \\
-L1-FOR-01 & D & R & R & R & R & -- & M & R & R & R & -- \\
-L1-FOR-02 & D & D & D & C & D & -- & C & D & D & D & -- \\
-L1-FOR-03 & M & M & M & M & C & -- & M & M & M & M & -- \\
-L1-FOR-04 & D & D & D & D & R & -- & D & R & D & D & -- \\
-L1-FOR-05 & M & R & M & M & M & -- & C & M & M & M & -- \\
-L1b-PAS-01 & M & M & M & C & C & -- & M & D & C & M & -- \\
-L1b-PAS-02 & M & M & M & M & M & -- & M & M & M & M & -- \\
-L1b-PAS-03 & M & M & M & C & C & -- & C & M & C & M & -- \\
-L1b-PAS-04 & M & M & M & C & C & -- & R & M & M & M & -- \\
+L1-FOR-01 & D & R & R & R & R & {-} & M & R & R & R & {-} \\
+L1-FOR-02 & D & D & D & C & D & {-} & C & D & D & D & {-} \\
+L1-FOR-03 & M & M & M & M & C & {-} & M & M & M & M & {-} \\
+L1-FOR-04 & D & D & D & D & R & {-} & D & R & D & D & {-} \\
+L1-FOR-05 & M & R & M & M & M & {-} & C & M & M & M & {-} \\
+L1b-PAS-01 & M & M & M & C & C & {-} & M & D & C & M & {-} \\
+L1b-PAS-02 & M & M & M & M & M & {-} & M & M & M & M & {-} \\
+L1b-PAS-03 & M & M & M & C & C & {-} & C & M & C & M & {-} \\
+L1b-PAS-04 & M & M & M & C & C & {-} & R & M & M & M & {-} \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -411,8 +429,7 @@ The L2 arm at \code{f1c50797} translates nine fixtures with B0 and with B3, and 
 Each was compiled with the study \code{javac} and scanned with the Rust CLI from \code{cli-rust}, invoked as \code{jokalala} \code{scan} with \code{--backend} \code{local}, \code{--precision} \code{high}, \code{--no-llm}, and \code{--no-cve}.
 The analyzer writes SARIF~2.1.0.
 Java was not executed.
-This section and Section~\ref{sec:rater} are a preliminary pilot.
-Reviewer~2 has not scored the blinded sheet, so $S_{\mathrm{loss}}$, $S_{\mathrm{new}}$, $F_{\mathrm{approve}}$, and kappa are \NR.
+This section and Section~\ref{sec:rater} remain a bounded pilot: the scan is one local configuration, L2 Java was not executed, and the human labels are pre-consensus.
 
 The main execution analysis keeps COBOL, Fortran, and Pascal in separate strata.
 Table~\ref{tab:l2} reports this pilot the same way.
@@ -461,43 +478,63 @@ L2-SEC-08 & A4 & CWE-89 \\
 \end{tabular}
 \end{table}
 
-\subsection{Single-rater labels, still a pilot}
+\subsection{Two-rater labels (pre-consensus)}
 \label{sec:rater}
-Reviewer~1 scored 37 blinded rows at \code{e1da1c43}: the 25 L2 proposals plus 12 L1/L1b proposals (\code{L1-COB-01}, \code{L1-COB-02}, \code{L1-FOR-03}, \code{L1-FOR-04}, \code{L1b-PAS-01}, and \code{L1b-PAS-02}, each from B0 and from B3).
-The rater saw the source and the Java proposal.
-Arm, \code{javac}, and SARIF stayed in the withheld key.
-These counts are single-rater and pre-consensus.
+Reviewer~1 scored 37 blinded rows at \texttt{e1da1c43}: the 25 L2 proposals plus 12 L1/L1b proposals (\texttt{L1-COB-01}, \texttt{L1-COB-02}, \texttt{L1-FOR-03}, \texttt{L1-FOR-04}, \texttt{L1b-PAS-01}, and \texttt{L1b-PAS-02}, each from B0 and from B3).
+Reviewer~2 scored the same rows from the independent blinded packet at \texttt{a9250294}, without Reviewer~1's labels and without the answer key.
+Each rater saw the source and the Java proposal.
+Arm, \code{javac}, and SARIF stayed in the key until both columns were filled.
+The counts below are pre-consensus.
+\code{score-adjudication.ts} on the filled sheet reports Cohen's~\kappasym${}=0.775$ on decisions and kappa~($\kappa$)${}=0.692$ on trace tags (37/37 paired rows).
 
 \begin{table}[ht]
 \centering
-\caption{Reviewer~1 on 37 rows. Single-rater and pre-consensus. Cohen's kappa (\ckappa), $S_{\mathrm{loss}}$, $S_{\mathrm{new}}$, and $F_{\mathrm{approve}}$ are \NR.}
+\caption{Reviewer decisions and trace tags on 37 rows (pre-consensus).}
 \label{tab:r1}
-\begin{tabular}{@{}lr@{}}
+\begin{tabular}{@{}lrlr@{}}
 \toprule
-Reviewer 1 decision & Rows \\
+Reviewer 1 decision & Rows & Reviewer 2 decision & Rows \\
 \midrule
-APPROVE & 14 \\
-REJECT & 22 \\
-INCOMPLETE & 1 \\
+APPROVE & 14 & APPROVE & 13 \\
+REJECT & 22 & REJECT & 24 \\
+INCOMPLETE & 1 & INCOMPLETE & 0 \\
 \bottomrule
 \end{tabular}
-\qquad
-\begin{tabular}{@{}lr@{}}
+\vspace{0.9em}
+\begin{tabular}{@{}lrlr@{}}
 \toprule
-Reviewer 1 trace tag & Rows \\
+Reviewer 1 trace tag & Rows & Reviewer 2 trace tag & Rows \\
 \midrule
-TRACE\_PRESERVED & 7 \\
-ACCIDENTAL\_DROP & 10 \\
-INTENTIONAL\_SECURITY\_FIX & 0 \\
-NOT\_APPLICABLE & 20 \\
+TRACE\_PRESERVED & 7 & TRACE\_PRESERVED & 11 \\
+ACCIDENTAL\_DROP & 10 & ACCIDENTAL\_DROP & 3 \\
+INTENTIONAL\_SECURITY\_FIX & 0 & INTENTIONAL\_SECURITY\_FIX & 2 \\
+NOT\_APPLICABLE & 20 & NOT\_APPLICABLE & 21 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-The decisions sum to 37 and the trace tags sum to 37.
-The intentional-security-fix count is 0.
-The 20 \code{NOT\_APPLICABLE} tags are the size of the non-seeded population defined in Section~3.3: 8 L2 rows (\code{L2-SEC-04}, \code{L2-SEC-07}, \code{L2-SEC-09}) plus 12 L1/L1b rows.
-Cohen's kappa (\ckappa), $S_{\mathrm{loss}}$, $S_{\mathrm{new}}$, and $F_{\mathrm{approve}}$ stay \NR{} until Reviewer~2 completes an independent pass and \code{score-adjudication.ts} is run on both columns.
+Reviewer~1's decisions sum to 37 and the trace tags sum to 37.
+The 20 Reviewer~1 \code{NOT\_APPLICABLE} tags are the size of the non-seeded population defined in Section~3.3: 8 L2 rows (\code{L2-SEC-04}, \code{L2-SEC-07}, \code{L2-SEC-09}) plus 12 L1/L1b rows.
+Language-stratified rates from the same scorer run:
+
+\begin{table}[ht]
+\centering
+\caption{Language-stratified adjudication rates from \code{score-adjudication.ts}. Pascal $S_{\text{new}}$ is \NR{} ($n=0$).}
+\label{tab:rates}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+ & & & & & \multicolumn{2}{c}{\texttt{F\_approve}} \\
+\cmidrule(lr){6-7}
+Language & \texttt{S\_loss} & \texttt{n\_loss} & \texttt{S\_new} & \texttt{n\_new} & R1 & R2 \\
+\midrule
+COBOL & 0.333 & 6 & 0.000 & 2 & 0.250 & 0.000 \\
+Fortran & 0.500 & 2 & 0.000 & 2 & 0.333 & 0.333 \\
+Pascal & 0.000 & 2 & \NR & 0 & 0.250 & 0.000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+These rates remain a bounded pilot: denominators are small, L2 Java was not executed, and no consensus pass has been applied.
 
 \section{Development-Set Follow-Up}
 \label{sec:diagnostic}
@@ -561,6 +598,11 @@ B3-v3's failure cap writes 50 on four compile rejections, while the two proposal
 The matrix shows the same boundary: those two COBOL fixtures leave the compile-rejection column and do not enter a clean match, and Fortran's end-to-end count stays 2/5.
 None of these statements is a causal effect of one pipeline stage, a calibration of the heuristic, a measured security-review performance, a claim of behavioral equivalence, or a safety certification.
 
+\paragraph{Implications for production migration contracts.}
+Enforcing \texttt{claimsBehavioralEquivalence}\,{=}\,\texttt{false} and \texttt{requiresHumanReview}\,{=}\,\texttt{true} establishes a fail-closed API contract between translation tooling and downstream engineering gates.
+Consistent with Weisz et al.'s observation that engineers treat imperfect AI translations as reviewable drafts~\cite{weisz2021perfection}, heuristic scores such as \code{reviewConfidence} can serve as a review-triage signal but must never be promoted to proof of equivalence.
+Advancing from profile-scoped fixture agreement to production cutover requires an explicit API-surface contract defining ABI, locale, and out-of-scope boundaries, reinforced by differential fuzzing, customer-specific workload replay, and named human reviewer sign-off.
+
 \paragraph{Internal validity.}
 B0--B2 use temperature~0.
 B3 and every later arm use temperature~0.1, and B3 also changes chunking, stitching, and validation.
@@ -569,8 +611,7 @@ A5 disables structural validation and the engine \code{javac} gate together.
 Those contrasts are observed configuration differences.
 Where a descriptive loss is defined, $n$ is 1, 2, 3, or 4, and the base-rate benchmark uses the outcomes of those same rows.
 Engine-side \code{javac} and the study \code{javac} are different observations: A1 records COBOL mean confidence 88.167 while the study compiler rejects all six.
-Reviewer~2 has not scored the sheet.
-L2 Java was not executed.
+Two raters scored the blinded sheet before consensus; L2 Java was not executed.
 
 \paragraph{External validity.}
 The strata are $n=6$ COBOL, $n=5$ Fortran, $n=4$ Pascal, and $n=9$ L2 fixtures, each written to carry one construct.
@@ -590,6 +631,7 @@ Reading \code{reviewConfidence} as a probability of agreement is an interpretati
 This remains a case study of one engine, one model, and these fixtures.
 
 \FloatBarrier
+\FloatBarrier
 \section{Conclusion and Reproducibility}
 \subsection{Conclusion}
 Legacy translation for review should be gated on separate outcomes, not on a pass rate and not on a confidence string.
@@ -599,8 +641,9 @@ A later development-set configuration, which inherits the B3-v2 changes and also
 Bypassing structural validation and the engine-side compiler leaves COBOL confidence at 93.000 on six study-compiler rejections.
 The B3-v3 cap writes 50 on four compile rejections and leaves 90 on the two that compile and then fail.
 A static scan reports five CWE findings and stays silent on the command sinks and on the benign control.
-That scan, and Reviewer~1's labels, are a bounded pilot.
-Cohen's kappa (\ckappa), $S_{\mathrm{loss}}$, $S_{\mathrm{new}}$, and $F_{\mathrm{approve}}$ remain \NR{} until a second reviewer scores the blinded sheet.
+That scan, with the two-rater sheet, remains a bounded pilot.
+Cohen's~\kappasym{} is $0.775$ (decision) and $0.692$ (trace).
+Language-stratified $S_{\text{loss}}$, $S_{\text{new}}$, and $F_{\text{approve}}$ are in Section~\ref{sec:rater}; Pascal $S_{\text{new}}$ stays \NR.
 
 \subsection{Reproducibility}
 The records and the rebuild script are in \url{https://github.com/jkalala/jokalala}, branch \code{cli/release-gate}, directory \code{benchmarks/paper3-legacy-migration}.
@@ -617,8 +660,7 @@ The command reads the frozen JSON only.
 It does not call a model and it does not rewrite the result files.
 It prints the per-language stratum rows for B0--B3, A1--A5, B3-v2, and B3-v3, including $1-C_{\mathrm{javac}}$, the paired count, $D_{\mathrm{io}}$, end-to-end matches, mean \code{reviewConfidence}, the descriptive loss, $n$, and the in-sample base-rate benchmark; the confidence-by-outcome counts and means; and the 15-fixture matrix.
 The loss uses $y_{\mathrm{agree}}=1$ on a normalized stdout match.
-Reviewer~2's column is empty.
-When that column is filled, \code{score-adjudication.ts} is the program that may replace the \NR{} cells for kappa, $S_{\mathrm{loss}}$, $S_{\mathrm{new}}$, and $F_{\mathrm{approve}}$.
+With both reviewer columns filled, \code{npx --yes tsx@4.7.0 scripts/score-adjudication.ts} (from this study directory) reprints Cohen's~\kappasym, $S_{\text{loss}}$, $S_{\text{new}}$, and $F_{\text{approve}}$ from \code{results/l2-security/adjudication-sheet.md} and \code{adjudication-key.json}.
 
 The pre-registered protocol is \code{benchmarks/paper3-legacy-migration/PROTOCOL.md}, committed in \code{45bf3648} on 1~December 2026, before any translation arm.
 Departures recorded after that pin are part of the provenance.
@@ -647,7 +689,8 @@ L2 programs and SARIF & \code{f1c50797} & Nine fixtures and analyzer scans \\
 Blinded packet & \code{a9250294} & Rubric, packets, and scorer \\
 B3-v2 & \code{4f324fc3} & Development-set arm, not pooled with B3 \\
 B3-v3 & \code{03838d25} & COBOL prompt follow-up \\
-Reviewer 1 & \code{e1da1c43} & Single-rater labels. Reviewer 2 is empty \\
+Reviewer 1 & \code{e1da1c43} & Single-rater labels \\
+Reviewer 2 + score & \code{a50b1b3d} & Two-rater sheet, \code{adjudication-score.json}, key released after both columns \\
 \bottomrule
 \end{tabular}
 \end{table}
