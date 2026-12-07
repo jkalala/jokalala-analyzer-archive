@@ -50,7 +50,7 @@ The scripts read the JSON / sheet only. They do not call a model.
 
 ## Archive
 
-This study is deposited with the analyzer archive. The version that pins engine commit `a50b1b3d` (two-rater sheet, score JSON, released key, and this PDF) is https://doi.org/10.5281/zenodo.24928103 (`v1.26.0-paper3-adjudication`). The concept DOI https://doi.org/10.5281/zenodo.24644980 points at the latest version. The earlier rebuild-command deposit remains https://doi.org/10.5281/zenodo.24733300 (`v1.19.0-paper3-rebuild`).
+This study is deposited with the analyzer archive. The two-column manuscript (author Joaquim K. Kalala) that pins engine commit `a50b1b3d` is archived as `v1.27.0-paper3-twocolumn` (DOI filled when Zenodo mints the release). The prior two-rater deposit is https://doi.org/10.5281/zenodo.24928103 (`v1.26.0-paper3-adjudication`). The concept DOI https://doi.org/10.5281/zenodo.24644980 points at the latest version.
 
 ## License
 

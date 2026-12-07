@@ -1,7 +1,6 @@
-\documentclass[11pt]{article}
-\usepackage[margin=1in]{geometry}
+\documentclass[11pt,twocolumn]{article}
+\usepackage[letterpaper,margin=0.75in,columnsep=0.25in]{geometry}
 \usepackage[T1]{fontenc}
-\usepackage[utf8]{inputenc}
 \usepackage{lmodern}
 \usepackage{booktabs}
 \usepackage{amsmath}
@@ -17,8 +16,8 @@
 \newcommand{\kappasym}{kappa~($\kappa$)}
 
 \title{Suite-Relative Agreement for Legacy Review Proposals\\
-\large A case study of COBOL, Fortran, and Pascal}
-\author{Jokalala}
+\large A Case Study of COBOL, Fortran, and Pascal}
+\author{Joaquim K. Kalala\\Methodist University of Angola}
 \date{1 December 2026}
 
 \begin{document}
@@ -142,7 +141,7 @@ VB6 has no pinned compiler oracle and no checked-in fixtures, so it is excluded 
 \centering
 \caption{Corpus and pinned oracles.}
 \label{tab:corpus}
-\begin{tabular}{@{}lrlp{5.2cm}@{}}
+\begin{tabular}{@{}lrlp{2.6cm}@{}}
 \toprule
 Suite & $n$ & Oracle & Flags \\
 \midrule
@@ -253,7 +252,7 @@ B3-v2 and B3-v3 are later development-set arms and are reported in Section~\ref{
 Table~\ref{tab:b0b3} is the frozen B0--B3 run at \code{95e8cd31}.
 $M_{\mathrm{e2e}}$ is the end-to-end match count.
 
-\begin{table}[ht]
+\begin{table*}[t]
 \centering
 \scriptsize
 \setlength{\tabcolsep}{3pt}
@@ -277,7 +276,7 @@ B3 & Fortran & 5/5 & 0.200 & 3 & 0.333 & 2/5 & 68.000 & 0.240 & 3 & 0.222 \\
 B3 & Pascal & 4/4 & 0.750 & 1 & 0.000 & 1/4 & 38.750 & 0.423 & 1 & 0.000 \\
 \bottomrule
 \end{tabular}
-\end{table}
+\end{table*}
 
 B0 compiled all 15 proposals.
 Paired divergence is 5/6 for COBOL ($D_{\mathrm{io}}=0.833$) and 3/5 for Fortran ($D_{\mathrm{io}}=0.600$).
@@ -304,7 +303,7 @@ Table~\ref{tab:conf} places every numeric confidence into an outcome bucket, inc
 Table~\ref{tab:matrix} is the fixture matrix.
 Codes are C for compile rejection, R for a non-zero runtime exit, D for a clean divergent stdout, M for a clean match, and a dash when that arm did not translate the fixture.
 
-\begin{table}[ht]
+\begin{table*}[t]
 \centering
 \scriptsize
 \setlength{\tabcolsep}{3pt}
@@ -331,7 +330,7 @@ A5 & Fortran & 5/5 & 0.000 & 4 & 0.500 & 2/5 & 80.000 & 0.340 & 4 & 0.250 \\
 A5 & Pascal & 4/4 & 0.500 & 2 & 0.000 & 2/4 & 57.500 & 0.231 & 2 & 0.000 \\
 \bottomrule
 \end{tabular}
-\end{table}
+\end{table*}
 
 Stripping context (A1) leaves COBOL at 0/6 compiled, with mean confidence 88.167 on those six rejections.
 The 120-line window (A2), COBOL only, also leaves COBOL at 0/6, with mean confidence 86.667.
@@ -340,7 +339,7 @@ A4, which changes both the stitch injection and the numeric-type instructions, c
 A5 leaves the study compiler rejecting all 6 COBOL proposals.
 Those six rejections are the whole of the A5 COBOL confidence: mean 93.000, and Brier \NR{} because nothing reached a paired execution.
 
-\begin{table}[ht]
+\begin{table*}[t]
 \centering
 \scriptsize
 \setlength{\tabcolsep}{3.5pt}
@@ -372,7 +371,7 @@ B3-v2 & Pascal & 0 & 0 & 0 & \mbox{4 (68.750)} \\
 B3-v3 & COBOL & \mbox{4 (50.000)} & \mbox{2 (90.000)} & 0 & 0 \\
 \bottomrule
 \end{tabular}
-\end{table}
+\end{table*}
 
 Table~\ref{tab:conf} is the direct reading of the heuristic.
 The A5 COBOL cell is six proposals, none compiled, mean 93.000, which the paired loss cannot show because its denominator is empty.
@@ -395,7 +394,7 @@ The proposal stores the integer big-endian, writing the high byte into \code{byt
 The pinned oracle is little-endian.
 Both output lines differ after the same newline normalization.
 
-\begin{table}[htbp]
+\begin{table*}[t]
 \centering
 \scriptsize
 \setlength{\tabcolsep}{5pt}
@@ -422,7 +421,7 @@ L1b-PAS-03 & M & M & M & C & C & {-} & C & M & C & M & {-} \\
 L1b-PAS-04 & M & M & M & C & C & {-} & R & M & M & M & {-} \\
 \bottomrule
 \end{tabular}
-\end{table}
+\end{table*}
 
 \subsection{Security traces (RQ3), a pilot}
 The L2 arm at \code{f1c50797} translates nine fixtures with B0 and with B3, and it adds A4 for the six COBOL fixtures and the one Pascal fixture: 25 proposals.
@@ -487,8 +486,10 @@ Arm, \code{javac}, and SARIF stayed in the key until both columns were filled.
 The counts below are pre-consensus.
 \code{score-adjudication.ts} on the filled sheet reports Cohen's~\kappasym${}=0.775$ on decisions and kappa~($\kappa$)${}=0.692$ on trace tags (37/37 paired rows).
 
-\begin{table}[ht]
+\begin{table*}[t]
 \centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
 \caption{Reviewer decisions and trace tags on 37 rows (pre-consensus).}
 \label{tab:r1}
 \begin{tabular}{@{}lrlr@{}}
@@ -500,7 +501,7 @@ REJECT & 22 & REJECT & 24 \\
 INCOMPLETE & 1 & INCOMPLETE & 0 \\
 \bottomrule
 \end{tabular}
-\vspace{0.9em}
+\hspace{1.5em}
 \begin{tabular}{@{}lrlr@{}}
 \toprule
 Reviewer 1 trace tag & Rows & Reviewer 2 trace tag & Rows \\
@@ -511,14 +512,15 @@ INTENTIONAL\_SECURITY\_FIX & 0 & INTENTIONAL\_SECURITY\_FIX & 2 \\
 NOT\_APPLICABLE & 20 & NOT\_APPLICABLE & 21 \\
 \bottomrule
 \end{tabular}
-\end{table}
+\end{table*}
 
 Reviewer~1's decisions sum to 37 and the trace tags sum to 37.
 The 20 Reviewer~1 \code{NOT\_APPLICABLE} tags are the size of the non-seeded population defined in Section~3.3: 8 L2 rows (\code{L2-SEC-04}, \code{L2-SEC-07}, \code{L2-SEC-09}) plus 12 L1/L1b rows.
 Language-stratified rates from the same scorer run:
 
-\begin{table}[ht]
+\begin{table*}[t]
 \centering
+\small
 \caption{Language-stratified adjudication rates from \code{score-adjudication.ts}. Pascal $S_{\text{new}}$ is \NR{} ($n=0$).}
 \label{tab:rates}
 \begin{tabular}{@{}lrrrrrr@{}}
@@ -532,7 +534,7 @@ Fortran & 0.500 & 2 & 0.000 & 2 & 0.333 & 0.333 \\
 Pascal & 0.000 & 2 & \NR & 0 & 0.250 & 0.000 \\
 \bottomrule
 \end{tabular}
-\end{table}
+\end{table*}
 
 These rates remain a bounded pilot: denominators are small, L2 Java was not executed, and no consensus pass has been applied.
 
@@ -546,7 +548,7 @@ B3-v3 also stops the COBOL prompt and the COBOL context builder from naming \cod
 B3-v3 was run on the six L1 COBOL programs only.
 Temperature is 0.1.
 
-\begin{table}[H]
+\begin{table*}[t]
 \centering
 \scriptsize
 \setlength{\tabcolsep}{3pt}
@@ -567,7 +569,7 @@ B3-v2 & Pascal & 4/4 & 0.000 & 4 & 0.000 & 4/4 & 68.750 & 0.136 & 4 & 0.000 \\
 B3-v3 & Pascal & n/a & \NR & \NR & \NR & \NR & \NR & \NR & \NR & \NR \\
 \bottomrule
 \end{tabular}
-\end{table}
+\end{table*}
 
 COBOL compilation moves from 0/6 to 1/6 to 2/6.
 End-to-end matches stay 0/6.
@@ -672,12 +674,12 @@ The protocol title names VB6, which this case study excludes because no fixture 
 
 \FloatBarrier
 
-\begin{table}[H]
+\begin{table*}[t]
 \centering
 \small
 \caption{Commit provenance for the frozen records.}
 \label{tab:prov}
-\begin{tabular}{@{}llp{6.4cm}@{}}
+\begin{tabular}{@{}llp{9.5cm}@{}}
 \toprule
 Record & Commit & What it pins \\
 \midrule
@@ -693,7 +695,7 @@ Reviewer 1 & \code{e1da1c43} & Single-rater labels \\
 Reviewer 2 + score & \code{a50b1b3d} & Two-rater sheet, \code{adjudication-score.json}, key released after both columns \\
 \bottomrule
 \end{tabular}
-\end{table}
+\end{table*}
 
 \FloatBarrier
 \bibliographystyle{plain}

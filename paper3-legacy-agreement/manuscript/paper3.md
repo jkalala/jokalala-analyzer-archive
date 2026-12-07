@@ -1,8 +1,9 @@
 # Suite-Relative Agreement for Legacy Review Proposals
 
-A case study of COBOL, Fortran, and Pascal
+A Case Study of COBOL, Fortran, and Pascal
 
-**Jokalala**
+**Joaquim K. Kalala**  
+Methodist University of Angola
 
 1 December 2026
 
