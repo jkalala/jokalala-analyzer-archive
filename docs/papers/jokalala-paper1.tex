@@ -122,7 +122,7 @@ A systematic literature search and a version-specific capability audit must stil
 \toprule
 RQ & Question & Current evidence \\
 \midrule
-1 & Comparative detection effectiveness? & Raw counts in Table~\ref{tab:prbag}; no primary-corpus labels. \\
+1 & Comparative detection effectiveness? & Raw counts in Table~\ref{tab:prbag}. Reviewer 2's labels for the confirmatory full-tree and CodeQL sheets are in Tables~\ref{tab:reviewer2-fulltree} and~\ref{tab:reviewer2-codeql}. Reviewer 1 has not labeled those rows. \\
 2 & Latency--recall trade-off across scopes? & PetClinic pilot in Section~\ref{sec:pilot}; recall undefined. \\
 3 & Effect of deterministic classifiers? & Ablation specified, not executed. \\
 4 & Acceptance identity across revisions? & 12 synthetic fixtures (\(5+2+5\)); no history rates. \\
@@ -668,7 +668,9 @@ The existing 158-row sample contains only Semgrep alerts: 50 Juice Shop, 42 Immi
 A separate index lists all 1{,}405 raw results from the Semgrep, CodeQL, and offline Jokalala SARIF files in Table~\ref{tab:prbag}.
 Both reviewer fields in that index are empty.
 It is not a stratified sample, and no \(\kappa\), precision, recall, or \(F_1\) is computed from it.
-No independent human labels are recorded.
+That index still has no reviewer labels.
+Reviewer 2's labels of the confirmatory sheets are in Tables~\ref{tab:reviewer2-fulltree} and~\ref{tab:reviewer2-codeql}.
+They are not labels of this 158-row sample.
 AI-draft agreement is not human inter-rater reliability and is excluded from primary results, including the abstract.
 Pool all engines, deduplicate underlying vulnerabilities while retaining tool mappings, blind tool identity where the finding text allows it, and use two independent human reviewers with a written rubric.
 Resolve disagreements only after measuring agreement.
@@ -854,7 +856,7 @@ One explicit skip does not replace that series.
 \toprule
 RQ & Primary endpoint & Result \\
 \midrule
-1 & Matched and native-policy \(P\), \(R\), and \(F_1\); fresh Java tracks & Counts in Tables~\ref{tab:prbag} and~\ref{tab:later}. Four-repository freeze-binary alert counts are in Table~\ref{tab:four-repo}. Confirmatory Semgrep alert counts are in Table~\ref{tab:semgrep-confirmatory}. Confirmatory CodeQL alert counts are in Table~\ref{tab:codeql-confirmatory}. Vul4J file-set alert counts are in Table~\ref{tab:vul4j-files}. Mall production-Java alert counts are in Table~\ref{tab:mall}. Juliet file-list alert counts are in Table~\ref{tab:juliet}. CodeQL alert counts on that file list are in Table~\ref{tab:juliet-codeql}. Mall CodeQL alert counts are in Table~\ref{tab:mall-codeql}. Vul4J CodeQL alert counts are in Table~\ref{tab:vul4j-codeql}. \(P\), \(R\), and \(F_1\) remain NR. \\
+1 & Matched and native-policy \(P\), \(R\), and \(F_1\); fresh Java tracks & Counts in Tables~\ref{tab:prbag} and~\ref{tab:later}. Four-repository freeze-binary alert counts are in Table~\ref{tab:four-repo}. Confirmatory Semgrep alert counts are in Table~\ref{tab:semgrep-confirmatory}. Confirmatory CodeQL alert counts are in Table~\ref{tab:codeql-confirmatory}. Vul4J file-set alert counts are in Table~\ref{tab:vul4j-files}. Mall production-Java alert counts are in Table~\ref{tab:mall}. Juliet file-list alert counts are in Table~\ref{tab:juliet}. CodeQL alert counts on that file list are in Table~\ref{tab:juliet-codeql}. Mall CodeQL alert counts are in Table~\ref{tab:mall-codeql}. Vul4J CodeQL alert counts are in Table~\ref{tab:vul4j-codeql}. Reviewer 2's label counts are in Tables~\ref{tab:reviewer2-fulltree} and~\ref{tab:reviewer2-codeql}. \(P\), \(R\), and \(F_1\) remain NR. \\
 2 & Paired pull-request latency and recall by scope & Section~\ref{sec:pilot}. Recall undefined. \\
 3 & True and false positives removed by ablation & NR \\
 4 & History stability, inheritance, and resurfacing & NR \\
@@ -865,7 +867,8 @@ RQ & Primary endpoint & Result \\
 \end{table}
 
 \noindent The precision, recall, \(F_1\), and \(\kappa\) endpoints above are still unmeasured.
-No blinded multi-engine adjudication has been recorded.
+Reviewer 2 returned labels for the freeze-binary full-tree sheet and the CodeQL sheet.
+Reviewer 1 has not labeled those rows, so \(\kappa\) is not computed.
 A clean release of commit \texttt{c6086f73b00368a9cdc4df8c86956dcf72e380e4} was built with \texttt{GIT\_DIRTY} false.
 Its SHA-256 is \texttt{B1352D32 C0D06BA3 292A4998 2C73CE4D B5A9EF48 784132B3 C3686279 6185D68F}, and it is 5{,}612{,}032 bytes, written at 2026-11-29 18:58:58 UTC.
 The builtin rule-pack tree hash is \texttt{CDD66238 C9640C88 53F2E2E4 E2525B20 41A7807D 3492F5E1 7C38C208 8019B307}.
@@ -887,7 +890,9 @@ It exits 1 because 294 files had incomplete coverage.
 A count of 0 is a finished SARIF.
 The Juice Shop sink-only row wrote no SARIF.
 These rows are not pooled with the November offline bag.
-Both reviewer columns for that SARIF are empty.
+Reviewer 2's labels for the full-tree rows are in Table~\ref{tab:reviewer2-fulltree}.
+The sink-only and trace-aware rows were not on that sheet.
+Reviewer 1's column is empty.
 
 \begin{table}[htbp]
 \centering
@@ -926,7 +931,8 @@ PetClinic's count of 0 is a finished SARIF with no results.
 Create and analyze exited 0 on all four repositories.
 PetClinic analyze logged two errors for \path{java/csrf-unprotected-request-type}: the start nodes \texttt{initUpdateOwnerForm} and \texttt{initUpdateForm} do not appear in the path graph.
 WebGoat analyze logged one error for the same rule: the start node \texttt{login} does not appear in the path graph.
-Both reviewer columns for these results are empty.
+Reviewer 2's labels for these CodeQL rows are in Table~\ref{tab:reviewer2-codeql}.
+Reviewer 1's column is empty.
 The databases were removed after the SARIF files were saved.
 
 \begin{table}[htbp]
@@ -970,6 +976,56 @@ Juice Shop & 71 & 103.802 & 0 \\
 Immich & 42 & 328.855 & 0 \\
 WebGoat & 210 & 71.858 & 0 \\
 PetClinic & 16 & 20.134 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+Reviewer 2, Frederico Martins, returned labels for two confirmatory sheets.
+The labels are TP, FP, Info, and Noise.
+Reviewer 1, Mathhew Collins, has not returned labels.
+Table~\ref{tab:reviewer2-fulltree} counts the freeze-binary full-tree sheet.
+That sheet has one row for each full-tree result in Table~\ref{tab:four-repo}.
+The sink-only and trace-aware rows were not on the sheet.
+Table~\ref{tab:reviewer2-codeql} counts the CodeQL sheet.
+That sheet has one row for each result in Table~\ref{tab:codeql-confirmatory}.
+PetClinic has no CodeQL row because that SARIF has no results.
+Six full-tree rows have no label.
+Each of those rows is an excerpt withheld because the source window contained a private-key body, and the returned \texttt{unblinded} field is \texttt{yes}.
+The Semgrep confirmatory findings were not on either sheet.
+The 158-row sample above was not on either sheet.
+The two sheets stay separate.
+These counts are not precision, recall, \(F_1\), or \(\kappa\).
+The returned note recommends major revision.
+It says the present evidence does not support comparative claims about analyzer quality, recall, precision, or gate soundness.
+
+\begin{table}[htbp]
+\centering
+\caption{Reviewer 2 label counts on the freeze-binary full-tree sheet. Not precision or recall. Reviewer 1 has not labeled these rows.}
+\label{tab:reviewer2-fulltree}
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+Repository & TP & FP & Info & Noise & Unlabeled \\
+\midrule
+Juice Shop & 140 & 1 & 668 & 2{,}220 & 3 \\
+Immich & 191 & 0 & 544 & 7{,}078 & 1 \\
+WebGoat & 357 & 8 & 228 & 17 & 2 \\
+PetClinic & 12 & 0 & 34 & 0 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Reviewer 2 label counts on the confirmatory CodeQL sheet. Not precision or recall. Reviewer 1 has not labeled these rows.}
+\label{tab:reviewer2-codeql}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Repository & TP & FP & Info & Noise \\
+\midrule
+Juice Shop & 15 & 0 & 78 & 0 \\
+Immich & 11 & 0 & 13 & 0 \\
+WebGoat & 22 & 2 & 48 & 0 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -1313,9 +1369,9 @@ No funding source is stated, and no ORCID is recorded, in \record.
 The local archive index is \path{benchmarks/archive/README.md}.
 The public archive is \url{https://doi.org/10.5281/zenodo.24644980}.
 It holds a later source snapshot, corpus manifests, raw SARIF, logs, scripts, and protocol deviations.
-It does not hold reviewer labels.
-This commit of the archive holds the confirmatory binary, the confirmatory SARIF and logs, the empty review sheets, the fifteen Vul4J diff-tree file sets, the mall production-Java scan, the Juliet3 file-list scan, the CodeQL scan of that file list, and the CodeQL scans of the mall production Java files and the fifteen Vul4J file sets, and the Semgrep scans of the four pins.
+This commit of the archive holds the confirmatory binary, the confirmatory SARIF and logs, the empty review sheets, the fifteen Vul4J diff-tree file sets, the mall production-Java scan, the Juliet3 file-list scan, the CodeQL scan of that file list, and the CodeQL scans of the mall production Java files and the fifteen Vul4J file sets, the Semgrep scans of the four pins, and Reviewer 2's returned labels for the freeze-binary full-tree sheet and the CodeQL sheet.
 The Immich Semgrep SARIF contains a private-key body and is not in the archive.
+Reviewer 1's labels are absent.
 It does not hold a completed label file.
 Zenodo version \texttt{v1.7.0-ablation}, \url{https://doi.org/10.5281/zenodo.24696667}, records the freeze and Gate C arms A--F.
 Zenodo version \texttt{v1.8.0-codeql-rerun}, \url{https://doi.org/10.5281/zenodo.24698383}, records the confirmatory CodeQL alert counts.
