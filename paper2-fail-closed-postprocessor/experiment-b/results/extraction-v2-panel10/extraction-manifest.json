@@ -1,0 +1,192 @@
+{
+  "extractedAtUtc": "2026-12-12T00:12:24.569Z",
+  "manifestSha256": "74c29c530b90c38217eb07a946d002a4c0f7484b2878e1f54f13cdee8435e2bc",
+  "cliVersion": "jokalala 0.2.69",
+  "cliBinarySha256": "c29271b15c609d465ea3acb39b63cf94ad32cf7c6e81873395d2e2d93fc1660c",
+  "seed": 20261211,
+  "totalDistinctCandidates": 275,
+  "repositoriesExtracted": 10,
+  "meetsMinFindingsTarget": false,
+  "candidatesFrozenSha256": "fcece583d2e935dee241a19e7988b9cfd1bb9705c3531a2e27d6e5c327df5dc2",
+  "blindKeySha256": "d89bba1d82afdbd036aa5a5afd492b4d2872f986a31fefb954f6ed83a7782805",
+  "repositories": [
+    {
+      "repoId": "py-flask",
+      "repo": "pallets/flask",
+      "commit": "49943b5a94413a530761350f04e896f76e8d620e",
+      "language": "Python",
+      "scanExitCode": 1,
+      "rawFindings": 59,
+      "excludedByPath": 18,
+      "excludedSca": 2,
+      "duplicateDropped": 0,
+      "distinctKept": 39,
+      "cweCounts": {
+        "CWE-22": 13,
+        "CWE-489": 2,
+        "CWE-94": 2,
+        "CWE-95": 2,
+        "CWE-502": 3,
+        "CWE-798": 1,
+        "CWE-670": 15,
+        "CWE-328": 1
+      }
+    },
+    {
+      "repoId": "py-httpx",
+      "repo": "encode/httpx",
+      "commit": "e347fb5e93b91f7cf63a575f595f33db8d90fe20",
+      "language": "Python",
+      "scanExitCode": 1,
+      "rawFindings": 22,
+      "excludedByPath": 3,
+      "excludedSca": 3,
+      "duplicateDropped": 0,
+      "distinctKept": 16,
+      "cweCounts": {
+        "CWE-328": 1,
+        "CWE-670": 7,
+        "CWE-295": 1,
+        "CWE-614": 3,
+        "CWE-798": 4
+      }
+    },
+    {
+      "repoId": "py-fastapi",
+      "repo": "fastapi/fastapi",
+      "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+      "language": "Python",
+      "scanExitCode": 1,
+      "rawFindings": 594,
+      "excludedByPath": 451,
+      "excludedSca": 0,
+      "duplicateDropped": 0,
+      "distinctKept": 143,
+      "cweCounts": {
+        "CWE-798": 10,
+        "CWE-862": 99,
+        "CWE-670": 16,
+        "CWE-665": 4,
+        "CWE-614": 2,
+        "CWE-306": 4,
+        "CWE-367": 2,
+        "CWE-22": 1,
+        "CWE-78": 5
+      }
+    },
+    {
+      "repoId": "js-express",
+      "repo": "expressjs/express",
+      "commit": "43fca52d28a422c8be48fd489cbd4f2d6152bab6",
+      "language": "JavaScript",
+      "scanExitCode": 1,
+      "rawFindings": 96,
+      "excludedByPath": 52,
+      "excludedSca": 37,
+      "duplicateDropped": 0,
+      "distinctKept": 7,
+      "cweCounts": {
+        "CWE-22": 6,
+        "CWE-95": 1
+      }
+    },
+    {
+      "repoId": "js-fastify",
+      "repo": "fastify/fastify",
+      "commit": "237b5e77cbffb1f1ff74a32ff03fe135cc6401a9",
+      "language": "JavaScript",
+      "scanExitCode": 1,
+      "rawFindings": 126,
+      "excludedByPath": 72,
+      "excludedSca": 50,
+      "duplicateDropped": 0,
+      "distinctKept": 4,
+      "cweCounts": {
+        "CWE-89": 2,
+        "CWE-918": 1,
+        "CWE-22": 1
+      }
+    },
+    {
+      "repoId": "ts-nestjs",
+      "repo": "nestjs/nest",
+      "commit": "41d2d064e13c48999ef71f60cbefd6e549b88012",
+      "language": "TypeScript",
+      "scanExitCode": 1,
+      "rawFindings": 163,
+      "excludedByPath": 51,
+      "excludedSca": 61,
+      "duplicateDropped": 0,
+      "distinctKept": 51,
+      "cweCounts": {
+        "CWE-89": 18,
+        "CWE-798": 3,
+        "CWE-330": 6,
+        "CWE-338": 6,
+        "CWE-400": 1,
+        "CWE-208": 3,
+        "CWE-918": 3,
+        "CWE-670": 7,
+        "CWE-22": 2,
+        "CWE-942": 1,
+        "CWE-78": 1
+      }
+    },
+    {
+      "repoId": "java-petclinic",
+      "repo": "spring-projects/spring-petclinic",
+      "commit": "1a87d2987d2cb7bd4247859db286b068cad1c40c",
+      "language": "Java",
+      "scanExitCode": 0,
+      "rawFindings": 0,
+      "excludedByPath": 0,
+      "excludedSca": 0,
+      "duplicateDropped": 0,
+      "distinctKept": 0,
+      "cweCounts": {}
+    },
+    {
+      "repoId": "java-fileupload",
+      "repo": "apache/commons-fileupload",
+      "commit": "63e2167481110a90817f52d15042a317b579fabd",
+      "language": "Java",
+      "scanExitCode": 0,
+      "rawFindings": 0,
+      "excludedByPath": 0,
+      "excludedSca": 0,
+      "duplicateDropped": 0,
+      "distinctKept": 0,
+      "cweCounts": {}
+    },
+    {
+      "repoId": "go-gin",
+      "repo": "gin-gonic/gin",
+      "commit": "eb4d4b52e5a0cf794e915ac2a62f0b0e3c631fa8",
+      "language": "Go",
+      "scanExitCode": 0,
+      "rawFindings": 0,
+      "excludedByPath": 0,
+      "excludedSca": 0,
+      "duplicateDropped": 0,
+      "distinctKept": 0,
+      "cweCounts": {}
+    },
+    {
+      "repoId": "go-fiber",
+      "repo": "gofiber/fiber",
+      "commit": "937950a26cdf05669fee8eb4e87d7d8c40de4728",
+      "language": "Go",
+      "scanExitCode": 1,
+      "rawFindings": 15,
+      "excludedByPath": 0,
+      "excludedSca": 0,
+      "duplicateDropped": 0,
+      "distinctKept": 15,
+      "cweCounts": {
+        "CWE-798": 2,
+        "CWE-89": 12,
+        "CWE-95": 1
+      }
+    }
+  ]
+}

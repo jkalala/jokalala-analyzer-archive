@@ -18,5 +18,6 @@ The JSON records that were on disk are in `evidence/`.
 | `results/fix-workflow-verification.json` | The log that test wrote on 2 December 2026. All seven checks passed. |
 | `patches/dfa4b7ee-fix-workflow.patch` | The same commit's test and the CLI edits, including the Windows `\\?\` staging fix. |
 | `cli-gate-1ff9617d/` | The local import closure of `tests/paper2/cli-gate-check.test.ts` at analyzer commit `1ff9617d7ee05dbac16e7f4cdf9a0c940e3543a1`. It runs in that directory after `npm install --ignore-scripts`. It is not the private analyzer tree. |
+| `experiment-b/` | Frozen Stage-1 Experiment B panel (K = 20, N = 1,624 post-cap), scripts, amendments, and blinded reviewer packets. See `experiment-b/README.md`. Human labels are not deposited yet. |
 
 `arms-source-packet.json` was not copied. It contains private-key text.

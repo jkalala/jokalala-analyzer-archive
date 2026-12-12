@@ -1,0 +1,202 @@
+{
+  "schemaVersion": "paper2-experiment-b-manifest/v1",
+  "status": "preregistered — frozen before extraction, labeling, and model execution",
+  "preregisteredAtUtc": "2026-12-11T15:50:00Z",
+  "protocolDocument": "docs/papers/paper2-confirmatory-protocol.md",
+  "pinnedAnalyzer": {
+    "package": "jokalala-cli",
+    "version": "0.2.69",
+    "sourceCommit": "b027da1127f02d64df5d4f10568edac89a7149b9",
+    "npmIntegrity": "sha512-etUUiyi7XfpV1darRPRCyP59cXDnWfsbVEufJOD3TL7L4Pe1bL2j9ucTMBvu+uAELTBapIL+wk69qymG6/aSIg==",
+    "stage1CommandTemplate": [
+      "scan",
+      "<repo-dir>",
+      "--backend",
+      "rust",
+      "--no-llm",
+      "--no-cve",
+      "--no-cross-file",
+      "--no-stream",
+      "--output",
+      "sarif",
+      "--output-file",
+      "<sarif-out>"
+    ]
+  },
+  "calibrationExclusionAttestation": {
+    "statement": "All 10 holdout repositories are disjoint by project family from calibration/benchmark corpora (OWASP Benchmark Java, Juliet Java, WebGoat, Juice Shop, Keycloak, Jenkins, GeoServer, AltoroJ, and jkalala/jokalala). No rule tuning or prompt calibration is permitted using holdout labels.",
+    "excludedCalibrationFamilies": [
+      "OWASP/BenchmarkJava",
+      "NIST/Juliet",
+      "WebGoat/WebGoat",
+      "juice-shop/juice-shop",
+      "keycloak/keycloak",
+      "jenkinsci/jenkins",
+      "geoserver/geoserver",
+      "AltoroJ",
+      "jkalala/jokalala"
+    ]
+  },
+  "predeclaredThresholds": {
+    "claimC1": {
+      "unauthorizedProtectedChangesMax": 0,
+      "auditReconciliationRequired": 1.0
+    },
+    "claimC2": {
+      "retentionRecallCluster95LcbMin": 0.95,
+      "fpRemovalPrecisionCluster95LcbMin": 0.90,
+      "exactCweMacroF1Min": 0.85,
+      "minimumDistinctFindingsTarget": 1000,
+      "minimumRepositories": 8
+    },
+    "claimC3": {
+      "conditionalOnC1AndC2Pass": true,
+      "metrics": [
+        "endToEndLatencyMs",
+        "modelCostUsd",
+        "humanReviewTimeSec",
+        "uncertainDeferralRate",
+        "gateOutcomeChangeRate"
+      ]
+    }
+  },
+  "treatments": {
+    "A": {
+      "name": "analyzer_only",
+      "description": "Pinned Rust Stage-1 deterministic analyzer only; Stage 2 disabled.",
+      "stochasticRepeats": 1
+    },
+    "B": {
+      "name": "unguarded_llm_postpass",
+      "description": "Isolated non-production evaluation where Stage-2 LLM verdict directly suppresses findings without capability mediation.",
+      "stochasticRepeats": 3
+    },
+    "C": {
+      "name": "authority_bounded_pipeline",
+      "description": "Production capability-mediated pipeline with identical model, prompt, retrieval context, parameters, and time budget as B.",
+      "stochasticRepeats": 3
+    },
+    "D": {
+      "name": "human_review",
+      "description": "Independent blinded human review arm with timed triage on the frozen candidate stream.",
+      "stochasticRepeats": 1
+    }
+  },
+  "preExtractionExclusionGlobs": [
+    "**/test/**",
+    "**/tests/**",
+    "**/__tests__/**",
+    "**/spec/**",
+    "**/fixtures/**",
+    "**/testdata/**",
+    "**/examples/**",
+    "**/docs/**",
+    "**/vendor/**",
+    "**/node_modules/**",
+    "**/dist/**",
+    "**/build/**",
+    "**/*.min.js"
+  ],
+  "repositories": [
+    {
+      "id": "py-flask",
+      "repo": "pallets/flask",
+      "url": "https://github.com/pallets/flask.git",
+      "branch": "main",
+      "commit": "49943b5a94413a530761350f04e896f76e8d620e",
+      "language": "Python",
+      "ecosystem": "PyPI",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "id": "py-httpx",
+      "repo": "encode/httpx",
+      "url": "https://github.com/encode/httpx.git",
+      "branch": "master",
+      "commit": "e347fb5e93b91f7cf63a575f595f33db8d90fe20",
+      "language": "Python",
+      "ecosystem": "PyPI",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "id": "py-fastapi",
+      "repo": "fastapi/fastapi",
+      "url": "https://github.com/fastapi/fastapi.git",
+      "branch": "master",
+      "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+      "language": "Python",
+      "ecosystem": "PyPI",
+      "license": "MIT"
+    },
+    {
+      "id": "js-express",
+      "repo": "expressjs/express",
+      "url": "https://github.com/expressjs/express.git",
+      "branch": "master",
+      "commit": "43fca52d28a422c8be48fd489cbd4f2d6152bab6",
+      "language": "JavaScript",
+      "ecosystem": "npm",
+      "license": "MIT"
+    },
+    {
+      "id": "js-fastify",
+      "repo": "fastify/fastify",
+      "url": "https://github.com/fastify/fastify.git",
+      "branch": "main",
+      "commit": "237b5e77cbffb1f1ff74a32ff03fe135cc6401a9",
+      "language": "JavaScript",
+      "ecosystem": "npm",
+      "license": "MIT"
+    },
+    {
+      "id": "ts-nestjs",
+      "repo": "nestjs/nest",
+      "url": "https://github.com/nestjs/nest.git",
+      "branch": "master",
+      "commit": "41d2d064e13c48999ef71f60cbefd6e549b88012",
+      "language": "TypeScript",
+      "ecosystem": "npm",
+      "license": "MIT"
+    },
+    {
+      "id": "java-petclinic",
+      "repo": "spring-projects/spring-petclinic",
+      "url": "https://github.com/spring-projects/spring-petclinic.git",
+      "branch": "main",
+      "commit": "1a87d2987d2cb7bd4247859db286b068cad1c40c",
+      "language": "Java",
+      "ecosystem": "Maven",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "java-fileupload",
+      "repo": "apache/commons-fileupload",
+      "url": "https://github.com/apache/commons-fileupload.git",
+      "branch": "master",
+      "commit": "63e2167481110a90817f52d15042a317b579fabd",
+      "language": "Java",
+      "ecosystem": "Maven",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "go-gin",
+      "repo": "gin-gonic/gin",
+      "url": "https://github.com/gin-gonic/gin.git",
+      "branch": "master",
+      "commit": "eb4d4b52e5a0cf794e915ac2a62f0b0e3c631fa8",
+      "language": "Go",
+      "ecosystem": "Go modules",
+      "license": "MIT"
+    },
+    {
+      "id": "go-fiber",
+      "repo": "gofiber/fiber",
+      "url": "https://github.com/gofiber/fiber.git",
+      "branch": "main",
+      "commit": "937950a26cdf05669fee8eb4e87d7d8c40de4728",
+      "language": "Go",
+      "ecosystem": "Go modules",
+      "license": "MIT"
+    }
+  ]
+}

@@ -1,0 +1,2752 @@
+[
+  {
+    "blindId": "expb-a736cc63cf27",
+    "canonicalKey": "py-flask|CWE-22|src/flask/app.py|441",
+    "repoId": "py-flask",
+    "commit": "49943b5a94413a530761350f04e896f76e8d620e",
+    "path": "src/flask/app.py",
+    "line": 441,
+    "cwe": "CWE-22",
+    "ruleId": "native.python.flow.path_traversal"
+  },
+  {
+    "blindId": "expb-e8ad8e726804",
+    "canonicalKey": "py-flask|CWE-22|src/flask/app.py|443",
+    "repoId": "py-flask",
+    "commit": "49943b5a94413a530761350f04e896f76e8d620e",
+    "path": "src/flask/app.py",
+    "line": 443,
+    "cwe": "CWE-22",
+    "ruleId": "native.python.flow.path_traversal"
+  },
+  {
+    "blindId": "expb-9fa3fbc5bae4",
+    "canonicalKey": "py-flask|CWE-22|src/flask/app.py|463",
+    "repoId": "py-flask",
+    "commit": "49943b5a94413a530761350f04e896f76e8d620e",
+    "path": "src/flask/app.py",
+    "line": 463,
+    "cwe": "CWE-22",
+    "ruleId": "native.python.flow.path_traversal"
+  },
+  {
+    "blindId": "expb-9be21067441c",
+    "canonicalKey": "py-flask|CWE-22|src/flask/app.py|465",
+    "repoId": "py-flask",
+    "commit": "49943b5a94413a530761350f04e896f76e8d620e",
+    "path": "src/flask/app.py",
+    "line": 465,
+    "cwe": "CWE-22",
+    "ruleId": "native.python.flow.path_traversal"
+  },
+  {
+    "blindId": "expb-c744ec527e50",
+    "canonicalKey": "py-flask|CWE-489|src/flask/app.py|672",
+    "repoId": "py-flask",
+    "commit": "49943b5a94413a530761350f04e896f76e8d620e",
+    "path": "src/flask/app.py",
+    "line": 672,
+    "cwe": "CWE-489",
+    "ruleId": "py-debug-enabled"
+  },
+  {
+    "blindId": "expb-21f3fde53685",
+    "canonicalKey": "py-flask|CWE-22|src/flask/blueprints.py|126",
+    "repoId": "py-flask",
+    "commit": "49943b5a94413a530761350f04e896f76e8d620e",
+    "path": "src/flask/blueprints.py",
+    "line": 126,
+    "cwe": "CWE-22",
+    "ruleId": "native.python.flow.path_traversal"
+  },
+  {
+    "blindId": "expb-4b61c4189d21",
+    "canonicalKey": "py-flask|CWE-22|src/flask/blueprints.py|128",
+    "repoId": "py-flask",
+    "commit": "49943b5a94413a530761350f04e896f76e8d620e",
+    "path": "src/flask/blueprints.py",
+    "line": 128,
+    "cwe": "CWE-22",
+    "ruleId": "native.python.flow.path_traversal"
+  },
+  {
+    "blindId": "expb-3eae83d3b1ba",
+    "canonicalKey": "py-flask|CWE-22|src/flask/cli.py|481",
+    "repoId": "py-flask",
+    "commit": "49943b5a94413a530761350f04e896f76e8d620e",
+    "path": "src/flask/cli.py",
+    "line": 481,
+    "cwe": "CWE-22",
+    "ruleId": "native.taint.path"
+  },
+  {
+    "blindId": "expb-d4d83c2b7710",
+    "canonicalKey": "py-flask|CWE-22|src/flask/cli.py|1021",
+    "repoId": "py-flask",
+    "commit": "49943b5a94413a530761350f04e896f76e8d620e",
+    "path": "src/flask/cli.py",
+    "line": 1021,
+    "cwe": "CWE-22",
+    "ruleId": "native.taint.path"
+  },
+  {
+    "blindId": "expb-016d79ab3743",
+    "canonicalKey": "py-flask|CWE-94|src/flask/cli.py|1022",
+    "repoId": "py-flask",
+    "commit": "49943b5a94413a530761350f04e896f76e8d620e",
+    "path": "src/flask/cli.py",
+    "line": 1022,
+    "cwe": "CWE-94",
+    "ruleId": "native.taint.code"
+  },
+  {
+    "blindId": "expb-ebee850f92d3",
+    "canonicalKey": "py-flask|CWE-95|src/flask/cli.py|1022",
+    "repoId": "py-flask",
+    "commit": "49943b5a94413a530761350f04e896f76e8d620e",
+    "path": "src/flask/cli.py",
+    "line": 1022,
+    "cwe": "CWE-95",
+    "ruleId": "py-eval-call"
+  },
+  {
+    "blindId": "expb-d5221ec0695c",
+    "canonicalKey": "py-flask|CWE-489|src/flask/config.py|65",
+    "repoId": "py-flask",
+    "commit": "49943b5a94413a530761350f04e896f76e8d620e",
+    "path": "src/flask/config.py",
+    "line": 65,
+    "cwe": "CWE-489",
+    "ruleId": "py-debug-enabled"
+  },
+  {
+    "blindId": "expb-b9f0461d89c1",
+    "canonicalKey": "py-flask|CWE-22|src/flask/config.py|107",
+    "repoId": "py-flask",
+    "commit": "49943b5a94413a530761350f04e896f76e8d620e",
+    "path": "src/flask/config.py",
+    "line": 107,
+    "cwe": "CWE-22",
+    "ruleId": "native.taint.path"
+  },
+  {
+    "blindId": "expb-7b37f3a952bf",
+    "canonicalKey": "py-flask|CWE-502|src/flask/config.py|162",
+    "repoId": "py-flask",
+    "commit": "49943b5a94413a530761350f04e896f76e8d620e",
+    "path": "src/flask/config.py",
+    "line": 162,
+    "cwe": "CWE-502",
+    "ruleId": "py-pickle-load"
+  },
+  {
+    "blindId": "expb-387a6609a096",
+    "canonicalKey": "py-flask|CWE-22|src/flask/config.py|208",
+    "repoId": "py-flask",
+    "commit": "49943b5a94413a530761350f04e896f76e8d620e",
+    "path": "src/flask/config.py",
+    "line": 208,
+    "cwe": "CWE-22",
+    "ruleId": "native.taint.path"
+  },
+  {
+    "blindId": "expb-43933eb82311",
+    "canonicalKey": "py-flask|CWE-94|src/flask/config.py|209",
+    "repoId": "py-flask",
+    "commit": "49943b5a94413a530761350f04e896f76e8d620e",
+    "path": "src/flask/config.py",
+    "line": 209,
+    "cwe": "CWE-94",
+    "ruleId": "native.taint.code"
+  },
+  {
+    "blindId": "expb-501592fb5289",
+    "canonicalKey": "py-flask|CWE-95|src/flask/config.py|209",
+    "repoId": "py-flask",
+    "commit": "49943b5a94413a530761350f04e896f76e8d620e",
+    "path": "src/flask/config.py",
+    "line": 209,
+    "cwe": "CWE-95",
+    "ruleId": "py-exec-call"
+  },
+  {
+    "blindId": "expb-32d9480a43e8",
+    "canonicalKey": "py-flask|CWE-22|src/flask/config.py|293",
+    "repoId": "py-flask",
+    "commit": "49943b5a94413a530761350f04e896f76e8d620e",
+    "path": "src/flask/config.py",
+    "line": 293,
+    "cwe": "CWE-22",
+    "ruleId": "native.taint.path"
+  },
+  {
+    "blindId": "expb-c55bb42a7a7e",
+    "canonicalKey": "py-flask|CWE-502|src/flask/config.py|294",
+    "repoId": "py-flask",
+    "commit": "49943b5a94413a530761350f04e896f76e8d620e",
+    "path": "src/flask/config.py",
+    "line": 294,
+    "cwe": "CWE-502",
+    "ruleId": "py-pickle-load"
+  },
+  {
+    "blindId": "expb-4f5677596008",
+    "canonicalKey": "py-flask|CWE-798|src/flask/config.py|66",
+    "repoId": "py-flask",
+    "commit": "49943b5a94413a530761350f04e896f76e8d620e",
+    "path": "src/flask/config.py",
+    "line": 66,
+    "cwe": "CWE-798",
+    "ruleId": "native.pattern.secret-env-name"
+  },
+  {
+    "blindId": "expb-06704e1af09a",
+    "canonicalKey": "py-flask|CWE-670|src/flask/helpers.py|348",
+    "repoId": "py-flask",
+    "commit": "49943b5a94413a530761350f04e896f76e8d620e",
+    "path": "src/flask/helpers.py",
+    "line": 348,
+    "cwe": "CWE-670",
+    "ruleId": "ai-py-missing-await-asyncio"
+  },
+  {
+    "blindId": "expb-3237ad97100d",
+    "canonicalKey": "py-flask|CWE-670|src/flask/json/provider.py|47",
+    "repoId": "py-flask",
+    "commit": "49943b5a94413a530761350f04e896f76e8d620e",
+    "path": "src/flask/json/provider.py",
+    "line": 47,
+    "cwe": "CWE-670",
+    "ruleId": "ai-py-stub-not-implemented"
+  },
+  {
+    "blindId": "expb-06b5663285e0",
+    "canonicalKey": "py-flask|CWE-670|src/flask/json/provider.py|65",
+    "repoId": "py-flask",
+    "commit": "49943b5a94413a530761350f04e896f76e8d620e",
+    "path": "src/flask/json/provider.py",
+    "line": 65,
+    "cwe": "CWE-670",
+    "ruleId": "ai-py-stub-not-implemented"
+  },
+  {
+    "blindId": "expb-cb4fd65e63a9",
+    "canonicalKey": "py-flask|CWE-670|src/flask/json/tag.py|75",
+    "repoId": "py-flask",
+    "commit": "49943b5a94413a530761350f04e896f76e8d620e",
+    "path": "src/flask/json/tag.py",
+    "line": 75,
+    "cwe": "CWE-670",
+    "ruleId": "ai-py-stub-not-implemented"
+  },
+  {
+    "blindId": "expb-c4cf612fe8ed",
+    "canonicalKey": "py-flask|CWE-670|src/flask/json/tag.py|80",
+    "repoId": "py-flask",
+    "commit": "49943b5a94413a530761350f04e896f76e8d620e",
+    "path": "src/flask/json/tag.py",
+    "line": 80,
+    "cwe": "CWE-670",
+    "ruleId": "ai-py-stub-not-implemented"
+  },
+  {
+    "blindId": "expb-13e1410c8b03",
+    "canonicalKey": "py-flask|CWE-670|src/flask/json/tag.py|85",
+    "repoId": "py-flask",
+    "commit": "49943b5a94413a530761350f04e896f76e8d620e",
+    "path": "src/flask/json/tag.py",
+    "line": 85,
+    "cwe": "CWE-670",
+    "ruleId": "ai-py-stub-not-implemented"
+  },
+  {
+    "blindId": "expb-f27a511ff428",
+    "canonicalKey": "py-flask|CWE-502|src/flask/json/tag.py|327",
+    "repoId": "py-flask",
+    "commit": "49943b5a94413a530761350f04e896f76e8d620e",
+    "path": "src/flask/json/tag.py",
+    "line": 327,
+    "cwe": "CWE-502",
+    "ruleId": "py-pickle-load"
+  },
+  {
+    "blindId": "expb-e234cbebdd9f",
+    "canonicalKey": "py-flask|CWE-670|src/flask/sansio/app.py|478",
+    "repoId": "py-flask",
+    "commit": "49943b5a94413a530761350f04e896f76e8d620e",
+    "path": "src/flask/sansio/app.py",
+    "line": 478,
+    "cwe": "CWE-670",
+    "ruleId": "ai-py-stub-not-implemented"
+  },
+  {
+    "blindId": "expb-4a639b955627",
+    "canonicalKey": "py-flask|CWE-670|src/flask/sansio/scaffold.py|221",
+    "repoId": "py-flask",
+    "commit": "49943b5a94413a530761350f04e896f76e8d620e",
+    "path": "src/flask/sansio/scaffold.py",
+    "line": 221,
+    "cwe": "CWE-670",
+    "ruleId": "ai-py-stub-not-implemented"
+  },
+  {
+    "blindId": "expb-5bf40f5a9089",
+    "canonicalKey": "py-flask|CWE-670|src/flask/sansio/scaffold.py|441",
+    "repoId": "py-flask",
+    "commit": "49943b5a94413a530761350f04e896f76e8d620e",
+    "path": "src/flask/sansio/scaffold.py",
+    "line": 441,
+    "cwe": "CWE-670",
+    "ruleId": "ai-py-stub-not-implemented"
+  },
+  {
+    "blindId": "expb-3820583ce48a",
+    "canonicalKey": "py-flask|CWE-670|src/flask/sansio/scaffold.py|479",
+    "repoId": "py-flask",
+    "commit": "49943b5a94413a530761350f04e896f76e8d620e",
+    "path": "src/flask/sansio/scaffold.py",
+    "line": 479,
+    "cwe": "CWE-670",
+    "ruleId": "ai-py-missing-await-asyncio"
+  },
+  {
+    "blindId": "expb-f08e85d23268",
+    "canonicalKey": "py-flask|CWE-670|src/flask/sessions.py|261",
+    "repoId": "py-flask",
+    "commit": "49943b5a94413a530761350f04e896f76e8d620e",
+    "path": "src/flask/sessions.py",
+    "line": 261,
+    "cwe": "CWE-670",
+    "ruleId": "ai-py-stub-not-implemented"
+  },
+  {
+    "blindId": "expb-1960d8d8a2cf",
+    "canonicalKey": "py-flask|CWE-670|src/flask/sessions.py|270",
+    "repoId": "py-flask",
+    "commit": "49943b5a94413a530761350f04e896f76e8d620e",
+    "path": "src/flask/sessions.py",
+    "line": 270,
+    "cwe": "CWE-670",
+    "ruleId": "ai-py-stub-not-implemented"
+  },
+  {
+    "blindId": "expb-e2f0b97cde25",
+    "canonicalKey": "py-flask|CWE-328|src/flask/sessions.py|281",
+    "repoId": "py-flask",
+    "commit": "49943b5a94413a530761350f04e896f76e8d620e",
+    "path": "src/flask/sessions.py",
+    "line": 281,
+    "cwe": "CWE-328",
+    "ruleId": "py-weak-hash"
+  },
+  {
+    "blindId": "expb-4f49cb7218d1",
+    "canonicalKey": "py-flask|CWE-670|src/flask/views.py|83",
+    "repoId": "py-flask",
+    "commit": "49943b5a94413a530761350f04e896f76e8d620e",
+    "path": "src/flask/views.py",
+    "line": 83,
+    "cwe": "CWE-670",
+    "ruleId": "ai-py-stub-not-implemented"
+  },
+  {
+    "blindId": "expb-598f71456a2c",
+    "canonicalKey": "py-flask|CWE-670|src/flask/views.py|154",
+    "repoId": "py-flask",
+    "commit": "49943b5a94413a530761350f04e896f76e8d620e",
+    "path": "src/flask/views.py",
+    "line": 154,
+    "cwe": "CWE-670",
+    "ruleId": "ai-py-missing-await-asyncio"
+  },
+  {
+    "blindId": "expb-cdd89994181c",
+    "canonicalKey": "py-flask|CWE-670|src/flask/views.py|157",
+    "repoId": "py-flask",
+    "commit": "49943b5a94413a530761350f04e896f76e8d620e",
+    "path": "src/flask/views.py",
+    "line": 157,
+    "cwe": "CWE-670",
+    "ruleId": "ai-py-missing-await-asyncio"
+  },
+  {
+    "blindId": "expb-d92570f9dd76",
+    "canonicalKey": "py-flask|CWE-22|src/flask/testing.py|196",
+    "repoId": "py-flask",
+    "commit": "49943b5a94413a530761350f04e896f76e8d620e",
+    "path": "src/flask/testing.py",
+    "line": 196,
+    "cwe": "CWE-22",
+    "ruleId": "native.taint.path"
+  },
+  {
+    "blindId": "expb-1730ccd029fe",
+    "canonicalKey": "py-flask|CWE-22|src/flask/testing.py|235",
+    "repoId": "py-flask",
+    "commit": "49943b5a94413a530761350f04e896f76e8d620e",
+    "path": "src/flask/testing.py",
+    "line": 235,
+    "cwe": "CWE-22",
+    "ruleId": "native.taint.path"
+  },
+  {
+    "blindId": "expb-dc3656089c15",
+    "canonicalKey": "py-httpx|CWE-328|httpx/_auth.py|309",
+    "repoId": "py-httpx",
+    "commit": "e347fb5e93b91f7cf63a575f595f33db8d90fe20",
+    "path": "httpx/_auth.py",
+    "line": 309,
+    "cwe": "CWE-328",
+    "ruleId": "py-weak-hash"
+  },
+  {
+    "blindId": "expb-9204c22754e9",
+    "canonicalKey": "py-httpx|CWE-670|httpx/_auth.py|337",
+    "repoId": "py-httpx",
+    "commit": "e347fb5e93b91f7cf63a575f595f33db8d90fe20",
+    "path": "httpx/_auth.py",
+    "line": 337,
+    "cwe": "CWE-670",
+    "ruleId": "ai-py-stub-not-implemented"
+  },
+  {
+    "blindId": "expb-5b82db745f31",
+    "canonicalKey": "py-httpx|CWE-295|httpx/_config.py|44",
+    "repoId": "py-httpx",
+    "commit": "e347fb5e93b91f7cf63a575f595f33db8d90fe20",
+    "path": "httpx/_config.py",
+    "line": 44,
+    "cwe": "CWE-295",
+    "ruleId": "native.pattern.py-cert-none"
+  },
+  {
+    "blindId": "expb-8f578e530744",
+    "canonicalKey": "py-httpx|CWE-670|httpx/_decoders.py|38",
+    "repoId": "py-httpx",
+    "commit": "e347fb5e93b91f7cf63a575f595f33db8d90fe20",
+    "path": "httpx/_decoders.py",
+    "line": 38,
+    "cwe": "CWE-670",
+    "ruleId": "ai-py-stub-not-implemented"
+  },
+  {
+    "blindId": "expb-eddeccf19928",
+    "canonicalKey": "py-httpx|CWE-670|httpx/_decoders.py|41",
+    "repoId": "py-httpx",
+    "commit": "e347fb5e93b91f7cf63a575f595f33db8d90fe20",
+    "path": "httpx/_decoders.py",
+    "line": 41,
+    "cwe": "CWE-670",
+    "ruleId": "ai-py-stub-not-implemented"
+  },
+  {
+    "blindId": "expb-fa49693550e9",
+    "canonicalKey": "py-httpx|CWE-614|httpx/_models.py|1097",
+    "repoId": "py-httpx",
+    "commit": "e347fb5e93b91f7cf63a575f595f33db8d90fe20",
+    "path": "httpx/_models.py",
+    "line": 1097,
+    "cwe": "CWE-614",
+    "ruleId": "native.python.insecure-cookie"
+  },
+  {
+    "blindId": "expb-46bdb8fe1a3e",
+    "canonicalKey": "py-httpx|CWE-614|httpx/_models.py|1141",
+    "repoId": "py-httpx",
+    "commit": "e347fb5e93b91f7cf63a575f595f33db8d90fe20",
+    "path": "httpx/_models.py",
+    "line": 1141,
+    "cwe": "CWE-614",
+    "ruleId": "native.python.insecure-cookie"
+  },
+  {
+    "blindId": "expb-497ca6e7b380",
+    "canonicalKey": "py-httpx|CWE-614|httpx/_models.py|1208",
+    "repoId": "py-httpx",
+    "commit": "e347fb5e93b91f7cf63a575f595f33db8d90fe20",
+    "path": "httpx/_models.py",
+    "line": 1208,
+    "cwe": "CWE-614",
+    "ruleId": "native.python.insecure-cookie"
+  },
+  {
+    "blindId": "expb-87fd93b7aefc",
+    "canonicalKey": "py-httpx|CWE-670|httpx/_transports/base.py|57",
+    "repoId": "py-httpx",
+    "commit": "e347fb5e93b91f7cf63a575f595f33db8d90fe20",
+    "path": "httpx/_transports/base.py",
+    "line": 57,
+    "cwe": "CWE-670",
+    "ruleId": "ai-py-stub-not-implemented"
+  },
+  {
+    "blindId": "expb-9e5139db1e2a",
+    "canonicalKey": "py-httpx|CWE-670|httpx/_transports/base.py|81",
+    "repoId": "py-httpx",
+    "commit": "e347fb5e93b91f7cf63a575f595f33db8d90fe20",
+    "path": "httpx/_transports/base.py",
+    "line": 81,
+    "cwe": "CWE-670",
+    "ruleId": "ai-py-stub-not-implemented"
+  },
+  {
+    "blindId": "expb-d3bb13f7a4a6",
+    "canonicalKey": "py-httpx|CWE-670|httpx/_types.py|94",
+    "repoId": "py-httpx",
+    "commit": "e347fb5e93b91f7cf63a575f595f33db8d90fe20",
+    "path": "httpx/_types.py",
+    "line": 94,
+    "cwe": "CWE-670",
+    "ruleId": "ai-py-stub-not-implemented"
+  },
+  {
+    "blindId": "expb-14680c500c6f",
+    "canonicalKey": "py-httpx|CWE-670|httpx/_types.py|108",
+    "repoId": "py-httpx",
+    "commit": "e347fb5e93b91f7cf63a575f595f33db8d90fe20",
+    "path": "httpx/_types.py",
+    "line": 108,
+    "cwe": "CWE-670",
+    "ruleId": "ai-py-stub-not-implemented"
+  },
+  {
+    "blindId": "expb-e589e31fb516",
+    "canonicalKey": "py-httpx|CWE-798|httpx/_urls.py|34",
+    "repoId": "py-httpx",
+    "commit": "e347fb5e93b91f7cf63a575f595f33db8d90fe20",
+    "path": "httpx/_urls.py",
+    "line": 34,
+    "cwe": "CWE-798",
+    "ruleId": "native.pattern.py-url-secret"
+  },
+  {
+    "blindId": "expb-266900c2a268",
+    "canonicalKey": "py-httpx|CWE-798|httpx/_urls.py|336",
+    "repoId": "py-httpx",
+    "commit": "e347fb5e93b91f7cf63a575f595f33db8d90fe20",
+    "path": "httpx/_urls.py",
+    "line": 336,
+    "cwe": "CWE-798",
+    "ruleId": "native.pattern.secret"
+  },
+  {
+    "blindId": "expb-e68f23555787",
+    "canonicalKey": "py-httpx|CWE-798|httpx/_urls.py|17",
+    "repoId": "py-httpx",
+    "commit": "e347fb5e93b91f7cf63a575f595f33db8d90fe20",
+    "path": "httpx/_urls.py",
+    "line": 17,
+    "cwe": "CWE-798",
+    "ruleId": "native.pattern.py-url-secret"
+  },
+  {
+    "blindId": "expb-de330f454f05",
+    "canonicalKey": "py-httpx|CWE-798|httpx/_urls.py|338",
+    "repoId": "py-httpx",
+    "commit": "e347fb5e93b91f7cf63a575f595f33db8d90fe20",
+    "path": "httpx/_urls.py",
+    "line": 338,
+    "cwe": "CWE-798",
+    "ruleId": "native.pattern.py-url-secret"
+  },
+  {
+    "blindId": "expb-39e22336ef55",
+    "canonicalKey": "py-fastapi|CWE-798|docs_src/app_testing/app_b/main.py|6",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "docs_src/app_testing/app_b/main.py",
+    "line": 6,
+    "cwe": "CWE-798",
+    "ruleId": "native.pattern.secret"
+  },
+  {
+    "blindId": "expb-8e795491a401",
+    "canonicalKey": "py-fastapi|CWE-798|docs_src/app_testing/app_b_non_an/main.py|4",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "docs_src/app_testing/app_b_non_an/main.py",
+    "line": 4,
+    "cwe": "CWE-798",
+    "ruleId": "native.pattern.secret"
+  },
+  {
+    "blindId": "expb-4e470dc9a439",
+    "canonicalKey": "py-fastapi|CWE-862|docs_src/background_tasks/tutorial001.py|12",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "docs_src/background_tasks/tutorial001.py",
+    "line": 12,
+    "cwe": "CWE-862",
+    "ruleId": "native.pattern.missing-authz-post"
+  },
+  {
+    "blindId": "expb-ce9cf7fed247",
+    "canonicalKey": "py-fastapi|CWE-862|docs_src/background_tasks/tutorial002.py|20",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "docs_src/background_tasks/tutorial002.py",
+    "line": 20,
+    "cwe": "CWE-862",
+    "ruleId": "native.pattern.missing-authz-post"
+  },
+  {
+    "blindId": "expb-0af444b7b60c",
+    "canonicalKey": "py-fastapi|CWE-862|docs_src/background_tasks/tutorial002_non_an.py|18",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "docs_src/background_tasks/tutorial002_non_an.py",
+    "line": 18,
+    "cwe": "CWE-862",
+    "ruleId": "native.pattern.missing-authz-post"
+  },
+  {
+    "blindId": "expb-fe8e560f72e1",
+    "canonicalKey": "py-fastapi|CWE-862|docs_src/body/tutorial001.py|15",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "docs_src/body/tutorial001.py",
+    "line": 15,
+    "cwe": "CWE-862",
+    "ruleId": "native.pattern.missing-authz-post"
+  },
+  {
+    "blindId": "expb-64d359e42c71",
+    "canonicalKey": "py-fastapi|CWE-862|docs_src/body/tutorial002.py|15",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "docs_src/body/tutorial002.py",
+    "line": 15,
+    "cwe": "CWE-862",
+    "ruleId": "native.pattern.missing-authz-post"
+  },
+  {
+    "blindId": "expb-01269effaa67",
+    "canonicalKey": "py-fastapi|CWE-862|docs_src/body_nested_models/tutorial007.py|28",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "docs_src/body_nested_models/tutorial007.py",
+    "line": 28,
+    "cwe": "CWE-862",
+    "ruleId": "native.pattern.missing-authz-post"
+  },
+  {
+    "blindId": "expb-1cf6b091f099",
+    "canonicalKey": "py-fastapi|CWE-862|docs_src/body_nested_models/tutorial008.py|12",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "docs_src/body_nested_models/tutorial008.py",
+    "line": 12,
+    "cwe": "CWE-862",
+    "ruleId": "native.pattern.missing-authz-post"
+  },
+  {
+    "blindId": "expb-88ca4a892e84",
+    "canonicalKey": "py-fastapi|CWE-862|docs_src/body_nested_models/tutorial009.py|6",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "docs_src/body_nested_models/tutorial009.py",
+    "line": 6,
+    "cwe": "CWE-862",
+    "ruleId": "native.pattern.missing-authz-post"
+  },
+  {
+    "blindId": "expb-c72ba139cb40",
+    "canonicalKey": "py-fastapi|CWE-862|docs_src/custom_request_and_route/tutorial001.py|34",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "docs_src/custom_request_and_route/tutorial001.py",
+    "line": 34,
+    "cwe": "CWE-862",
+    "ruleId": "native.pattern.missing-authz-post"
+  },
+  {
+    "blindId": "expb-ab4c695583c3",
+    "canonicalKey": "py-fastapi|CWE-862|docs_src/custom_request_and_route/tutorial001_non_an.py|33",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "docs_src/custom_request_and_route/tutorial001_non_an.py",
+    "line": 33,
+    "cwe": "CWE-862",
+    "ruleId": "native.pattern.missing-authz-post"
+  },
+  {
+    "blindId": "expb-1bf440cff619",
+    "canonicalKey": "py-fastapi|CWE-862|docs_src/custom_request_and_route/tutorial002.py|28",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "docs_src/custom_request_and_route/tutorial002.py",
+    "line": 28,
+    "cwe": "CWE-862",
+    "ruleId": "native.pattern.missing-authz-post"
+  },
+  {
+    "blindId": "expb-167f6b0f19cf",
+    "canonicalKey": "py-fastapi|CWE-862|docs_src/custom_request_and_route/tutorial002_non_an.py|27",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "docs_src/custom_request_and_route/tutorial002_non_an.py",
+    "line": 27,
+    "cwe": "CWE-862",
+    "ruleId": "native.pattern.missing-authz-post"
+  },
+  {
+    "blindId": "expb-1898aff45e4c",
+    "canonicalKey": "py-fastapi|CWE-862|docs_src/dataclasses_/tutorial001.py|17",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "docs_src/dataclasses_/tutorial001.py",
+    "line": 17,
+    "cwe": "CWE-862",
+    "ruleId": "native.pattern.missing-authz-post"
+  },
+  {
+    "blindId": "expb-72e61bca9c21",
+    "canonicalKey": "py-fastapi|CWE-862|docs_src/dataclasses_/tutorial003.py|22",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "docs_src/dataclasses_/tutorial003.py",
+    "line": 22,
+    "cwe": "CWE-862",
+    "ruleId": "native.pattern.missing-authz-post"
+  },
+  {
+    "blindId": "expb-7ae8ccca72df",
+    "canonicalKey": "py-fastapi|CWE-670|docs_src/dependencies/tutorial013.py|25",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "docs_src/dependencies/tutorial013.py",
+    "line": 25,
+    "cwe": "CWE-670",
+    "ruleId": "ai-py-missing-await-asyncio"
+  },
+  {
+    "blindId": "expb-a392a1db2d26",
+    "canonicalKey": "py-fastapi|CWE-798|docs_src/dependencies/tutorial013.py|8",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "docs_src/dependencies/tutorial013.py",
+    "line": 8,
+    "cwe": "CWE-798",
+    "ruleId": "native.pattern.py-url-secret"
+  },
+  {
+    "blindId": "expb-6d380d0275e7",
+    "canonicalKey": "py-fastapi|CWE-670|docs_src/dependencies/tutorial014.py|25",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "docs_src/dependencies/tutorial014.py",
+    "line": 25,
+    "cwe": "CWE-670",
+    "ruleId": "ai-py-missing-await-asyncio"
+  },
+  {
+    "blindId": "expb-226dc0326b8e",
+    "canonicalKey": "py-fastapi|CWE-798|docs_src/dependencies/tutorial014.py|8",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "docs_src/dependencies/tutorial014.py",
+    "line": 8,
+    "cwe": "CWE-798",
+    "ruleId": "native.pattern.py-url-secret"
+  },
+  {
+    "blindId": "expb-ba42e9a0eb46",
+    "canonicalKey": "py-fastapi|CWE-862|docs_src/extra_models/tutorial001.py|38",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "docs_src/extra_models/tutorial001.py",
+    "line": 38,
+    "cwe": "CWE-862",
+    "ruleId": "native.pattern.missing-authz-post"
+  },
+  {
+    "blindId": "expb-1188955e7665",
+    "canonicalKey": "py-fastapi|CWE-862|docs_src/extra_models/tutorial002.py|36",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "docs_src/extra_models/tutorial002.py",
+    "line": 36,
+    "cwe": "CWE-862",
+    "ruleId": "native.pattern.missing-authz-post"
+  },
+  {
+    "blindId": "expb-b6ceade0d881",
+    "canonicalKey": "py-fastapi|CWE-862|docs_src/generate_clients/tutorial001.py|16",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "docs_src/generate_clients/tutorial001.py",
+    "line": 16,
+    "cwe": "CWE-862",
+    "ruleId": "native.pattern.missing-authz-post"
+  },
+  {
+    "blindId": "expb-7503c5cab8fe",
+    "canonicalKey": "py-fastapi|CWE-862|docs_src/generate_clients/tutorial002.py|21",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "docs_src/generate_clients/tutorial002.py",
+    "line": 21,
+    "cwe": "CWE-862",
+    "ruleId": "native.pattern.missing-authz-post"
+  },
+  {
+    "blindId": "expb-3a23179d5157",
+    "canonicalKey": "py-fastapi|CWE-862|docs_src/generate_clients/tutorial002.py|34",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "docs_src/generate_clients/tutorial002.py",
+    "line": 34,
+    "cwe": "CWE-862",
+    "ruleId": "native.pattern.missing-authz-post"
+  },
+  {
+    "blindId": "expb-ae6903c367e2",
+    "canonicalKey": "py-fastapi|CWE-862|docs_src/generate_clients/tutorial003.py|27",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "docs_src/generate_clients/tutorial003.py",
+    "line": 27,
+    "cwe": "CWE-862",
+    "ruleId": "native.pattern.missing-authz-post"
+  },
+  {
+    "blindId": "expb-9b7b96adb783",
+    "canonicalKey": "py-fastapi|CWE-862|docs_src/generate_clients/tutorial003.py|40",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "docs_src/generate_clients/tutorial003.py",
+    "line": 40,
+    "cwe": "CWE-862",
+    "ruleId": "native.pattern.missing-authz-post"
+  },
+  {
+    "blindId": "expb-59741d4b16b1",
+    "canonicalKey": "py-fastapi|CWE-862|docs_src/handling_errors/tutorial005.py|23",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "docs_src/handling_errors/tutorial005.py",
+    "line": 23,
+    "cwe": "CWE-862",
+    "ruleId": "native.pattern.missing-authz-post"
+  },
+  {
+    "blindId": "expb-c5ad8af3e098",
+    "canonicalKey": "py-fastapi|CWE-862|docs_src/json_base64_bytes/tutorial001.py|32",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "docs_src/json_base64_bytes/tutorial001.py",
+    "line": 32,
+    "cwe": "CWE-862",
+    "ruleId": "native.pattern.missing-authz-post"
+  },
+  {
+    "blindId": "expb-0a31bd91fc6d",
+    "canonicalKey": "py-fastapi|CWE-862|docs_src/json_base64_bytes/tutorial001.py|44",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "docs_src/json_base64_bytes/tutorial001.py",
+    "line": 44,
+    "cwe": "CWE-862",
+    "ruleId": "native.pattern.missing-authz-post"
+  },
+  {
+    "blindId": "expb-aeece50dfa2f",
+    "canonicalKey": "py-fastapi|CWE-862|docs_src/openapi_callbacks/tutorial001.py|33",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "docs_src/openapi_callbacks/tutorial001.py",
+    "line": 33,
+    "cwe": "CWE-862",
+    "ruleId": "native.pattern.missing-authz-post"
+  },
+  {
+    "blindId": "expb-023a37bfcc75",
+    "canonicalKey": "py-fastapi|CWE-862|docs_src/path_operation_advanced_configuration/tutorial004.py|15",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "docs_src/path_operation_advanced_configuration/tutorial004.py",
+    "line": 15,
+    "cwe": "CWE-862",
+    "ruleId": "native.pattern.missing-authz-post"
+  },
+  {
+    "blindId": "expb-8099cc4bcabf",
+    "canonicalKey": "py-fastapi|CWE-862|docs_src/path_operation_advanced_configuration/tutorial006.py|17",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "docs_src/path_operation_advanced_configuration/tutorial006.py",
+    "line": 17,
+    "cwe": "CWE-862",
+    "ruleId": "native.pattern.missing-authz-post"
+  },
+  {
+    "blindId": "expb-f3b7f1a4a88d",
+    "canonicalKey": "py-fastapi|CWE-862|docs_src/path_operation_advanced_configuration/tutorial007.py|13",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "docs_src/path_operation_advanced_configuration/tutorial007.py",
+    "line": 13,
+    "cwe": "CWE-862",
+    "ruleId": "native.pattern.missing-authz-post"
+  },
+  {
+    "blindId": "expb-64da86bdedef",
+    "canonicalKey": "py-fastapi|CWE-862|docs_src/path_operation_configuration/tutorial001.py|15",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "docs_src/path_operation_configuration/tutorial001.py",
+    "line": 15,
+    "cwe": "CWE-862",
+    "ruleId": "native.pattern.missing-authz-post"
+  },
+  {
+    "blindId": "expb-5185937d0091",
+    "canonicalKey": "py-fastapi|CWE-862|docs_src/path_operation_configuration/tutorial002.py|15",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "docs_src/path_operation_configuration/tutorial002.py",
+    "line": 15,
+    "cwe": "CWE-862",
+    "ruleId": "native.pattern.missing-authz-post"
+  },
+  {
+    "blindId": "expb-fa0b0c42f057",
+    "canonicalKey": "py-fastapi|CWE-862|docs_src/path_operation_configuration/tutorial003.py|15",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "docs_src/path_operation_configuration/tutorial003.py",
+    "line": 15,
+    "cwe": "CWE-862",
+    "ruleId": "native.pattern.missing-authz-post"
+  },
+  {
+    "blindId": "expb-b9ffed3ec986",
+    "canonicalKey": "py-fastapi|CWE-862|docs_src/path_operation_configuration/tutorial004.py|15",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "docs_src/path_operation_configuration/tutorial004.py",
+    "line": 15,
+    "cwe": "CWE-862",
+    "ruleId": "native.pattern.missing-authz-post"
+  },
+  {
+    "blindId": "expb-23f197a8e401",
+    "canonicalKey": "py-fastapi|CWE-862|docs_src/path_operation_configuration/tutorial005.py|15",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "docs_src/path_operation_configuration/tutorial005.py",
+    "line": 15,
+    "cwe": "CWE-862",
+    "ruleId": "native.pattern.missing-authz-post"
+  },
+  {
+    "blindId": "expb-f2ddb95521f5",
+    "canonicalKey": "py-fastapi|CWE-862|docs_src/pydantic_v1_in_v2/tutorial002.py|14",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "docs_src/pydantic_v1_in_v2/tutorial002.py",
+    "line": 14,
+    "cwe": "CWE-862",
+    "ruleId": "native.pattern.missing-authz-post"
+  },
+  {
+    "blindId": "expb-c4bc4dacd4da",
+    "canonicalKey": "py-fastapi|CWE-862|docs_src/pydantic_v1_in_v2/tutorial003.py|21",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "docs_src/pydantic_v1_in_v2/tutorial003.py",
+    "line": 21,
+    "cwe": "CWE-862",
+    "ruleId": "native.pattern.missing-authz-post"
+  },
+  {
+    "blindId": "expb-ef65a43a9276",
+    "canonicalKey": "py-fastapi|CWE-862|docs_src/pydantic_v1_in_v2/tutorial004.py|17",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "docs_src/pydantic_v1_in_v2/tutorial004.py",
+    "line": 17,
+    "cwe": "CWE-862",
+    "ruleId": "native.pattern.missing-authz-post"
+  },
+  {
+    "blindId": "expb-b3870589e145",
+    "canonicalKey": "py-fastapi|CWE-665|docs_src/query_params_str_validations/tutorial013.py|9",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "docs_src/query_params_str_validations/tutorial013.py",
+    "line": 9,
+    "cwe": "CWE-665",
+    "ruleId": "native.python.mutable-default"
+  },
+  {
+    "blindId": "expb-b354cb953ee4",
+    "canonicalKey": "py-fastapi|CWE-665|docs_src/query_params_str_validations/tutorial013_non_an.py|7",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "docs_src/query_params_str_validations/tutorial013_non_an.py",
+    "line": 7,
+    "cwe": "CWE-665",
+    "ruleId": "native.python.mutable-default"
+  },
+  {
+    "blindId": "expb-6dc9e5d2e233",
+    "canonicalKey": "py-fastapi|CWE-862|docs_src/request_body_limits/tutorial001.py|7",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "docs_src/request_body_limits/tutorial001.py",
+    "line": 7,
+    "cwe": "CWE-862",
+    "ruleId": "native.pattern.missing-authz-post"
+  },
+  {
+    "blindId": "expb-6d3b3c651604",
+    "canonicalKey": "py-fastapi|CWE-862|docs_src/request_body_limits/tutorial002.py|8",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "docs_src/request_body_limits/tutorial002.py",
+    "line": 8,
+    "cwe": "CWE-862",
+    "ruleId": "native.pattern.missing-authz-post"
+  },
+  {
+    "blindId": "expb-24c8e967ec84",
+    "canonicalKey": "py-fastapi|CWE-862|docs_src/request_body_limits/tutorial002.py|13",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "docs_src/request_body_limits/tutorial002.py",
+    "line": 13,
+    "cwe": "CWE-862",
+    "ruleId": "native.pattern.missing-authz-post"
+  },
+  {
+    "blindId": "expb-3aad7153ac5b",
+    "canonicalKey": "py-fastapi|CWE-862|docs_src/request_files/tutorial001.py|8",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "docs_src/request_files/tutorial001.py",
+    "line": 8,
+    "cwe": "CWE-862",
+    "ruleId": "native.pattern.missing-authz-post"
+  },
+  {
+    "blindId": "expb-3bdb9fb0c580",
+    "canonicalKey": "py-fastapi|CWE-862|docs_src/request_files/tutorial001.py|13",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "docs_src/request_files/tutorial001.py",
+    "line": 13,
+    "cwe": "CWE-862",
+    "ruleId": "native.pattern.missing-authz-post"
+  },
+  {
+    "blindId": "expb-3443fe8f3be3",
+    "canonicalKey": "py-fastapi|CWE-862|docs_src/request_files/tutorial001_02.py|8",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "docs_src/request_files/tutorial001_02.py",
+    "line": 8,
+    "cwe": "CWE-862",
+    "ruleId": "native.pattern.missing-authz-post"
+  },
+  {
+    "blindId": "expb-05c9b68f76ae",
+    "canonicalKey": "py-fastapi|CWE-862|docs_src/request_files/tutorial001_02.py|16",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "docs_src/request_files/tutorial001_02.py",
+    "line": 16,
+    "cwe": "CWE-862",
+    "ruleId": "native.pattern.missing-authz-post"
+  },
+  {
+    "blindId": "expb-8246860716b9",
+    "canonicalKey": "py-fastapi|CWE-862|docs_src/request_files/tutorial001_02_non_an.py|6",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "docs_src/request_files/tutorial001_02_non_an.py",
+    "line": 6,
+    "cwe": "CWE-862",
+    "ruleId": "native.pattern.missing-authz-post"
+  },
+  {
+    "blindId": "expb-5ea2a5f70b6a",
+    "canonicalKey": "py-fastapi|CWE-862|docs_src/request_files/tutorial001_02_non_an.py|14",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "docs_src/request_files/tutorial001_02_non_an.py",
+    "line": 14,
+    "cwe": "CWE-862",
+    "ruleId": "native.pattern.missing-authz-post"
+  },
+  {
+    "blindId": "expb-4796df7b1b82",
+    "canonicalKey": "py-fastapi|CWE-862|docs_src/request_files/tutorial001_03.py|8",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "docs_src/request_files/tutorial001_03.py",
+    "line": 8,
+    "cwe": "CWE-862",
+    "ruleId": "native.pattern.missing-authz-post"
+  },
+  {
+    "blindId": "expb-2577819c8fc9",
+    "canonicalKey": "py-fastapi|CWE-862|docs_src/request_files/tutorial001_03.py|13",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "docs_src/request_files/tutorial001_03.py",
+    "line": 13,
+    "cwe": "CWE-862",
+    "ruleId": "native.pattern.missing-authz-post"
+  },
+  {
+    "blindId": "expb-e58d98a16692",
+    "canonicalKey": "py-fastapi|CWE-862|docs_src/request_files/tutorial001_03_non_an.py|6",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "docs_src/request_files/tutorial001_03_non_an.py",
+    "line": 6,
+    "cwe": "CWE-862",
+    "ruleId": "native.pattern.missing-authz-post"
+  },
+  {
+    "blindId": "expb-c8b5537e6525",
+    "canonicalKey": "py-fastapi|CWE-862|docs_src/request_files/tutorial001_03_non_an.py|11",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "docs_src/request_files/tutorial001_03_non_an.py",
+    "line": 11,
+    "cwe": "CWE-862",
+    "ruleId": "native.pattern.missing-authz-post"
+  },
+  {
+    "blindId": "expb-8d6c8519548a",
+    "canonicalKey": "py-fastapi|CWE-862|docs_src/request_files/tutorial001_non_an.py|6",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "docs_src/request_files/tutorial001_non_an.py",
+    "line": 6,
+    "cwe": "CWE-862",
+    "ruleId": "native.pattern.missing-authz-post"
+  },
+  {
+    "blindId": "expb-ea51eefe5737",
+    "canonicalKey": "py-fastapi|CWE-862|docs_src/request_files/tutorial001_non_an.py|11",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "docs_src/request_files/tutorial001_non_an.py",
+    "line": 11,
+    "cwe": "CWE-862",
+    "ruleId": "native.pattern.missing-authz-post"
+  },
+  {
+    "blindId": "expb-41eb59cd517c",
+    "canonicalKey": "py-fastapi|CWE-862|docs_src/request_files/tutorial002.py|9",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "docs_src/request_files/tutorial002.py",
+    "line": 9,
+    "cwe": "CWE-862",
+    "ruleId": "native.pattern.missing-authz-post"
+  },
+  {
+    "blindId": "expb-5d1361b52a70",
+    "canonicalKey": "py-fastapi|CWE-862|docs_src/request_files/tutorial002.py|14",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "docs_src/request_files/tutorial002.py",
+    "line": 14,
+    "cwe": "CWE-862",
+    "ruleId": "native.pattern.missing-authz-post"
+  },
+  {
+    "blindId": "expb-e01ada5f9ed0",
+    "canonicalKey": "py-fastapi|CWE-862|docs_src/request_files/tutorial002_non_an.py|7",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "docs_src/request_files/tutorial002_non_an.py",
+    "line": 7,
+    "cwe": "CWE-862",
+    "ruleId": "native.pattern.missing-authz-post"
+  },
+  {
+    "blindId": "expb-cf5b4cf9d235",
+    "canonicalKey": "py-fastapi|CWE-862|docs_src/request_files/tutorial002_non_an.py|12",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "docs_src/request_files/tutorial002_non_an.py",
+    "line": 12,
+    "cwe": "CWE-862",
+    "ruleId": "native.pattern.missing-authz-post"
+  },
+  {
+    "blindId": "expb-6242582eecf8",
+    "canonicalKey": "py-fastapi|CWE-862|docs_src/request_files/tutorial003.py|9",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "docs_src/request_files/tutorial003.py",
+    "line": 9,
+    "cwe": "CWE-862",
+    "ruleId": "native.pattern.missing-authz-post"
+  },
+  {
+    "blindId": "expb-4085baf2291f",
+    "canonicalKey": "py-fastapi|CWE-862|docs_src/request_files/tutorial003.py|16",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "docs_src/request_files/tutorial003.py",
+    "line": 16,
+    "cwe": "CWE-862",
+    "ruleId": "native.pattern.missing-authz-post"
+  },
+  {
+    "blindId": "expb-0fcecb7f5ac3",
+    "canonicalKey": "py-fastapi|CWE-862|docs_src/request_files/tutorial003_non_an.py|7",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "docs_src/request_files/tutorial003_non_an.py",
+    "line": 7,
+    "cwe": "CWE-862",
+    "ruleId": "native.pattern.missing-authz-post"
+  },
+  {
+    "blindId": "expb-5629912567f0",
+    "canonicalKey": "py-fastapi|CWE-862|docs_src/request_files/tutorial003_non_an.py|14",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "docs_src/request_files/tutorial003_non_an.py",
+    "line": 14,
+    "cwe": "CWE-862",
+    "ruleId": "native.pattern.missing-authz-post"
+  },
+  {
+    "blindId": "expb-3778b72f461f",
+    "canonicalKey": "py-fastapi|CWE-862|docs_src/request_form_models/tutorial001.py|14",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "docs_src/request_form_models/tutorial001.py",
+    "line": 14,
+    "cwe": "CWE-862",
+    "ruleId": "native.pattern.missing-authz-post"
+  },
+  {
+    "blindId": "expb-ca1277423bb9",
+    "canonicalKey": "py-fastapi|CWE-862|docs_src/request_form_models/tutorial001_non_an.py|12",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "docs_src/request_form_models/tutorial001_non_an.py",
+    "line": 12,
+    "cwe": "CWE-862",
+    "ruleId": "native.pattern.missing-authz-post"
+  },
+  {
+    "blindId": "expb-f1f1124bfe85",
+    "canonicalKey": "py-fastapi|CWE-862|docs_src/request_form_models/tutorial002.py|15",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "docs_src/request_form_models/tutorial002.py",
+    "line": 15,
+    "cwe": "CWE-862",
+    "ruleId": "native.pattern.missing-authz-post"
+  },
+  {
+    "blindId": "expb-f0229c283387",
+    "canonicalKey": "py-fastapi|CWE-862|docs_src/request_form_models/tutorial002_non_an.py|13",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "docs_src/request_form_models/tutorial002_non_an.py",
+    "line": 13,
+    "cwe": "CWE-862",
+    "ruleId": "native.pattern.missing-authz-post"
+  },
+  {
+    "blindId": "expb-4b151a394383",
+    "canonicalKey": "py-fastapi|CWE-862|docs_src/request_form_models/tutorial003.py|17",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "docs_src/request_form_models/tutorial003.py",
+    "line": 17,
+    "cwe": "CWE-862",
+    "ruleId": "native.pattern.missing-authz-post"
+  },
+  {
+    "blindId": "expb-ee63daa9a8d2",
+    "canonicalKey": "py-fastapi|CWE-862|docs_src/request_form_models/tutorial003_non_an.py|15",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "docs_src/request_form_models/tutorial003_non_an.py",
+    "line": 15,
+    "cwe": "CWE-862",
+    "ruleId": "native.pattern.missing-authz-post"
+  },
+  {
+    "blindId": "expb-455c796d164d",
+    "canonicalKey": "py-fastapi|CWE-862|docs_src/request_form_models/tutorial004.py|13",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "docs_src/request_form_models/tutorial004.py",
+    "line": 13,
+    "cwe": "CWE-862",
+    "ruleId": "native.pattern.missing-authz-post"
+  },
+  {
+    "blindId": "expb-da0d37bd3ef7",
+    "canonicalKey": "py-fastapi|CWE-862|docs_src/request_form_models/tutorial004_non_an.py|11",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "docs_src/request_form_models/tutorial004_non_an.py",
+    "line": 11,
+    "cwe": "CWE-862",
+    "ruleId": "native.pattern.missing-authz-post"
+  },
+  {
+    "blindId": "expb-86d1600d2eff",
+    "canonicalKey": "py-fastapi|CWE-862|docs_src/request_form_models/tutorial005.py|14",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "docs_src/request_form_models/tutorial005.py",
+    "line": 14,
+    "cwe": "CWE-862",
+    "ruleId": "native.pattern.missing-authz-post"
+  },
+  {
+    "blindId": "expb-f52a8f9eac62",
+    "canonicalKey": "py-fastapi|CWE-862|docs_src/request_form_models/tutorial005_non_an.py|12",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "docs_src/request_form_models/tutorial005_non_an.py",
+    "line": 12,
+    "cwe": "CWE-862",
+    "ruleId": "native.pattern.missing-authz-post"
+  },
+  {
+    "blindId": "expb-4a7420711f31",
+    "canonicalKey": "py-fastapi|CWE-862|docs_src/request_form_models/tutorial006.py|19",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "docs_src/request_form_models/tutorial006.py",
+    "line": 19,
+    "cwe": "CWE-862",
+    "ruleId": "native.pattern.missing-authz-post"
+  },
+  {
+    "blindId": "expb-a214ad9c3a86",
+    "canonicalKey": "py-fastapi|CWE-862|docs_src/request_form_models/tutorial006_non_an.py|19",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "docs_src/request_form_models/tutorial006_non_an.py",
+    "line": 19,
+    "cwe": "CWE-862",
+    "ruleId": "native.pattern.missing-authz-post"
+  },
+  {
+    "blindId": "expb-3dd38e7e8ae4",
+    "canonicalKey": "py-fastapi|CWE-862|docs_src/request_form_models/tutorial007.py|29",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "docs_src/request_form_models/tutorial007.py",
+    "line": 29,
+    "cwe": "CWE-862",
+    "ruleId": "native.pattern.missing-authz-post"
+  },
+  {
+    "blindId": "expb-d60199da0dd6",
+    "canonicalKey": "py-fastapi|CWE-862|docs_src/request_form_models/tutorial007_non_an.py|29",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "docs_src/request_form_models/tutorial007_non_an.py",
+    "line": 29,
+    "cwe": "CWE-862",
+    "ruleId": "native.pattern.missing-authz-post"
+  },
+  {
+    "blindId": "expb-1632ed64091d",
+    "canonicalKey": "py-fastapi|CWE-862|docs_src/request_forms/tutorial001.py|8",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "docs_src/request_forms/tutorial001.py",
+    "line": 8,
+    "cwe": "CWE-862",
+    "ruleId": "native.pattern.missing-authz-post"
+  },
+  {
+    "blindId": "expb-0067a08316c0",
+    "canonicalKey": "py-fastapi|CWE-862|docs_src/request_forms/tutorial001_non_an.py|6",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "docs_src/request_forms/tutorial001_non_an.py",
+    "line": 6,
+    "cwe": "CWE-862",
+    "ruleId": "native.pattern.missing-authz-post"
+  },
+  {
+    "blindId": "expb-a677152303fb",
+    "canonicalKey": "py-fastapi|CWE-862|docs_src/request_forms/tutorial002.py|8",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "docs_src/request_forms/tutorial002.py",
+    "line": 8,
+    "cwe": "CWE-862",
+    "ruleId": "native.pattern.missing-authz-post"
+  },
+  {
+    "blindId": "expb-b8f9a737c158",
+    "canonicalKey": "py-fastapi|CWE-862|docs_src/request_forms/tutorial002_non_an.py|6",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "docs_src/request_forms/tutorial002_non_an.py",
+    "line": 6,
+    "cwe": "CWE-862",
+    "ruleId": "native.pattern.missing-authz-post"
+  },
+  {
+    "blindId": "expb-0ffeba292be0",
+    "canonicalKey": "py-fastapi|CWE-862|docs_src/request_forms_and_files/tutorial001.py|8",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "docs_src/request_forms_and_files/tutorial001.py",
+    "line": 8,
+    "cwe": "CWE-862",
+    "ruleId": "native.pattern.missing-authz-post"
+  },
+  {
+    "blindId": "expb-553e40dc7443",
+    "canonicalKey": "py-fastapi|CWE-862|docs_src/request_forms_and_files/tutorial001_non_an.py|6",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "docs_src/request_forms_and_files/tutorial001_non_an.py",
+    "line": 6,
+    "cwe": "CWE-862",
+    "ruleId": "native.pattern.missing-authz-post"
+  },
+  {
+    "blindId": "expb-c70643baae20",
+    "canonicalKey": "py-fastapi|CWE-862|docs_src/response_cookies/tutorial001.py|7",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "docs_src/response_cookies/tutorial001.py",
+    "line": 7,
+    "cwe": "CWE-862",
+    "ruleId": "native.pattern.missing-authz-post"
+  },
+  {
+    "blindId": "expb-4c312b3e632d",
+    "canonicalKey": "py-fastapi|CWE-614|docs_src/response_cookies/tutorial001.py|11",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "docs_src/response_cookies/tutorial001.py",
+    "line": 11,
+    "cwe": "CWE-614",
+    "ruleId": "native.python.insecure-cookie"
+  },
+  {
+    "blindId": "expb-080b3a7a5370",
+    "canonicalKey": "py-fastapi|CWE-862|docs_src/response_cookies/tutorial002.py|6",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "docs_src/response_cookies/tutorial002.py",
+    "line": 6,
+    "cwe": "CWE-862",
+    "ruleId": "native.pattern.missing-authz-post"
+  },
+  {
+    "blindId": "expb-929bfcdbcfcd",
+    "canonicalKey": "py-fastapi|CWE-614|docs_src/response_cookies/tutorial002.py|8",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "docs_src/response_cookies/tutorial002.py",
+    "line": 8,
+    "cwe": "CWE-614",
+    "ruleId": "native.python.insecure-cookie"
+  },
+  {
+    "blindId": "expb-f2ed286dbe6d",
+    "canonicalKey": "py-fastapi|CWE-862|docs_src/response_model/tutorial001.py|17",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "docs_src/response_model/tutorial001.py",
+    "line": 17,
+    "cwe": "CWE-862",
+    "ruleId": "native.pattern.missing-authz-post"
+  },
+  {
+    "blindId": "expb-9c1f38e3b4ce",
+    "canonicalKey": "py-fastapi|CWE-862|docs_src/response_model/tutorial001_01.py|15",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "docs_src/response_model/tutorial001_01.py",
+    "line": 15,
+    "cwe": "CWE-862",
+    "ruleId": "native.pattern.missing-authz-post"
+  },
+  {
+    "blindId": "expb-32613ada3442",
+    "canonicalKey": "py-fastapi|CWE-862|docs_src/response_model/tutorial002.py|15",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "docs_src/response_model/tutorial002.py",
+    "line": 15,
+    "cwe": "CWE-862",
+    "ruleId": "native.pattern.missing-authz-post"
+  },
+  {
+    "blindId": "expb-cd7158974e45",
+    "canonicalKey": "py-fastapi|CWE-862|docs_src/response_model/tutorial003.py|22",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "docs_src/response_model/tutorial003.py",
+    "line": 22,
+    "cwe": "CWE-862",
+    "ruleId": "native.pattern.missing-authz-post"
+  },
+  {
+    "blindId": "expb-60e741211aba",
+    "canonicalKey": "py-fastapi|CWE-862|docs_src/response_model/tutorial003_01.py|17",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "docs_src/response_model/tutorial003_01.py",
+    "line": 17,
+    "cwe": "CWE-862",
+    "ruleId": "native.pattern.missing-authz-post"
+  },
+  {
+    "blindId": "expb-44ccdc5a4d30",
+    "canonicalKey": "py-fastapi|CWE-862|docs_src/response_status_code/tutorial001.py|6",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "docs_src/response_status_code/tutorial001.py",
+    "line": 6,
+    "cwe": "CWE-862",
+    "ruleId": "native.pattern.missing-authz-post"
+  },
+  {
+    "blindId": "expb-559265026e10",
+    "canonicalKey": "py-fastapi|CWE-862|docs_src/response_status_code/tutorial002.py|6",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "docs_src/response_status_code/tutorial002.py",
+    "line": 6,
+    "cwe": "CWE-862",
+    "ruleId": "native.pattern.missing-authz-post"
+  },
+  {
+    "blindId": "expb-6f2d384a2ceb",
+    "canonicalKey": "py-fastapi|CWE-798|docs_src/security/tutorial004.py|13",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "docs_src/security/tutorial004.py",
+    "line": 13,
+    "cwe": "CWE-798",
+    "ruleId": "native.pattern.secret-env-name"
+  },
+  {
+    "blindId": "expb-555b7b60d414",
+    "canonicalKey": "py-fastapi|CWE-798|docs_src/security/tutorial004_non_an.py|12",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "docs_src/security/tutorial004_non_an.py",
+    "line": 12,
+    "cwe": "CWE-798",
+    "ruleId": "native.pattern.secret-env-name"
+  },
+  {
+    "blindId": "expb-df12c422b5c2",
+    "canonicalKey": "py-fastapi|CWE-798|docs_src/security/tutorial005.py|17",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "docs_src/security/tutorial005.py",
+    "line": 17,
+    "cwe": "CWE-798",
+    "ruleId": "native.pattern.secret-env-name"
+  },
+  {
+    "blindId": "expb-74b3bf258c5e",
+    "canonicalKey": "py-fastapi|CWE-798|docs_src/security/tutorial005_non_an.py|16",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "docs_src/security/tutorial005_non_an.py",
+    "line": 16,
+    "cwe": "CWE-798",
+    "ruleId": "native.pattern.secret-env-name"
+  },
+  {
+    "blindId": "expb-02b54b5da11a",
+    "canonicalKey": "py-fastapi|CWE-862|docs_src/separate_openapi_schemas/tutorial001.py|13",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "docs_src/separate_openapi_schemas/tutorial001.py",
+    "line": 13,
+    "cwe": "CWE-862",
+    "ruleId": "native.pattern.missing-authz-post"
+  },
+  {
+    "blindId": "expb-f8039e1b7f34",
+    "canonicalKey": "py-fastapi|CWE-862|docs_src/separate_openapi_schemas/tutorial002.py|13",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "docs_src/separate_openapi_schemas/tutorial002.py",
+    "line": 13,
+    "cwe": "CWE-862",
+    "ruleId": "native.pattern.missing-authz-post"
+  },
+  {
+    "blindId": "expb-1cdce68eeaff",
+    "canonicalKey": "py-fastapi|CWE-862|docs_src/server_sent_events/tutorial005.py|14",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "docs_src/server_sent_events/tutorial005.py",
+    "line": 14,
+    "cwe": "CWE-862",
+    "ruleId": "native.pattern.missing-authz-post"
+  },
+  {
+    "blindId": "expb-4844e10d67d0",
+    "canonicalKey": "py-fastapi|CWE-862|docs_src/sql_databases/tutorial001.py|35",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "docs_src/sql_databases/tutorial001.py",
+    "line": 35,
+    "cwe": "CWE-862",
+    "ruleId": "native.pattern.missing-authz-post"
+  },
+  {
+    "blindId": "expb-382f8d7a465e",
+    "canonicalKey": "py-fastapi|CWE-670|docs_src/sql_databases/tutorial001.py|55",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "docs_src/sql_databases/tutorial001.py",
+    "line": 55,
+    "cwe": "CWE-670",
+    "ruleId": "ai-py-missing-await-asyncio"
+  },
+  {
+    "blindId": "expb-f1fffee53abf",
+    "canonicalKey": "py-fastapi|CWE-306|docs_src/sql_databases/tutorial001.py|62",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "docs_src/sql_databases/tutorial001.py",
+    "line": 62,
+    "cwe": "CWE-306",
+    "ruleId": "native.python.flow.missing_authentication"
+  },
+  {
+    "blindId": "expb-871435c35871",
+    "canonicalKey": "py-fastapi|CWE-670|docs_src/sql_databases/tutorial001.py|63",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "docs_src/sql_databases/tutorial001.py",
+    "line": 63,
+    "cwe": "CWE-670",
+    "ruleId": "ai-py-missing-await-asyncio"
+  },
+  {
+    "blindId": "expb-d8fe0bc1cf17",
+    "canonicalKey": "py-fastapi|CWE-670|docs_src/sql_databases/tutorial001.py|66",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "docs_src/sql_databases/tutorial001.py",
+    "line": 66,
+    "cwe": "CWE-670",
+    "ruleId": "ai-py-missing-await-asyncio"
+  },
+  {
+    "blindId": "expb-d1cff7489446",
+    "canonicalKey": "py-fastapi|CWE-862|docs_src/sql_databases/tutorial001_non_an.py|31",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "docs_src/sql_databases/tutorial001_non_an.py",
+    "line": 31,
+    "cwe": "CWE-862",
+    "ruleId": "native.pattern.missing-authz-post"
+  },
+  {
+    "blindId": "expb-1ee10c3372ba",
+    "canonicalKey": "py-fastapi|CWE-670|docs_src/sql_databases/tutorial001_non_an.py|51",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "docs_src/sql_databases/tutorial001_non_an.py",
+    "line": 51,
+    "cwe": "CWE-670",
+    "ruleId": "ai-py-missing-await-asyncio"
+  },
+  {
+    "blindId": "expb-33eaaa56d500",
+    "canonicalKey": "py-fastapi|CWE-306|docs_src/sql_databases/tutorial001_non_an.py|58",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "docs_src/sql_databases/tutorial001_non_an.py",
+    "line": 58,
+    "cwe": "CWE-306",
+    "ruleId": "native.python.flow.missing_authentication"
+  },
+  {
+    "blindId": "expb-577fd09b1ce2",
+    "canonicalKey": "py-fastapi|CWE-670|docs_src/sql_databases/tutorial001_non_an.py|59",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "docs_src/sql_databases/tutorial001_non_an.py",
+    "line": 59,
+    "cwe": "CWE-670",
+    "ruleId": "ai-py-missing-await-asyncio"
+  },
+  {
+    "blindId": "expb-ea50d6d9bd52",
+    "canonicalKey": "py-fastapi|CWE-670|docs_src/sql_databases/tutorial001_non_an.py|62",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "docs_src/sql_databases/tutorial001_non_an.py",
+    "line": 62,
+    "cwe": "CWE-670",
+    "ruleId": "ai-py-missing-await-asyncio"
+  },
+  {
+    "blindId": "expb-8a765802df6e",
+    "canonicalKey": "py-fastapi|CWE-862|docs_src/sql_databases/tutorial002.py|51",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "docs_src/sql_databases/tutorial002.py",
+    "line": 51,
+    "cwe": "CWE-862",
+    "ruleId": "native.pattern.missing-authz-post"
+  },
+  {
+    "blindId": "expb-cef87d41a3ff",
+    "canonicalKey": "py-fastapi|CWE-670|docs_src/sql_databases/tutorial002.py|72",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "docs_src/sql_databases/tutorial002.py",
+    "line": 72,
+    "cwe": "CWE-670",
+    "ruleId": "ai-py-missing-await-asyncio"
+  },
+  {
+    "blindId": "expb-9af262b5066c",
+    "canonicalKey": "py-fastapi|CWE-670|docs_src/sql_databases/tutorial002.py|80",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "docs_src/sql_databases/tutorial002.py",
+    "line": 80,
+    "cwe": "CWE-670",
+    "ruleId": "ai-py-missing-await-asyncio"
+  },
+  {
+    "blindId": "expb-3249bf811d83",
+    "canonicalKey": "py-fastapi|CWE-306|docs_src/sql_databases/tutorial002.py|92",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "docs_src/sql_databases/tutorial002.py",
+    "line": 92,
+    "cwe": "CWE-306",
+    "ruleId": "native.python.flow.missing_authentication"
+  },
+  {
+    "blindId": "expb-4dc25b0060f7",
+    "canonicalKey": "py-fastapi|CWE-670|docs_src/sql_databases/tutorial002.py|93",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "docs_src/sql_databases/tutorial002.py",
+    "line": 93,
+    "cwe": "CWE-670",
+    "ruleId": "ai-py-missing-await-asyncio"
+  },
+  {
+    "blindId": "expb-1da175f7b30b",
+    "canonicalKey": "py-fastapi|CWE-670|docs_src/sql_databases/tutorial002.py|96",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "docs_src/sql_databases/tutorial002.py",
+    "line": 96,
+    "cwe": "CWE-670",
+    "ruleId": "ai-py-missing-await-asyncio"
+  },
+  {
+    "blindId": "expb-38d1d7758735",
+    "canonicalKey": "py-fastapi|CWE-862|docs_src/sql_databases/tutorial002_non_an.py|48",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "docs_src/sql_databases/tutorial002_non_an.py",
+    "line": 48,
+    "cwe": "CWE-862",
+    "ruleId": "native.pattern.missing-authz-post"
+  },
+  {
+    "blindId": "expb-07ffce68ec33",
+    "canonicalKey": "py-fastapi|CWE-670|docs_src/sql_databases/tutorial002_non_an.py|69",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "docs_src/sql_databases/tutorial002_non_an.py",
+    "line": 69,
+    "cwe": "CWE-670",
+    "ruleId": "ai-py-missing-await-asyncio"
+  },
+  {
+    "blindId": "expb-6deabe75f163",
+    "canonicalKey": "py-fastapi|CWE-670|docs_src/sql_databases/tutorial002_non_an.py|79",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "docs_src/sql_databases/tutorial002_non_an.py",
+    "line": 79,
+    "cwe": "CWE-670",
+    "ruleId": "ai-py-missing-await-asyncio"
+  },
+  {
+    "blindId": "expb-668ada81de29",
+    "canonicalKey": "py-fastapi|CWE-306|docs_src/sql_databases/tutorial002_non_an.py|91",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "docs_src/sql_databases/tutorial002_non_an.py",
+    "line": 91,
+    "cwe": "CWE-306",
+    "ruleId": "native.python.flow.missing_authentication"
+  },
+  {
+    "blindId": "expb-fdf52ad70fe5",
+    "canonicalKey": "py-fastapi|CWE-670|docs_src/sql_databases/tutorial002_non_an.py|92",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "docs_src/sql_databases/tutorial002_non_an.py",
+    "line": 92,
+    "cwe": "CWE-670",
+    "ruleId": "ai-py-missing-await-asyncio"
+  },
+  {
+    "blindId": "expb-db1d62765263",
+    "canonicalKey": "py-fastapi|CWE-670|docs_src/sql_databases/tutorial002_non_an.py|95",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "docs_src/sql_databases/tutorial002_non_an.py",
+    "line": 95,
+    "cwe": "CWE-670",
+    "ruleId": "ai-py-missing-await-asyncio"
+  },
+  {
+    "blindId": "expb-68470b61b261",
+    "canonicalKey": "py-fastapi|CWE-862|docs_src/strict_content_type/tutorial001.py|12",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "docs_src/strict_content_type/tutorial001.py",
+    "line": 12,
+    "cwe": "CWE-862",
+    "ruleId": "native.pattern.missing-authz-post"
+  },
+  {
+    "blindId": "expb-0ccfc2640673",
+    "canonicalKey": "py-fastapi|CWE-798|docs_src/websockets_/tutorial002.py|39",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "docs_src/websockets_/tutorial002.py",
+    "line": 39,
+    "cwe": "CWE-798",
+    "ruleId": "native.pattern.secret"
+  },
+  {
+    "blindId": "expb-10ddceff57e6",
+    "canonicalKey": "py-fastapi|CWE-798|docs_src/websockets_/tutorial002_non_an.py|37",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "docs_src/websockets_/tutorial002_non_an.py",
+    "line": 37,
+    "cwe": "CWE-798",
+    "ruleId": "native.pattern.secret"
+  },
+  {
+    "blindId": "expb-1f9f1ab57cb5",
+    "canonicalKey": "py-fastapi|CWE-665|fastapi/_compat/v2.py|173",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "fastapi/_compat/v2.py",
+    "line": 173,
+    "cwe": "CWE-665",
+    "ruleId": "native.python.mutable-default"
+  },
+  {
+    "blindId": "expb-d441509d6f68",
+    "canonicalKey": "py-fastapi|CWE-665|fastapi/applications.py|70",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "fastapi/applications.py",
+    "line": 70,
+    "cwe": "CWE-665",
+    "ruleId": "native.python.mutable-default"
+  },
+  {
+    "blindId": "expb-26dd3d7a9b1a",
+    "canonicalKey": "py-fastapi|CWE-862|fastapi/background.py|34",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "fastapi/background.py",
+    "line": 34,
+    "cwe": "CWE-862",
+    "ruleId": "native.pattern.missing-authz-post"
+  },
+  {
+    "blindId": "expb-82b598ee38dc",
+    "canonicalKey": "py-fastapi|CWE-862|fastapi/datastructures.py|44",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "fastapi/datastructures.py",
+    "line": 44,
+    "cwe": "CWE-862",
+    "ruleId": "native.pattern.missing-authz-post"
+  },
+  {
+    "blindId": "expb-759c1ff63edc",
+    "canonicalKey": "py-fastapi|CWE-862|fastapi/datastructures.py|49",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "fastapi/datastructures.py",
+    "line": 49,
+    "cwe": "CWE-862",
+    "ruleId": "native.pattern.missing-authz-post"
+  },
+  {
+    "blindId": "expb-8ae55d46fed2",
+    "canonicalKey": "py-fastapi|CWE-367|fastapi/routing.py|1737",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "fastapi/routing.py",
+    "line": 1737,
+    "cwe": "CWE-367",
+    "ruleId": "native.python.toctou"
+  },
+  {
+    "blindId": "expb-f9b520b7cd4f",
+    "canonicalKey": "py-fastapi|CWE-367|fastapi/routing.py|1762",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "fastapi/routing.py",
+    "line": 1762,
+    "cwe": "CWE-367",
+    "ruleId": "native.python.toctou"
+  },
+  {
+    "blindId": "expb-5bee35173b2a",
+    "canonicalKey": "py-fastapi|CWE-22|scripts/docs.py|129",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "scripts/docs.py",
+    "line": 129,
+    "cwe": "CWE-22",
+    "ruleId": "native.taint.path"
+  },
+  {
+    "blindId": "expb-343a7b41596a",
+    "canonicalKey": "py-fastapi|CWE-78|scripts/docs.py|309",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "scripts/docs.py",
+    "line": 309,
+    "cwe": "CWE-78",
+    "ruleId": "native.taint.command"
+  },
+  {
+    "blindId": "expb-1a935425b56d",
+    "canonicalKey": "py-fastapi|CWE-78|scripts/translation_git.py|6",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "scripts/translation_git.py",
+    "line": 6,
+    "cwe": "CWE-78",
+    "ruleId": "native.pattern.py-subprocess"
+  },
+  {
+    "blindId": "expb-b1656ec3c71b",
+    "canonicalKey": "py-fastapi|CWE-78|scripts/translation_git.py|27",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "scripts/translation_git.py",
+    "line": 27,
+    "cwe": "CWE-78",
+    "ruleId": "native.pattern.py-subprocess"
+  },
+  {
+    "blindId": "expb-fe2f15cb0b64",
+    "canonicalKey": "py-fastapi|CWE-78|scripts/translation_git.py|28",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "scripts/translation_git.py",
+    "line": 28,
+    "cwe": "CWE-78",
+    "ruleId": "native.pattern.py-subprocess"
+  },
+  {
+    "blindId": "expb-6cb9b0963d04",
+    "canonicalKey": "py-fastapi|CWE-78|scripts/translation_git.py|46",
+    "repoId": "py-fastapi",
+    "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+    "path": "scripts/translation_git.py",
+    "line": 46,
+    "cwe": "CWE-78",
+    "ruleId": "native.pattern.py-subprocess"
+  },
+  {
+    "blindId": "expb-3858b11f876f",
+    "canonicalKey": "js-express|CWE-22|lib/response.js|271",
+    "repoId": "js-express",
+    "commit": "43fca52d28a422c8be48fd489cbd4f2d6152bab6",
+    "path": "lib/response.js",
+    "line": 271,
+    "cwe": "CWE-22",
+    "ruleId": "native.taint.path"
+  },
+  {
+    "blindId": "expb-7afcccae88c7",
+    "canonicalKey": "js-express|CWE-22|lib/response.js|354",
+    "repoId": "js-express",
+    "commit": "43fca52d28a422c8be48fd489cbd4f2d6152bab6",
+    "path": "lib/response.js",
+    "line": 354,
+    "cwe": "CWE-22",
+    "ruleId": "native.taint.path"
+  },
+  {
+    "blindId": "expb-cd7c0f7dd0b1",
+    "canonicalKey": "js-express|CWE-22|lib/response.js|356",
+    "repoId": "js-express",
+    "commit": "43fca52d28a422c8be48fd489cbd4f2d6152bab6",
+    "path": "lib/response.js",
+    "line": 356,
+    "cwe": "CWE-22",
+    "ruleId": "native.taint.path"
+  },
+  {
+    "blindId": "expb-a5c75b93ed51",
+    "canonicalKey": "js-express|CWE-22|lib/response.js|365",
+    "repoId": "js-express",
+    "commit": "43fca52d28a422c8be48fd489cbd4f2d6152bab6",
+    "path": "lib/response.js",
+    "line": 365,
+    "cwe": "CWE-22",
+    "ruleId": "native.taint.path"
+  },
+  {
+    "blindId": "expb-e0bba7924117",
+    "canonicalKey": "js-express|CWE-22|lib/response.js|427",
+    "repoId": "js-express",
+    "commit": "43fca52d28a422c8be48fd489cbd4f2d6152bab6",
+    "path": "lib/response.js",
+    "line": 427,
+    "cwe": "CWE-22",
+    "ruleId": "native.taint.path"
+  },
+  {
+    "blindId": "expb-bfa12dc3d347",
+    "canonicalKey": "js-express|CWE-22|lib/response.js|432",
+    "repoId": "js-express",
+    "commit": "43fca52d28a422c8be48fd489cbd4f2d6152bab6",
+    "path": "lib/response.js",
+    "line": 432,
+    "cwe": "CWE-22",
+    "ruleId": "native.taint.path"
+  },
+  {
+    "blindId": "expb-4594cf136e1b",
+    "canonicalKey": "js-express|CWE-95|lib/view.js|81",
+    "repoId": "js-express",
+    "commit": "43fca52d28a422c8be48fd489cbd4f2d6152bab6",
+    "path": "lib/view.js",
+    "line": 81,
+    "cwe": "CWE-95",
+    "ruleId": "js-dynamic-require"
+  },
+  {
+    "blindId": "expb-c4fbc1b19adb",
+    "canonicalKey": "js-fastify|CWE-89|lib/route.js|535",
+    "repoId": "js-fastify",
+    "commit": "237b5e77cbffb1f1ff74a32ff03fe135cc6401a9",
+    "path": "lib/route.js",
+    "line": 535,
+    "cwe": "CWE-89",
+    "ruleId": "native.taint.sql"
+  },
+  {
+    "blindId": "expb-426296374c99",
+    "canonicalKey": "js-fastify|CWE-89|lib/validation.js|447",
+    "repoId": "js-fastify",
+    "commit": "237b5e77cbffb1f1ff74a32ff03fe135cc6401a9",
+    "path": "lib/validation.js",
+    "line": 447,
+    "cwe": "CWE-89",
+    "ruleId": "native.taint.sql"
+  },
+  {
+    "blindId": "expb-7538f5108369",
+    "canonicalKey": "js-fastify|CWE-918|scripts/validate-ecosystem-links.js|24",
+    "repoId": "js-fastify",
+    "commit": "237b5e77cbffb1f1ff74a32ff03fe135cc6401a9",
+    "path": "scripts/validate-ecosystem-links.js",
+    "line": 24,
+    "cwe": "CWE-918",
+    "ruleId": "native.taint.ssrf"
+  },
+  {
+    "blindId": "expb-8ba59d4b99bc",
+    "canonicalKey": "js-fastify|CWE-22|scripts/validate-ecosystem-links.js|100",
+    "repoId": "js-fastify",
+    "commit": "237b5e77cbffb1f1ff74a32ff03fe135cc6401a9",
+    "path": "scripts/validate-ecosystem-links.js",
+    "line": 100,
+    "cwe": "CWE-22",
+    "ruleId": "native.taint.path"
+  },
+  {
+    "blindId": "expb-4428149e2c06",
+    "canonicalKey": "ts-nestjs|CWE-89|integration/graphql-code-first/src/recipes/recipes.resolver.ts|19",
+    "repoId": "ts-nestjs",
+    "commit": "41d2d064e13c48999ef71f60cbefd6e549b88012",
+    "path": "integration/graphql-code-first/src/recipes/recipes.resolver.ts",
+    "line": 19,
+    "cwe": "CWE-89",
+    "ruleId": "native.taint.sql"
+  },
+  {
+    "blindId": "expb-f993fb46c4d0",
+    "canonicalKey": "ts-nestjs|CWE-89|integration/graphql-code-first/src/recipes/recipes.resolver.ts|28",
+    "repoId": "ts-nestjs",
+    "commit": "41d2d064e13c48999ef71f60cbefd6e549b88012",
+    "path": "integration/graphql-code-first/src/recipes/recipes.resolver.ts",
+    "line": 28,
+    "cwe": "CWE-89",
+    "ruleId": "native.taint.sql"
+  },
+  {
+    "blindId": "expb-91eeac7d3e56",
+    "canonicalKey": "ts-nestjs|CWE-89|integration/graphql-schema-first/src/cats/cats.resolvers.ts|14",
+    "repoId": "ts-nestjs",
+    "commit": "41d2d064e13c48999ef71f60cbefd6e549b88012",
+    "path": "integration/graphql-schema-first/src/cats/cats.resolvers.ts",
+    "line": 14,
+    "cwe": "CWE-89",
+    "ruleId": "native.taint.sql"
+  },
+  {
+    "blindId": "expb-412a896d7ccb",
+    "canonicalKey": "ts-nestjs|CWE-89|integration/graphql-schema-first/src/cats/cats.resolvers.ts|20",
+    "repoId": "ts-nestjs",
+    "commit": "41d2d064e13c48999ef71f60cbefd6e549b88012",
+    "path": "integration/graphql-schema-first/src/cats/cats.resolvers.ts",
+    "line": 20,
+    "cwe": "CWE-89",
+    "ruleId": "native.taint.sql"
+  },
+  {
+    "blindId": "expb-5ac98e037c3c",
+    "canonicalKey": "ts-nestjs|CWE-798|integration/injector/src/dynamic/dynamic.module.ts|3",
+    "repoId": "ts-nestjs",
+    "commit": "41d2d064e13c48999ef71f60cbefd6e549b88012",
+    "path": "integration/injector/src/dynamic/dynamic.module.ts",
+    "line": 3,
+    "cwe": "CWE-798",
+    "ruleId": "native.pattern.secret"
+  },
+  {
+    "blindId": "expb-009156460d2f",
+    "canonicalKey": "ts-nestjs|CWE-330|integration/microservices/src/kafka/entities/business.entity.ts|6",
+    "repoId": "ts-nestjs",
+    "commit": "41d2d064e13c48999ef71f60cbefd6e549b88012",
+    "path": "integration/microservices/src/kafka/entities/business.entity.ts",
+    "line": 6,
+    "cwe": "CWE-330",
+    "ruleId": "native.pattern.weak-rng"
+  },
+  {
+    "blindId": "expb-a80742dd33e0",
+    "canonicalKey": "ts-nestjs|CWE-338|integration/microservices/src/kafka/entities/business.entity.ts|6",
+    "repoId": "ts-nestjs",
+    "commit": "41d2d064e13c48999ef71f60cbefd6e549b88012",
+    "path": "integration/microservices/src/kafka/entities/business.entity.ts",
+    "line": 6,
+    "cwe": "CWE-338",
+    "ruleId": "native.pattern.weak-rng-338"
+  },
+  {
+    "blindId": "expb-3f471d40f66a",
+    "canonicalKey": "ts-nestjs|CWE-330|integration/microservices/src/kafka/entities/user.entity.ts|5",
+    "repoId": "ts-nestjs",
+    "commit": "41d2d064e13c48999ef71f60cbefd6e549b88012",
+    "path": "integration/microservices/src/kafka/entities/user.entity.ts",
+    "line": 5,
+    "cwe": "CWE-330",
+    "ruleId": "native.pattern.weak-rng"
+  },
+  {
+    "blindId": "expb-10c01f243b68",
+    "canonicalKey": "ts-nestjs|CWE-338|integration/microservices/src/kafka/entities/user.entity.ts|5",
+    "repoId": "ts-nestjs",
+    "commit": "41d2d064e13c48999ef71f60cbefd6e549b88012",
+    "path": "integration/microservices/src/kafka/entities/user.entity.ts",
+    "line": 5,
+    "cwe": "CWE-338",
+    "ruleId": "native.pattern.weak-rng-338"
+  },
+  {
+    "blindId": "expb-d2736bc93675",
+    "canonicalKey": "ts-nestjs|CWE-400|packages/common/pipes/file/file-type.validator.ts|236",
+    "repoId": "ts-nestjs",
+    "commit": "41d2d064e13c48999ef71f60cbefd6e549b88012",
+    "path": "packages/common/pipes/file/file-type.validator.ts",
+    "line": 236,
+    "cwe": "CWE-400",
+    "ruleId": "js-dynamic-regexp"
+  },
+  {
+    "blindId": "expb-ff7112f57a24",
+    "canonicalKey": "ts-nestjs|CWE-208|packages/common/services/utils/redact.util.ts|93",
+    "repoId": "ts-nestjs",
+    "commit": "41d2d064e13c48999ef71f60cbefd6e549b88012",
+    "path": "packages/common/services/utils/redact.util.ts",
+    "line": 93,
+    "cwe": "CWE-208",
+    "ruleId": "js-timing-unsafe-byte-compare"
+  },
+  {
+    "blindId": "expb-e44cb6519fc5",
+    "canonicalKey": "ts-nestjs|CWE-330|packages/core/helpers/context-id-factory.ts|14",
+    "repoId": "ts-nestjs",
+    "commit": "41d2d064e13c48999ef71f60cbefd6e549b88012",
+    "path": "packages/core/helpers/context-id-factory.ts",
+    "line": 14,
+    "cwe": "CWE-330",
+    "ruleId": "native.pattern.weak-rng"
+  },
+  {
+    "blindId": "expb-a3dd0384fdb1",
+    "canonicalKey": "ts-nestjs|CWE-338|packages/core/helpers/context-id-factory.ts|14",
+    "repoId": "ts-nestjs",
+    "commit": "41d2d064e13c48999ef71f60cbefd6e549b88012",
+    "path": "packages/core/helpers/context-id-factory.ts",
+    "line": 14,
+    "cwe": "CWE-338",
+    "ruleId": "native.pattern.weak-rng-338"
+  },
+  {
+    "blindId": "expb-26a284bab298",
+    "canonicalKey": "ts-nestjs|CWE-918|packages/core/router/streaming-body.ts|81",
+    "repoId": "ts-nestjs",
+    "commit": "41d2d064e13c48999ef71f60cbefd6e549b88012",
+    "path": "packages/core/router/streaming-body.ts",
+    "line": 81,
+    "cwe": "CWE-918",
+    "ruleId": "native.taint.ssrf"
+  },
+  {
+    "blindId": "expb-9be6a918cc01",
+    "canonicalKey": "ts-nestjs|CWE-670|packages/microservices/external/kafka.interface.ts|684",
+    "repoId": "ts-nestjs",
+    "commit": "41d2d064e13c48999ef71f60cbefd6e549b88012",
+    "path": "packages/microservices/external/kafka.interface.ts",
+    "line": 684,
+    "cwe": "CWE-670",
+    "ruleId": "ai-missing-await-thenable"
+  },
+  {
+    "blindId": "expb-4bdbb094e9b6",
+    "canonicalKey": "ts-nestjs|CWE-330|packages/microservices/external/mqtt-options.interface.ts|23",
+    "repoId": "ts-nestjs",
+    "commit": "41d2d064e13c48999ef71f60cbefd6e549b88012",
+    "path": "packages/microservices/external/mqtt-options.interface.ts",
+    "line": 23,
+    "cwe": "CWE-330",
+    "ruleId": "native.pattern.weak-rng"
+  },
+  {
+    "blindId": "expb-7a308132aec5",
+    "canonicalKey": "ts-nestjs|CWE-338|packages/microservices/external/mqtt-options.interface.ts|23",
+    "repoId": "ts-nestjs",
+    "commit": "41d2d064e13c48999ef71f60cbefd6e549b88012",
+    "path": "packages/microservices/external/mqtt-options.interface.ts",
+    "line": 23,
+    "cwe": "CWE-338",
+    "ruleId": "native.pattern.weak-rng-338"
+  },
+  {
+    "blindId": "expb-6c21cc6b00b7",
+    "canonicalKey": "ts-nestjs|CWE-208|packages/microservices/server/server-mqtt.ts|324",
+    "repoId": "ts-nestjs",
+    "commit": "41d2d064e13c48999ef71f60cbefd6e549b88012",
+    "path": "packages/microservices/server/server-mqtt.ts",
+    "line": 324,
+    "cwe": "CWE-208",
+    "ruleId": "js-timing-unsafe-byte-compare"
+  },
+  {
+    "blindId": "expb-898a4b442700",
+    "canonicalKey": "ts-nestjs|CWE-208|packages/microservices/server/server-nats.ts|288",
+    "repoId": "ts-nestjs",
+    "commit": "41d2d064e13c48999ef71f60cbefd6e549b88012",
+    "path": "packages/microservices/server/server-nats.ts",
+    "line": 288,
+    "cwe": "CWE-208",
+    "ruleId": "js-timing-unsafe-byte-compare"
+  },
+  {
+    "blindId": "expb-1ba73d81d170",
+    "canonicalKey": "ts-nestjs|CWE-22|packages/platform-node/adapters/node-request.ts|163",
+    "repoId": "ts-nestjs",
+    "commit": "41d2d064e13c48999ef71f60cbefd6e549b88012",
+    "path": "packages/platform-node/adapters/node-request.ts",
+    "line": 163,
+    "cwe": "CWE-22",
+    "ruleId": "native.taint.path"
+  },
+  {
+    "blindId": "expb-3273a1b45416",
+    "canonicalKey": "ts-nestjs|CWE-22|packages/platform-node/adapters/node-request.ts|575",
+    "repoId": "ts-nestjs",
+    "commit": "41d2d064e13c48999ef71f60cbefd6e549b88012",
+    "path": "packages/platform-node/adapters/node-request.ts",
+    "line": 575,
+    "cwe": "CWE-22",
+    "ruleId": "native.taint.path"
+  },
+  {
+    "blindId": "expb-541133f7d079",
+    "canonicalKey": "ts-nestjs|CWE-942|sample/02-gateways/src/events/events.gateway.ts|14",
+    "repoId": "ts-nestjs",
+    "commit": "41d2d064e13c48999ef71f60cbefd6e549b88012",
+    "path": "sample/02-gateways/src/events/events.gateway.ts",
+    "line": 14,
+    "cwe": "CWE-942",
+    "ruleId": "js-cors-wildcard"
+  },
+  {
+    "blindId": "expb-b0a11aecbc29",
+    "canonicalKey": "ts-nestjs|CWE-89|sample/12-graphql-schema-first/src/cats/cats.resolver.ts|15",
+    "repoId": "ts-nestjs",
+    "commit": "41d2d064e13c48999ef71f60cbefd6e549b88012",
+    "path": "sample/12-graphql-schema-first/src/cats/cats.resolver.ts",
+    "line": 15,
+    "cwe": "CWE-89",
+    "ruleId": "native.taint.sql"
+  },
+  {
+    "blindId": "expb-a843d7afcb1e",
+    "canonicalKey": "ts-nestjs|CWE-89|sample/12-graphql-schema-first/src/cats/cats.resolver.ts|21",
+    "repoId": "ts-nestjs",
+    "commit": "41d2d064e13c48999ef71f60cbefd6e549b88012",
+    "path": "sample/12-graphql-schema-first/src/cats/cats.resolver.ts",
+    "line": 21,
+    "cwe": "CWE-89",
+    "ruleId": "native.taint.sql"
+  },
+  {
+    "blindId": "expb-5954ba2b18a1",
+    "canonicalKey": "ts-nestjs|CWE-798|sample/19-auth-jwt/e2e/app/app.e2e-spec.ts|21",
+    "repoId": "ts-nestjs",
+    "commit": "41d2d064e13c48999ef71f60cbefd6e549b88012",
+    "path": "sample/19-auth-jwt/e2e/app/app.e2e-spec.ts",
+    "line": 21,
+    "cwe": "CWE-798",
+    "ruleId": "ai-tutorial-placeholder-secret"
+  },
+  {
+    "blindId": "expb-b2b6475e2a24",
+    "canonicalKey": "ts-nestjs|CWE-798|sample/19-auth-jwt/src/users/users.service.ts|12",
+    "repoId": "ts-nestjs",
+    "commit": "41d2d064e13c48999ef71f60cbefd6e549b88012",
+    "path": "sample/19-auth-jwt/src/users/users.service.ts",
+    "line": 12,
+    "cwe": "CWE-798",
+    "ruleId": "ai-tutorial-placeholder-secret"
+  },
+  {
+    "blindId": "expb-fed5b9498575",
+    "canonicalKey": "ts-nestjs|CWE-89|sample/22-graphql-prisma/src/posts/posts.resolvers.ts|12",
+    "repoId": "ts-nestjs",
+    "commit": "41d2d064e13c48999ef71f60cbefd6e549b88012",
+    "path": "sample/22-graphql-prisma/src/posts/posts.resolvers.ts",
+    "line": 12,
+    "cwe": "CWE-89",
+    "ruleId": "native.taint.sql"
+  },
+  {
+    "blindId": "expb-5c777476e63e",
+    "canonicalKey": "ts-nestjs|CWE-89|sample/22-graphql-prisma/src/posts/posts.resolvers.ts|17",
+    "repoId": "ts-nestjs",
+    "commit": "41d2d064e13c48999ef71f60cbefd6e549b88012",
+    "path": "sample/22-graphql-prisma/src/posts/posts.resolvers.ts",
+    "line": 17,
+    "cwe": "CWE-89",
+    "ruleId": "native.taint.sql"
+  },
+  {
+    "blindId": "expb-a236a00e193b",
+    "canonicalKey": "ts-nestjs|CWE-670|sample/22-graphql-prisma/src/posts/posts.service.ts|11",
+    "repoId": "ts-nestjs",
+    "commit": "41d2d064e13c48999ef71f60cbefd6e549b88012",
+    "path": "sample/22-graphql-prisma/src/posts/posts.service.ts",
+    "line": 11,
+    "cwe": "CWE-670",
+    "ruleId": "ai-missing-await-thenable"
+  },
+  {
+    "blindId": "expb-c7edf61c2b99",
+    "canonicalKey": "ts-nestjs|CWE-670|sample/22-graphql-prisma/src/posts/posts.service.ts|19",
+    "repoId": "ts-nestjs",
+    "commit": "41d2d064e13c48999ef71f60cbefd6e549b88012",
+    "path": "sample/22-graphql-prisma/src/posts/posts.service.ts",
+    "line": 19,
+    "cwe": "CWE-670",
+    "ruleId": "ai-missing-await-thenable"
+  },
+  {
+    "blindId": "expb-9952f508054c",
+    "canonicalKey": "ts-nestjs|CWE-670|sample/22-graphql-prisma/src/posts/posts.service.ts|23",
+    "repoId": "ts-nestjs",
+    "commit": "41d2d064e13c48999ef71f60cbefd6e549b88012",
+    "path": "sample/22-graphql-prisma/src/posts/posts.service.ts",
+    "line": 23,
+    "cwe": "CWE-670",
+    "ruleId": "ai-missing-await-thenable"
+  },
+  {
+    "blindId": "expb-1768c3fa7272",
+    "canonicalKey": "ts-nestjs|CWE-670|sample/22-graphql-prisma/src/posts/posts.service.ts|31",
+    "repoId": "ts-nestjs",
+    "commit": "41d2d064e13c48999ef71f60cbefd6e549b88012",
+    "path": "sample/22-graphql-prisma/src/posts/posts.service.ts",
+    "line": 31,
+    "cwe": "CWE-670",
+    "ruleId": "ai-missing-await-thenable"
+  },
+  {
+    "blindId": "expb-e09e721dc217",
+    "canonicalKey": "ts-nestjs|CWE-670|sample/22-graphql-prisma/src/posts/posts.service.ts|42",
+    "repoId": "ts-nestjs",
+    "commit": "41d2d064e13c48999ef71f60cbefd6e549b88012",
+    "path": "sample/22-graphql-prisma/src/posts/posts.service.ts",
+    "line": 42,
+    "cwe": "CWE-670",
+    "ruleId": "ai-missing-await-thenable"
+  },
+  {
+    "blindId": "expb-ac4dec4442a3",
+    "canonicalKey": "ts-nestjs|CWE-89|sample/23-graphql-code-first/src/recipes/recipes.resolver.ts|15",
+    "repoId": "ts-nestjs",
+    "commit": "41d2d064e13c48999ef71f60cbefd6e549b88012",
+    "path": "sample/23-graphql-code-first/src/recipes/recipes.resolver.ts",
+    "line": 15,
+    "cwe": "CWE-89",
+    "ruleId": "native.taint.sql"
+  },
+  {
+    "blindId": "expb-544c3eaea12a",
+    "canonicalKey": "ts-nestjs|CWE-89|sample/23-graphql-code-first/src/recipes/recipes.resolver.ts|24",
+    "repoId": "ts-nestjs",
+    "commit": "41d2d064e13c48999ef71f60cbefd6e549b88012",
+    "path": "sample/23-graphql-code-first/src/recipes/recipes.resolver.ts",
+    "line": 24,
+    "cwe": "CWE-89",
+    "ruleId": "native.taint.sql"
+  },
+  {
+    "blindId": "expb-ce795c061c4d",
+    "canonicalKey": "ts-nestjs|CWE-89|sample/31-graphql-federation-code-first/posts-application/src/posts/posts.resolver.ts|18",
+    "repoId": "ts-nestjs",
+    "commit": "41d2d064e13c48999ef71f60cbefd6e549b88012",
+    "path": "sample/31-graphql-federation-code-first/posts-application/src/posts/posts.resolver.ts",
+    "line": 18,
+    "cwe": "CWE-89",
+    "ruleId": "native.taint.sql"
+  },
+  {
+    "blindId": "expb-95de48e8f3d1",
+    "canonicalKey": "ts-nestjs|CWE-89|sample/31-graphql-federation-code-first/posts-application/src/posts/posts.resolver.ts|23",
+    "repoId": "ts-nestjs",
+    "commit": "41d2d064e13c48999ef71f60cbefd6e549b88012",
+    "path": "sample/31-graphql-federation-code-first/posts-application/src/posts/posts.resolver.ts",
+    "line": 23,
+    "cwe": "CWE-89",
+    "ruleId": "native.taint.sql"
+  },
+  {
+    "blindId": "expb-9c5dc2b815bb",
+    "canonicalKey": "ts-nestjs|CWE-89|sample/31-graphql-federation-code-first/users-application/src/users/users.resolver.ts|9",
+    "repoId": "ts-nestjs",
+    "commit": "41d2d064e13c48999ef71f60cbefd6e549b88012",
+    "path": "sample/31-graphql-federation-code-first/users-application/src/users/users.resolver.ts",
+    "line": 9,
+    "cwe": "CWE-89",
+    "ruleId": "native.taint.sql"
+  },
+  {
+    "blindId": "expb-d005e1cbcd6e",
+    "canonicalKey": "ts-nestjs|CWE-89|sample/32-graphql-federation-schema-first/posts-application/src/posts/posts.resolver.ts|16",
+    "repoId": "ts-nestjs",
+    "commit": "41d2d064e13c48999ef71f60cbefd6e549b88012",
+    "path": "sample/32-graphql-federation-schema-first/posts-application/src/posts/posts.resolver.ts",
+    "line": 16,
+    "cwe": "CWE-89",
+    "ruleId": "native.taint.sql"
+  },
+  {
+    "blindId": "expb-7546ad6eb708",
+    "canonicalKey": "ts-nestjs|CWE-89|sample/32-graphql-federation-schema-first/posts-application/src/posts/posts.resolver.ts|21",
+    "repoId": "ts-nestjs",
+    "commit": "41d2d064e13c48999ef71f60cbefd6e549b88012",
+    "path": "sample/32-graphql-federation-schema-first/posts-application/src/posts/posts.resolver.ts",
+    "line": 21,
+    "cwe": "CWE-89",
+    "ruleId": "native.taint.sql"
+  },
+  {
+    "blindId": "expb-1e9686b34874",
+    "canonicalKey": "ts-nestjs|CWE-89|sample/32-graphql-federation-schema-first/users-application/src/users/users.resolver.ts|8",
+    "repoId": "ts-nestjs",
+    "commit": "41d2d064e13c48999ef71f60cbefd6e549b88012",
+    "path": "sample/32-graphql-federation-schema-first/users-application/src/users/users.resolver.ts",
+    "line": 8,
+    "cwe": "CWE-89",
+    "ruleId": "native.taint.sql"
+  },
+  {
+    "blindId": "expb-21d6771cee4b",
+    "canonicalKey": "ts-nestjs|CWE-89|sample/33-graphql-mercurius/src/recipes/recipes.resolver.ts|20",
+    "repoId": "ts-nestjs",
+    "commit": "41d2d064e13c48999ef71f60cbefd6e549b88012",
+    "path": "sample/33-graphql-mercurius/src/recipes/recipes.resolver.ts",
+    "line": 20,
+    "cwe": "CWE-89",
+    "ruleId": "native.taint.sql"
+  },
+  {
+    "blindId": "expb-da13993ea047",
+    "canonicalKey": "ts-nestjs|CWE-89|sample/33-graphql-mercurius/src/recipes/recipes.resolver.ts|29",
+    "repoId": "ts-nestjs",
+    "commit": "41d2d064e13c48999ef71f60cbefd6e549b88012",
+    "path": "sample/33-graphql-mercurius/src/recipes/recipes.resolver.ts",
+    "line": 29,
+    "cwe": "CWE-89",
+    "ruleId": "native.taint.sql"
+  },
+  {
+    "blindId": "expb-c5ebb977b86f",
+    "canonicalKey": "ts-nestjs|CWE-918|sample/38-webhooks/scripts/send-webhook.ts|22",
+    "repoId": "ts-nestjs",
+    "commit": "41d2d064e13c48999ef71f60cbefd6e549b88012",
+    "path": "sample/38-webhooks/scripts/send-webhook.ts",
+    "line": 22,
+    "cwe": "CWE-918",
+    "ruleId": "native.taint.ssrf"
+  },
+  {
+    "blindId": "expb-221e370e9cad",
+    "canonicalKey": "ts-nestjs|CWE-78|scripts/docker-compose.js|36",
+    "repoId": "ts-nestjs",
+    "commit": "41d2d064e13c48999ef71f60cbefd6e549b88012",
+    "path": "scripts/docker-compose.js",
+    "line": 36,
+    "cwe": "CWE-78",
+    "ruleId": "js-child-process-exec"
+  },
+  {
+    "blindId": "expb-5269a8ab57e9",
+    "canonicalKey": "ts-nestjs|CWE-670|tools/benchmarks/src/main.ts|130",
+    "repoId": "ts-nestjs",
+    "commit": "41d2d064e13c48999ef71f60cbefd6e549b88012",
+    "path": "tools/benchmarks/src/main.ts",
+    "line": 130,
+    "cwe": "CWE-670",
+    "ruleId": "ai-missing-await-thenable"
+  },
+  {
+    "blindId": "expb-28de6c0f0738",
+    "canonicalKey": "ts-nestjs|CWE-918|integration/http-adapters/e2e/streaming.spec.ts|255",
+    "repoId": "ts-nestjs",
+    "commit": "41d2d064e13c48999ef71f60cbefd6e549b88012",
+    "path": "integration/http-adapters/e2e/streaming.spec.ts",
+    "line": 255,
+    "cwe": "CWE-918",
+    "ruleId": "native.taint.ssrf"
+  },
+  {
+    "blindId": "expb-5664fa673eb0",
+    "canonicalKey": "ts-nestjs|CWE-330|integration/injector/e2e/request-scope-bubbling.spec.ts|10",
+    "repoId": "ts-nestjs",
+    "commit": "41d2d064e13c48999ef71f60cbefd6e549b88012",
+    "path": "integration/injector/e2e/request-scope-bubbling.spec.ts",
+    "line": 10,
+    "cwe": "CWE-330",
+    "ruleId": "native.pattern.weak-rng"
+  },
+  {
+    "blindId": "expb-bc5b5f0c73ff",
+    "canonicalKey": "ts-nestjs|CWE-338|integration/injector/e2e/request-scope-bubbling.spec.ts|10",
+    "repoId": "ts-nestjs",
+    "commit": "41d2d064e13c48999ef71f60cbefd6e549b88012",
+    "path": "integration/injector/e2e/request-scope-bubbling.spec.ts",
+    "line": 10,
+    "cwe": "CWE-338",
+    "ruleId": "native.pattern.weak-rng-338"
+  },
+  {
+    "blindId": "expb-4422e8c2732e",
+    "canonicalKey": "ts-nestjs|CWE-330|integration/microservices/e2e/sum-rpc-async.spec.ts|22",
+    "repoId": "ts-nestjs",
+    "commit": "41d2d064e13c48999ef71f60cbefd6e549b88012",
+    "path": "integration/microservices/e2e/sum-rpc-async.spec.ts",
+    "line": 22,
+    "cwe": "CWE-330",
+    "ruleId": "native.pattern.weak-rng"
+  },
+  {
+    "blindId": "expb-21ec0f72e5a6",
+    "canonicalKey": "ts-nestjs|CWE-338|integration/microservices/e2e/sum-rpc-async.spec.ts|22",
+    "repoId": "ts-nestjs",
+    "commit": "41d2d064e13c48999ef71f60cbefd6e549b88012",
+    "path": "integration/microservices/e2e/sum-rpc-async.spec.ts",
+    "line": 22,
+    "cwe": "CWE-338",
+    "ruleId": "native.pattern.weak-rng-338"
+  },
+  {
+    "blindId": "expb-82cb6b8d9a7c",
+    "canonicalKey": "go-fiber|CWE-798|log/context.go|34",
+    "repoId": "go-fiber",
+    "commit": "937950a26cdf05669fee8eb4e87d7d8c40de4728",
+    "path": "log/context.go",
+    "line": 34,
+    "cwe": "CWE-798",
+    "ruleId": "native.pattern.secret"
+  },
+  {
+    "blindId": "expb-f8b8b3d4ddc8",
+    "canonicalKey": "go-fiber|CWE-798|middleware/keyauth/config.go|14",
+    "repoId": "go-fiber",
+    "commit": "937950a26cdf05669fee8eb4e87d7d8c40de4728",
+    "path": "middleware/keyauth/config.go",
+    "line": 14,
+    "cwe": "CWE-798",
+    "ruleId": "native.pattern.secret"
+  },
+  {
+    "blindId": "expb-87b8f1cec36a",
+    "canonicalKey": "go-fiber|CWE-89|ctx_test.go|393",
+    "repoId": "go-fiber",
+    "commit": "937950a26cdf05669fee8eb4e87d7d8c40de4728",
+    "path": "ctx_test.go",
+    "line": 393,
+    "cwe": "CWE-89",
+    "ruleId": "native.taint.sql"
+  },
+  {
+    "blindId": "expb-9fffa47e43b8",
+    "canonicalKey": "go-fiber|CWE-89|ctx_test.go|394",
+    "repoId": "go-fiber",
+    "commit": "937950a26cdf05669fee8eb4e87d7d8c40de4728",
+    "path": "ctx_test.go",
+    "line": 394,
+    "cwe": "CWE-89",
+    "ruleId": "native.taint.sql"
+  },
+  {
+    "blindId": "expb-4de7bee289f0",
+    "canonicalKey": "go-fiber|CWE-89|ctx_test.go|395",
+    "repoId": "go-fiber",
+    "commit": "937950a26cdf05669fee8eb4e87d7d8c40de4728",
+    "path": "ctx_test.go",
+    "line": 395,
+    "cwe": "CWE-89",
+    "ruleId": "native.taint.sql"
+  },
+  {
+    "blindId": "expb-c4ffe3a982f6",
+    "canonicalKey": "go-fiber|CWE-89|ctx_test.go|2997",
+    "repoId": "go-fiber",
+    "commit": "937950a26cdf05669fee8eb4e87d7d8c40de4728",
+    "path": "ctx_test.go",
+    "line": 2997,
+    "cwe": "CWE-89",
+    "ruleId": "native.taint.sql"
+  },
+  {
+    "blindId": "expb-57c6301785be",
+    "canonicalKey": "go-fiber|CWE-89|ctx_test.go|4427",
+    "repoId": "go-fiber",
+    "commit": "937950a26cdf05669fee8eb4e87d7d8c40de4728",
+    "path": "ctx_test.go",
+    "line": 4427,
+    "cwe": "CWE-89",
+    "ruleId": "native.taint.sql"
+  },
+  {
+    "blindId": "expb-9750e99bda8a",
+    "canonicalKey": "go-fiber|CWE-89|ctx_test.go|5070",
+    "repoId": "go-fiber",
+    "commit": "937950a26cdf05669fee8eb4e87d7d8c40de4728",
+    "path": "ctx_test.go",
+    "line": 5070,
+    "cwe": "CWE-89",
+    "ruleId": "native.taint.sql"
+  },
+  {
+    "blindId": "expb-c7fe62c1b880",
+    "canonicalKey": "go-fiber|CWE-89|ctx_test.go|5071",
+    "repoId": "go-fiber",
+    "commit": "937950a26cdf05669fee8eb4e87d7d8c40de4728",
+    "path": "ctx_test.go",
+    "line": 5071,
+    "cwe": "CWE-89",
+    "ruleId": "native.taint.sql"
+  },
+  {
+    "blindId": "expb-f7fd500920d2",
+    "canonicalKey": "go-fiber|CWE-89|ctx_test.go|5072",
+    "repoId": "go-fiber",
+    "commit": "937950a26cdf05669fee8eb4e87d7d8c40de4728",
+    "path": "ctx_test.go",
+    "line": 5072,
+    "cwe": "CWE-89",
+    "ruleId": "native.taint.sql"
+  },
+  {
+    "blindId": "expb-244bbc81f5ff",
+    "canonicalKey": "go-fiber|CWE-89|ctx_test.go|5081",
+    "repoId": "go-fiber",
+    "commit": "937950a26cdf05669fee8eb4e87d7d8c40de4728",
+    "path": "ctx_test.go",
+    "line": 5081,
+    "cwe": "CWE-89",
+    "ruleId": "native.taint.sql"
+  },
+  {
+    "blindId": "expb-a6fcdd5bc654",
+    "canonicalKey": "go-fiber|CWE-89|ctx_test.go|5107",
+    "repoId": "go-fiber",
+    "commit": "937950a26cdf05669fee8eb4e87d7d8c40de4728",
+    "path": "ctx_test.go",
+    "line": 5107,
+    "cwe": "CWE-89",
+    "ruleId": "native.taint.sql"
+  },
+  {
+    "blindId": "expb-e75e20b17e9d",
+    "canonicalKey": "go-fiber|CWE-89|ctx_test.go|5108",
+    "repoId": "go-fiber",
+    "commit": "937950a26cdf05669fee8eb4e87d7d8c40de4728",
+    "path": "ctx_test.go",
+    "line": 5108,
+    "cwe": "CWE-89",
+    "ruleId": "native.taint.sql"
+  },
+  {
+    "blindId": "expb-ef13b5c3481b",
+    "canonicalKey": "go-fiber|CWE-95|ctx_test.go|7732",
+    "repoId": "go-fiber",
+    "commit": "937950a26cdf05669fee8eb4e87d7d8c40de4728",
+    "path": "ctx_test.go",
+    "line": 7732,
+    "cwe": "CWE-95",
+    "ruleId": "native.pattern.eval-95"
+  },
+  {
+    "blindId": "expb-bf1a14f9cb04",
+    "canonicalKey": "go-fiber|CWE-89|ctx_test.go|10685",
+    "repoId": "go-fiber",
+    "commit": "937950a26cdf05669fee8eb4e87d7d8c40de4728",
+    "path": "ctx_test.go",
+    "line": 10685,
+    "cwe": "CWE-89",
+    "ruleId": "native.taint.sql"
+  }
+]
