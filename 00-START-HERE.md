@@ -1,6 +1,6 @@
 # Start here — JOKALALA research archive
 
-**Proposed archive version:** `v1.30.0-research-reproducibility` (release candidate; not published)  
+**Archive version:** `v1.30.0-research-reproducibility` (publication in progress; version DOI pending)  
 **Published baseline:** [10.5281/zenodo.25119690](https://doi.org/10.5281/zenodo.25119690) (`v1.29.0-paper2-experiment-b`)  
 **Concept DOI:** [10.5281/zenodo.24644980](https://doi.org/10.5281/zenodo.24644980)  
 **Built from commit:** `904ad9c1ce84f3e4fadd81e809749504ade444ae` on `research/zenodo-remediation-v1.30.0` at `2026-12-13T06:46:38Z`

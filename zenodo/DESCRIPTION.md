@@ -1,7 +1,7 @@
 # JOKALALA Analyzer Research Archive
 
-**Archive version (proposed):** `v1.30.0-research-reproducibility`  
-**Current published Zenodo version:** `v1.29.0-paper2-experiment-b` — DOI [10.5281/zenodo.25119690](https://doi.org/10.5281/zenodo.25119690)  
+**Archive version:** `v1.30.0-research-reproducibility`  
+**Previous published Zenodo version:** `v1.29.0-paper2-experiment-b` — DOI [10.5281/zenodo.25119690](https://doi.org/10.5281/zenodo.25119690)  
 **Concept DOI (always latest):** [10.5281/zenodo.24644980](https://doi.org/10.5281/zenodo.24644980)
 
 This description is the authoritative research-facing text for the Zenodo deposit. It replaces prior version descriptions that mixed completed, preliminary, degraded, and proposed work.
@@ -100,7 +100,7 @@ See `LIMITATIONS.md` and `THREATS-TO-VALIDITY.md`. Aggregate Reviewer 2 counts a
 | Layer | Version | Notes |
 | --- | --- | --- |
 | Research archive (published) | `v1.29.0-paper2-experiment-b` | DOI 10.5281/zenodo.25119690 |
-| Research archive (candidate) | `v1.30.0-research-reproducibility` | This remediation package; **not published until author approval** |
+| Research archive (this version) | `v1.30.0-research-reproducibility` | FAIR remediation package; version DOI assigned on Zenodo publish |
 | Paper 1 confirmatory binary | commit `c6086f73` | SHA-256 `B1352D32…` |
 | Paper 2 evidence CLI (prior package) | 0.2.64 | Stage-2-on degraded runs |
 | Experiment B extraction CLI | 0.2.69 | Documented in extraction manifest |
