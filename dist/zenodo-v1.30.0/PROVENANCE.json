@@ -1,5 +1,5 @@
 {
-  "project": "JOKALALA Analyzer research archive",
+  "project": "Jokalala SAST research archive",
   "source_repository": "https://github.com/jkalala/jokalala-analyzer-archive",
   "remediation_branch": "research/zenodo-remediation-v1.30.0",
   "remediation_commit": "904ad9c1ce84f3e4fadd81e809749504ade444ae",

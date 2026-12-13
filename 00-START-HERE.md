@@ -7,7 +7,7 @@
 
 ## What this archive is
 
-Research papers, confirmatory evidence, a frozen Experiment B pre-labeling collection, and offline recalculation tooling for the JOKALALA Analyzer project.
+Research papers, confirmatory evidence, a frozen Experiment B pre-labeling collection, and offline recalculation tooling for the Jokalala SAST project.
 
 ## Read the papers (current standalone PDFs)
 

@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: Cite the concept DOI for the latest archive version, or a version DOI for a specific snapshot.
-title: "JOKALALA Analyzer: Static Application Security Testing, AI-Assisted Program Analysis, Research Papers and Reproducibility Artifacts"
+title: "Jokalala SAST: Static Application Security Testing, AI-Assisted Program Analysis, Research Papers and Reproducibility Artifacts"
 type: software
 authors:
   - family-names: Kalala

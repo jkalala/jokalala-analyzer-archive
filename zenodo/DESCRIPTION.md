@@ -1,4 +1,4 @@
-# JOKALALA Analyzer Research Archive
+# Jokalala SAST Research Archive
 
 **Archive version:** `v1.30.0-research-reproducibility`  
 **Previous published Zenodo version:** `v1.29.0-paper2-experiment-b` — DOI [10.5281/zenodo.25119690](https://doi.org/10.5281/zenodo.25119690)  
@@ -8,7 +8,7 @@ This description is the authoritative research-facing text for the Zenodo deposi
 
 ## 1. Project overview
 
-JOKALALA Analyzer is a buildless, diff-scoped static application security testing (SAST) system with persistent finding identity and fail-closed pull-request gating. This archive deposits research manuscripts, confirmatory scan logs, frozen pre-labeling collections, and reproducibility materials. It is **not** the VS Code extension repository.
+Jokalala SAST is a buildless, diff-scoped static application security testing (SAST) system with persistent finding identity and fail-closed pull-request gating. This archive deposits research manuscripts, confirmatory scan logs, frozen pre-labeling collections, and reproducibility materials. It is **not** the VS Code extension repository.
 
 ## 2. Research objectives
 

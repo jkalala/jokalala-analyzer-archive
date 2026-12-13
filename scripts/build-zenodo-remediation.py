@@ -183,7 +183,7 @@ def add_tree_to_zip(zf: zipfile.ZipFile, src: Path, prefix: str, exclude_names=N
 
 def build_html_description():
     md = (ROOT / "zenodo" / "DESCRIPTION.md").read_text(encoding="utf-8")
-    html = md_to_simple_html(md, "JOKALALA Analyzer Research Archive")
+    html = md_to_simple_html(md, "Jokalala SAST Research Archive")
     write(ROOT / "zenodo" / "DESCRIPTION.html", html)
     return html
 
@@ -192,7 +192,7 @@ def build_metadata(html_desc: str):
     meta = {
         "metadata": {
             "title": (
-                "JOKALALA Analyzer: Static Application Security Testing, "
+                "Jokalala SAST: Static Application Security Testing, "
                 "AI-Assisted Program Analysis, Research Papers and Reproducibility Artifacts"
             ),
             "upload_type": "software",
@@ -296,7 +296,7 @@ def build_navigation():
 
 ## What this archive is
 
-Research papers, confirmatory evidence, a frozen Experiment B pre-labeling collection, and offline recalculation tooling for the JOKALALA Analyzer project.
+Research papers, confirmatory evidence, a frozen Experiment B pre-labeling collection, and offline recalculation tooling for the Jokalala SAST project.
 
 ## Read the papers (current standalone PDFs)
 
@@ -420,7 +420,7 @@ Archive version ≠ analyzer software version ≠ CLI version ≠ manuscript ver
     write_json(
         ROOT / "PROVENANCE.json",
         {
-            "project": "JOKALALA Analyzer research archive",
+            "project": "Jokalala SAST research archive",
             "source_repository": "https://github.com/jkalala/jokalala-analyzer-archive",
             "remediation_branch": BRANCH,
             "remediation_commit": HEAD,
@@ -1093,7 +1093,7 @@ Recommendation: keep a single concept DOI for the archive; use related identifie
         ROOT / "CITATION.cff",
         f"""cff-version: 1.2.0
 message: Cite the concept DOI for the latest archive version, or a version DOI for a specific snapshot.
-title: "JOKALALA Analyzer: Static Application Security Testing, AI-Assisted Program Analysis, Research Papers and Reproducibility Artifacts"
+title: "Jokalala SAST: Static Application Security Testing, AI-Assisted Program Analysis, Research Papers and Reproducibility Artifacts"
 type: software
 authors:
   - family-names: Kalala
@@ -1116,7 +1116,7 @@ date-released: "2026-12-13"
         ROOT / "CITATION.bib",
         """@misc{jokalala_archive_concept,
   author       = {Kalala, Joaquim},
-  title        = {{JOKALALA Analyzer Research Archive}},
+  title        = {{Jokalala SAST Research Archive}},
   howpublished = {Zenodo},
   doi          = {10.5281/zenodo.24644980},
   url          = {https://doi.org/10.5281/zenodo.24644980},
@@ -1125,7 +1125,7 @@ date-released: "2026-12-13"
 
 @misc{jokalala_archive_v129,
   author       = {Kalala, Joaquim},
-  title        = {{JOKALALA Analyzer Research Archive} (v1.29.0-paper2-experiment-b)},
+  title        = {{Jokalala SAST Research Archive} (v1.29.0-paper2-experiment-b)},
   howpublished = {Zenodo},
   doi          = {10.5281/zenodo.25119690},
   url          = {https://doi.org/10.5281/zenodo.25119690},
@@ -1137,7 +1137,7 @@ date-released: "2026-12-13"
         ROOT / "CITATION.ris",
         """TY  - COMP
 AU  - Kalala, Joaquim
-TI  - JOKALALA Analyzer Research Archive
+TI  - Jokalala SAST Research Archive
 DO  - 10.5281/zenodo.24644980
 UR  - https://doi.org/10.5281/zenodo.24644980
 PY  - 2026
@@ -1160,10 +1160,10 @@ Use the version DOI printed on that Zenodo page (for example `10.5281/zenodo.251
 Cite the manuscript PDF plus the archive version DOI that contains it. Do not invent journal DOIs.
 
 ## APA example
-Kalala, J. (2026). *JOKALALA Analyzer research archive*. Zenodo. https://doi.org/10.5281/zenodo.24644980
+Kalala, J. (2026). *Jokalala SAST research archive*. Zenodo. https://doi.org/10.5281/zenodo.24644980
 
 ## IEEE example
-J. Kalala, “JOKALALA Analyzer research archive,” Zenodo, 2026, doi: 10.5281/zenodo.24644980.
+J. Kalala, “Jokalala SAST research archive,” Zenodo, 2026, doi: 10.5281/zenodo.24644980.
 """,
     )
 

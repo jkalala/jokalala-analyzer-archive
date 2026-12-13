@@ -4,7 +4,7 @@
 
 Start at [`00-START-HERE.md`](00-START-HERE.md). Curated package files are in [dist/zenodo-v1.30.0/](dist/zenodo-v1.30.0/). Published version DOI [10.5281/zenodo.25146164](https://doi.org/10.5281/zenodo.25146164).
 
-This repository is the public archive for the two Jokalala analyzer papers and the Paper 3 legacy-agreement study. It is not the VS Code extension.
+This repository is the public archive for the two Jokalala SAST papers and the Paper 3 legacy-agreement study. It is not the VS Code extension.
 
 The extension is https://github.com/jkalala/jokalala-code-analyzer-vscode
 
