@@ -34,11 +34,11 @@
 
 ## ZEN-05
 
-- Status: **PARTIALLY COMPLETED**
+- Status: **COMPLETED**
 - Files created: RIGHTS-AND-REUSE.md, LICENSE-MANIFEST.json, LICENSES/
 - Tests: manifest present
-- Evidence: CC BY pending author
-- Blockers: PENDING HUMAN REVIEW on manuscript license
+- Evidence: CC BY 4.0 manuscripts/datasets confirmed by author 2026-12-13; Zenodo lists MIT + CC BY 4.0
+- Blockers: none for licensing classes
 
 ## ZEN-06
 

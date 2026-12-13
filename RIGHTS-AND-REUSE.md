@@ -1,21 +1,19 @@
 # Rights and reuse
 
-## Proposed structure (requires author confirmation for manuscripts)
+## Confirmed structure (author confirmation 2026-12-13)
 
-| Class | Proposed license | Status |
+| Class | License | Status |
 | --- | --- | --- |
 | Original analyzer source in this archive | MIT (`LICENSE`) | Verified present |
 | Original reproduction scripts created in this remediation | MIT | Applied to new scripts under `scripts/` and `reproducibility/` |
-| Original manuscripts (PDF/TeX) | CC BY 4.0 proposed | **PENDING HUMAN REVIEW** — do not change Zenodo manuscript license until author confirms |
-| Original datasets created by the project | CC BY 4.0 proposed | **PENDING HUMAN REVIEW** for confirmatory sheets / Exp B packets |
+| Original manuscripts (PDF/TeX) | CC BY 4.0 | **Confirmed** by author 2026-12-13 |
+| Original datasets created by the project | CC BY 4.0 | **Confirmed** by author 2026-12-13 (confirmatory sheets / Exp B packets; excluding sealed blind keys) |
 | Original documentation (this remediation) | CC BY 4.0 | Applied to new markdown docs authored for remediation |
 | Third-party corpora / tools | Upstream terms | See `THIRD-PARTY-NOTICES.md` |
 
-## Unresolved ownership questions for author review
+## Record-level Zenodo license
 
-1. Confirm CC BY 4.0 for Paper 1–3 manuscripts.
-2. Confirm CC BY 4.0 for Reviewer 2 returned sheets and Experiment B frozen candidates (excluding sealed blind keys).
-3. Confirm whether Zenodo record-level license should remain MIT, switch to `other-open`, or use multi-license notes.
+Because this deposit mixes licenses, Zenodo record `10.5281/zenodo.25146164` lists both **MIT License** and **Creative Commons Attribution 4.0 International**. Per-artifact rights remain in this file, `LICENSES/`, and `LICENSE-MANIFEST.json`.
 
 ## Redistribution rule
 

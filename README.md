@@ -45,7 +45,7 @@ The DOI that always points at the latest version is [10.5281/zenodo.24644980](ht
 | 1.29.0-paper2-experiment-b | [10.5281/zenodo.25119690](https://doi.org/10.5281/zenodo.25119690) |
 | `v1.30.0-research-reproducibility` | [10.5281/zenodo.25146164](https://doi.org/10.5281/zenodo.25146164) |
 
-`LICENSE` is the MIT license of the analyzer source and of the text written for this archive. Third-party trees under `paper1-buildless-taint/corpora/` keep the license in their own directory.
+`LICENSE` is MIT for analyzer source and remediation scripts. Manuscripts, original project datasets, and remediation docs are CC BY 4.0 (see `RIGHTS-AND-REUSE.md`). Third-party trees under `paper1-buildless-taint/corpora/` keep upstream licenses.
 
 This repository is not a source for a Paper 1 or Paper 2 number. Those tables cannot be regenerated from it alone. The Paper 3 tables can be rebuilt from `paper3-legacy-agreement/`.
 

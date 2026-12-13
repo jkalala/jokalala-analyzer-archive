@@ -1,6 +1,6 @@
 {
-  "generated_at_utc": "2026-12-13T06:46:38Z",
-  "policy": "Every distributed path class has a status; unresolved rights marked PENDING_HUMAN_REVIEW",
+  "generated_at_utc": "2026-12-13T07:13:00Z",
+  "policy": "Every distributed path class has a status; author-confirmed CC BY 4.0 for manuscripts and original project datasets",
   "entries": [
     {
       "path": "LICENSE",
@@ -19,8 +19,25 @@
     },
     {
       "path": "docs/papers/*.pdf",
-      "status": "PENDING_HUMAN_REVIEW_CC_BY_4_0_PROPOSED",
-      "verified": false
+      "status": "CC_BY_4_0",
+      "verified": true,
+      "confirmed_at": "2026-12-13",
+      "confirmed_by": "author"
+    },
+    {
+      "path": "docs/papers/*.tex",
+      "status": "CC_BY_4_0",
+      "verified": true,
+      "confirmed_at": "2026-12-13",
+      "confirmed_by": "author"
+    },
+    {
+      "path": "original_project_datasets",
+      "status": "CC_BY_4_0",
+      "verified": true,
+      "notes": "Reviewer 2 returned sheets and Experiment B frozen candidates excluding sealed blind keys",
+      "confirmed_at": "2026-12-13",
+      "confirmed_by": "author"
     },
     {
       "path": "paper1-buildless-taint/corpora/",

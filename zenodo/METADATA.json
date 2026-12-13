@@ -1,84 +1,80 @@
 {
-    "metadata":  {
-                     "title":  "Jokalala SAST: Static Application Security Testing, AI-Assisted Program Analysis, Research Papers and Reproducibility Artifacts",
-                     "upload_type":  "software",
-                     "description":  "\u003c!DOCTYPE html\u003e\u003chtml\u003e\u003chead\u003e\u003cmeta charset=\u0027utf-8\u0027/\u003e\u003ctitle\u003eJokalala SAST Research Archive\u003c/title\u003e\u003c/head\u003e\u003cbody\u003e\n\u003ch1\u003eJokalala SAST Research Archive\u003c/h1\u003e\n\u003cp\u003e\u003cstrong\u003eArchive version (proposed):\u003c/strong\u003e \u003ccode\u003ev1.30.0-research-reproducibility\u003c/code\u003e  \u003cbr/\u003e\u003cstrong\u003eCurrent published Zenodo version:\u003c/strong\u003e \u003ccode\u003ev1.29.0-paper2-experiment-b\u003c/code\u003e — DOI \u003ca href=\"https://doi.org/10.5281/zenodo.25119690\"\u003e10.5281/zenodo.25119690\u003c/a\u003e  \u003cbr/\u003e\u003cstrong\u003eConcept DOI (always latest):\u003c/strong\u003e \u003ca href=\"https://doi.org/10.5281/zenodo.24644980\"\u003e10.5281/zenodo.24644980\u003c/a\u003e\u003c/p\u003e\n\u003cp\u003eThis description is the authoritative research-facing text for the Zenodo deposit. It replaces prior version descriptions that mixed completed, preliminary, degraded, and proposed work.\u003c/p\u003e\n\u003ch2\u003e1. Project overview\u003c/h2\u003e\n\u003cp\u003eJokalala SAST is a buildless, diff-scoped static application security testing (SAST) system with persistent finding identity and fail-closed pull-request gating. This archive deposits research manuscripts, confirmatory scan logs, frozen pre-labeling collections, and reproducibility materials. It is \u003cstrong\u003enot\u003c/strong\u003e the VS Code extension repository.\u003c/p\u003e\n\u003ch2\u003e2. Research objectives\u003c/h2\u003e\n\u003cp\u003e1. Measure comparative detection effectiveness against Semgrep and CodeQL under documented pins (Paper 1).\u003cbr/\u003e2. Evaluate fail-closed gating against model-verdict triage under documented CLI evidence (Paper 2).\u003cbr/\u003e3. Study relative agreement on a bounded legacy-translation case (Paper 3).\u003cbr/\u003e4. Freeze a dual-blind Experiment B candidate set for future independent human labeling (Paper 2 Experiment B).\u003c/p\u003e\n\u003ch2\u003e3. Scientific contributions\u003c/h2\u003e\n\u003cp\u003e- A documented confirmatory measurement record for a frozen analyzer binary (\u003ccode\u003ec6086f73\u003c/code\u003e, clean) with alert-count tables (not precision/recall).\u003cbr/\u003e- A fail-closed gate protocol and CLI evidence package, including degraded Stage-2-on runs that did not meet prespecified thresholds.\u003cbr/\u003e- A frozen Experiment B Stage-1 candidate collection (K=20 applications, N=1,624 post 25% max-share cap) with amendments D1–D6; \u003cstrong\u003ehuman labels pending\u003c/strong\u003e.\u003cbr/\u003e- A Paper 3 two-rater adjudication score package with published κ on 37 paired rows (bounded case study).\u003c/p\u003e\n\u003ch2\u003e4. Paper 1 overview\u003c/h2\u003e\n\u003cp\u003e\u003cstrong\u003eStatus:\u003c/strong\u003e Preliminary discussion draft with confirmatory alert counts and one returned independent label set (Reviewer 2).  \u003cbr/\u003e\u003cstrong\u003eCurrent PDF:\u003c/strong\u003e \u003ccode\u003eJOKALALA-Paper-1-v1.1.pdf\u003c/code\u003e (560,380 bytes; SHA-256 \u003ccode\u003eCB36991A…\u003c/code\u003e).  \u003cbr/\u003e\u003cstrong\u003eCompleted:\u003c/strong\u003e Freeze-binary four-repository scans; Gate C ablation A–F CLI totals; CodeQL 2.27.5 confirmatory scans; Semgrep 1.173.0 confirmatory scans (Immich SARIF withheld for private-key body); Vul4J / mall / Juliet3 confirmatory alert counts; Reviewer 2 (Frederico Martins) labels on full-tree and CodeQL sheets.  \u003cbr/\u003e\u003cstrong\u003ePending:\u003c/strong\u003e Reviewer 1 (Mathhew Collins) labels; κ; confirmatory P/R/F1; OWASP holdout; ablation G; history rates.  \u003cbr/\u003e\u003cstrong\u003eNot claimed:\u003c/strong\u003e Analyzer superiority, precision, recall, F1, or gate soundness in general.\u003c/p\u003e\n\u003ch2\u003e5. Paper 2 overview\u003c/h2\u003e\n\u003cp\u003e\u003cstrong\u003eStatus:\u003c/strong\u003e Revised manuscript with CLI evidence; confirmatory experiments in the protocol are \u003cstrong\u003enot run\u003c/strong\u003e as completed superiority studies.  \u003cbr/\u003e\u003cstrong\u003eCurrent PDF:\u003c/strong\u003e \u003ccode\u003eJOKALALA-Paper-2-v1.1.pdf\u003c/code\u003e (441,389 bytes; SHA-256 \u003ccode\u003e339EEE26…\u003c/code\u003e).  \u003cbr/\u003e\u003cstrong\u003eCompleted / deposited:\u003c/strong\u003e CLI gate snapshot evidence; revised manuscript; blind-review materials; protocol text for proposed experiments.  \u003cbr/\u003e\u003cstrong\u003eDegraded / failed (documented, retained):\u003c/strong\u003e Stage-2-on runs under CLI 0.2.64 were partial/degraded and exited status 2; final findings and gate outcomes matched Stage 2 off; prespecified precision, recall, and exact-CWE macro-F1 thresholds were \u003cstrong\u003enot met\u003c/strong\u003e; three Python Stage-2 decision rows lacked matching final findings.  \u003cbr/\u003e\u003cstrong\u003ePending:\u003c/strong\u003e Independent blind review completion for the revised evidence package; proposed confirmatory experiments.\u003c/p\u003e\n\u003ch2\u003e6. Experiment B status\u003c/h2\u003e\n\u003cp\u003e\u003cstrong\u003eStatus:\u003c/strong\u003e Frozen \u003cstrong\u003epre-labeling\u003c/strong\u003e collection. Confirmatory conclusions are \u003cstrong\u003epending\u003c/strong\u003e.  \u003cbr/\u003e\u003cstrong\u003eVerified parameters (reconciled to \u003ccode\u003eextraction-v2-panel20/extraction-manifest.json\u003c/code\u003e):\u003c/strong\u003e\u003c/p\u003e\n\u003cpre\u003e| Parameter | Value |\n| --- | --- |\n| Applications (K) | 20 |\n| Stage-1 candidates (N, post cap) | 1,624 |\n| Pre-cap pool | 1,863 |\n| Maximum application contribution | ≤ 25% (post-cap max share = 0.250) |\n| Protocol amendments | D1–D6 |\n| Independent human labels | Pending |\n| Dual labeling | Pending |\n| Adjudication | Pending |\n| Confirmatory conclusions | Pending |\n| CLI used for extraction | \u003ccode\u003ejokalala 0.2.69\u003c/code\u003e |\u003c/pre\u003e\n\u003cp\u003eBlind keys must remain sealed until after dual labeling and adjudication. Public packages must not redistribute unblinding keys.\u003c/p\u003e\n\u003ch2\u003e7. Paper 3 overview\u003c/h2\u003e\n\u003cp\u003e\u003cstrong\u003eStatus:\u003c/strong\u003e Bounded legacy-agreement case study with two-rater adjudication.  \u003cbr/\u003e\u003cstrong\u003eCurrent PDF:\u003c/strong\u003e \u003ccode\u003eJOKALALA-Paper-3-v1.0.pdf\u003c/code\u003e (369,515 bytes; SHA-256 \u003ccode\u003e6D79769A…\u003c/code\u003e).  \u003cbr/\u003e\u003cstrong\u003eCompleted:\u003c/strong\u003e Two-rater adjudication at engine commit \u003ccode\u003ea50b1b3d\u003c/code\u003e; Cohen\u0027s κ reported in deposited score files (decision 0.775; trace 0.692) on 37/37 paired rows (pre-consensus rates).  \u003cbr/\u003e\u003cstrong\u003eLimitation:\u003c/strong\u003e Does not establish general translation accuracy, behavioral equivalence, calibrated confidence, or security-detection performance.\u003c/p\u003e\n\u003ch2\u003e8. Available research artifacts\u003c/h2\u003e\n\u003cp\u003e- Standalone current manuscripts (Paper 1–3 PDFs).\u003cbr/\u003e- Paper 1 reproducibility package (TeX, PDF, confirmatory binary, protocol, Reviewer 2 row-level sheets, Vul4J filesets, confirmatory logs/SARIF; Immich Semgrep SARIF withheld).\u003cbr/\u003e- Paper 2 revised evidence package and Experiment B pre-labeling freeze (without public blind keys).\u003cbr/\u003e- Paper 3 suite with adjudication score/key for recalculation.\u003cbr/\u003e- Reproducibility suite with offline recalculation scripts.\u003cbr/\u003e- Integrity manifests (\u003ccode\u003eSHA256SUMS\u003c/code\u003e, \u003ccode\u003eARTIFACT-MANIFEST.json\u003c/code\u003e).\u003cbr/\u003e- Citation files (\u003ccode\u003eCITATION.cff\u003c/code\u003e, \u003ccode\u003eCITATION.bib\u003c/code\u003e, \u003ccode\u003eCITATION.ris\u003c/code\u003e).\u003c/p\u003e\n\u003ch2\u003e9. Reproduction instructions\u003c/h2\u003e\n\u003cp\u003eStart at \u003ccode\u003e00-START-HERE.md\u003c/code\u003e. For offline recalculation of archived measurements:\u003c/p\u003e\n\u003cp\u003e``\u003ccode\u003ebash\u003cbr/\u003e./reproducibility/reproduce.sh --verify\u003cbr/\u003e./reproducibility/reproduce.sh --mode offline --paper 1\u003cbr/\u003e./reproducibility/reproduce.sh --mode offline --paper 2\u003cbr/\u003e./reproducibility/reproduce.sh --mode offline --paper 3\u003cbr/\u003e./reproducibility/reproduce.sh --mode offline --all\u003cbr/\u003e\u003c/code\u003e`\u003ccode\u003e\u003c/p\u003e\n\u003cp\u003ePowerShell equivalents are in \u003c/code\u003ereproducibility/reproduce.ps1\u003ccode\u003e. Offline mode must not require network access or credentials. Online mode documents external dependencies only.\u003c/p\u003e\n\u003ch2\u003e10. Scientific limitations\u003c/h2\u003e\n\u003cp\u003eSee \u003c/code\u003eLIMITATIONS.md\u003ccode\u003e and \u003c/code\u003eTHREATS-TO-VALIDITY.md\u003ccode\u003e. Aggregate Reviewer 2 counts are \u003cstrong\u003enot\u003c/strong\u003e precision, recall, F1, κ, or ground truth. Paper 2 Stage-2-on evidence is degraded and does not support model correctness or general safety claims. Experiment B human evaluation is pending. Paper 3 is a bounded case study.\u003c/p\u003e\n\u003ch2\u003e11. Software and archive versions\u003c/h2\u003e\n\u003cpre\u003e| Layer | Version | Notes |\n| --- | --- | --- |\n| Research archive (published) | \u003c/code\u003ev1.29.0-paper2-experiment-b\u003ccode\u003e | DOI 10.5281/zenodo.25119690 |\n| Research archive (candidate) | \u003c/code\u003ev1.30.0-research-reproducibility\u003ccode\u003e | This remediation package; \u003cstrong\u003enot published until author approval\u003c/strong\u003e |\n| Paper 1 confirmatory binary | commit \u003c/code\u003ec6086f73\u003ccode\u003e | SHA-256 \u003c/code\u003eB1352D32…\u003ccode\u003e |\n| Paper 2 evidence CLI (prior package) | 0.2.64 | Stage-2-on degraded runs |\n| Experiment B extraction CLI | 0.2.69 | Documented in extraction manifest |\n| Paper 1 package | v1.1 | |\n| Paper 2 revised package | v1.1 | |\n| Experiment B package | v1.0 | Pre-labeling |\n| Paper 3 package | v1.0 | |\u003c/pre\u003e\n\u003cp\u003eFull matrix: \u003c/code\u003eVERSIONS.json\u003ccode\u003e, \u003c/code\u003eVERSION-MATRIX.md\u003ccode\u003e.\u003c/p\u003e\n\u003ch2\u003e12. Licensing and reuse\u003c/h2\u003e\n\u003cp\u003eRecord-level Zenodo metadata may show MIT for the combined software deposit. Per-artifact rights are documented in \u003c/code\u003eRIGHTS-AND-REUSE.md\u003ccode\u003e, \u003c/code\u003eLICENSES/\u003ccode\u003e, and \u003c/code\u003eLICENSE-MANIFEST.json\u003ccode\u003e. Third-party corpora retain upstream licenses. Manuscript relicensing to CC BY 4.0 requires explicit author confirmation before metadata change (\u003c/code\u003ePENDING HUMAN REVIEW\u003ccode\u003e).\u003c/p\u003e\n\u003ch2\u003e13. Citation instructions\u003c/h2\u003e\n\u003cp\u003eCite the \u003cstrong\u003econcept DOI\u003c/strong\u003e for the latest archive version: \u003c/code\u003e10.5281/zenodo.24644980\u003ccode\u003e.  \u003cbr/\u003eCite a \u003cstrong\u003eversion DOI\u003c/strong\u003e when reproducing a specific snapshot (for example \u003c/code\u003e10.5281/zenodo.25119690\u003ccode\u003e for \u003c/code\u003ev1.29.0-paper2-experiment-b\u003ccode\u003e).  \u003cbr/\u003eSee \u003c/code\u003eHOW-TO-CITE.md\u003ccode\u003e, \u003c/code\u003eCITATION.cff\u003ccode\u003e, \u003c/code\u003eCITATION.bib\u003ccode\u003e, and \u003c/code\u003eCITATION.ris\u003ccode\u003e.\u003c/p\u003e\n\u003ch2\u003e14. Related research DOIs\u003c/h2\u003e\n\u003cpre\u003e| Role | DOI |\n| --- | --- |\n| Concept (all versions) | 10.5281/zenodo.24644980 |\n| Current published archive | 10.5281/zenodo.25119690 |\n| Paper 1 related snapshot (Reviewer 2 labels deposit) | 10.5281/zenodo.24942904 |\n| Paper 1 self-contained reproducibility zip version | 10.5281/zenodo.25022395 |\n| Paper 2 related snapshot (CLI gate) | 10.5281/zenodo.24752072 |\n| Paper 3 related snapshot (two-column) | 10.5281/zenodo.24928507 |\u003c/pre\u003e\n\u003cp\u003eFull registry: \u003c/code\u003eDOI-REGISTRY.json\u003ccode\u003e.\u003c/p\u003e\n\u003ch2\u003e15. Release history\u003c/h2\u003e\n\u003cp\u003eSee root \u003c/code\u003eCHANGELOG.md\u003ccode\u003e and GitHub releases under \u003c/code\u003ejkalala/jokalala-analyzer-archive`. Historical versions remain accessible through Zenodo version history. This remediation does not delete or overwrite prior deposits.\u003c/p\u003e\n\u003c/body\u003e\u003c/html\u003e\n",
-                     "creators":  [
-                                      {
-                                          "name":  "Kalala, Joaquim",
-                                          "affiliation":  "JOKALALA TECNOLOGIAS, LDA",
-                                          "orcid":  null
-                                      }
-                                  ],
-                     "keywords":  [
-                                      "Static Application Security Testing",
-                                      "SAST",
-                                      "Static Program Analysis",
-                                      "Software Security",
-                                      "AI-Assisted Program Analysis",
-                                      "Empirical Software Engineering",
-                                      "Software Verification",
-                                      "False Positive Reduction",
-                                      "Human-in-the-Loop Evaluation",
-                                      "Reproducible Research",
-                                      "Experimental Software Engineering",
-                                      "Common Weakness Enumeration",
-                                      "Automated Program Analysis",
-                                      "Large Language Models"
-                                  ],
-                     "language":  "eng",
-                     "version":  "v1.30.0-research-reproducibility",
-                     "license":  "other-open",
-                     "notes":  "ORCID not verified in this remediation and left null. Per-artifact licenses are in RIGHTS-AND-REUSE.md. Do not treat record-level MIT alone as manuscript relicensing without author confirmation.",
-                     "related_identifiers":  [
-                                                 {
-                                                     "identifier":  "10.5281/zenodo.24644980",
-                                                     "relation":  "isVersionOf",
-                                                     "scheme":  "doi"
-                                                 },
-                                                 {
-                                                     "identifier":  "10.5281/zenodo.25119690",
-                                                     "relation":  "isNewVersionOf",
-                                                     "scheme":  "doi"
-                                                 },
-                                                 {
-                                                     "identifier":  "10.5281/zenodo.24942904",
-                                                     "relation":  "isSupplementTo",
-                                                     "scheme":  "doi"
-                                                 },
-                                                 {
-                                                     "identifier":  "10.5281/zenodo.25022395",
-                                                     "relation":  "isSupplementTo",
-                                                     "scheme":  "doi"
-                                                 },
-                                                 {
-                                                     "identifier":  "10.5281/zenodo.24752072",
-                                                     "relation":  "isSupplementTo",
-                                                     "scheme":  "doi"
-                                                 },
-                                                 {
-                                                     "identifier":  "10.5281/zenodo.24928507",
-                                                     "relation":  "isSupplementTo",
-                                                     "scheme":  "doi"
-                                                 },
-                                                 {
-                                                     "identifier":  "https://github.com/jkalala/jokalala-analyzer-archive",
-                                                     "relation":  "isSupplementTo",
-                                                     "scheme":  "url",
-                                                     "resource_type":  "software"
-                                                 }
-                                             ],
-                     "communities":  [
-
-                                     ],
-                     "grants":  [
-
-                                ]
-                 },
-    "built_at_utc":  "2026-12-13T06:46:38Z",
-    "source_commit":  "904ad9c1ce84f3e4fadd81e809749504ade444ae",
-    "source_branch":  "research/zenodo-remediation-v1.30.0",
-    "candidate_only":  false,
-    "do_not_publish_until_author_approval":  false,
-    "author_publish_approved_at_utc":  "2026-12-13T07:00:14Z"
+    "metadata": {
+        "title": "Jokalala SAST: Static Application Security Testing, AI-Assisted Program Analysis, Research Papers and Reproducibility Artifacts",
+        "upload_type": "software",
+        "description": "<!DOCTYPE html><html><head><meta charset='utf-8'/><title>Jokalala SAST Research Archive</title></head><body>\n<h1>Jokalala SAST Research Archive</h1>\n<p><strong>Archive version:</strong> <code>v1.30.0-research-reproducibility</code>  </p>\n<p><strong>Previous published Zenodo version:</strong> <code>v1.29.0-paper2-experiment-b</code> — DOI <a href=\"https://doi.org/10.5281/zenodo.25119690\">10.5281/zenodo.25119690</a>  </p>\n<p><strong>Concept DOI (always latest):</strong> <a href=\"https://doi.org/10.5281/zenodo.24644980\">10.5281/zenodo.24644980</a></p>\n<p>This description is the authoritative research-facing text for the Zenodo deposit. It replaces prior version descriptions that mixed completed, preliminary, degraded, and proposed work.</p>\n<h2>1. Project overview</h2>\n<p>Jokalala SAST is a buildless, diff-scoped static application security testing (SAST) system with persistent finding identity and fail-closed pull-request gating. This archive deposits research manuscripts, confirmatory scan logs, frozen pre-labeling collections, and reproducibility materials. It is <strong>not</strong> the VS Code extension repository.</p>\n<h2>2. Research objectives</h2>\n<ol><li>Measure comparative detection effectiveness against Semgrep and CodeQL under documented pins (Paper 1).</li><li>Evaluate fail-closed gating against model-verdict triage under documented CLI evidence (Paper 2).</li><li>Study relative agreement on a bounded legacy-translation case (Paper 3).</li><li>Freeze a dual-blind Experiment B candidate set for future independent human labeling (Paper 2 Experiment B).</li></ol>\n<h2>3. Scientific contributions</h2>\n<ul><li>A documented confirmatory measurement record for a frozen analyzer binary (<code>c6086f73</code>, clean) with alert-count tables (not precision/recall).</li><li>A fail-closed gate protocol and CLI evidence package, including degraded Stage-2-on runs that did not meet prespecified thresholds.</li><li>A frozen Experiment B Stage-1 candidate collection (K=20 applications, N=1,624 post 25% max-share cap) with amendments D1–D6; <strong>human labels pending</strong>.</li><li>A Paper 3 two-rater adjudication score package with published κ on 37 paired rows (bounded case study).</li></ul>\n<h2>4. Paper 1 overview</h2>\n<p><strong>Status:</strong> Preliminary discussion draft with confirmatory alert counts and one returned independent label set (Reviewer 2).  </p>\n<p><strong>Current PDF:</strong> <code>JOKALALA-Paper-1-v1.1.pdf</code> (560,380 bytes; SHA-256 <code>CB36991A…</code>).  </p>\n<p><strong>Completed:</strong> Freeze-binary four-repository scans; Gate C ablation A–F CLI totals; CodeQL 2.27.5 confirmatory scans; Semgrep 1.173.0 confirmatory scans (Immich SARIF withheld for private-key body); Vul4J / mall / Juliet3 confirmatory alert counts; Reviewer 2 (Frederico Martins) labels on full-tree and CodeQL sheets.  </p>\n<p><strong>Pending:</strong> Reviewer 1 (Mathhew Collins) labels; κ; confirmatory P/R/F1; OWASP holdout; ablation G; history rates.  </p>\n<p><strong>Not claimed:</strong> Analyzer superiority, precision, recall, F1, or gate soundness in general.</p>\n<h2>5. Paper 2 overview</h2>\n<p><strong>Status:</strong> Revised manuscript with CLI evidence; confirmatory experiments in the protocol are <strong>not run</strong> as completed superiority studies.  </p>\n<p><strong>Current PDF:</strong> <code>JOKALALA-Paper-2-v1.1.pdf</code> (441,389 bytes; SHA-256 <code>339EEE26…</code>).  </p>\n<p><strong>Completed / deposited:</strong> CLI gate snapshot evidence; revised manuscript; blind-review materials; protocol text for proposed experiments.  </p>\n<p><strong>Degraded / failed (documented, retained):</strong> Stage-2-on runs under CLI 0.2.64 were partial/degraded and exited status 2; final findings and gate outcomes matched Stage 2 off; prespecified precision, recall, and exact-CWE macro-F1 thresholds were <strong>not met</strong>; three Python Stage-2 decision rows lacked matching final findings.  </p>\n<p><strong>Pending:</strong> Independent blind review completion for the revised evidence package; proposed confirmatory experiments.</p>\n<h2>6. Experiment B status</h2>\n<p><strong>Status:</strong> Frozen <strong>pre-labeling</strong> collection. Confirmatory conclusions are <strong>pending</strong>.  </p>\n<p><strong>Verified parameters (reconciled to <code>extraction-v2-panel20/extraction-manifest.json</code>):</strong></p>\n<table>\n<tr><th>Parameter</th><th>Value</th></tr>\n<tr><td>Applications (K)</td><td>20</td></tr>\n<tr><td>Stage-1 candidates (N, post cap)</td><td>1,624</td></tr>\n<tr><td>Pre-cap pool</td><td>1,863</td></tr>\n<tr><td>Maximum application contribution</td><td>≤ 25% (post-cap max share = 0.250)</td></tr>\n<tr><td>Protocol amendments</td><td>D1–D6</td></tr>\n<tr><td>Independent human labels</td><td>Pending</td></tr>\n<tr><td>Dual labeling</td><td>Pending</td></tr>\n<tr><td>Adjudication</td><td>Pending</td></tr>\n<tr><td>Confirmatory conclusions</td><td>Pending</td></tr>\n<tr><td>CLI used for extraction</td><td>`jokalala 0.2.69`</td></tr>\n</table>\n<p>Blind keys must remain sealed until after dual labeling and adjudication. Public packages must not redistribute unblinding keys.</p>\n<h2>7. Paper 3 overview</h2>\n<p><strong>Status:</strong> Bounded legacy-agreement case study with two-rater adjudication.  </p>\n<p><strong>Current PDF:</strong> <code>JOKALALA-Paper-3-v1.0.pdf</code> (369,515 bytes; SHA-256 <code>6D79769A…</code>).  </p>\n<p><strong>Completed:</strong> Two-rater adjudication at engine commit <code>a50b1b3d</code>; Cohen&#x27;s κ reported in deposited score files (decision 0.775; trace 0.692) on 37/37 paired rows (pre-consensus rates).  </p>\n<p><strong>Limitation:</strong> Does not establish general translation accuracy, behavioral equivalence, calibrated confidence, or security-detection performance.</p>\n<h2>8. Available research artifacts</h2>\n<ul><li>Standalone current manuscripts (Paper 1–3 PDFs).</li><li>Paper 1 reproducibility package (TeX, PDF, confirmatory binary, protocol, Reviewer 2 row-level sheets, Vul4J filesets, confirmatory logs/SARIF; Immich Semgrep SARIF withheld).</li><li>Paper 2 revised evidence package and Experiment B pre-labeling freeze (without public blind keys).</li><li>Paper 3 suite with adjudication score/key for recalculation.</li><li>Reproducibility suite with offline recalculation scripts.</li><li>Integrity manifests (<code>SHA256SUMS</code>, <code>ARTIFACT-MANIFEST.json</code>).</li><li>Citation files (<code>CITATION.cff</code>, <code>CITATION.bib</code>, <code>CITATION.ris</code>).</li></ul>\n<h2>9. Reproduction instructions</h2>\n<p>Start at <code>00-START-HERE.md</code>. For offline recalculation of archived measurements:</p>\n<pre><code>\n./reproducibility/reproduce.sh --verify\n\n./reproducibility/reproduce.sh --mode offline --paper 1\n\n./reproducibility/reproduce.sh --mode offline --paper 2\n\n./reproducibility/reproduce.sh --mode offline --paper 3\n\n./reproducibility/reproduce.sh --mode offline --all\n\n</code></pre>\n<p>PowerShell equivalents are in <code>reproducibility/reproduce.ps1</code>. Offline mode must not require network access or credentials. Online mode documents external dependencies only.</p>\n<h2>10. Scientific limitations</h2>\n<p>See <code>LIMITATIONS.md</code> and <code>THREATS-TO-VALIDITY.md</code>. Aggregate Reviewer 2 counts are <strong>not</strong> precision, recall, F1, κ, or ground truth. Paper 2 Stage-2-on evidence is degraded and does not support model correctness or general safety claims. Experiment B human evaluation is pending. Paper 3 is a bounded case study.</p>\n<h2>11. Software and archive versions</h2>\n<table>\n<tr><th>Layer</th><th>Version</th><th>Notes</th></tr>\n<tr><td>Research archive (published)</td><td>`v1.29.0-paper2-experiment-b`</td><td>DOI 10.5281/zenodo.25119690</td></tr>\n<tr><td>Research archive (this version)</td><td>`v1.30.0-research-reproducibility`</td><td>FAIR remediation package; version DOI assigned on Zenodo publish</td></tr>\n<tr><td>Paper 1 confirmatory binary</td><td>commit `c6086f73`</td><td>SHA-256 `B1352D32…`</td></tr>\n<tr><td>Paper 2 evidence CLI (prior package)</td><td>0.2.64</td><td>Stage-2-on degraded runs</td></tr>\n<tr><td>Experiment B extraction CLI</td><td>0.2.69</td><td>Documented in extraction manifest</td></tr>\n<tr><td>Paper 1 package</td><td>v1.1</td><td></td></tr>\n<tr><td>Paper 2 revised package</td><td>v1.1</td><td></td></tr>\n<tr><td>Experiment B package</td><td>v1.0</td><td>Pre-labeling</td></tr>\n<tr><td>Paper 3 package</td><td>v1.0</td><td></td></tr>\n</table>\n<p>Full matrix: <code>VERSIONS.json</code>, <code>VERSION-MATRIX.md</code>.</p>\n<h2>12. Licensing and reuse</h2>\n<p>Zenodo record licenses list <strong>MIT</strong> and <strong>CC BY 4.0</strong>. Original analyzer source and remediation scripts are <strong>MIT</strong>. Original manuscripts (PDF/TeX), original project datasets (including Reviewer 2 returned sheets and Experiment B frozen candidates excluding sealed blind keys), and remediation documentation are <strong>CC BY 4.0</strong> (author-confirmed 2026-12-13). Per-artifact rights are documented in <code>RIGHTS-AND-REUSE.md</code>, <code>LICENSES/</code>, and <code>LICENSE-MANIFEST.json</code>. Third-party corpora retain upstream licenses.</p>\n<h2>13. Citation instructions</h2>\n<p>Cite the <strong>concept DOI</strong> for the latest archive version: <code>10.5281/zenodo.24644980</code>.  </p>\n<p>Cite a <strong>version DOI</strong> when reproducing a specific snapshot (for example <code>10.5281/zenodo.25119690</code> for <code>v1.29.0-paper2-experiment-b</code>).  </p>\n<p>See <code>HOW-TO-CITE.md</code>, <code>CITATION.cff</code>, <code>CITATION.bib</code>, and <code>CITATION.ris</code>.</p>\n<h2>14. Related research DOIs</h2>\n<table>\n<tr><th>Role</th><th>DOI</th></tr>\n<tr><td>Concept (all versions)</td><td>10.5281/zenodo.24644980</td></tr>\n<tr><td>Current published archive</td><td>10.5281/zenodo.25119690</td></tr>\n<tr><td>Paper 1 related snapshot (Reviewer 2 labels deposit)</td><td>10.5281/zenodo.24942904</td></tr>\n<tr><td>Paper 1 self-contained reproducibility zip version</td><td>10.5281/zenodo.25022395</td></tr>\n<tr><td>Paper 2 related snapshot (CLI gate)</td><td>10.5281/zenodo.24752072</td></tr>\n<tr><td>Paper 3 related snapshot (two-column)</td><td>10.5281/zenodo.24928507</td></tr>\n</table>\n<p>Full registry: <code>DOI-REGISTRY.json</code>.</p>\n<h2>15. Release history</h2>\n<p>See root <code>CHANGELOG.md</code> and GitHub releases under <code>jkalala/jokalala-analyzer-archive</code>. Historical versions remain accessible through Zenodo version history. This remediation does not delete or overwrite prior deposits.</p>\n</body></html>",
+        "creators": [
+            {
+                "name": "Kalala, Joaquim",
+                "affiliation": "JOKALALA TECNOLOGIAS, LDA",
+                "orcid": null
+            }
+        ],
+        "keywords": [
+            "Static Application Security Testing",
+            "SAST",
+            "Static Program Analysis",
+            "Software Security",
+            "AI-Assisted Program Analysis",
+            "Empirical Software Engineering",
+            "Software Verification",
+            "False Positive Reduction",
+            "Human-in-the-Loop Evaluation",
+            "Reproducible Research",
+            "Experimental Software Engineering",
+            "Common Weakness Enumeration",
+            "Automated Program Analysis",
+            "Large Language Models"
+        ],
+        "language": "eng",
+        "version": "v1.30.0-research-reproducibility",
+        "license": "mit+cc-by-4.0",
+        "notes": "ORCID not verified in this remediation and left null. Zenodo record licenses: MIT (analyzer source and remediation scripts) and CC BY 4.0 (manuscripts, original project datasets excluding sealed blind keys, remediation docs), author-confirmed 2026-12-13. See RIGHTS-AND-REUSE.md and LICENSE-MANIFEST.json. Third-party corpora retain upstream licenses.",
+        "related_identifiers": [
+            {
+                "identifier": "10.5281/zenodo.24644980",
+                "relation": "isVersionOf",
+                "scheme": "doi"
+            },
+            {
+                "identifier": "10.5281/zenodo.25119690",
+                "relation": "isNewVersionOf",
+                "scheme": "doi"
+            },
+            {
+                "identifier": "10.5281/zenodo.24942904",
+                "relation": "isSupplementTo",
+                "scheme": "doi"
+            },
+            {
+                "identifier": "10.5281/zenodo.25022395",
+                "relation": "isSupplementTo",
+                "scheme": "doi"
+            },
+            {
+                "identifier": "10.5281/zenodo.24752072",
+                "relation": "isSupplementTo",
+                "scheme": "doi"
+            },
+            {
+                "identifier": "10.5281/zenodo.24928507",
+                "relation": "isSupplementTo",
+                "scheme": "doi"
+            },
+            {
+                "identifier": "https://github.com/jkalala/jokalala-analyzer-archive",
+                "relation": "isSupplementTo",
+                "scheme": "url",
+                "resource_type": "software"
+            }
+        ],
+        "communities": [],
+        "grants": []
+    },
+    "built_at_utc": "2026-12-13T06:46:38Z",
+    "source_commit": "904ad9c1ce84f3e4fadd81e809749504ade444ae",
+    "source_branch": "research/zenodo-remediation-v1.30.0",
+    "candidate_only": false,
+    "do_not_publish_until_author_approval": false,
+    "author_publish_approved_at_utc": "2026-12-13T07:00:14Z"
 }

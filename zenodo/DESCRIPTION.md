@@ -113,7 +113,7 @@ Full matrix: `VERSIONS.json`, `VERSION-MATRIX.md`.
 
 ## 12. Licensing and reuse
 
-Record-level Zenodo metadata may show MIT for the combined software deposit. Per-artifact rights are documented in `RIGHTS-AND-REUSE.md`, `LICENSES/`, and `LICENSE-MANIFEST.json`. Third-party corpora retain upstream licenses. Manuscript relicensing to CC BY 4.0 requires explicit author confirmation before metadata change (`PENDING HUMAN REVIEW`).
+Zenodo record licenses list **MIT** and **CC BY 4.0**. Original analyzer source and remediation scripts are **MIT**. Original manuscripts (PDF/TeX), original project datasets (including Reviewer 2 returned sheets and Experiment B frozen candidates excluding sealed blind keys), and remediation documentation are **CC BY 4.0** (author-confirmed 2026-12-13). Per-artifact rights are documented in `RIGHTS-AND-REUSE.md`, `LICENSES/`, and `LICENSE-MANIFEST.json`. Third-party corpora retain upstream licenses.
 
 ## 13. Citation instructions
 
