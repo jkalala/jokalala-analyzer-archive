@@ -1,0 +1,36 @@
+{
+  "generated_at_utc": "2026-12-13T06:46:38Z",
+  "policy": "Every distributed path class has a status; unresolved rights marked PENDING_HUMAN_REVIEW",
+  "entries": [
+    {
+      "path": "LICENSE",
+      "status": "MIT",
+      "verified": true
+    },
+    {
+      "path": "scripts/",
+      "status": "MIT",
+      "verified": true
+    },
+    {
+      "path": "reproducibility/",
+      "status": "MIT",
+      "verified": true
+    },
+    {
+      "path": "docs/papers/*.pdf",
+      "status": "PENDING_HUMAN_REVIEW_CC_BY_4_0_PROPOSED",
+      "verified": false
+    },
+    {
+      "path": "paper1-buildless-taint/corpora/",
+      "status": "UPSTREAM",
+      "verified": true
+    },
+    {
+      "path": "paper2-fail-closed-postprocessor/experiment-b/results/**/blind-key.json",
+      "status": "SEALED_NOT_FOR_PUBLIC_PACKAGE",
+      "verified": true
+    }
+  ]
+}

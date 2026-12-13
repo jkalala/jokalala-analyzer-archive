@@ -1,0 +1,4 @@
+observation_id,reason
+immich_semgrep_sarif,private-key body withheld from public archive
+expb_blind_keys_public_package,sealed until protocol permits unblinding
+november_headline_binaries,not recoverable

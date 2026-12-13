@@ -1,0 +1,18 @@
+{
+  "dataset": "experiment-b-extraction-v2-panel20",
+  "n_candidates": 1624,
+  "k_applications": 20,
+  "cli": "jokalala 0.2.69",
+  "candidatesFrozenSha256": "57ac8dde9c635d4409f4a0943969609e589a9cdda6d8e1e6be1ce46af7a4a883",
+  "labels": "pending",
+  "blind_keys_public": false,
+  "verification": {
+    "manifest_totalDistinctCandidates": 1624,
+    "jsonl_rows": 1624,
+    "repositoriesExtracted": 20,
+    "cliVersion": "jokalala 0.2.69",
+    "meetsMinFindingsTarget": true,
+    "candidatesFrozenSha256": "57ac8dde9c635d4409f4a0943969609e589a9cdda6d8e1e6be1ce46af7a4a883",
+    "match": true
+  }
+}

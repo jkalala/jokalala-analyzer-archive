@@ -1,0 +1,11 @@
+metric_id,experiment_id,metric,value,unit,notes
+P1R2A_Info,P1-R2,sheet_a_Info,1474,count,Reviewer 2 only
+P1R2A_TP,P1-R2,sheet_a_TP,700,count,Reviewer 2 only
+P1R2A_Noise,P1-R2,sheet_a_Noise,9315,count,Reviewer 2 only
+P1R2A_UNLABELED,P1-R2,sheet_a_UNLABELED,6,count,Reviewer 2 only
+P1R2A_FP,P1-R2,sheet_a_FP,9,count,Reviewer 2 only
+P1R2B_TP,P1-R2,sheet_b_TP,48,count,Reviewer 2 only
+P1R2B_Info,P1-R2,sheet_b_Info,139,count,Reviewer 2 only
+P1R2B_FP,P1-R2,sheet_b_FP,2,count,Reviewer 2 only
+EXPB_N,P2-EXPB,candidates_post_cap,1624,count,labels pending
+EXPB_K,P2-EXPB,applications,20,count,

@@ -1,0 +1,84 @@
+%PDF-1.4
+1 0 obj<< /Type /Catalog /Pages 2 0 R >>endobj
+2 0 obj<< /Type /Pages /Kids [3 0 R] /Count 1 >>endobj
+3 0 obj<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources<< /Font<< /F1 5 0 R >> >> >>endobj
+4 0 obj<< /Length 1345 >>stream
+BT
+/F1 10 Tf
+50 780 Td
+12 TL
+(# Experiment B protocol \(generated from verified materials\)) Tj
+T*
+() Tj
+T*
+(This document consolidates `experiment-b/README.md`, `labeling-handoff.md`, `labeling-rubric.md`, `a) Tj
+T*
+() Tj
+T*
+(## Hypotheses / claims in scope) Tj
+T*
+() Tj
+T*
+(Claim C2-oriented Stage-1 candidate decisions on source-code findings \(SCA/dependency advisories ex) Tj
+T*
+() Tj
+T*
+(## Sampling) Tj
+T*
+() Tj
+T*
+(- K=20 curated OSI-licensed web frameworks/apps pinned in `manifest-v2.json`.) Tj
+T*
+(- Candidates extracted with CLI `jokalala 0.2.69`.) Tj
+T*
+(- Distinct candidates after path/SCA/dedup filters.) Tj
+T*
+(- Amendment D6: max-share cap 25% using seed `20261211` ? N=1624.) Tj
+T*
+() Tj
+T*
+(## Eligibility / exclusion) Tj
+T*
+() Tj
+T*
+(See exclusion globs and SCA exclusion in amendments D2 and manifests. Superseded v1 extraction and p) Tj
+T*
+() Tj
+T*
+(## Reviewer independence) Tj
+T*
+() Tj
+T*
+(Dual blinded packets with independent shuffle orders. Reviewers must not open blind keys, Stage-2/tr) Tj
+T*
+() Tj
+T*
+(## Disagreement / adjudication) Tj
+T*
+() Tj
+T*
+(Use `adjudicate.mjs` only after both label files exist and analysis code is frozen \(`sealed/README.) Tj
+T*
+() Tj
+T*
+(## Unblinding conditions) Tj
+T*
+() Tj
+T*
+(Blind keys remain sealed until both labels + adjudication + analysis code are frozen per handoff.) Tj
+ET
+endstream
+endobj
+5 0 obj<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000056 00000 n 
+0000000111 00000 n 
+0000000233 00000 n 
+0000001628 00000 n 
+trailer<< /Size 6 /Root 1 0 R >>
+startxref
+1696
+%%EOF

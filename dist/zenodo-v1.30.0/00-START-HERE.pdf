@@ -1,0 +1,122 @@
+%PDF-1.4
+1 0 obj<< /Type /Catalog /Pages 2 0 R >>endobj
+2 0 obj<< /Type /Pages /Kids [3 0 R] /Count 1 >>endobj
+3 0 obj<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources<< /Font<< /F1 5 0 R >> >> >>endobj
+4 0 obj<< /Length 2851 >>stream
+BT
+/F1 10 Tf
+50 780 Td
+12 TL
+(# Start here ? JOKALALA research archive) Tj
+T*
+() Tj
+T*
+(**Proposed archive version:** `v1.30.0-research-reproducibility` \(release candidate; not published\) Tj
+T*
+(**Published baseline:** [10.5281/zenodo.25119690]\(https://doi.org/10.5281/zenodo.25119690\) \(`v1.2) Tj
+T*
+(**Concept DOI:** [10.5281/zenodo.24644980]\(https://doi.org/10.5281/zenodo.24644980\)  ) Tj
+T*
+(**Built from commit:** `904ad9c1ce84f3e4fadd81e809749504ade444ae` on `research/zenodo-remediation-v1) Tj
+T*
+() Tj
+T*
+(## What this archive is) Tj
+T*
+() Tj
+T*
+(Research papers, confirmatory evidence, a frozen Experiment B pre-labeling collection, and offline r) Tj
+T*
+() Tj
+T*
+(## Read the papers \(current standalone PDFs\)) Tj
+T*
+() Tj
+T*
+(- [Paper 1]\(manuscripts/current/JOKALALA-Paper-1-v1.1.pdf\)) Tj
+T*
+(- [Paper 2]\(manuscripts/current/JOKALALA-Paper-2-v1.1.pdf\)) Tj
+T*
+(- [Paper 3]\(manuscripts/current/JOKALALA-Paper-3-v1.0.pdf\)) Tj
+T*
+() Tj
+T*
+(## Understand status in two minutes) Tj
+T*
+() Tj
+T*
+(| Work | Status |) Tj
+T*
+(| --- | --- |) Tj
+T*
+(| Paper 1 confirmatory alert counts | Completed \(not P/R/F1\) |) Tj
+T*
+(| Paper 1 Reviewer 2 labels | Completed \(one rater\) |) Tj
+T*
+(| Paper 1 Reviewer 1 labels / ? / P/R/F1 | Pending |) Tj
+T*
+(| Paper 2 Stage-2-on CLI evidence | Degraded / thresholds unmet \(retained\) |) Tj
+T*
+(| Paper 2 proposed confirmatory experiments | Proposed / not run as completed studies |) Tj
+T*
+(| Experiment B Stage-1 freeze \(K=20, N=1624\) | Frozen pre-labeling |) Tj
+T*
+(| Experiment B human labels / adjudication | Pending |) Tj
+T*
+(| Paper 3 two-rater adjudication | Completed within bounded case study |) Tj
+T*
+() Tj
+T*
+(## Navigation goals) Tj
+T*
+() Tj
+T*
+(| Goal | Go to |) Tj
+T*
+(| --- | --- |) Tj
+T*
+(| Project overview | [README.md]\(README.md\), [RESEARCH-INDEX.md]\(RESEARCH-INDEX.md\) |) Tj
+T*
+(| Mathematical / protocol foundations | Paper PDFs; `paper1-buildless-taint/protocol/`; Paper 2 Expe) Tj
+T*
+(| Empirical evidence | `paper1-buildless-taint/confirmatory/`; `paper2-fail-closed-postprocessor/`; ) Tj
+T*
+(| Recalculate published measurements | [reproducibility/README.md]\(reproducibility/README.md\) |) Tj
+T*
+(| Experiment B | [EXPERIMENT-B-STATUS.md]\(EXPERIMENT-B-STATUS.md\) |) Tj
+T*
+(| Independent evaluation \(authorized\) | [INDEPENDENT-REVIEW-PROTOCOL.md]\(INDEPENDENT-REVIEW-PROTO) Tj
+T*
+(| Verify integrity | [SHA256SUMS]\(SHA256SUMS\), `python scripts/verify-artifacts.py` |) Tj
+T*
+(| Cite | [HOW-TO-CITE.md]\(HOW-TO-CITE.md\) |) Tj
+T*
+(| Limitations | [LIMITATIONS.md]\(LIMITATIONS.md\) |) Tj
+T*
+(| Licensing | [RIGHTS-AND-REUSE.md]\(RIGHTS-AND-REUSE.md\) |) Tj
+T*
+() Tj
+T*
+(## Contact) Tj
+T*
+() Tj
+T*
+(Author: Joaquim Kalala ? JOKALALA TECNOLOGIAS, LDA  ) Tj
+T*
+(Do not invent email addresses in this archive; use the contact channel associated with the Zenodo re) Tj
+ET
+endstream
+endobj
+5 0 obj<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000056 00000 n 
+0000000111 00000 n 
+0000000233 00000 n 
+0000003134 00000 n 
+trailer<< /Size 6 /Root 1 0 R >>
+startxref
+3202
+%%EOF

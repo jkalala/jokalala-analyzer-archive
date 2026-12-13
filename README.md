@@ -1,5 +1,9 @@
 # Jokalala artifacts
 
+## Research remediation candidate (`v1.30.0`)
+
+Start at [`00-START-HERE.md`](00-START-HERE.md). Release candidate files are in [`dist/zenodo-v1.30.0/`](dist/zenodo-v1.30.0/). **Not published** until author approval. Published baseline remains [10.5281/zenodo.25119690](https://doi.org/10.5281/zenodo.25119690).
+
 This repository is the public archive for the two Jokalala analyzer papers and the Paper 3 legacy-agreement study. It is not the VS Code extension.
 
 The extension is https://github.com/jkalala/jokalala-code-analyzer-vscode

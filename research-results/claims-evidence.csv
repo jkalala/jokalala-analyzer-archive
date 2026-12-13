@@ -1,0 +1,6 @@
+claim_id,figure_or_table,evidence_path,recalculable_offline
+C-P1-ALERTS,tab:four-repo etc.,paper1-buildless-taint/confirmatory/runs/,partial
+C-P1-R2,tab:reviewer2-*,paper1-buildless-taint/confirmatory/review/reviewer-02/,yes
+C-P2-S2,Paper 2 evidence,paper2-fail-closed-postprocessor/,inspect_only
+C-P2-EXPB,Exp B freeze,paper2-fail-closed-postprocessor/experiment-b/results/extraction-v2-panel20/,count_only
+C-P3-KAPPA,Paper 3 adjudication,paper3-legacy-agreement/results/l2-security/adjudication-score.json,yes_if_key_present

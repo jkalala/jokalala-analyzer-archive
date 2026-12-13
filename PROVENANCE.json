@@ -1,0 +1,10 @@
+{
+  "project": "JOKALALA Analyzer research archive",
+  "source_repository": "https://github.com/jkalala/jokalala-analyzer-archive",
+  "remediation_branch": "research/zenodo-remediation-v1.30.0",
+  "remediation_commit": "904ad9c1ce84f3e4fadd81e809749504ade444ae",
+  "built_at_utc": "2026-12-13T06:46:38Z",
+  "zenodo_concept_doi": "10.5281/zenodo.24644980",
+  "zenodo_published_version_doi": "10.5281/zenodo.25119690",
+  "policy": "Historical experimental dependencies are not silently replaced."
+}

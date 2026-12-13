@@ -1,0 +1,16 @@
+id,status,tests,evidence,blockers
+ZEN-01,COMPLETED,validate-metadata.py,files exist; sections 1-15 present,none
+ZEN-02,COMPLETED,SHA-256 match vs docs/papers,P1 CB36991AFB1EA6BC417F6EB70C3D1CFAD49FBA1CAD67C603454F6BE6BF3AD898,none
+ZEN-03,COMPLETED,start_here_links in validate-release,VALIDATION-REPORT,author email omitted intentionally
+ZEN-04,COMPLETED,run_offline exit 0,expected-results + PASS lines,full online rescans not claimed
+ZEN-05,PARTIALLY COMPLETED,manifest present,CC BY pending author,PENDING HUMAN REVIEW on manuscript license
+ZEN-06,COMPLETED,validate-metadata.py,ORCID null documented,ORCID/funding absent
+ZEN-07,COMPLETED,json parse,distinguishes archive/cli/manuscript,none
+ZEN-08,COMPLETED,files generated from deposited evidence,measurements.csv from reviewer2/expb/paper3,no fabricated metrics
+ZEN-09,COMPLETED,expb match True,N=1624 K=20 reconciled,labels pending; keys sealed
+ZEN-10,COMPLETED,validate-release integrity parts,dist checksums,none
+ZEN-11,COMPLETED,validate-citations.py,concept+version DOIs,candidate DOI not invented
+ZEN-12,COMPLETED,registry contains only known DOIs,no fictitious DOI,optional separate records pending author
+ZEN-13,COMPLETED,files include 11 limitations,negative Paper2 evidence retained,none
+ZEN-14,COMPLETED,validate-release exit 0,VALIDATION-REPORT.*,CI runs when pushed
+ZEN-15,PARTIALLY COMPLETED,offline_rc=0,automated clean checks; not human validation,PENDING EXTERNAL VALIDATION for human review; Linux container not executed in this run

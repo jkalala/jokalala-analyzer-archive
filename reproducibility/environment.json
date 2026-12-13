@@ -1,0 +1,15 @@
+{
+  "python": ">=3.10",
+  "offline_dependencies": [],
+  "optional_local": {
+    "nodejs": ">=18"
+  },
+  "os": [
+    "linux",
+    "windows",
+    "macos"
+  ],
+  "network_required_for_offline": false,
+  "credentials_required_for_offline": false,
+  "source_commit": "904ad9c1ce84f3e4fadd81e809749504ade444ae"
+}

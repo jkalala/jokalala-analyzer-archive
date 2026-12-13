@@ -1,0 +1,37 @@
+{
+  "experiments": [
+    {
+      "id": "P1-CONF",
+      "status": "completed_alert_counts",
+      "inputs": "four pins + vul4j/mall/juliet",
+      "outputs": "confirmatory/runs"
+    },
+    {
+      "id": "P1-R2",
+      "status": "completed_one_rater",
+      "inputs": "full-tree + codeql sheets",
+      "outputs": "reviewer-02 sheets"
+    },
+    {
+      "id": "P1-R1",
+      "status": "pending",
+      "outputs": null
+    },
+    {
+      "id": "P2-S2ON",
+      "status": "degraded_thresholds_unmet",
+      "cli": "0.2.64"
+    },
+    {
+      "id": "P2-EXPB",
+      "status": "frozen_prelabeling",
+      "n": 1624,
+      "k": 20
+    },
+    {
+      "id": "P3-ADJ",
+      "status": "completed_bounded",
+      "engine_commit": "a50b1b3d"
+    }
+  ]
+}

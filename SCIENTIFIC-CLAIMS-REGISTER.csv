@@ -1,0 +1,7 @@
+claim_id,claim_text,classification,evidence,limitation_ids,status
+C-P1-ALERTS,Confirmatory alert counts on pinned corpora,Empirically supported within scope,Paper 1 tables; confirmatory runs/,1,open
+C-P1-PR,Confirmatory precision/recall/F1,Pending independent validation,Reviewer 2 only; no Reviewer 1,2,pending
+C-P1-SUP,Analyzer comparative superiority,Unsupported,Paper 1 states not supported,"1,2",unsupported
+C-P2-S2,Stage-2-on improves gate outcomes vs off,Inconclusive / unmet thresholds,Paper 2 evidence; exit 2; thresholds unmet,"3,4,5,6,7,8,9",negative_evidence_retained
+C-P2-EXPB,Experiment B confirmatory conclusions,Pending independent validation,Frozen N=1624; labels pending,10,pending
+C-P3-KAPPA,Two-rater agreement on Paper 3 adjudication sample,Empirically supported within scope,adjudication-score.json decision_kappa=see file,11,bounded

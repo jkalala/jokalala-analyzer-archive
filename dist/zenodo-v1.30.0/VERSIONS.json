@@ -1,0 +1,51 @@
+{
+  "archive_published": {
+    "version": "v1.29.0-paper2-experiment-b",
+    "doi": "10.5281/zenodo.25119690",
+    "commit": "904ad9c1ce84f3e4fadd81e809749504ade444ae"
+  },
+  "archive_candidate": {
+    "version": "v1.30.0-research-reproducibility",
+    "doi": null,
+    "commit": "904ad9c1ce84f3e4fadd81e809749504ade444ae",
+    "branch": "research/zenodo-remediation-v1.30.0",
+    "status": "NOT_PUBLISHED"
+  },
+  "paper1_confirmatory_binary": {
+    "commit": "c6086f73b00368a9cdc4df8c86956dcf72e380e4",
+    "sha256": "B1352D32C0D06BA3292A49982C73CE4DB5A9EF48784132B3C36862796185D68F",
+    "cliVersion": "0.2.21"
+  },
+  "paper2_evidence_cli": {
+    "version": "0.2.64",
+    "note": "Stage-2-on degraded runs in revised evidence package"
+  },
+  "experiment_b_cli": {
+    "version": "0.2.69",
+    "note": "From extraction-v2-panel20/extraction-manifest.json"
+  },
+  "manuscripts": {
+    "paper1": {
+      "file": "JOKALALA-Paper-1-v1.1.pdf",
+      "bytes": 560380,
+      "sha256": "CB36991AFB1EA6BC417F6EB70C3D1CFAD49FBA1CAD67C603454F6BE6BF3AD898"
+    },
+    "paper2": {
+      "file": "JOKALALA-Paper-2-v1.1.pdf",
+      "bytes": 441389,
+      "sha256": "339EEE26D8C4DA7EF4F9EA34A5A3AD81C2FE2B8A7D49ECD1C25B8D6D33BFD776"
+    },
+    "paper3": {
+      "file": "JOKALALA-Paper-3-v1.0.pdf",
+      "bytes": 369515,
+      "sha256": "6D79769A22A0457B6932BA08A5DFF76F8C4C177191A2EE08C1947BBAE12266BE"
+    }
+  },
+  "packages": {
+    "paper1_reproducibility": "v1.1",
+    "paper2_revised_evidence": "v1.1",
+    "paper2_experiment_b": "v1.0",
+    "paper3_suite": "v1.0"
+  },
+  "built_at_utc": "2026-12-13T06:46:38Z"
+}

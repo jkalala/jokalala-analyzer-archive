@@ -1,0 +1,21 @@
+name: research-release-validation
+on:
+  push:
+    branches: [ research/zenodo-remediation-v1.30.0, main ]
+  pull_request:
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Offline recalculation
+        run: python reproducibility/validation/run_offline.py --all
+      - name: Validate citations and metadata
+        run: |
+          python scripts/validate-citations.py
+          python scripts/validate-metadata.py
+      - name: Validate release
+        run: python scripts/validate-release.py

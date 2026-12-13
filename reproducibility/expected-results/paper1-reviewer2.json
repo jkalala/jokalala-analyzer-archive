@@ -1,0 +1,19 @@
+{
+  "sheet_a": {
+    "rows": 11504,
+    "TP": 700,
+    "FP": 9,
+    "Info": 1474,
+    "Noise": 9315,
+    "UNLABELED": 6
+  },
+  "sheet_b": {
+    "rows": 189,
+    "TP": 48,
+    "FP": 2,
+    "Info": 139,
+    "Noise": 0,
+    "UNLABELED": 0
+  },
+  "tolerance": 0
+}

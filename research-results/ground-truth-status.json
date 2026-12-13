@@ -1,0 +1,7 @@
+{
+  "paper1_confirmatory_oracles": false,
+  "paper1_reviewer_consensus": false,
+  "experiment_b_human_labels": false,
+  "paper3_adjudication_labels": true,
+  "notes": "Do not fill missing ground truth with zeros."
+}

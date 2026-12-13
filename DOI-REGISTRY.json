@@ -1,0 +1,12 @@
+{
+  "concept": "10.5281/zenodo.24644980",
+  "published_current_archive": "10.5281/zenodo.25119690",
+  "candidate_archive": null,
+  "related": {
+    "paper1_reviewer2_deposit": "10.5281/zenodo.24942904",
+    "paper1_reproducibility_zip_version": "10.5281/zenodo.25022395",
+    "paper2_cli_gate": "10.5281/zenodo.24752072",
+    "paper3_twocolumn": "10.5281/zenodo.24928507"
+  },
+  "policy": "No fictitious DOIs. Candidate version DOI assigned only after Zenodo publication."
+}

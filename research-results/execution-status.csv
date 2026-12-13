@@ -1,0 +1,7 @@
+experiment_id,execution_status,exit_or_state,notes
+P1-CONF,completed,0/1 per CLI gate,Alert counts only
+P1-R2,completed,labels returned,One rater
+P1-R1,missing,null,Not returned
+P2-S2ON,degraded,2,Thresholds unmet; retained
+P2-EXPB,frozen,prelabeling,Labels pending
+P3-ADJ,completed,scored,Bounded

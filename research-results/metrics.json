@@ -1,0 +1,81 @@
+{
+  "reviewer2": {
+    "a": {
+      "rows": 11504,
+      "total": {
+        "Info": 1474,
+        "TP": 700,
+        "Noise": 9315,
+        "UNLABELED": 6,
+        "FP": 9
+      },
+      "by_repo": {
+        "juice-shop": {
+          "Info": 668,
+          "TP": 140,
+          "Noise": 2220,
+          "UNLABELED": 3,
+          "FP": 1
+        },
+        "immich": {
+          "Info": 544,
+          "Noise": 7078,
+          "TP": 191,
+          "UNLABELED": 1
+        },
+        "webgoat": {
+          "TP": 357,
+          "Info": 228,
+          "UNLABELED": 2,
+          "FP": 8,
+          "Noise": 17
+        },
+        "petclinic": {
+          "Info": 34,
+          "TP": 12
+        }
+      }
+    },
+    "b": {
+      "rows": 189,
+      "total": {
+        "TP": 48,
+        "Info": 139,
+        "FP": 2
+      },
+      "by_repo": {
+        "juice-shop": {
+          "TP": 15,
+          "Info": 78
+        },
+        "immich": {
+          "TP": 11,
+          "Info": 13
+        },
+        "webgoat": {
+          "TP": 22,
+          "Info": 48,
+          "FP": 2
+        }
+      }
+    }
+  },
+  "experiment_b": {
+    "manifest_totalDistinctCandidates": 1624,
+    "jsonl_rows": 1624,
+    "repositoriesExtracted": 20,
+    "cliVersion": "jokalala 0.2.69",
+    "meetsMinFindingsTarget": true,
+    "candidatesFrozenSha256": "57ac8dde9c635d4409f4a0943969609e589a9cdda6d8e1e6be1ce46af7a4a883",
+    "match": true
+  },
+  "paper3_score_keys": [
+    "items",
+    "decision_pairs",
+    "cohen_kappa_decision",
+    "cohen_kappa_trace",
+    "unresolved_decision_pairs",
+    "strata",
+    "note"
+  ]
+}

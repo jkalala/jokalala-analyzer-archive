@@ -1,0 +1,336 @@
+{
+  "generated_at_utc": "2026-12-13T06:46:38Z",
+  "commit": "904ad9c1ce84f3e4fadd81e809749504ade444ae",
+  "artifacts": [
+    {
+      "filename": "00-START-HERE.md",
+      "relative_path": "00-START-HERE.md",
+      "file_size": 2609,
+      "sha256": "2E7677AD1A5BB78194F11BC9B40E18B7DDBE44711F463D4989343C50BB41660C",
+      "artifact_version": "v1.30.0-research-reproducibility-candidate",
+      "source_commit": "904ad9c1ce84f3e4fadd81e809749504ade444ae",
+      "associated_paper": "archive",
+      "licensing_status": "see RIGHTS-AND-REUSE.md"
+    },
+    {
+      "filename": "00-START-HERE.pdf",
+      "relative_path": "00-START-HERE.pdf",
+      "file_size": 3385,
+      "sha256": "010283F626A850B26257C9660795C970A5EBEDB519364BB07CBE0AA042D50021",
+      "artifact_version": "v1.30.0-research-reproducibility-candidate",
+      "source_commit": "904ad9c1ce84f3e4fadd81e809749504ade444ae",
+      "associated_paper": "archive",
+      "licensing_status": "see RIGHTS-AND-REUSE.md"
+    },
+    {
+      "filename": "CHANGELOG.md",
+      "relative_path": "CHANGELOG.md",
+      "file_size": 247,
+      "sha256": "57702C2D3DAD8E3013D2ABC35442087A754FE41908F5DBBECF1EE5118D917742",
+      "artifact_version": "v1.30.0-research-reproducibility-candidate",
+      "source_commit": "904ad9c1ce84f3e4fadd81e809749504ade444ae",
+      "associated_paper": "archive",
+      "licensing_status": "see RIGHTS-AND-REUSE.md"
+    },
+    {
+      "filename": "CITATION.bib",
+      "relative_path": "CITATION.bib",
+      "file_size": 647,
+      "sha256": "7601AC6673542EF3F16362A9C209570196EAB348D37D4DB54DF524175274E0BD",
+      "artifact_version": "v1.30.0-research-reproducibility-candidate",
+      "source_commit": "904ad9c1ce84f3e4fadd81e809749504ade444ae",
+      "associated_paper": "archive",
+      "licensing_status": "see RIGHTS-AND-REUSE.md"
+    },
+    {
+      "filename": "CITATION.cff",
+      "relative_path": "CITATION.cff",
+      "file_size": 814,
+      "sha256": "0DFC2BEB620D8BE581348C0B8B31993DF2B8E421D0C7F44F679A96C6BE5A38CA",
+      "artifact_version": "v1.30.0-research-reproducibility-candidate",
+      "source_commit": "904ad9c1ce84f3e4fadd81e809749504ade444ae",
+      "associated_paper": "archive",
+      "licensing_status": "see RIGHTS-AND-REUSE.md"
+    },
+    {
+      "filename": "CITATION.ris",
+      "relative_path": "CITATION.ris",
+      "file_size": 198,
+      "sha256": "C07E03D65EDED2A22B4470D13890F766A994F87DF1059CB419B60805F4D868C0",
+      "artifact_version": "v1.30.0-research-reproducibility-candidate",
+      "source_commit": "904ad9c1ce84f3e4fadd81e809749504ade444ae",
+      "associated_paper": "archive",
+      "licensing_status": "see RIGHTS-AND-REUSE.md"
+    },
+    {
+      "filename": "DATASET-PROVENANCE.json",
+      "relative_path": "DATASET-PROVENANCE.json",
+      "file_size": 596,
+      "sha256": "DB8E324962712B3CED10E900E8AAB68A5CDEE2160F0F80E0F9327414A3C73A32",
+      "artifact_version": "v1.30.0-research-reproducibility-candidate",
+      "source_commit": "904ad9c1ce84f3e4fadd81e809749504ade444ae",
+      "associated_paper": "archive",
+      "licensing_status": "see RIGHTS-AND-REUSE.md"
+    },
+    {
+      "filename": "DOI-REGISTRY.json",
+      "relative_path": "DOI-REGISTRY.json",
+      "file_size": 475,
+      "sha256": "EC3725DA6674B94672041743AB4DCAA0706095BF7DAD2647478CC1FFAB08E26A",
+      "artifact_version": "v1.30.0-research-reproducibility-candidate",
+      "source_commit": "904ad9c1ce84f3e4fadd81e809749504ade444ae",
+      "associated_paper": "archive",
+      "licensing_status": "see RIGHTS-AND-REUSE.md"
+    },
+    {
+      "filename": "EXPERIMENT-B-PROTOCOL.md",
+      "relative_path": "EXPERIMENT-B-PROTOCOL.md",
+      "file_size": 1269,
+      "sha256": "AEFDE9BAEE0670D2381C7AFC5326C79400053E874D82FD021DCF0C419CA22E81",
+      "artifact_version": "v1.30.0-research-reproducibility-candidate",
+      "source_commit": "904ad9c1ce84f3e4fadd81e809749504ade444ae",
+      "associated_paper": "paper2-experiment-b",
+      "licensing_status": "see RIGHTS-AND-REUSE.md"
+    },
+    {
+      "filename": "EXPERIMENT-B-PROTOCOL.pdf",
+      "relative_path": "EXPERIMENT-B-PROTOCOL.pdf",
+      "file_size": 1879,
+      "sha256": "391459E3B6F26F968747CC24D2B042679A1DDE31D2BC7EFA09D5014CE8D433AB",
+      "artifact_version": "v1.30.0-research-reproducibility-candidate",
+      "source_commit": "904ad9c1ce84f3e4fadd81e809749504ade444ae",
+      "associated_paper": "paper2-experiment-b",
+      "licensing_status": "see RIGHTS-AND-REUSE.md"
+    },
+    {
+      "filename": "EXPERIMENT-B-STATUS.md",
+      "relative_path": "EXPERIMENT-B-STATUS.md",
+      "file_size": 1095,
+      "sha256": "0BD1662F98EFE82FE7526891B0EC94106CFB9F13E8C8B70D04C17D143AAB6B48",
+      "artifact_version": "v1.30.0-research-reproducibility-candidate",
+      "source_commit": "904ad9c1ce84f3e4fadd81e809749504ade444ae",
+      "associated_paper": "paper2-experiment-b",
+      "licensing_status": "see RIGHTS-AND-REUSE.md"
+    },
+    {
+      "filename": "HOW-TO-CITE.md",
+      "relative_path": "HOW-TO-CITE.md",
+      "file_size": 599,
+      "sha256": "E9BE51D409EEDA9784BCE63839C670A46E407450AC12CEB8EF32D231CADBA282",
+      "artifact_version": "v1.30.0-research-reproducibility-candidate",
+      "source_commit": "904ad9c1ce84f3e4fadd81e809749504ade444ae",
+      "associated_paper": "archive",
+      "licensing_status": "see RIGHTS-AND-REUSE.md"
+    },
+    {
+      "filename": "INDEPENDENT-REVIEW-PROTOCOL.md",
+      "relative_path": "INDEPENDENT-REVIEW-PROTOCOL.md",
+      "file_size": 637,
+      "sha256": "817493F8F0BCCCFAB405ADB8E9E134BC55615F9C2C03E0325EA31F8FA1CBFEA9",
+      "artifact_version": "v1.30.0-research-reproducibility-candidate",
+      "source_commit": "904ad9c1ce84f3e4fadd81e809749504ade444ae",
+      "associated_paper": "archive",
+      "licensing_status": "see RIGHTS-AND-REUSE.md"
+    },
+    {
+      "filename": "JOKALALA-Paper-1-Reproducibility.zip",
+      "relative_path": "JOKALALA-Paper-1-Reproducibility.zip",
+      "file_size": 15279735,
+      "sha256": "AA46C90F13C542AA4BC237EB2103B9F5A8F4421F1E9FC1E9812237E2AA80ED8D",
+      "artifact_version": "v1.30.0-research-reproducibility-candidate",
+      "source_commit": "904ad9c1ce84f3e4fadd81e809749504ade444ae",
+      "associated_paper": "paper1",
+      "licensing_status": "see RIGHTS-AND-REUSE.md"
+    },
+    {
+      "filename": "JOKALALA-Paper-1-v1.1.pdf",
+      "relative_path": "JOKALALA-Paper-1-v1.1.pdf",
+      "file_size": 560380,
+      "sha256": "CB36991AFB1EA6BC417F6EB70C3D1CFAD49FBA1CAD67C603454F6BE6BF3AD898",
+      "artifact_version": "v1.30.0-research-reproducibility-candidate",
+      "source_commit": "904ad9c1ce84f3e4fadd81e809749504ade444ae",
+      "associated_paper": "paper1",
+      "licensing_status": "see RIGHTS-AND-REUSE.md"
+    },
+    {
+      "filename": "JOKALALA-Paper-2-Evidence.zip",
+      "relative_path": "JOKALALA-Paper-2-Evidence.zip",
+      "file_size": 556520,
+      "sha256": "E5B3E47114842DA2E14297C30F69B1557122E0AE6F659305A64385AA58130985",
+      "artifact_version": "v1.30.0-research-reproducibility-candidate",
+      "source_commit": "904ad9c1ce84f3e4fadd81e809749504ade444ae",
+      "associated_paper": "paper2",
+      "licensing_status": "see RIGHTS-AND-REUSE.md"
+    },
+    {
+      "filename": "JOKALALA-Paper-2-Experiment-B.zip",
+      "relative_path": "JOKALALA-Paper-2-Experiment-B.zip",
+      "file_size": 4619415,
+      "sha256": "9F7DCAEC545F95C6A2CC6709C8E9FBA7EB1F8E2A9CCFD298BAB9AEAA1D9BA95B",
+      "artifact_version": "v1.30.0-research-reproducibility-candidate",
+      "source_commit": "904ad9c1ce84f3e4fadd81e809749504ade444ae",
+      "associated_paper": "paper2-experiment-b",
+      "licensing_status": "see RIGHTS-AND-REUSE.md"
+    },
+    {
+      "filename": "JOKALALA-Paper-2-v1.1.pdf",
+      "relative_path": "JOKALALA-Paper-2-v1.1.pdf",
+      "file_size": 441389,
+      "sha256": "339EEE26D8C4DA7EF4F9EA34A5A3AD81C2FE2B8A7D49ECD1C25B8D6D33BFD776",
+      "artifact_version": "v1.30.0-research-reproducibility-candidate",
+      "source_commit": "904ad9c1ce84f3e4fadd81e809749504ade444ae",
+      "associated_paper": "paper2",
+      "licensing_status": "see RIGHTS-AND-REUSE.md"
+    },
+    {
+      "filename": "JOKALALA-Paper-3-Reproducibility.zip",
+      "relative_path": "JOKALALA-Paper-3-Reproducibility.zip",
+      "file_size": 1356465,
+      "sha256": "3C87508E2E4783B7B2909705320F191103134DDBB40F9357DC8B9225FFE9ECDD",
+      "artifact_version": "v1.30.0-research-reproducibility-candidate",
+      "source_commit": "904ad9c1ce84f3e4fadd81e809749504ade444ae",
+      "associated_paper": "paper3",
+      "licensing_status": "see RIGHTS-AND-REUSE.md"
+    },
+    {
+      "filename": "JOKALALA-Paper-3-v1.0.pdf",
+      "relative_path": "JOKALALA-Paper-3-v1.0.pdf",
+      "file_size": 369515,
+      "sha256": "6D79769A22A0457B6932BA08A5DFF76F8C4C177191A2EE08C1947BBAE12266BE",
+      "artifact_version": "v1.30.0-research-reproducibility-candidate",
+      "source_commit": "904ad9c1ce84f3e4fadd81e809749504ade444ae",
+      "associated_paper": "paper3",
+      "licensing_status": "see RIGHTS-AND-REUSE.md"
+    },
+    {
+      "filename": "JOKALALA-Reproducibility-Suite.zip",
+      "relative_path": "JOKALALA-Reproducibility-Suite.zip",
+      "file_size": 9802,
+      "sha256": "26B3221E891A038DE7D076488EFF99CF64614E614D308BB2FA3D9C91FAF7AE70",
+      "artifact_version": "v1.30.0-research-reproducibility-candidate",
+      "source_commit": "904ad9c1ce84f3e4fadd81e809749504ade444ae",
+      "associated_paper": "archive",
+      "licensing_status": "see RIGHTS-AND-REUSE.md"
+    },
+    {
+      "filename": "JOKALALA-Research-Source-Files.zip",
+      "relative_path": "JOKALALA-Research-Source-Files.zip",
+      "file_size": 33342,
+      "sha256": "94E29FEA9FE4399B20F8685504AC315AAB88B348DC6C5EAD37B8562E79A2596F",
+      "artifact_version": "v1.30.0-research-reproducibility-candidate",
+      "source_commit": "904ad9c1ce84f3e4fadd81e809749504ade444ae",
+      "associated_paper": "archive",
+      "licensing_status": "see RIGHTS-AND-REUSE.md"
+    },
+    {
+      "filename": "LIMITATIONS.md",
+      "relative_path": "LIMITATIONS.md",
+      "file_size": 962,
+      "sha256": "F2737C23F508480B7322509D65B82D88F58D032CCB3F739BF11D56C695F98A70",
+      "artifact_version": "v1.30.0-research-reproducibility-candidate",
+      "source_commit": "904ad9c1ce84f3e4fadd81e809749504ade444ae",
+      "associated_paper": "archive",
+      "licensing_status": "see RIGHTS-AND-REUSE.md"
+    },
+    {
+      "filename": "PROVENANCE.json",
+      "relative_path": "PROVENANCE.json",
+      "file_size": 497,
+      "sha256": "C3A8B84533C4AD61694E2DA7950F4B6B9CCA345E5EAAF9848A81850D294A6DA9",
+      "artifact_version": "v1.30.0-research-reproducibility-candidate",
+      "source_commit": "904ad9c1ce84f3e4fadd81e809749504ade444ae",
+      "associated_paper": "archive",
+      "licensing_status": "see RIGHTS-AND-REUSE.md"
+    },
+    {
+      "filename": "README.md",
+      "relative_path": "README.md",
+      "file_size": 5578,
+      "sha256": "A398C7EBABB50E910584691FFF03D6B06FB73585AF7ACACA68635DA2C1A3891A",
+      "artifact_version": "v1.30.0-research-reproducibility-candidate",
+      "source_commit": "904ad9c1ce84f3e4fadd81e809749504ade444ae",
+      "associated_paper": "archive",
+      "licensing_status": "see RIGHTS-AND-REUSE.md"
+    },
+    {
+      "filename": "REPRODUCIBILITY-CHECKLIST.md",
+      "relative_path": "REPRODUCIBILITY-CHECKLIST.md",
+      "file_size": 489,
+      "sha256": "E669D48F6A18094D125FE52C3BEE323E572D2712D7F5C87109DD49D68C10DA68",
+      "artifact_version": "v1.30.0-research-reproducibility-candidate",
+      "source_commit": "904ad9c1ce84f3e4fadd81e809749504ade444ae",
+      "associated_paper": "archive",
+      "licensing_status": "see RIGHTS-AND-REUSE.md"
+    },
+    {
+      "filename": "RESEARCH-INDEX.md",
+      "relative_path": "RESEARCH-INDEX.md",
+      "file_size": 1507,
+      "sha256": "EC13340F1396C571E05F23E453F47E05D247753EA5768E2B8A7ADB1DF8D184D6",
+      "artifact_version": "v1.30.0-research-reproducibility-candidate",
+      "source_commit": "904ad9c1ce84f3e4fadd81e809749504ade444ae",
+      "associated_paper": "archive",
+      "licensing_status": "see RIGHTS-AND-REUSE.md"
+    },
+    {
+      "filename": "RIGHTS-AND-REUSE.md",
+      "relative_path": "RIGHTS-AND-REUSE.md",
+      "file_size": 1325,
+      "sha256": "A6600C94C1885866B494D16F4D241D582D34C4C07E9E0503B4B9B096A1921B18",
+      "artifact_version": "v1.30.0-research-reproducibility-candidate",
+      "source_commit": "904ad9c1ce84f3e4fadd81e809749504ade444ae",
+      "associated_paper": "archive",
+      "licensing_status": "see RIGHTS-AND-REUSE.md"
+    },
+    {
+      "filename": "SCIENTIFIC-CLAIMS-REGISTER.csv",
+      "relative_path": "SCIENTIFIC-CLAIMS-REGISTER.csv",
+      "file_size": 863,
+      "sha256": "F13A87E275166DF9E547586440EBE370F25E3ABBC5D092452DB4EC7A89567EC6",
+      "artifact_version": "v1.30.0-research-reproducibility-candidate",
+      "source_commit": "904ad9c1ce84f3e4fadd81e809749504ade444ae",
+      "associated_paper": "archive",
+      "licensing_status": "see RIGHTS-AND-REUSE.md"
+    },
+    {
+      "filename": "SHA256SUMS",
+      "relative_path": "SHA256SUMS",
+      "file_size": 2846,
+      "sha256": null,
+      "artifact_version": "v1.30.0-research-reproducibility-candidate",
+      "source_commit": "904ad9c1ce84f3e4fadd81e809749504ade444ae",
+      "associated_paper": "archive",
+      "licensing_status": "see RIGHTS-AND-REUSE.md"
+    },
+    {
+      "filename": "THIRD-PARTY-NOTICES.md",
+      "relative_path": "THIRD-PARTY-NOTICES.md",
+      "file_size": 539,
+      "sha256": "00FEC6A973F02552C59FE744EADF4C612848BC81ECC85D289E9D013F0EBEDCCC",
+      "artifact_version": "v1.30.0-research-reproducibility-candidate",
+      "source_commit": "904ad9c1ce84f3e4fadd81e809749504ade444ae",
+      "associated_paper": "archive",
+      "licensing_status": "see RIGHTS-AND-REUSE.md"
+    },
+    {
+      "filename": "THREATS-TO-VALIDITY.md",
+      "relative_path": "THREATS-TO-VALIDITY.md",
+      "file_size": 879,
+      "sha256": "D81EB7E3494CAB4538812A662C771E8E8CC58D6866DB75B9888C202FBC648177",
+      "artifact_version": "v1.30.0-research-reproducibility-candidate",
+      "source_commit": "904ad9c1ce84f3e4fadd81e809749504ade444ae",
+      "associated_paper": "archive",
+      "licensing_status": "see RIGHTS-AND-REUSE.md"
+    },
+    {
+      "filename": "VERSIONS.json",
+      "relative_path": "VERSIONS.json",
+      "file_size": 1604,
+      "sha256": "23BA508899CC5AF2C322030C5367C43ABB7B587587269DEAE6F97AF285502662",
+      "artifact_version": "v1.30.0-research-reproducibility-candidate",
+      "source_commit": "904ad9c1ce84f3e4fadd81e809749504ade444ae",
+      "associated_paper": "archive",
+      "licensing_status": "see RIGHTS-AND-REUSE.md"
+    }
+  ]
+}
