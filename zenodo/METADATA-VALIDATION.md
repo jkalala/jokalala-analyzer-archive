@@ -7,5 +7,5 @@ Checks performed locally:
 - HTML description generated
 - Keywords list non-empty and limited to supported terms
 - Related DOIs restricted to identifiers verified in this project
-- ORCID field explicitly null (unverified)
+- ORCID field set to `0009-0007-3851-8584` (verified 2026-12-13 against orcid.org)
 - Publication blocked until author approval (`candidate_only: true`)

@@ -7,7 +7,7 @@
             {
                 "name": "Kalala, Joaquim",
                 "affiliation": "JOKALALA TECNOLOGIAS, LDA",
-                "orcid": null
+                "orcid": "0009-0007-3851-8584"
             }
         ],
         "keywords": [
@@ -29,7 +29,7 @@
         "language": "eng",
         "version": "v1.30.0-research-reproducibility",
         "license": "mit+cc-by-4.0",
-        "notes": "ORCID not verified in this remediation and left null. Zenodo record licenses: MIT (analyzer source and remediation scripts) and CC BY 4.0 (manuscripts, original project datasets excluding sealed blind keys, remediation docs), author-confirmed 2026-12-13. See RIGHTS-AND-REUSE.md and LICENSE-MANIFEST.json. Third-party corpora retain upstream licenses.",
+        "notes": "Creator ORCID https://orcid.org/0009-0007-3851-8584 verified 2026-12-13 (Joaquim Kangomba Kalala). Zenodo record licenses: MIT (analyzer source and remediation scripts) and CC BY 4.0 (manuscripts, original project datasets excluding sealed blind keys, remediation docs), author-confirmed 2026-12-13. See RIGHTS-AND-REUSE.md and LICENSE-MANIFEST.json. Third-party corpora retain upstream licenses.",
         "related_identifiers": [
             {
                 "identifier": "10.5281/zenodo.24644980",

@@ -3,7 +3,7 @@
 | Dimension | Classification | Evidence |
 | --- | --- | --- |
 | Documentation readiness | READY WITH DISCLOSED LIMITATIONS | 00-START-HERE, RESEARCH-INDEX, LIMITATIONS |
-| Metadata readiness | READY WITH DISCLOSED LIMITATIONS | zenodo/METADATA.json; ORCID null; licenses confirmed (MIT + CC BY 4.0) |
+| Metadata readiness | READY WITH DISCLOSED LIMITATIONS | zenodo/METADATA.json; ORCID 0009-0007-3851-8584; licenses confirmed (MIT + CC BY 4.0) |
 | Artifact integrity | READY WITH DISCLOSED LIMITATIONS | SHA256SUMS + validate-release |
 | Offline reproducibility | READY WITH DISCLOSED LIMITATIONS | run_offline.py passes for deposited counts |
 | Experimental repeatability | NOT READY FOR PUBLICATION as full rescans | Corpora/tools/network required; November binaries missing |

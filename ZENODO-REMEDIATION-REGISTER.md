@@ -45,8 +45,8 @@
 - Status: **COMPLETED**
 - Files created: zenodo/KEYWORDS.json, DISCOVERABILITY.md, METADATA-VALIDATION.md
 - Tests: validate-metadata.py
-- Evidence: ORCID null documented
-- Blockers: ORCID/funding absent
+- Evidence: ORCID 0009-0007-3851-8584 verified and set 2026-12-13
+- Blockers: funding still absent (optional)
 
 ## ZEN-07
 

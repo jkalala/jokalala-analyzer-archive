@@ -6,6 +6,7 @@ authors:
   - family-names: Kalala
     given-names: Joaquim
     affiliation: "JOKALALA TECNOLOGIAS, LDA"
+    orcid: "https://orcid.org/0009-0007-3851-8584"
 identifiers:
   - type: doi
     value: "10.5281/zenodo.24644980"
