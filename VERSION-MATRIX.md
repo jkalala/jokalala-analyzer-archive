@@ -2,7 +2,7 @@
 
 | Layer | Identifier | Source of truth |
 | --- | --- | --- |
-| Archive (published) | v1.29.0-paper2-experiment-b / 10.5281/zenodo.25119690 | Zenodo API + git tag |
+| Archive (published) | v1.30.0-research-reproducibility / 10.5281/zenodo.25146164 | Zenodo API + git tag |
 | Archive (candidate) | v1.30.0-research-reproducibility / DOI pending publication | This branch |
 | Paper 1 binary | c6086f73 / SHA-256 B1352D32… | confirmatory SOURCE / Paper 1 |
 | Paper 2 evidence CLI | 0.2.64 | Paper 2 evidence package notes |

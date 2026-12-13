@@ -11,8 +11,8 @@ identifiers:
     value: "10.5281/zenodo.24644980"
     description: Concept DOI (all versions)
   - type: doi
-    value: "10.5281/zenodo.25119690"
-    description: Published archive version v1.29.0-paper2-experiment-b
+    value: "10.5281/zenodo.25146164"
+    description: Published archive version v1.30.0-research-reproducibility
 repository-code: "https://github.com/jkalala/jokalala-analyzer-archive"
 url: "https://doi.org/10.5281/zenodo.24644980"
 version: "v1.30.0-research-reproducibility-candidate"

@@ -1,8 +1,8 @@
 {
   "archive_published": {
-    "version": "v1.29.0-paper2-experiment-b",
-    "doi": "10.5281/zenodo.25119690",
-    "commit": "904ad9c1ce84f3e4fadd81e809749504ade444ae"
+    "version": "v1.30.0-research-reproducibility",
+    "doi": "10.5281/zenodo.25146164",
+    "commit": "f709e56b2a85fb3e05b04cc0c0bc21387d40b944"
   },
   "archive_candidate": {
     "version": "v1.30.0-research-reproducibility",

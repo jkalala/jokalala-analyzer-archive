@@ -1,8 +1,8 @@
 # Jokalala artifacts
 
-## Research remediation candidate (`v1.30.0`)
+## Research archive (`v1.30.0-research-reproducibility`)
 
-Start at [`00-START-HERE.md`](00-START-HERE.md). Release candidate files are in [`dist/zenodo-v1.30.0/`](dist/zenodo-v1.30.0/). **Publication approved.** Previous published baseline remains [10.5281/zenodo.25119690](https://doi.org/10.5281/zenodo.25119690).
+Start at [`00-START-HERE.md`](00-START-HERE.md). Curated package files are in [dist/zenodo-v1.30.0/](dist/zenodo-v1.30.0/). Published version DOI [10.5281/zenodo.25146164](https://doi.org/10.5281/zenodo.25146164).
 
 This repository is the public archive for the two Jokalala analyzer papers and the Paper 3 legacy-agreement study. It is not the VS Code extension.
 
@@ -42,7 +42,8 @@ The DOI that always points at the latest version is [10.5281/zenodo.24644980](ht
 | `v1.26.0-paper3-adjudication` | [10.5281/zenodo.24928103](https://doi.org/10.5281/zenodo.24928103) |
 | `v1.27.0-paper3-twocolumn` | [10.5281/zenodo.24928507](https://doi.org/10.5281/zenodo.24928507) |
 | `v1.28.0-reviewer2` | [10.5281/zenodo.24942904](https://doi.org/10.5281/zenodo.24942904) |
-| `v1.29.0-paper2-experiment-b` | [10.5281/zenodo.25119690](https://doi.org/10.5281/zenodo.25119690) |
+| 1.29.0-paper2-experiment-b | [10.5281/zenodo.25119690](https://doi.org/10.5281/zenodo.25119690) |
+| $ver | [10.5281/zenodo.25146164](https://doi.org/10.5281/zenodo.25146164) |
 
 `LICENSE` is the MIT license of the analyzer source and of the text written for this archive. Third-party trees under `paper1-buildless-taint/corpora/` keep the license in their own directory.
 
