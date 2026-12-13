@@ -43,7 +43,7 @@ The DOI that always points at the latest version is [10.5281/zenodo.24644980](ht
 | `v1.27.0-paper3-twocolumn` | [10.5281/zenodo.24928507](https://doi.org/10.5281/zenodo.24928507) |
 | `v1.28.0-reviewer2` | [10.5281/zenodo.24942904](https://doi.org/10.5281/zenodo.24942904) |
 | 1.29.0-paper2-experiment-b | [10.5281/zenodo.25119690](https://doi.org/10.5281/zenodo.25119690) |
-| $ver | [10.5281/zenodo.25146164](https://doi.org/10.5281/zenodo.25146164) |
+| `v1.30.0-research-reproducibility` | [10.5281/zenodo.25146164](https://doi.org/10.5281/zenodo.25146164) |
 
 `LICENSE` is the MIT license of the analyzer source and of the text written for this archive. Third-party trees under `paper1-buildless-taint/corpora/` keep the license in their own directory.
 
