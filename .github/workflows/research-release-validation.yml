@@ -3,11 +3,25 @@ on:
   push:
     branches: [ research/zenodo-remediation-v1.30.0, main ]
   pull_request:
+permissions:
+  contents: read
+env:
+  PYTHONUTF8: '1'
 jobs:
   validate:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      # The historical archive contains a gitlink without a .gitmodules URL.
+      # Validate the complete Linux checkout without traversing submodules.
+      - name: Fetch exact public commit
+        shell: bash
+        run: |
+          git init
+          git config core.autocrlf false
+          git remote add origin https://github.com/jkalala/jokalala-analyzer-archive.git
+          git fetch --depth=1 --no-tags --no-recurse-submodules origin "$GITHUB_SHA"
+          git checkout --detach --no-recurse-submodules FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -17,5 +31,7 @@ jobs:
         run: |
           python scripts/validate-citations.py
           python scripts/validate-metadata.py
+      - name: Test publication guard states
+        run: python scripts/test_validate_metadata.py
       - name: Validate release
         run: python scripts/validate-release.py

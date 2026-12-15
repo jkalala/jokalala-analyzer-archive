@@ -1,0 +1,49 @@
+name: Public reproducibility validation v1.30.1
+on:
+  push:
+    branches: [main, 'reproducibility/**']
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  PYTHONUTF8: '1'
+  BUNDLE: dist/JOKALALA_v1.30.1_Public_Reproducibility_Fix.zip
+jobs:
+  public:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      # Only materialize the two inputs needed for offline checks. The historical
+      # archive contains a malformed gitlink and Windows-incompatible cache paths.
+      # Do not traverse submodules; this public fetch uses no credentials.
+      - name: Fetch exact public commit and sparse checkout
+        shell: bash
+        run: |
+          git init
+          git config core.autocrlf false
+          git remote add origin https://github.com/jkalala/jokalala-analyzer-archive.git
+          printf '%s\n' '/dist/JOKALALA_v1.30.1_Public_Reproducibility_Fix.zip' '/reproducibility/validation/run_offline.py' | git sparse-checkout set --no-cone --stdin
+          git fetch --depth=1 --no-tags --no-recurse-submodules origin "$GITHUB_SHA"
+          git checkout --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test -f dist/JOKALALA_v1.30.1_Public_Reproducibility_Fix.zip
+          test -f reproducibility/validation/run_offline.py
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Record Python version
+        run: python --version
+      - name: Validate the public checkout entry point and ZIP digest
+        run: python reproducibility/validation/run_offline.py --all
+      - name: Unpack standalone public bundle
+        run: python -m zipfile -e "${{ env.BUNDLE }}" clean-public
+      - name: Validate clean extraction
+        working-directory: clean-public
+        run: python scripts/validate-release.py
+      - name: Run regression and negative tests
+        working-directory: clean-public
+        run: python tests/test_public_validator.py
