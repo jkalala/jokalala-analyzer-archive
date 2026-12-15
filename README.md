@@ -1,5 +1,9 @@
 # Jokalala artifacts
 
+## Public reproducibility correction (v1.30.1 candidate)
+
+[Start here for the tested standalone public recalculation package](docs/PUBLIC-RECALCULATION-v1.30.1.md). It validates selected frozen results of all three papers without private credentials. This is an unpublished correction, not a full experimental replication or a new DOI.
+
 ## Research archive (`v1.30.0-research-reproducibility`)
 
 Start at [`00-START-HERE.md`](00-START-HERE.md). Curated package files are in [dist/zenodo-v1.30.0/](dist/zenodo-v1.30.0/). Published version DOI [10.5281/zenodo.25146164](https://doi.org/10.5281/zenodo.25146164).
@@ -42,7 +46,7 @@ The DOI that always points at the latest version is [10.5281/zenodo.24644980](ht
 | `v1.26.0-paper3-adjudication` | [10.5281/zenodo.24928103](https://doi.org/10.5281/zenodo.24928103) |
 | `v1.27.0-paper3-twocolumn` | [10.5281/zenodo.24928507](https://doi.org/10.5281/zenodo.24928507) |
 | `v1.28.0-reviewer2` | [10.5281/zenodo.24942904](https://doi.org/10.5281/zenodo.24942904) |
-| 1.29.0-paper2-experiment-b | [10.5281/zenodo.25119690](https://doi.org/10.5281/zenodo.25119690) |
+| `v1.29.0-paper2-experiment-b` | [10.5281/zenodo.25119690](https://doi.org/10.5281/zenodo.25119690) |
 | `v1.30.0-research-reproducibility` | [10.5281/zenodo.25146164](https://doi.org/10.5281/zenodo.25146164) |
 
 `LICENSE` is MIT for analyzer source and remediation scripts. Manuscripts, original project datasets, and remediation docs are CC BY 4.0 (see `RIGHTS-AND-REUSE.md`). Third-party trees under `paper1-buildless-taint/corpora/` keep upstream licenses.
