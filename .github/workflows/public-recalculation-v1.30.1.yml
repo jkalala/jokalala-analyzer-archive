@@ -26,10 +26,12 @@ jobs:
           git init
           git config core.autocrlf false
           git remote add origin https://github.com/jkalala/jokalala-analyzer-archive.git
-          git sparse-checkout set --no-cone /dist/JOKALALA_v1.30.1_Public_Reproducibility_Fix.zip /reproducibility/validation/run_offline.py
+          printf '%s\n' '/dist/JOKALALA_v1.30.1_Public_Reproducibility_Fix.zip' '/reproducibility/validation/run_offline.py' | git sparse-checkout set --no-cone --stdin
           git fetch --depth=1 --no-tags --no-recurse-submodules origin "$GITHUB_SHA"
           git checkout --detach FETCH_HEAD
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test -f dist/JOKALALA_v1.30.1_Public_Reproducibility_Fix.zip
+          test -f reproducibility/validation/run_offline.py
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
