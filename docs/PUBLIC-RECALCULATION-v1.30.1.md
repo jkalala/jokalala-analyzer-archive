@@ -12,7 +12,7 @@ From a public checkout, run `python reproducibility/validation/run_offline.py --
 
 ```sh
 python scripts/validate-release.py
-python tests/test_public_validator.py
+python -X utf8 tests/test_public_validator.py
 python reproducibility/validation/run_offline.py --all --report ../offline-results.json
 ```
 
@@ -25,6 +25,10 @@ Python 3.10+ and its standard library suffice. No credentials, network or extern
 - Paper 3: recalculated paired adjudication statistics and selected manuscript headline cells from archived records; not fresh model or compiler runs.
 
 Local clean-extraction validation reported 253 matching file hashes, three paper checks and 14 passing regression tests. See [machine-readable results](PUBLIC-RECALCULATION-v1.30.1-results.json) and [REP-01–REP-20 remediation register](REP-01-to-REP-20-v1.30.1.csv). The register is the candidate audit snapshot; its remaining acceptance actions still apply.
+
+## GitHub checkout compatibility
+
+The initial hosted workflow failed during full repository checkout on both platforms: a historical Paper 1 gate-fixtures gitlink has no URL in `.gitmodules`; Windows additionally encountered long CodeQL cache paths. These are full-archive checkout defects, not failed numerical calculations. The corrected workflow performs a credential-free sparse checkout at the exact workflow SHA, materializing only the standalone ZIP and public entry point, without traversing submodules. UTF-8 mode is explicit for cross-platform regression tests. Full archival checkout and the malformed gitlink remain separate remediation work; no historical research evidence has been deleted or modified to unblock CI.
 
 ## Limitations and publication guardrails
 

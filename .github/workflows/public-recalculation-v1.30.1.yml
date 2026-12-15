@@ -7,6 +7,7 @@ on:
 permissions:
   contents: read
 env:
+  PYTHONUTF8: '1'
   BUNDLE: dist/JOKALALA_v1.30.1_Public_Reproducibility_Fix.zip
 jobs:
   public:
@@ -16,9 +17,19 @@ jobs:
         os: [ubuntu-latest, windows-latest]
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
+      # Only materialize the two inputs needed for offline checks. The historical
+      # archive contains a malformed gitlink and Windows-incompatible cache paths.
+      # Do not traverse submodules; this public fetch uses no credentials.
+      - name: Fetch exact public commit and sparse checkout
+        shell: bash
+        run: |
+          git init
+          git config core.autocrlf false
+          git remote add origin https://github.com/jkalala/jokalala-analyzer-archive.git
+          git sparse-checkout set --no-cone /dist/JOKALALA_v1.30.1_Public_Reproducibility_Fix.zip /reproducibility/validation/run_offline.py
+          git fetch --depth=1 --no-tags --no-recurse-submodules origin "$GITHUB_SHA"
+          git checkout --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
