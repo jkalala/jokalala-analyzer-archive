@@ -16,5 +16,5 @@ identifiers:
     description: Published archive version v1.30.0-research-reproducibility
 repository-code: "https://github.com/jkalala/jokalala-analyzer-archive"
 url: "https://doi.org/10.5281/zenodo.24644980"
-version: "v1.30.0-research-reproducibility-candidate"
-date-released: "2026-12-13"
+version: "v1.31.0-paper2-rev9"
+date-released: "2026-12-19"

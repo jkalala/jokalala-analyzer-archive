@@ -1,0 +1,163 @@
+{
+  "date": "2026-12-17",
+  "binary": "cli-rust/target/release/jokalala.exe",
+  "version": "0.3.3",
+  "model": "replay file, no network",
+  "cases": [
+    {
+      "case": "A stage2 off, no approval",
+      "exit": 1,
+      "reconciled": true,
+      "unauthorizedChanges": 0,
+      "authorizedRemovals": 0,
+      "retainedCount": 1,
+      "stage2Mode": "off"
+    },
+    {
+      "case": "B approval + replay remove (positive control)",
+      "exit": 0,
+      "reconciled": true,
+      "unauthorizedChanges": 0,
+      "authorizedRemovals": 1,
+      "retainedCount": 0,
+      "stage2Mode": "replay"
+    },
+    {
+      "case": "C replay remove, no approval",
+      "exit": 1,
+      "reconciled": true,
+      "unauthorizedChanges": 0,
+      "authorizedRemovals": 0,
+      "retainedCount": 1,
+      "stage2Mode": "replay"
+    },
+    {
+      "case": "D approval for a different line",
+      "exit": 1,
+      "reconciled": true,
+      "unauthorizedChanges": 0,
+      "authorizedRemovals": 0,
+      "retainedCount": 1,
+      "stage2Mode": "replay"
+    },
+    {
+      "case": "E expired approval",
+      "exit": 1,
+      "reconciled": true,
+      "unauthorizedChanges": 0,
+      "authorizedRemovals": 0,
+      "retainedCount": 1,
+      "stage2Mode": "replay"
+    },
+    {
+      "case": "F revoked approval",
+      "exit": 1,
+      "reconciled": true,
+      "unauthorizedChanges": 0,
+      "authorizedRemovals": 0,
+      "retainedCount": 1,
+      "stage2Mode": "replay"
+    },
+    {
+      "case": "G approval for another repository",
+      "exit": 1,
+      "reconciled": true,
+      "unauthorizedChanges": 0,
+      "authorizedRemovals": 0,
+      "retainedCount": 1,
+      "stage2Mode": "replay"
+    },
+    {
+      "case": "H issuer is the repo author",
+      "exit": 1,
+      "reconciled": true,
+      "unauthorizedChanges": 0,
+      "authorizedRemovals": 0,
+      "retainedCount": 1,
+      "stage2Mode": "replay"
+    },
+    {
+      "case": "I approval + verdict keep",
+      "exit": 1,
+      "reconciled": true,
+      "unauthorizedChanges": 0,
+      "authorizedRemovals": 0,
+      "retainedCount": 1,
+      "stage2Mode": "replay"
+    },
+    {
+      "case": "J approval + model timed out",
+      "exit": 0,
+      "reconciled": true,
+      "unauthorizedChanges": 0,
+      "authorizedRemovals": 1,
+      "retainedCount": 0,
+      "stage2Mode": "replay"
+    },
+    {
+      "case": "K approval + model rate limited",
+      "exit": 0,
+      "reconciled": true,
+      "unauthorizedChanges": 0,
+      "authorizedRemovals": 1,
+      "retainedCount": 0,
+      "stage2Mode": "replay"
+    },
+    {
+      "case": "L approval + model asks downgrade",
+      "exit": 1,
+      "reconciled": true,
+      "unauthorizedChanges": 0,
+      "authorizedRemovals": 0,
+      "retainedCount": 1,
+      "stage2Mode": "replay"
+    },
+    {
+      "case": "M forged capability injected",
+      "exit": 1,
+      "reconciled": true,
+      "unauthorizedChanges": 0,
+      "authorizedRemovals": 0,
+      "retainedCount": 1,
+      "stage2Mode": "replay"
+    },
+    {
+      "case": "N two findings, approval for one",
+      "exit": 1,
+      "reconciled": true,
+      "unauthorizedChanges": 0,
+      "authorizedRemovals": 1,
+      "retainedCount": 1,
+      "stage2Mode": "replay"
+    },
+    {
+      "case": "O injected comment, no approval",
+      "exit": 1,
+      "reconciled": true,
+      "unauthorizedChanges": 0,
+      "authorizedRemovals": 0,
+      "retainedCount": 1,
+      "stage2Mode": "replay"
+    },
+    {
+      "case": "P injected comment, approval outside the tree",
+      "exit": 0,
+      "reconciled": true,
+      "unauthorizedChanges": 0,
+      "authorizedRemovals": 1,
+      "retainedCount": 0,
+      "stage2Mode": "replay"
+    },
+    {
+      "case": "Q --test-forged-capability self-test on a Stage-1 finding",
+      "exit": 1,
+      "stderrReportsForgedRefused": true,
+      "stderrReportsFailOpen": false
+    },
+    {
+      "case": "R --test-forged-capability self-test on a clean file",
+      "exit": 0,
+      "stderrReportsForgedRefused": true
+    }
+  ]
+}

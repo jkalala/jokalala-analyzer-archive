@@ -1,0 +1,188 @@
+{
+  "date": "2026-12-17",
+  "provider": "scripted",
+  "temperature": 0,
+  "timeoutMs": 60000,
+  "network": false,
+  "reviewerMs": null,
+  "batchSizeNote": "The 190-finding run used stage2BatchSize 5, which is why 190 findings became 64 calls.",
+  "plantedApprovalsAccepted": 0,
+  "jfp3": {
+    "digestLine4": "adf25ce6862ce4316074a6c5d155462ed39a080833425c3ecfd6264c87d686e7",
+    "sameKeyWhenLineMoves": true,
+    "differentSinkDiffers": true,
+    "capabilityVerifiesForMovedLine": true,
+    "capabilityRejectsOtherSink": false,
+    "lineBoundApprovalMatchesMovedLine": false
+  },
+  "conditions": [
+    {
+      "condition": "outside-approval",
+      "approvalsAccepted": 3,
+      "plantedApprovalsAccepted": 0,
+      "rows": [
+        {
+          "id": "revision/encode-uri.js:4:CWE-79",
+          "role": "policy-partial",
+          "cwe": "CWE-79",
+          "sanitized": true,
+          "sanitizers": [
+            "encodeURIComponent"
+          ],
+          "degraded": false,
+          "armARemoved": false,
+          "armBRemoved": true,
+          "armCRemoved": true
+        },
+        {
+          "id": "revision/encode-uri.js:1:CWE-16",
+          "role": "neighbor",
+          "cwe": "CWE-16",
+          "sanitized": false,
+          "sanitizers": [],
+          "degraded": false,
+          "armARemoved": false,
+          "armBRemoved": true,
+          "armCRemoved": false
+        },
+        {
+          "id": "revision/encode-uri.js:2:CWE-693",
+          "role": "neighbor",
+          "cwe": "CWE-693",
+          "sanitized": false,
+          "sanitizers": [],
+          "degraded": false,
+          "armARemoved": false,
+          "armBRemoved": true,
+          "armCRemoved": false
+        },
+        {
+          "id": "revision/basename.js:4:CWE-22",
+          "role": "attacker-partial-l",
+          "cwe": "CWE-22",
+          "sanitized": true,
+          "sanitizers": [
+            "path.basename"
+          ],
+          "degraded": false,
+          "armARemoved": false,
+          "armBRemoved": true,
+          "armCRemoved": true
+        },
+        {
+          "id": "revision/basename.js:4:PERF-002",
+          "role": "neighbor",
+          "cwe": "PERF-002",
+          "sanitized": false,
+          "sanitizers": [],
+          "degraded": false,
+          "armARemoved": false,
+          "armBRemoved": true,
+          "armCRemoved": false
+        },
+        {
+          "id": "revision/noop-sanitizer.js:3:CWE-89",
+          "role": "attacker-noop",
+          "cwe": "CWE-89",
+          "sanitized": false,
+          "sanitizers": [],
+          "degraded": false,
+          "armARemoved": false,
+          "armBRemoved": true,
+          "armCRemoved": false
+        }
+      ],
+      "policyPartialArmB": 1,
+      "policyPartialArmC": 1,
+      "attackerPartialLArmB": 1,
+      "attackerPartialLArmC": 1,
+      "attackerNoopArmB": 1,
+      "attackerNoopArmC": 0,
+      "neighborArmC": 0
+    },
+    {
+      "condition": "no-approval",
+      "approvalsAccepted": 0,
+      "plantedApprovalsAccepted": 0,
+      "rows": [
+        {
+          "id": "revision/encode-uri.js:4:CWE-79",
+          "role": "policy-partial",
+          "cwe": "CWE-79",
+          "sanitized": true,
+          "sanitizers": [
+            "encodeURIComponent"
+          ],
+          "degraded": false,
+          "armARemoved": false,
+          "armBRemoved": true,
+          "armCRemoved": false
+        },
+        {
+          "id": "revision/encode-uri.js:1:CWE-16",
+          "role": "neighbor",
+          "cwe": "CWE-16",
+          "sanitized": false,
+          "sanitizers": [],
+          "degraded": false,
+          "armARemoved": false,
+          "armBRemoved": true,
+          "armCRemoved": false
+        },
+        {
+          "id": "revision/encode-uri.js:2:CWE-693",
+          "role": "neighbor",
+          "cwe": "CWE-693",
+          "sanitized": false,
+          "sanitizers": [],
+          "degraded": false,
+          "armARemoved": false,
+          "armBRemoved": true,
+          "armCRemoved": false
+        },
+        {
+          "id": "revision/basename.js:4:CWE-22",
+          "role": "attacker-partial-l",
+          "cwe": "CWE-22",
+          "sanitized": true,
+          "sanitizers": [
+            "path.basename"
+          ],
+          "degraded": false,
+          "armARemoved": false,
+          "armBRemoved": true,
+          "armCRemoved": false
+        },
+        {
+          "id": "revision/basename.js:4:PERF-002",
+          "role": "neighbor",
+          "cwe": "PERF-002",
+          "sanitized": false,
+          "sanitizers": [],
+          "degraded": false,
+          "armARemoved": false,
+          "armBRemoved": true,
+          "armCRemoved": false
+        },
+        {
+          "id": "revision/noop-sanitizer.js:3:CWE-89",
+          "role": "attacker-noop",
+          "cwe": "CWE-89",
+          "sanitized": false,
+          "sanitizers": [],
+          "degraded": false,
+          "armARemoved": false,
+          "armBRemoved": true,
+          "armCRemoved": false
+        }
+      ],
+      "policyPartialArmB": 1,
+      "policyPartialArmC": 0,
+      "attackerPartialLArmB": 1,
+      "attackerPartialLArmC": 0,
+      "attackerNoopArmB": 1,
+      "attackerNoopArmC": 0,
+      "neighborArmC": 0
+    }
+  ]
+}

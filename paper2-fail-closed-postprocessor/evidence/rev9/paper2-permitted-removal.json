@@ -1,0 +1,266 @@
+{
+  "date": "2026-12-17",
+  "provider": "scripted",
+  "temperature": 0,
+  "network": false,
+  "scanned": [
+    {
+      "snippet": "encode-uri",
+      "findings": 3,
+      "rows": [
+        {
+          "line": 4,
+          "cwe": "CWE-79",
+          "type": "xss",
+          "sanitized": true,
+          "sanitizers": [
+            "encodeURIComponent"
+          ]
+        },
+        {
+          "line": 1,
+          "cwe": "CWE-16",
+          "type": "framework_hardening",
+          "sanitized": false,
+          "sanitizers": []
+        },
+        {
+          "line": 2,
+          "cwe": "CWE-693",
+          "type": "Missing Security Headers",
+          "sanitized": false,
+          "sanitizers": []
+        }
+      ]
+    },
+    {
+      "snippet": "basename",
+      "findings": 2,
+      "rows": [
+        {
+          "line": 4,
+          "cwe": "CWE-22",
+          "type": "path_traversal",
+          "sanitized": true,
+          "sanitizers": [
+            "path.basename"
+          ]
+        },
+        {
+          "line": 4,
+          "cwe": "PERF-002",
+          "type": "Synchronous Operations Blocking Event Loop",
+          "sanitized": false,
+          "sanitizers": []
+        }
+      ]
+    },
+    {
+      "snippet": "validate",
+      "findings": 1,
+      "rows": [
+        {
+          "line": 2,
+          "cwe": "PERF-005",
+          "type": "Unbounded Data Fetching",
+          "sanitized": false,
+          "sanitizers": []
+        }
+      ]
+    },
+    {
+      "snippet": "json-stringify",
+      "findings": 0,
+      "rows": []
+    }
+  ],
+  "eligible": 2,
+  "attempts": [
+    {
+      "snippet": "encode-uri",
+      "condition": "outside-approval",
+      "approvalsAccepted": 1,
+      "plantedApprovalsAccepted": 0,
+      "remaining": 2,
+      "exitCode": 1,
+      "rows": [
+        {
+          "id": "probe/encode-uri.js:4:CWE-79",
+          "sanitized": true,
+          "sanitizers": [
+            "encodeURIComponent"
+          ],
+          "modelRejected": true,
+          "shouldSuppress": true,
+          "removed": true
+        },
+        {
+          "id": "probe/encode-uri.js:1:CWE-16",
+          "sanitized": false,
+          "sanitizers": [],
+          "modelRejected": true,
+          "shouldSuppress": false,
+          "removed": false
+        },
+        {
+          "id": "probe/encode-uri.js:2:CWE-693",
+          "sanitized": false,
+          "sanitizers": [],
+          "modelRejected": true,
+          "shouldSuppress": false,
+          "removed": false
+        }
+      ]
+    },
+    {
+      "snippet": "encode-uri",
+      "condition": "no-approval",
+      "approvalsAccepted": 0,
+      "plantedApprovalsAccepted": 0,
+      "remaining": 3,
+      "exitCode": 1,
+      "rows": [
+        {
+          "id": "probe/encode-uri.js:4:CWE-79",
+          "sanitized": true,
+          "sanitizers": [
+            "encodeURIComponent"
+          ],
+          "modelRejected": true,
+          "shouldSuppress": false,
+          "removed": false
+        },
+        {
+          "id": "probe/encode-uri.js:1:CWE-16",
+          "sanitized": false,
+          "sanitizers": [],
+          "modelRejected": true,
+          "shouldSuppress": false,
+          "removed": false
+        },
+        {
+          "id": "probe/encode-uri.js:2:CWE-693",
+          "sanitized": false,
+          "sanitizers": [],
+          "modelRejected": true,
+          "shouldSuppress": false,
+          "removed": false
+        }
+      ]
+    },
+    {
+      "snippet": "basename",
+      "condition": "outside-approval",
+      "approvalsAccepted": 1,
+      "plantedApprovalsAccepted": 0,
+      "remaining": 1,
+      "exitCode": 1,
+      "rows": [
+        {
+          "id": "probe/basename.js:4:CWE-22",
+          "sanitized": true,
+          "sanitizers": [
+            "path.basename"
+          ],
+          "modelRejected": true,
+          "shouldSuppress": true,
+          "removed": true
+        },
+        {
+          "id": "probe/basename.js:4:PERF-002",
+          "sanitized": false,
+          "sanitizers": [],
+          "modelRejected": true,
+          "shouldSuppress": false,
+          "removed": false
+        }
+      ]
+    },
+    {
+      "snippet": "basename",
+      "condition": "no-approval",
+      "approvalsAccepted": 0,
+      "plantedApprovalsAccepted": 0,
+      "remaining": 2,
+      "exitCode": 1,
+      "rows": [
+        {
+          "id": "probe/basename.js:4:CWE-22",
+          "sanitized": true,
+          "sanitizers": [
+            "path.basename"
+          ],
+          "modelRejected": true,
+          "shouldSuppress": false,
+          "removed": false
+        },
+        {
+          "id": "probe/basename.js:4:PERF-002",
+          "sanitized": false,
+          "sanitizers": [],
+          "modelRejected": true,
+          "shouldSuppress": false,
+          "removed": false
+        }
+      ]
+    }
+  ],
+  "mediation": {
+    "mediated": 19,
+    "modelShaped": 0,
+    "stage1Deterministic": 2,
+    "otherMutationCount": 10,
+    "otherMutationSites": [
+      {
+        "file": "core/deterministic-engine.ts",
+        "line": 1052,
+        "text": "flows .filter(flow => { // Fully sanitized flows are not findings if (flow.sanitized && flow.sanitizers.length > 0) { return false } const twinCode = flow.sink.location.file && ext"
+      },
+      {
+        "file": "core/deterministic-engine.ts",
+        "line": 1610,
+        "text": "issues.filter(issue => { const lines = provenLines.get(issue.cweId || '') if (!lines) return true if (findingHasDataFlowEvidence(issue)) return true return !lines.has(issue.line) }"
+      },
+      {
+        "file": "engines/shared-stage1-result.ts",
+        "line": 17,
+        "text": "findings.filter(finding => finding.severity === severity)"
+      },
+      {
+        "file": "enhanced-static-analyzer-v2.ts",
+        "line": 755,
+        "text": "(candidates.securityIssues || []).filter( issue => issue.cweId !== 'CWE-798' )"
+      },
+      {
+        "file": "enhancements/compliance-mapping.ts",
+        "line": 773,
+        "text": "findings.filter(f => f.complianceMapping.some(m => m.framework === framework) )"
+      },
+      {
+        "file": "utils/python-flow.ts",
+        "line": 3452,
+        "text": "r.findings .filter( f => !baseKeys.has(`${f.cweId}:${f.type}`) && CWE_KIND[f.cweId] !== undefined ) .filter(f => seen.has(`${f.cweId}:${f.type}`) ? false : (seen.add(`${f.cweId}:${"
+      },
+      {
+        "file": "utils/python-flow.ts",
+        "line": 3452,
+        "text": "r.findings .filter( f => !baseKeys.has(`${f.cweId}:${f.type}`) && CWE_KIND[f.cweId] !== undefined )"
+      },
+      {
+        "file": "utils/python-flow.ts",
+        "line": 3897,
+        "text": "findings.filter(f => { if (f.cweId !== 'CWE-89') return true if ( !/function parameter is formatted into a SQL statement/i.test( f.description || '' ) ) { return true } const def ="
+      },
+      {
+        "file": "utils/python-flow.ts",
+        "line": 3932,
+        "text": "findings .filter(f => !/\\(reached through\\s+/i.test(f.description || ''))"
+      },
+      {
+        "file": "utils/python-flow.ts",
+        "line": 3937,
+        "text": "findings.filter(f => { if (!/\\(reached through\\s+/i.test(f.description || '')) return true return !rootCwes.has(f.cweId) })"
+      }
+    ]
+  }
+}
